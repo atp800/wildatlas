@@ -21,14 +21,14 @@ A weekend trip to Prague or Paris with just a personal item is not too hard. Wit
 
 So what are those limits? Generally a personal item needs to be:
 
-- **40cm x 30cm x 15cm**
+- **40cm x 30cm x 15cm** 
 - **Under 7kg**
 
-Often you can get away with slightly higher, with several airlines going up to 45 cm in height or 20-23cm in depth. And of course if you have a cabin bag included the restrictions are much looser.
+Often, depending on the region or continent, you can get away with slightly higher, with several airlines going up to 45 cm in height or 20-23cm in depth. And of course if you have a cabin bag included the restrictions are much looser.
 
-[The lowest weight restrictions are typically around 7kg, although 8kg is also fairly common and you may be able to get way with that, depending on where you’re travelling. You can find an overview of the limits of pretty much every major here, and some are unfortunate quite tight.](https://wildatlas.org/travel/airline-free-luggage-allowances/)
+The lowest weight restrictions are typically around 7kg, although 8kg is also fairly common and you may be able to get way with that, depending on where you’re travelling. You can find the limits of pretty much every major arline [here](https://wildatlas.org/travel/airline-free-luggage-allowances/), as well as breakdowns by region. 
 
-But there is an easy way round these restrictions. I introduce to you, the humble carrier bag:
+In most cases I'd actually recommend **40cm x 30cm x 20cm.** But there is an easy way round these restrictions. I introduce to you, the humble carrier bag:
 
 ### The Carrier Bag Extra Luggage Trick
 
