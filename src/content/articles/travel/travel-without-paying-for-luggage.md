@@ -26,7 +26,7 @@ So what are those limits? Generally a personal item needs to be:
 
 Often, depending on the region or continent, you can get away with slightly higher, with several airlines going up to 45 cm in height or 20-23cm in depth. And of course if you have a cabin bag included the restrictions are much looser.
 
-The lowest weight restrictions are typically around 7kg, although 8kg is also fairly common and you may be able to get way with that, depending on where you’re travelling. You can find the limits of pretty much every major arline [here](https://wildatlas.org/travel/airline-free-luggage-allowances/), as well as breakdowns by region. 
+The lowest weight restrictions are typically around 7kg, although 8kg is also fairly common and you may be able to get way with that, depending on where you’re travelling. You can find the limits of pretty much every major airline [here](https://wildatlas.org/travel/airline-free-luggage-allowances/), as well as breakdowns by region. 
 
 In most cases I'd actually recommend **40cm x 30cm x 20cm.** But there is an easy way round these restrictions. I introduce to you, the humble carrier bag:
 
