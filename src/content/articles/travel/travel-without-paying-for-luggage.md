@@ -30,6 +30,8 @@ The lowest weight restrictions are typically around 7kg, although 8kg is also fa
 
 In most cases I'd actually recommend **40cm x 30cm x 20cm.** But there is an easy way round these restrictions. I introduce to you, the humble carrier bag:
 
+![](../../../assets/travel/travel-without-paying-for-luggage/plastic%20bag.jpg)
+
 ### The Carrier Bag Extra Luggage Trick
 
 One thing that a lot of people are unaware of is that you can almost always get away with an extra bag like this. Basically, airlines allow you to have a carrier bag in addition to any luggage or personal items to stop people from being discouraged from shopping at airports. If you buy something at an airport, you can take it and the bag it comes in effectively as extra luggage.
@@ -46,9 +48,9 @@ The next trick is a bit more obvious, but take full advantage of pockets. Wherev
 
 One thing to bear in mind though: you may have to walk around a lot with whatever you’ve got, especially for an extended backpacking trip. So while wearing 20 layers and stuffing a puffer jacket full of extra clothes might let you get a lot of stuff onto the plane, if you can’t fit everything you don’t want to wear on the other side into your bags, it’s going to cause problems. This strategy is really only to cut down on weight in your main bag while boarding, and for things that would stop your bag squashing into one of those measurey boxes. Everything should fit in your personal item or carrier bag, or be something you don’t mind walking around holding.
 
-### Avoid Hoodies
+### A Hoodie or a Coat -Not Both
 
-It’s definitely worth taking a warm upper layer pretty much wherever you’re going. Even the hottest countries can have cold nights or overly enthusiastic hostel air conditioning, and if you live somewhere cooler you’ll want something to wear to and from the airport. But warm layers can take up a lotttt of space. Hoodies are particularly bad for this, because the hood itself takes up a lot of room without really providing much functionality. Unless you want it to serve as a coat as well and need a hood to protect from rain, a simple sweatshirt or quarter zip is usually enough for hot destinations. And if you’re somewhere cooler and need more protection from the elements, a sweatshirt plus a light waterproof (ideally one that packs into itself) usually still takes up less space than a hoodie, with more potential use cases.
+It’s definitely worth taking a warm upper layer pretty much wherever you’re going. Even the hottest countries can have cold nights or overly enthusiastic hostel air conditioning, and if you live somewhere cooler you’ll want something to wear to and from the airport. But warm layers can take up a lotttt of space. Hoodies are particularly bad for this, because the hood itself takes up a lot of extra room, and a front pocket thickens the material. Especially for hotter destinations, a simple sweatshirt or quarter zip is usually enough. And if you’re somewhere cooler and need more protection from the elements, a sweatshirt plus a light waterproof (ideally one that packs into itself) usually still takes up less space than a hoodie, with more potential use cases. On the other hand, just a thick hoodie can replace having a separate coat. If you wear it onto the plane it's bulkiness become irrelevant, and then you have both a way to keep warm and a hood for the occasional shower. Of course, this advice doesn't apply to much colder or wetter climates, but in those instances, going for sub-7kg luggage is probably a bit futile anyway.
 
 ### _Where_ to Pack Everything
 
