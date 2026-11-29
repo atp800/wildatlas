@@ -15,8 +15,7 @@ updated_at: 2024-04-09
 deleted_at: 'null'
 ---
 
-
-### What’s the difference between suncream, sunscreen and sunblock?
+#### What’s the difference between suncream, sunscreen and sunblock?
 
 Despite common misconception, there is basically no difference:  
 
@@ -28,7 +27,7 @@ Ultimately though, these terms are often used interchangeably, and personally I 
 
 &nbsp;
 
-### Sunscreen ingredients to avoid
+#### Sunscreen ingredients to avoid
 
 Unfortunately, a lot of sunscreens are damaging to reefs. The ingredients **oxybenzone** (Benzophenone-3), **octinoxate** (Octyl methoxycinnamate) and **octocrylene** cause bleaching, can damage the DNA of coral, and can disrupt the endocrine (hormone) systems of fish.
 
@@ -43,7 +42,7 @@ Other ingredients to avoid are:
 
 &nbsp;
 
-### Safe sunscreen ingredients
+#### Safe sunscreen ingredients
 
 Ideally, use mineral-based sunscreens (as opposed to chemical-based), with things **like zinc oxide** and **titanium dioxide** in a non-nano form. If it doesn’t specify that they are micro or non-nano, they probably aren’t; although nano-mineral sunscreens are still preferable to chemical ones.
 
@@ -58,7 +57,7 @@ Unfortunately, many people dislike completely reef-safe mineral-based sunscreens
 
 &nbsp;
 
-### Recommended reef safe sunscreens
+#### Recommended reef safe sunscreens
 
 Some good reef-safe sunscreens include:
 
@@ -107,7 +106,6 @@ Some good reef-safe sunscreens include:
   This mineral sunscreen has high protection, isn’t too expensive, and has no nano-particles (which could be harmful to young children as well as marine life).  
   Available at: <https://amzn.eu/d/8VxawgS>
 
-
 <!-- _Note: I get a small commission if you buy something through one of these links, but I am not sponsored or paid to list these products. I just found the options I personally think are great, and then got an affiliate link for each one after. 1/4 of all profits go to environmental schemes._ -->
 _Note: I am not sponsored or paid in anyway to list these products._
 
@@ -119,7 +117,7 @@ Also do bear in mind differences in skin tone. While I’ve tried to pick out su
 
 &nbsp;
 
-### Other things to consider
+#### Other things to consider
 
 While sunscreen is the main skincare product people tend to think about as potentially harmful to ocean life, I think a lot of people forget about other things like moisturisers and makeup. These also wash off you into the water, and it’s important to do your research into whatever you use to make sure it’s not damaging.
 
@@ -129,7 +127,7 @@ And lastly, I’ve tried to cover the main chemicals known or suspected to be da
 
 &nbsp;
 
-### Sources
+#### Sources
 
 <https://pubmed.ncbi.nlm.nih.gov/22276179/>  
 <https://www.frontiersin.org/articles/10.3389/fmars.2022.985195/full>  
