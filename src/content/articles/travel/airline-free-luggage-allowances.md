@@ -28,7 +28,7 @@ The dimensions take the lowest each of height, width and depth, so a bag within 
 
 <br/>
 
-**Baggage Allowance Limits by Region**
+#### **Baggage Allowance Limits by Region**
 
 _P = underseat/personal item; C = overhead cabin bag. “Combined” means shared with other cabin baggage_
 
@@ -66,7 +66,7 @@ _P = underseat/personal item; C = overhead cabin bag. “Combined” means share
 
  <br/>
 
-**Baggage Allowance Limits by Airline**
+#### **Baggage Allowance Limits by Airline**
 
 _Σ is the sum of checked luggage dimensions_
 
