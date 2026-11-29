@@ -23,7 +23,7 @@ When it comes to consumption, most of us also spend money on things we don’t r
 Is it morally ok to spend £20 on a night out when that same £20 could be used to buy mosquito nets that would directly save people’s lives? And if it isn’t, are we genuinely just morally obligated to sell most of our possessions and give away all of our disposable income?
 <br/><br/>
 
-**The Drowning Child**
+#### **The Drowning Child**
 
 In his 1972 essay, philosopher Peter Singer proposed a now fairly well-known thought experiment. Imagine you’re walking past a shallow pond and notice a young child drowning. You could quite easily wade in and save them without putting yourself in any real danger, but doing so would ruin the nice clothes you’re wearing.
 
@@ -41,7 +41,7 @@ Singer’s argument is essentially that if we can prevent something bad from hap
 It definitely makes sense, but if you actually apply it consistently, its implications are pretty extreme.
 <br/><br/>
 
-**Are you morally obligated to sell all your possessions?**
+#### **Are you morally obligated to sell all your possessions?**
 
 Let’s go back to the £20 night out. £20 probably isn’t going to get you particularly far on a night out in London, but it could fund several insecticide-treated mosquito nets, potentially protecting multiple people from a deadly disease for years.
 
@@ -62,7 +62,7 @@ Interestingly though, this doesn’t necessarily mean selling literally _everyth
 Actually, trying to gain as much money as possible, leveraging exponential growth to later maximise your impact, would arguably become the most ethical thing to do. To the point where you could _maybe_ even argue for abusing workers or customers to some extent, if the wealth you build as a result ultimately results in a more positive impact overall. But either way, this still obligates you to never actually spent money on yourself, besides the essentials for a healthy and sustainable life – which is far beyond the money even most of us non-millionaires would ideally like to spend.
 <br/><br/>
 
-**Can you actually consume ethically?**
+#### **Can you actually consume ethically?**
 
 Even if we ignore the moral implications of what else our money could be used for, there’s the issue of the damage we directly or indirectly cause through our consumption.
 
@@ -77,7 +77,7 @@ Even with a lot of products marketed as sustainable, in many cases the most envi
 None of this is to say that trying to consume ethically is pointless though. Obviously, there are varying degrees of harm associated with different products, and the fact that both options have some negative impact doesn’t make them morally equivalent. But it’s pretty difficult to see how you can consume or participate in society without causing harm. Even withdrawing from modern society entirely would have its own impacts.
 <br/><br/>
 
-**Where do you draw the line?**
+#### **Where do you draw the line?**
 
 So we’ve established it’s likely impossible to live without causing harm. And we’ve established there’s always more ethical ways to spend your money (and by extension, your time). So either you accept these conclusions and turn every waking moment into an effort to minimise suffering and maximise good. Or you choose somewhere to draw the line. 
 
@@ -104,7 +104,7 @@ That might seem like a kind of nihilistic conclusion, but I would bet that what 
 The important thing, I would say, is that you actually put some thought into where you draw it, rather than just letting your lifestyle dictate where it happens to fall.
 <br/><br/>
 
-**References:**
+#### **References:**
 
 Peter Singer (1972), Famine, Affluence, and Morality: [https://terpconnect.umd.edu/\~dcrocker/Courses/Docs/Singer-Famine%20Affluence%20Morality.pdf](https://terpconnect.umd.edu/~dcrocker/Courses/Docs/Singer-Famine%20Affluence%20Morality.pdf)
 
