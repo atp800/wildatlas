@@ -15,13 +15,13 @@ updated_at: 2024-09-21
 deleted_at: 'null'
 ---
 
-### Travelling With Just a Personal Item
+#### Travelling With Just a Personal Item
 
 A weekend trip to Prague or Paris with just a personal item is not too hard. With the right bag you can fit a surprising amount with that pretty strict luggage limit; but even then, a lot of people will feel the need to take a separate carry on. A big trip to South-East Asia or South America though? Getting everything you need in one bag under 7kg is tough. Some airlines may be a bit more generous with their weight restrictions, but if you’ll be taking any flights between countries while you’re away you need to pack light enough for the stingiest limits you might have to face.
 
-So what are those limits? Generally a personal item needs to be:
+So what are those limits? Generally the smallest a personal item needs to be is:
 
-- **40cm x 30cm x 15cm** 
+- **40cm x 30cm x 15cm**
 - **Under 7kg**
 
 Often, depending on the region or continent, you can get away with slightly higher, with several airlines going up to 45 cm in height or 20-23cm in depth. And of course if you have a cabin bag included the restrictions are much looser.
