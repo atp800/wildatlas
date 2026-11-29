@@ -60,7 +60,7 @@ When you’re distributing your stuff, remember that the most scrutiny will be o
 
 The carrier bag also doesn’t really have any weight restrictions, but remember this is theoretically stuff you’ve bought at the airport and kind of a grey area, so you want to keep it somewhat inconspicuous. Books are a good one here, since you can buy them at any airport, and they are usually both heavy and chunky. Plane snacks too also often take up at lot of room, and in the carrier bag are less likely to be crushed. I have a little zip pouch of electronic stuff (cables, international plugs etc.) which I like to put in the bottom of my carrier bag too. It’s fairly heavy and I’ll often want to get to my cable easily during the flight.
 
-The big one though is your warm layer. In terms of saving space, putting a sweatshirt or jumper in your carrier bag instead of your personal item is huge. You can even just drape one over an arm. If you’re only taking one you could just wear it, but that leaves room to put a different top or even rolled up pair of trousers in the carrier bag instead.
+The big one though is your warm layer. In terms of saving space, putting a sweatshirt or jumper in your carrier bag instead of your personal item is huge. You can even just carry one under an arm. If you’re only taking one you could just wear it, but that leaves room to put a different top or even rolled up pair of trousers in the carrier bag instead.
 
 Just whatever you do, don’t put a water bottle in your personal item. They take up a ton of space, add loads of weight when filled, and can easily go in a jacket pocket, your carrier bag or even just be held. No one should consider a water bottle an extra item, so you’re all good there.
 
@@ -87,7 +87,7 @@ Also, think about whether you’re likely to buy clothes while abroad which you 
 
 If you’re going for about a week, you might be able avoid doing laundry, but anything longer than that and you’ll need to wash your clothes. Don’t stress, there’s places to wash clothes everywhere. From travelling around SE Asia and Europe there’s plenty of public launderettes, but hostels and hotels are also options, and even if they don’t advertise laundry as a service, if you just ask and you’re staying there you often won’t even be charged.
 
-### Final Things to Consider
+#### Final Things to Consider
 
 Don’t forget to factor in potential souvenirs. You can probably throw away any remnants of toiletries on the way back, but mostly everything you take out will be coming back with you, so if you pack to the limit you might not have room to bring back anything you buy.
 
