@@ -32,7 +32,7 @@ In most cases I'd actually recommend **40cm x 30cm x 20cm.** But there is an eas
 
 ![](../../../assets/travel/travel-without-paying-for-luggage/plastic%20bag.jpg)
 
-### The Carrier Bag Extra Luggage Trick
+#### The Carrier Bag Extra Luggage Trick
 
 One thing that a lot of people are unaware of is that you can almost always get away with an extra bag like this. Basically, airlines allow you to have a carrier bag in addition to any luggage or personal items to stop people from being discouraged from shopping at airports. If you buy something at an airport, you can take it and the bag it comes in effectively as extra luggage.
 
@@ -42,17 +42,17 @@ Once you’ve got your carrier bag, there’s nothing stopping you putting your 
 
 On top of a plastic bag, you can also often get away with a smaller shoulder bag or bum bag. I almost always carry a Uniqlo round mini shoulder bag, and it's never been picked up as an extra item. If you're feeling nervous, you can have it on the opposite side of your body to the boarding staff, and wear a bulky hoodie or coat over it to cover it, and it's a great way to get actually quite a lot more stuff on board. There's also the pillow trick I've seen a few times on TikTok, where you fill a neck (or even just a normal) pillow with clothes. I've never used it myself, but my friends have without any issues.
 
-### Use Your Pockets
+#### Use Your Pockets
 
 The next trick is a bit more obvious, but take full advantage of pockets. Wherever you’re travelling, you’ll likely want at least one pair of full-length trousers, just in case of colder evening weather or even just for the journey to the airport in your home country. The same goes for a warm upper layer. Choose some cargo trousers and you’re set for any hikes up mountains in the colder morning hours, and have loads more pockets to put things in. If you want protection from rain, a light waterproof that packs into itself or a small bag can be worn onto the plane for you to fill up its pockets and save space, and then packed small and clipped onto the outside of your bag (or squeezed in) once you’re on the plane. If you want a warm layer, picking a quarter zip or light jacket with pockets also gives you more space to play with.
 
 One thing to bear in mind though: you may have to walk around a lot with whatever you’ve got, especially for an extended backpacking trip. So while wearing 20 layers and stuffing a puffer jacket full of extra clothes might let you get a lot of stuff onto the plane, if you can’t fit everything you don’t want to wear on the other side into your bags, it’s going to cause problems. This strategy is really only to cut down on weight in your main bag while boarding, and for things that would stop your bag squashing into one of those measurey boxes. Everything should fit in your personal item or carrier bag, or be something you don’t mind walking around holding.
 
-### A Hoodie or a Coat -Not Both
+#### A Hoodie or a Coat -Not Both
 
 It’s definitely worth taking a warm upper layer pretty much wherever you’re going. Even the hottest countries can have cold nights or overly enthusiastic hostel air conditioning, and if you live somewhere cooler you’ll want something to wear to and from the airport. But warm layers can take up a lotttt of space. Hoodies are particularly bad for this, because the hood itself takes up a lot of extra room, and a front pocket thickens the material. Especially for hotter destinations, a simple sweatshirt or quarter zip is usually enough. And if you’re somewhere cooler and need more protection from the elements, a sweatshirt plus a light waterproof (ideally one that packs into itself) usually still takes up less space than a hoodie, with more potential use cases. On the other hand, just a thick hoodie can replace having a separate coat. If you wear it onto the plane it's bulkiness become irrelevant, and then you have both a way to keep warm and a hood for the occasional shower. Of course, this advice doesn't apply to much colder or wetter climates, but in those instances, going for sub-7kg luggage is probably a bit futile anyway.
 
-### _Where_ to Pack Everything
+#### _Where_ to Pack Everything
 
 Obviously, you’ll want things that you’re planning to use on the flight to be easily accessible, but when restrictions are tight, keeping weight down in your personal item is the priority, and since the bag will be at your feet, nothing should be too hard to get to anyway.
 
@@ -60,11 +60,11 @@ When you’re distributing your stuff, remember that the most scrutiny will be o
 
 The carrier bag also doesn’t really have any weight restrictions, but remember this is theoretically stuff you’ve bought at the airport and kind of a grey area, so you want to keep it somewhat inconspicuous. Books are a good one here, since you can buy them at any airport, and they are usually both heavy and chunky. Plane snacks too also often take up at lot of room, and in the carrier bag are less likely to be crushed. I have a little zip pouch of electronic stuff (cables, international plugs etc.) which I like to put in the bottom of my carrier bag too. It’s fairly heavy and I’ll often want to get to my cable easily during the flight.
 
-The big one though is your warm layer. In terms of saving space, putting a sweatshirt or jumper in your carrier bag instead of your personal item is huge. If you’re only taking one you could just wear it, but that leaves room to put a different top or even rolled up pair of trousers in the carrier bag instead.
+The big one though is your warm layer. In terms of saving space, putting a sweatshirt or jumper in your carrier bag instead of your personal item is huge. You can even just drape one over an arm. If you’re only taking one you could just wear it, but that leaves room to put a different top or even rolled up pair of trousers in the carrier bag instead.
 
 Just whatever you do, don’t put a water bottle in your personal item. They take up a ton of space, add loads of weight when filled, and can easily go in a jacket pocket, your carrier bag or even just be held. No one should consider a water bottle an extra item, so you’re all good there.
 
-### What Clothes to Pack
+#### What Clothes to Pack
 
 This is where I might lose a lot of people. 7kg of luggage is not for the faint-hearted, and even with the extra carrier bag trip, you may find yourself more restricted than you’d like.
 
