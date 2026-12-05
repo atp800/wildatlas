@@ -65,7 +65,7 @@ For example, a [studied published in February 2024](https://www.science.org/doi/
 
 Regardless, the success of CETI’s research so far represents a dramatically growing understanding of whale speech, and a surprising symmetry with our own: although we should be wary not to assume that whale communication necessarily matches human preconceptions of language. There is also much to be said about the ethics surrounding this goal, and the AI technologies involved, and I highly recommend reading this really thought-provoking article by Tom Mustill: <https://www.tommustill.com/afterword-to-how-to-speak-whale>.
 
-Sources:
+#### References:
 
 <https://peerj.com/articles/16349/>
 

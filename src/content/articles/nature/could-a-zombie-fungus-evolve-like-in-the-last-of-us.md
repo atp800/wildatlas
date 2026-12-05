@@ -1,22 +1,21 @@
 ---
-# title: "How Possible is the Zombie Fungus in the Last of Us?"
-title: "Could Global Warming Cause a Fungal Zombie Apocalypse?"
-image: "../../../assets/nature/could-a-zombie-fungus-evolve-like-in-the-last-of-us/could-a-zombie-fungus-evolve-like-in-the-last-of-us.jpg"
-description: "Could a zombie fungus evolve like in The Last of Us?"
-section: "nature"
-topic: "fungi"
-tags: "last of us,zombie,fungus,evolve,cordyceps"
-author: "Andreas"
+title: Could Global Warming Cause a Fungal Zombie Apocalypse?
+image: ../../../assets/nature/could-a-zombie-fungus-evolve-like-in-the-last-of-us/could-a-zombie-fungus-evolve-like-in-the-last-of-us.jpg
+description: Could a zombie fungus evolve like in The Last of Us?
+section: nature
+topic: fungi
+tags: last of us,zombie,fungus,evolve,cordyceps
+author: Andreas
 views: 0
 highlighted: true
-status: "live"
-created_at: "2023-12-18"
-published_at: "2024-03-08"
-updated_at: "2023-12-18"
-deleted_at: "null"
+status: live
+created_at: 2023-12-18
+published_at: 2024-03-08
+updated_at: 2023-12-18
+deleted_at: 'null'
 ---
 
-### Could a zombie fungus evolve like in The Last of Us?
+#### Could a zombie fungus evolve like in The Last of Us?
 
 If you haven't seen or played The Last of Us, both the TV series and the games it's based on are amazing, and I'd definitely recommend them. They're based around a zombie apocalypse, but with a little bit more science compared to other examples of the genre. Most zombie films have pretty similarly vague origin stories, with a plague, or contagion, or virus originating in country X, and quickly spreading across the planet until only scavengers and brain-eating monsters are left. The Last of Us gives us a few more details about the nature of its plague though, and unlike most counterparts, it's a fungal infection.
 
@@ -33,7 +32,7 @@ Let's start with the first.
 
 &nbsp;
 
-### Could climate change give rise to a new deadly fungus, capable of infecting humans?
+#### Could climate change give rise to a new deadly fungus, capable of infecting humans?
 
 Pretty terrifyingly the answer to the first of these isn't only yes, but _it already has_. The fungus _Candida auris_ (_C. auris_) was completely unknown prior to 2009 (although a sample from 1996 was retroactively identified as _C. auris_ after its discovery). Shortly after, it was discovered to have emerged seemingly independently on three continents, and has since spread across much of the world, including the majority of North America, South America, Europe, Asia and Australasia, and many countries in Africa have also reported infections. This emergence and spread isn't a completely solved mystery, but is generally agreed to be the result of an pre-existing species adapting for increased heat resistance in the face of rising temperatures.
 
@@ -47,7 +46,7 @@ So you can add fungal pandemic to the list of potential disasters that come with
 
 &nbsp;
 
-### Could a fungal disease evolve which can turn humans into mindless zombies?
+#### Could a fungal disease evolve which can turn humans into mindless zombies?
 
 Theoretically, but it’s pretty unlikely. A fungus would have to evolve in precisely the right way to induce any sort of specific behaviour in humans, and it’d far more likely to just kill you or cause some form of brain damage. Even the existing zombie ant _Ophiocordyceps unilateralis_ fungus primarily targets a single species, although other species can be infected and manipulated to a lesser extent.
 

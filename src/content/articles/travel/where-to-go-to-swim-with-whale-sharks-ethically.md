@@ -1,5 +1,5 @@
 ---
-title: Where to Go to Swim With Whale Sharks Ethically
+title: Where to Swim With Whale Sharks Ethically
 image: ../../../assets/travel/swim-ethically-with-whale-sharks/3ba511f6-00a0-44c4-a6e6-8458d80bfdda_still (2).jpeg
 description: The places to go to see whale sharks responsibly, and where to avoid
 section: travel
@@ -19,14 +19,14 @@ Swimming with whale sharks is pretty high on a lot of people's bucket lists, and
 Unfortunately, their popularity has led to some fairly questionable practices to make interactions with them more accessible and reliable, and a lot of supposedly ‘ethical’ excursions are a bit dodgy.
 <br/><br/>
 
-**What's wrong with feeding whale sharks?**
+#### **What's wrong with feeding whale sharks?**
 
 Whale sharks are naturally highly mobile animals, and travel thousands of kilometres in search of food. Providing them with a reliable source of food in one location can interfere with their natural movements, feeding habits, and potentially even reproductive behaviour.
 
 It also encourages them to associate humans and boats with food, which isn't a particularly good association for an animal very vulnerable to boat strikes. Having said that, there are varying degrees of feeding, and big differences in how whale shark tourism operates around the world.
 <br/><br/>
 
-**Oslob, Philippines**
+#### **Oslob, Philippines**
 
 **Recommendation: Avoid**
 
@@ -46,7 +46,7 @@ Oslob is one of the most studied whale shark tourism operations in the world, an
 It's worth acknowledging that whale shark tourism has had a huge positive economic impact on the local community, providing alternative sources of income for fishermen. But given that there are several other places in the Philippines where you can swim with whale sharks without feeding them, I'd really struggle to recommend Oslob.
 <br/><br/>
 
-**Donsol, Philippines**
+#### **Donsol, Philippines**
 
 **Recommendation: Great alternative to Oslob**
 
@@ -61,7 +61,7 @@ The sharks aren't fed, and instead boats head out with local spotters to find th
 Of course, the lack of feeding means sightings aren't guaranteed, and the water tends to be a bit murkier than at other destinations. But since that a lot of that murkiness is the plankton the sharks are actually there to eat, that's actually a good indication that you're seeing them in the right sort of environment.
 <br/><br/>
 
-**Southern Leyte, Philippines**
+#### **Southern Leyte, Philippines**
 
 **Recommendation: Great alternative to Oslob, potentially less crowds than Donsols**
 
@@ -74,7 +74,7 @@ Like in Donsol, the sharks are attracted by naturally occurring food, and local 
 The main issue is getting there. It’s definitely harder to incorporate into a typical Philippines backpacking itinerary, but that’s obviously the trade-off that results in less crowds, and it’s not _toooo_ hard to reach.
 <br/><br/>
 
-**Saleh Bay, Indonesia (Lombok to Komodo Tour)**
+#### **Saleh Bay, Indonesia (Lombok to Komodo Tour)**
 
 **Recommendation: Not as bad as Oslob, but lean towards avoid**
 
@@ -94,7 +94,7 @@ I would still massively recommend the Komodo tour though, and there are actually
 
 <br/><br/>
 
-**Ningaloo Reef, Western Australia**
+#### **Ningaloo Reef, Western Australia**
 
 **Recommendation: One of the best options in the world**
 
@@ -117,7 +117,7 @@ The main downside is that it's relatively expensive and a bit of a pain to get t
 Having said that, Ningaloo is an incredible destination in its own right, with manta rays, turtles, dugongs, dolphins, and humpback whales. It’s perfect for integrating into an Aussie west coast road trip, and a lot of the reef itself is accessible just by swimming out from the beach.
 <br/><br/>
 
-**La Paz, Mexico**
+#### **La Paz, Mexico**
 
 **Recommendation: Very good**
 
@@ -130,7 +130,7 @@ The number of boats allowed into the area is restricted, with GPS tracking used 
 There are still concerns regarding boat-related injuries, but the lack of feeding and the scientific approach to managing the industry make La Paz a solid option.
 <br/><br/>
 
-**Isla Mujeres, Holbox and Cancún, Mexico**
+#### **Isla Mujeres, Holbox and Cancún, Mexico**
 
 **Recommendation: Not too bad, but crowding can be an issue (operator dependent)**
 
@@ -143,7 +143,7 @@ Unfortunately, it’s also one of Mexico's most popular tourist destinations, an
 Take the time to look into different operators. And don’t assume that just because you’re leaving from Holbox (a quieter island) instead of Cancun you’ll necessarily avoid the crowds, because a lot of the boats ultimately head to the same feeding grounds.
 <br/> <br/>
 
-**South Ari Atoll, Maldives**
+#### **South Ari Atoll, Maldives**
 
 **Recommendation: Very dependent on the operator**
 
@@ -158,7 +158,7 @@ Unfortunately, boat strikes and overcrowding remain concerns. Look for smaller, 
 Also, you don't need to stay at one of the ridiculously expensive overwater resorts to see whale sharks. Local islands like Dhigurah are way more affordable and give access to the exact same waters.
  <br/><br/>
 
-**Mafia Island, Tanzania**
+#### **Mafia Island, Tanzania**
 
 **Recommendation: Very good**
 
@@ -171,7 +171,7 @@ The sharks feed naturally, and the tourism industry is relatively small, althoug
 Mafia Island also has some great diving and relatively undeveloped beaches, and is really nice alternative to Zanzibar if you're looking for somewhere a little less touristy.
  <br/><br/>
 
-**Nosy Be, Madagascar**
+#### **Nosy Be, Madagascar**
 
 **Recommendation: Particularly good for conservation-focused tourism**
 
@@ -182,7 +182,7 @@ The [Madagascar Whale Shark Project](https://www.madawhalesharks.org/) has been 
 Anyway, they’ve also helped establish a network of responsible marine tourism operators, making it easier to identify companies that are genuinely trying to minimise their impact, instead of just sticking ‘eco’ in their name.
  <br/><br/>
 
-**Other places worth looking into**
+#### **Other places worth looking into**
 
 - **Galápagos Islands, Ecuador (June–November):** particularly around Darwin Island, where unusually large adult female whale sharks are regularly encountered
 - **Tofo, Mozambique (year-round):** historically a major whale shark hotspot, although sightings have decreased considerably
@@ -209,7 +209,7 @@ Anyway, they’ve also helped establish a network of responsible marine tourism 
 These are just estimates of best visiting time though; obviously sharks aren’t that fussed about the Gregorian calendar.
 <br/><br/>
 
-**How to swim with whale sharks responsibly**
+#### **How to swim with whale sharks responsibly**
 
 Regardless of where you go, look for operators that don't feed or bait the sharks, limit the number of swimmers, enforce interaction distances, and are willing to abandon an encounter if the area is overcrowded.
 
@@ -228,7 +228,7 @@ Also, if you do get photos, submit them to [Sharkbook](https://www.sharkbook.ai/
 Each whale shark has a unique pattern of spots, a bit like a fingerprint, which researchers can use to identify individuals and track their movements. Interestingly, some of the technology used was originally developed to identify stars in astronomical images, and was later adapted to identify whale sharks. So your photos can actually contribute to shark research.
 <br/><br/>
 
-**Is swimming with whale sharks ever completely ethical?**
+#### **Is swimming with whale sharks ever completely ethical?**
 
 Realistically, even the most responsible whale shark tourism operations are likely to have some impact on the animals. Boats create noise, swimmers can cause behavioural changes, and we don't entirely understand the cumulative impact of these interactions.
 

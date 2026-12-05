@@ -19,7 +19,7 @@ _Disclosure: I paid full price for all products I reviewed and this article isn'
 _Unless I'm running low on funds for my next superyacht - then I'll write whatever biased shit I need for that sweet cash ;)_
 &nbsp;
 
-### Design
+#### Design
 
 My first thought when I saw the [1L Ocean Bottle](https://www.awin1.com/cread.php?awinmid=39288&awinaffid=1595444&ued=https%3A%2F%2Foceanbottle.co%2Fproducts%2Fbig-ocean-bottle-obsidian-black) in person was ‘that is BIG’. Admittedly, my Chilly’s series 2 wasn’t loooads smaller, but the difference is noticeable and there are other slimmer options out there. Having said that, it is actually lighter than the Chilly’s at 443g, or 230g for the [500ml version](https://www.awin1.com/cread.php?awinmid=39288&awinaffid=1595444&ued=https%3A%2F%2Foceanbottle.co%2Fproducts%2Focean-bottle-ocean-blue). It’s sleek, comfortable to hold, and there's a variety of matt colour options; some with contrasting coloured bases that I’m a big fan of. The 500ml version is less notably chunky, and there is also a cheaper, uninsulated, [620ml Lite version](https://www.awin1.com/cread.php?awinmid=39288&awinaffid=1595444&ued=https%3A%2F%2Foceanbottle.co%2Fproducts%2Fob-lite-lavender-haze) which is slimmer still, although a bit less premium-looking. I recently discovered there’s actually an older [750ml Ocean Bottle Original](https://www.awin1.com/cread.php?awinmid=39288&awinaffid=1595444&ued=https%3A%2F%2Foceanbottle.co%2Fproducts%2Focean-bottle-obsidian-black-750) too, giving a nice array of capacities, but I’m not 100% sure what makes it different, and why it isn’t just listed as another size.
 
@@ -27,7 +27,7 @@ My first thought when I saw the [1L Ocean Bottle](https://www.awin1.com/cread.ph
 
 &nbsp;
 
-### Functionality
+#### Functionality
 
 In terms of insulation, the Ocean Bottle performs admirably, with one test (<https://www.youtube.com/watch?v=9FW4xATcTlM>) showing 5 degrees Celsius heat loss per hour over 3 hours, from 73.9°C to 58.6°C. This is substantially better than many competitors in this review <https://www.youtube.com/watch?v=ueMTDG_syZI>, in which a Chilly’s bottle saw an 8.1°C drop in 3 hrs, and a Nespresso flask 9°C.
 
@@ -39,7 +39,7 @@ The bottle can also be bought with a variety of lids, including a standard screw
 
 &nbsp;
 
-### Environmentalism
+#### Environmentalism
 
 Aside from being a great insulated bottle, the big selling of the Ocean Bottle is its positive impact on the environment. While any reusable bottle minimises disposable bottles and cups being thrown away, and the Ocean Bottle likely isn’t the least impactful in terms of its manufacture, every sale is used to fund the collection of 11.368kg of plastic. That’s equivalent to about 1000 plastic bottles. The bottle itself is made 65% recycled materials, is BPA free, and solar panels have been installed by sub-suppliers to reduce the impact of its supply chain.
 
@@ -53,7 +53,7 @@ Ocean Bottle are also seeing a lot of positive impact through partnerships with 
 
 &nbsp;
 
-### Value
+#### Value
 
 _TLDR: The Ocean Bottle is extremely expensive, costing £45 for 1L and £35 for 500ml, plus shipping, with Amazon offering even higher prices. Competitors like Chilly's, Hydro Flask, and Stanley offer similar or larger bottles for less, and lesser-known brands like SHO have likely comparable insulation for much cheaper (£18 for 1L). Despite its eco-friendly recycled plastic build, the Ocean Bottle's plastic parts feel less premium than expected for the price. However, it comes with a notable 10-year warranty, discounts are available for students and certain workers, and 15% of revenue supports environmental programs, somewhat justifying the high price. There’s also a cheaper, non-insulated, Ocean Bottle Lite._
 
@@ -73,7 +73,7 @@ And of course, part of the revenue goes towards environmental programs. I was cu
 
 &nbsp;
 
-### Eco-Friendly Alternatives
+#### Eco-Friendly Alternatives
 
 Chilly’s actually sell a 90% recycled stainless steel version of their series 2 bottle for the same price as their standard versions. However, Ocean Bottle’s steel is also 90% recycled, and although the overall bottle is only 65% recycled materials, Chilly’s don’t disclose their overall percentage, and also don’t fund any additional environmental schemes with their revenue.
 
@@ -83,11 +83,10 @@ EcoVessel donate 5% of their revenue to environmental non-profits, and sell a va
 
 &nbsp;
 
-### Conclusion
+#### Conclusion
 
 Overall, I’d highly recommend the Ocean Bottle. As a company, they really do seem to be sincere in their aims and having a genuine positive impact, rather than being another greenwashing corporation. I would highlight, though, that if you already have a perfectly fine reusable bottle, getting another is not really a sustainable purchase and only produces more waste, regardless of where the profits go.
 
 The bottle is also a premium, well-designed product, despite elements of plastic in its construction. The main negatives would be the bulk of the 1L variant, which isn’t wildly different to competitors, and its price; which again is similar to competitors, but at the top end of the spectrum. However, with its generous warranty, that’s hopefully a price you only need to pay once. The cheaper Lite version is also worth mentioning again, with its slimmer and lighter build and more middle ground 620ml capacity. It’s an excellent option if you don’t need an insulated bottle, if still much more expensive than competitors.
 
 You can find their website here: [https://oceanbottle.co/collections](https://www.awin1.com/cread.php?awinmid=39288&awinaffid=1595444&ued=https%3A%2F%2Foceanbottle.co%2Fcollections).
-
