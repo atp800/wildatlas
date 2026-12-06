@@ -54,7 +54,14 @@ const products = defineCollection({
 		
 		// STORE SPECIFIC FIELDS
 		price: z.number(), // e.g., 25.00
-		stripePriceId: z.string(), // Crucial: The price_xxxxxx ID from your Stripe dashboard
+		stripePriceId: z.string().default(''), // Draft imports do not have a Stripe price yet.
+		stripeProductId: z.string().optional(),
+		supplier: z.enum(['cj']).optional(),
+		cjProductId: z.string().optional(),
+		cjVariantId: z.string().optional(),
+		cjSku: z.string().optional(),
+		cjVariantName: z.string().optional(),
+		cjImportedAt: z.string().optional(),
 		
 		// CATEGORIZATION
 		physical: z.boolean(), // Helps you decide whether to collect shipping info

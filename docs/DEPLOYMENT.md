@@ -49,6 +49,8 @@ configuration for a production Wrangler deployment.
 6. Complete the [testing checklist](TESTING_GUIDE.md) before opening the Store.
 
 No database, storage binding or additional conservation webhook is needed.
+The [local CJ importer](CJ_DROPSHIPPING.md) also needs no new Cloudflare bindings
+or secrets: CJ credentials stay on the importing computer.
 The root functions directory must be part of the deployment source; uploading
 only static files does not supply these APIs. Existing checkout/email secrets
 are reused. If using a restricted Stripe key, ensure it can read Checkout

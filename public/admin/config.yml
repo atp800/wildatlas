@@ -45,6 +45,47 @@ media_folder: /src/assets
 # src/content/articles/<section>/<slug>.md, and the article URL comes from that
 # path, so the folder is authoritative; the `section` field mirrors it.
 collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    folder: src/content/products
+    media_folder: /src/assets/products
+    public_folder: ../../assets/products
+    create: true
+    slug: '{{slug}}'
+    extension: md
+    format: yaml-frontmatter
+    summary: '{{title}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Short description, widget: text }
+      - { name: price, label: Retail price (GBP), widget: number, value_type: float, min: 0.01, step: 0.01 }
+      - { name: stripePriceId, label: Stripe price ID, widget: string, required: false, hint: 'Required before going live. For CJ products use the cj stripe command after changing the price.' }
+      - { name: stripeProductId, label: Stripe product ID, widget: string, required: false }
+      - { name: physical, label: Physical product, widget: boolean, default: true }
+      - { name: downloadURL, label: Download URL, widget: string, required: false }
+      - { name: category, label: Category, widget: string }
+      - { name: type, label: Type, widget: string }
+      - { name: collections, label: Collections, widget: list, required: false }
+      - { name: gender, label: Gender, widget: select, options: [men, women, unisex], required: false }
+      - { name: image, label: Main image, widget: image }
+      - name: gallery
+        label: Gallery
+        widget: list
+        required: false
+        field: { name: image, label: Image, widget: image }
+      - { name: features, label: Features, widget: list, required: false }
+      - { name: inStock, label: In stock, widget: boolean, default: false, hint: 'CJ stock is not synced automatically. Check the selected variant before enabling.' }
+      - { name: live, label: Published, widget: boolean, default: false, hint: 'Enable only after copy, price, shipping and fulfilment are ready.' }
+      - { name: created_at, label: Created, widget: datetime, type: date, required: false }
+      - { name: supplier, label: Supplier, widget: string, required: false }
+      - { name: cjProductId, label: CJ product ID, widget: string, required: false }
+      - { name: cjVariantId, label: CJ variant ID, widget: string, required: false }
+      - { name: cjSku, label: CJ SKU, widget: string, required: false }
+      - { name: cjVariantName, label: CJ variant, widget: string, required: false }
+      - { name: cjImportedAt, label: CJ import timestamp, widget: string, required: false }
+      - { name: body, label: Product description, widget: markdown }
+
   - name: nature
     label: Nature
     label_singular: Nature article

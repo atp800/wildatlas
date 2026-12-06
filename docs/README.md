@@ -8,6 +8,7 @@
 | --- | --- |
 | [Setup and deployment](DEPLOYMENT.md) | Site switches, environment variables, live/test mode, Cloudflare, local testing |
 | [Content](CONTENT.md) | Articles, product pricing, CMS and image paths |
+| [CJ Dropshipping](CJ_DROPSHIPPING.md) | Local CJ search/import, editable drafts, Stripe setup and manual fulfilment |
 | [Markdown style](markdown-style-guide.md) | Writing conventions and examples |
 | [MDX](using-mdx.mdx) | When to use MDX |
 | [Conservation](CONSERVATION_TRACKING.md) | Stripe-only tracking, calculation, refunds, cache and limits |

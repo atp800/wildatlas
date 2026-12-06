@@ -13,7 +13,7 @@ const storeActive = siteConfig.store.isActive;
 
 // Extract unique categories and types from LIVE products only
 const categories =['all', ...new Set(liveProducts.map((p) => p.data.category))];
-const types =['all', ...new Set(liveProducts.map((p) => p.data.type))];
+const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'))];
 ---
 
 
@@ -69,7 +69,7 @@ const types =['all', ...new Set(liveProducts.map((p) => p.data.type))];
           <div 
             class="product-card" 
             data-category={product.data.category} 
-            data-type={product.data.type}
+            data-type={product.data.type || 'product'}
           >
             {/* <!-- ✨ LINK TO PRODUCT PAGE ✨ --> */}
             <a href={`/product/${product.id}`} class="product-link">
@@ -86,7 +86,7 @@ const types =['all', ...new Set(liveProducts.map((p) => p.data.type))];
             </a>
             
             <div class="product-info">
-              <span class="product-type">{product.data.type.toUpperCase()}</span>
+              <span class="product-type">{(product.data.type || 'product').toUpperCase()}</span>
               {/* <!-- ✨ LINK TITLE TO PRODUCT PAGE ✨ --> */}
               <a href={`/product/${product.id}`} class="product-title-link">
                 <h2 class="product-title">{product.data.title}</h2>

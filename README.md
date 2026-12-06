@@ -12,6 +12,7 @@ Start with the [documentation index](docs/README.md). The main guides are:
 | --- | --- |
 | Configure the site, Stripe and Cloudflare; go live | [Setup and deployment](docs/DEPLOYMENT.md) |
 | Write articles, manage products and use the CMS | [Content guide](docs/CONTENT.md) |
+| Import CJ products and prepare their Stripe prices | [CJ Dropshipping](docs/CJ_DROPSHIPPING.md) |
 | Understand charity totals, test mode and refunds | [Conservation tracking](docs/CONSERVATION_TRACKING.md) |
 | Check a change before publishing | [Testing](docs/TESTING_GUIDE.md) |
 | Maintain images, fonts and loading behaviour | [Performance](docs/PERFORMANCE_OPTIMIZATIONS.md) |

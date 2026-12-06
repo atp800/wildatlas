@@ -51,6 +51,11 @@ It needs repair before being used as the supported authoring workflow.
 
 ## Products and Stripe
 
+For CJ products, use the [local CJ importer](CJ_DROPSHIPPING.md). The CMS now
+includes a Products collection. Imported drafts can have an empty stripePriceId;
+only live products are included in the generated checkout catalogue, and live
+products must have valid Stripe prices.
+
 Keep product .md/.mdx files directly in src/content/products: Astro's loader is
 recursive, but scripts/generate-catalog.mjs scans only this top-level directory.
 Copy a current product as a starting point.

@@ -4,6 +4,7 @@
 // (prebuild) and `npm run dev` (predev).
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { parseProduct } from './lib/product-files.mjs';
 
 const root = process.cwd();
 const productsDir = path.join(root, 'src', 'content', 'products');
@@ -19,17 +20,13 @@ function fail(message) {
 }
 
 function readFrontmatter(source, file) {
-  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source.replace(/^\uFEFF/, ''));
-  if (!match) fail(`${file} has no frontmatter block`);
-  return match[1];
+  try { return parseProduct(source).data; }
+  catch (error) { fail(`${file}: ${error.message}`); }
 }
 
 function readValue(frontmatter, key) {
-  const match = new RegExp(`^${key}:[ \\t]*(.*)$`, 'm').exec(frontmatter);
-  if (!match) return undefined;
-  const value = match[1].trim();
-  if (!value) return undefined;
-  return value.replace(/^["'](.*)["']$/, '$1');
+  const value = frontmatter[key];
+  return value === undefined || value === null || value === '' ? undefined : String(value);
 }
 
 function readBoolean(frontmatter, key, file, fallback) {
@@ -53,6 +50,16 @@ for (const file of files) {
   const source = await readFile(path.join(productsDir, file), 'utf8');
   const frontmatter = readFrontmatter(source, file);
   const id = file.replace(/\.mdx?$/, '');
+
+  // Drafts need no Stripe objects and must never become checkout products.
+  if (!readBoolean(frontmatter, 'live', file, false)) continue;
+
+  if (frontmatter.supplier === 'cj') {
+    for (const field of ['cjProductId', 'cjVariantId', 'cjSku']) {
+      if (typeof frontmatter[field] !== 'string' || !frontmatter[field].trim()) fail(`${file} is missing ${field}`);
+    }
+    if (frontmatter.physical !== true) fail(`${file}: CJ products must be physical`);
+  }
 
   const priceId = readValue(frontmatter, 'stripePriceId');
   if (!priceId) fail(`${file} is missing "stripePriceId"`);
