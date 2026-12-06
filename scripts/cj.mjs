@@ -21,10 +21,11 @@ npm run cj -- connect
 npm run cj -- search "travel bottle" [--page 2] [--country GB]
 npm run cj -- details PRODUCT_ID
 npm run cj -- stock VARIANT_ID
-npm run cj -- import PRODUCT_ID --variant VARIANT_ID --slug blue-bottle --price 24.99 --category accessories --type bottle [--title "Blue bottle"]
+npm run cj -- import PRODUCT_ID --variants ID1,ID2 --slug travel-bottle --price 24.99 --category accessories --type bottle [--title "Travel bottle"]
+Use --variants all to import all variants, or --variant ID for a legacy single-variant listing.
 npm run cj -- stripe blue-bottle --mode test|live
 
-Each selected variant becomes its own draft product; repeat with different slugs for other sizes/colours.
+Selected variants share one listing. Edit individual prices and availability in the CMS.
 Import does not publish, charge customers, or place CJ orders. Set retail price in GBP yourself;
 CJ supplier costs are USD and exclude your shipping/tax/margin decisions.
 See docs/CJ_DROPSHIPPING.md for editing, Stripe setup, publishing and manual fulfilment.`;
@@ -82,20 +83,26 @@ export async function importProduct(cj, pid, options, { workspace = root, downlo
   const productDir = path.join(workspace, 'src/content/products');
   const slug = validateSlug(options.slug);
   pricePence(options.price);
-  for (const field of ['variant', 'category', 'type']) {
+  for (const field of ['category', 'type']) {
     if (!options[field]?.trim()) throw new Error(`Import requires --${field}.`);
   }
   const output = path.join(productDir, `${slug}.md`);
   if (await exists(output) || await exists(path.join(productDir, `${slug}.mdx`))) throw new Error('That product slug already exists. Existing content was not changed.');
+  if (!!options.variant === !!options.variants) throw new Error('Choose either --variant ID or --variants ID1,ID2 (or all).');
+  const product = await cj.product(pid);
+  if (product.pid !== pid) throw new Error('CJ returned a different product ID.');
+  const ids = options.variants === 'all' ? (product.variants ?? []).map(v => v.vid)
+    : (options.variants || options.variant).split(',').map(id => id.trim());
+  if (!ids.length || ids.length > 100 || new Set(ids).size !== ids.length) throw new Error('Choose 1–100 unique variant IDs.');
+  const selected = ids.map(id => selectVariant(product, id));
   for (const file of await readdir(productDir)) {
     if (!/\.mdx?$/.test(file)) continue;
     const { data } = parseProduct(await readFile(path.join(productDir, file), 'utf8'));
-    if (data.supplier === 'cj' && data.cjVariantId === options.variant) throw new Error(`This variant is already imported in ${file}. Edit that product instead.`);
+    const existing = data.variants?.map(v => v.cjVariantId) ?? [data.cjVariantId];
+    if (data.supplier === 'cj' && ids.some(id => existing.includes(id))) throw new Error(`This variant is already imported in ${file}. Edit that product instead.`);
   }
-  const product = await cj.product(pid);
-  if (product.pid !== pid) throw new Error('CJ returned a different product ID.');
-  const variant = selectVariant(product, options.variant);
-  const urls = imageUrls(product, variant);
+  const variant = selected[0];
+  const urls = [...new Set(selected.flatMap(v => imageUrls(product, v)))];
   if (!urls.length) throw new Error('CJ returned no images.');
   // Fetch and validate all images before creating any public assets or content.
   const images = [];
@@ -113,6 +120,17 @@ export async function importProduct(cj, pid, options, { workspace = root, downlo
     }
     const data = makeDraft(product, variant, { ...options,
       images: images.map((_, i) => `../../assets/products/cj/${slug}/${i + 1}.webp`) });
+    if (options.variants) {
+      data.title = options.title || product.productNameEn;
+      data.description = data.title;
+      delete data.cjVariantId; delete data.cjSku; delete data.cjVariantName;
+      data.variants = selected.map(v => ({
+        label: v.variantKey || v.variantNameEn || v.variantSku,
+        cjVariantId: v.vid, cjSku: v.variantSku, price: data.price,
+        stripePriceId: '', inStock: false,
+        image: data.gallery[urls.indexOf(imageUrls(product, v)[0])],
+      }));
+    }
     // Do not insert supplier HTML into Markdown/MDX. Review and write original copy in the CMS.
     await writeFile(output, serializeProduct(data, '\nAdd your reviewed product description here before publishing.\n'), { flag: 'wx' });
   } catch (error) {
@@ -130,41 +148,51 @@ export async function syncStripe(slug, mode, { directory = productDir,
   if (!key?.match(new RegExp(`^(sk|rk)_${mode}_`))) throw new Error(`Set a ${mode} CJ_STRIPE_SECRET_KEY in .env.cj.local. This must belong to the same Stripe account/mode as checkout.`);
   const file = path.join(directory, `${slug}.md`);
   const { data, body } = parseProduct(await readFile(file, 'utf8'));
-  if (data.supplier !== 'cj' || !data.cjProductId || !data.cjVariantId || !data.cjSku || data.physical !== true) throw new Error('This is not a valid imported CJ product.');
-  const amount = pricePence(data.price);
+  if (data.supplier !== 'cj' || !data.cjProductId || data.physical !== true) throw new Error('This is not a valid imported CJ product.');
+  const rows = data.variants ?? [data];
+  if (!Array.isArray(rows) || !rows.length || new Set(rows.map(v => v.cjVariantId)).size !== rows.length) throw new Error('Invalid or duplicate variants.');
+  for (const row of rows) {
+    if (!row.cjVariantId || !row.cjSku) throw new Error('Missing CJ variant ID or SKU.');
+    if (data.variants && (typeof row.label !== 'string' || !row.label.trim())) throw new Error('Every variant needs an option label.');
+    pricePence(row.price);
+  }
   const stripe = stripeClient ?? new Stripe(key);
-  const metadata = stripeMetadata(data, slug);
+  for (const row of rows) {
+  const amount = pricePence(row.price);
+  const metadata = stripeMetadata({ ...data, ...row }, slug);
+  const name = data.variants ? `${data.title} — ${row.label}` : data.title;
   let product;
-  if (data.stripeProductId) {
-    product = await stripe.products.retrieve(data.stripeProductId);
-    if (product.deleted || product.livemode !== (mode === 'live') || product.metadata.cj_variant_id !== data.cjVariantId) {
+  if (row.stripeProductId) {
+    product = await stripe.products.retrieve(row.stripeProductId);
+    if (product.deleted || product.livemode !== (mode === 'live') || product.metadata.cj_variant_id !== row.cjVariantId) {
       throw new Error('Existing Stripe product does not match this variant/account mode. Use separate test product files for test mode.');
     }
-    product = await stripe.products.update(product.id, { name: data.title, metadata });
+    product = await stripe.products.update(product.id, { name, metadata });
   } else {
-    const params = { name: data.title, metadata };
+    const params = { name, metadata };
     product = await stripe.products.create(params, { idempotencyKey: `cj-product-${hash(JSON.stringify(params))}` });
     // Persist immediately so a price API failure can be retried without creating another product.
-    data.stripeProductId = product.id;
+    row.stripeProductId = product.id;
     await writeFile(file, serializeProduct(data, body));
   }
   let price;
-  if (data.stripePriceId) {
-    price = await stripe.prices.retrieve(data.stripePriceId);
+  if (row.stripePriceId) {
+    price = await stripe.prices.retrieve(row.stripePriceId);
     if (price.product !== product.id) throw new Error('Existing Stripe price belongs to a different product.');
   }
   if (!price?.active || price.unit_amount !== amount || price.currency !== 'gbp' || price.type !== 'one_time') {
     const params = { product: product.id, currency: 'gbp', unit_amount: amount };
-    price = await stripe.prices.create(params, { idempotencyKey: `cj-price-${hash(JSON.stringify({ ...params, previousPrice: data.stripePriceId || '' }))}` });
+    price = await stripe.prices.create(params, { idempotencyKey: `cj-price-${hash(JSON.stringify({ ...params, previousPrice: row.stripePriceId || '' }))}` });
   }
-  data.stripePriceId = price.id;
+  row.stripePriceId = price.id;
   await writeFile(file, serializeProduct(data, body));
   console.log(`Saved ${mode} Stripe price ${price.id} (£${(amount / 100).toFixed(2)}) to ${slug}.md. Publishing status was preserved.`);
+  }
 }
 
 async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: Object.fromEntries(
-    ['page', 'country', 'variant', 'slug', 'price', 'category', 'type', 'title', 'mode'].map(key => [key, { type: 'string' }])) });
+    ['page', 'country', 'variant', 'variants', 'slug', 'price', 'category', 'type', 'title', 'mode'].map(key => [key, { type: 'string' }])) });
   const [command, arg] = positionals;
   if (!command || command === 'help') { console.log(help); return; }
   if (!['connect', 'search', 'details', 'stock', 'import', 'stripe'].includes(command)) throw new Error('Unknown command. Run npm run cj -- help.');

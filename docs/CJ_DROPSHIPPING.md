@@ -3,7 +3,7 @@
 [Documentation index](README.md)
 
 WildAtlas imports CJ products locally into its existing Git catalogue. Each chosen
-CJ variant becomes a separate editable Markdown product with downloaded WebP
+CJ product can contain multiple variants in one editable Markdown listing with downloaded WebP
 images. Nothing is published until you edit the draft, set it live, commit/push,
 and Cloudflare successfully rebuilds the site.
 
@@ -52,19 +52,27 @@ Choose the exact size/colour/variant from `details`. Import it with an explicit
 retail price, category and type:
 
 ```sh
-npm run cj -- import PRODUCT_ID --variant VARIANT_ID --slug blue-travel-bottle --price 24.99 --category accessories --type bottle --title "Blue travel bottle"
+npm run cj -- import PRODUCT_ID --variants VARIANT_ID_1,VARIANT_ID_2 --slug travel-bottle --price 24.99 --category accessories --type bottle --title "Travel bottle"
 ```
 
 The command creates:
 
-- `src/content/products/blue-travel-bottle.md`, with `live: false`, `inStock: false`
+- `src/content/products/travel-bottle.md`, with `live: false`, `inStock: false`
   and no Stripe price yet.
-- Up to six images in `src/assets/products/cj/blue-travel-bottle/`. Images are
+- Shared and variant images in `src/assets/products/cj/travel-bottle/`. Images are
   decoded, resized and saved as WebP. No remote images are required during builds.
 - CJ product ID, variant ID, SKU, variant label and import timestamp in the draft.
 
-Each variant has its own product card/page, rather than a size/colour selector.
-Import other variants separately using unique slugs. Existing slugs and already
+Use `--variants all` to import all variants (maximum 100), or a comma-separated
+list to choose specific ones. They share one shop card/page with a single option
+selector, such as “Blue / 500 ml”. Each variant has its own label, price, image,
+stock flag and Stripe IDs under **Variants** in the CMS. The import price is an
+initial GBP price for every variant; edit individual prices before syncing Stripe.
+The shop shows the lowest variant price with “From”; the product page shows the
+selected option's exact price. Cart entries keep different options separate.
+
+The old `--variant ID` syntax still creates a single-option listing. Existing
+single-option and non-CJ products continue working. Existing slugs and already
 imported variant IDs are rejected to protect editorial changes. Supplier HTML is
 not inserted into the site; use the details output as a reference for your own
 reviewed description. Import does not add anything to CJ's My Products list.
@@ -80,10 +88,10 @@ the CJ identity fields to represent a different variant.
 For a production catalogue, set a live Stripe key in the local credential file:
 
 ```sh
-npm run cj -- stripe blue-travel-bottle --mode live
+npm run cj -- stripe travel-bottle --mode live
 ```
 
-This explicitly creates/updates Stripe objects in the chosen account; it does
+This explicitly creates/updates Stripe objects for each variant in the chosen account; it does
 not charge anyone. It records an active one-time GBP price ID and Stripe product
 ID back into the Markdown. CJ variant/SKU and `physical: true` are attached to
 Stripe Product metadata for manual fulfilment and the existing email webhook.
@@ -103,7 +111,9 @@ use a separate test copy. Production Cloudflare checkout still uses its existing
 1. Confirm the selected variant is available using `stock`; review its shipping
    quote and service in CJ for the countries you intend to sell to.
 2. Finish description/images and create the correct Stripe price.
-3. Set `inStock: true` and `live: true` in the CMS or Markdown when ready.
+3. Enable the available variants' stock flags, then set the parent `inStock: true`
+   and `live: true` in the CMS or Markdown when ready. The parent stock switch
+   pauses all variants. Sold-out options remain visible but cannot be purchased.
 4. Run `npm run build`. Live products without valid Stripe price IDs or CJ variant
    mapping fail the catalogue build. Drafts are excluded from checkout and shop
    routes even if their files are committed.
@@ -135,6 +145,19 @@ add `CJ_API_KEY` to public/build variables. Keep the existing Pages build comman
 `npm run build`, output `dist`, and existing Stripe/Resend runtime secrets.
 Commit/push and a successful Pages deployment are still required for changes to
 reach the public site. Nothing in this setup deploys automatically from your PC.
+
+## Combining previously imported single-option drafts
+
+Keep one draft as the parent listing. In its CMS **Variants** list, add a row for
+each option and copy its CJ variant ID, SKU, retail price, image, stock flag and
+existing Stripe Product/Price IDs from the old single-option files. All rows must
+belong to the parent's CJ product ID. Keep the parent title/description general.
+The parent price and top-level Stripe IDs are ignored for grouped listings; the
+variant rows are authoritative. Keep a valid parent price for schema compatibility.
+Mark the old separate listings unpublished, then run the Stripe command for the
+parent and rebuild. Do not keep both old and grouped listings live. Existing cart
+entries for retired listings will be rejected at checkout; customers must select
+their option from the new listing. Nothing automatically deletes old content or images.
 
 ## Checks and troubleshooting
 

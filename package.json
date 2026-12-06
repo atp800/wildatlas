@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "cj": "node scripts/cj.mjs",
-    "test:cj": "node --test tests/cj.test.mjs",
+    "test:cj": "node --test tests/cj.test.mjs tests/variants.test.ts",
     "test:conservation": "node --test tests/conservation.test.ts",
     "dev": "astro dev",
     "start": "astro dev",

@@ -3,9 +3,10 @@ import Footer from '../components/Footer.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Nav from '../components/Nav.astro';
 import { getCollection } from 'astro:content';
+import { productOffers } from '../lib/products.mjs';
 
 const products = await getCollection('products');
-const priceMap = Object.fromEntries(products.map((product) => [product.id, product.data.price]));
+const priceMap = Object.fromEntries(products.flatMap(product => productOffers(product.id, product.data).map(offer => [offer.id, offer.price])));
 ---
 
 <html lang="en">
@@ -15,7 +16,7 @@ const priceMap = Object.fromEntries(products.map((product) => [product.id, produ
   <body>
     <Nav />
 
-    <script is:inline type="application/json" id="product-prices" set:html={JSON.stringify(priceMap)}></script>
+    <script is:inline type="application/json" id="product-prices" set:html={JSON.stringify(priceMap).replace(/</g, '\\u003c')}></script>
 
     <main class="cart-container">
       <h1 class="cart-title">Your Cart</h1>
@@ -307,6 +308,7 @@ const priceMap = Object.fromEntries(products.map((product) => [product.id, produ
           container.innerHTML = ''; 
 
           items.forEach(item => {
+            const escape = (value: unknown) => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
             const currentPrice = currentPrices[item.id] ?? item.price;
             subtotal += currentPrice * item.quantity;
 
@@ -315,22 +317,22 @@ const priceMap = Object.fromEntries(products.map((product) => [product.id, produ
             
             // ✨ Render beautiful SVG icons inside the buttons
             itemEl.innerHTML = `
-              <img src="${item.image}" alt="${item.name}" class="cart-item-img" onerror="this.style.display='none'" />
+              <img src="${escape(item.image)}" alt="${escape(item.name)}" class="cart-item-img" onerror="this.style.display='none'" />
               <div class="cart-item-info">
-                <h3 class="cart-item-title">${item.name}</h3>
+                <h3 class="cart-item-title">${escape(item.name)}</h3>
                 <p class="cart-item-price">£${currentPrice.toFixed(2)}</p>
               </div>
               <div class="cart-item-actions">
                 <div class="qty-controls">
-                  <button class="qty-btn minus" data-id="${item.id}" aria-label="Decrease quantity">
+                  <button class="qty-btn minus" data-id="${escape(item.id)}" aria-label="Decrease quantity">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
                   </button>
                   <span class="qty-display">${item.quantity}</span>
-                  <button class="qty-btn plus" data-id="${item.id}" aria-label="Increase quantity">
+                  <button class="qty-btn plus" data-id="${escape(item.id)}" aria-label="Increase quantity">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                   </button>
                 </div>
-                <button class="remove-btn" data-id="${item.id}">
+                <button class="remove-btn" data-id="${escape(item.id)}">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>
                   <span>Remove</span>
                 </button>

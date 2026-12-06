@@ -5,6 +5,7 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseProduct } from './lib/product-files.mjs';
+import { productOffers } from '../src/lib/products.mjs';
 
 const root = process.cwd();
 const productsDir = path.join(root, 'src', 'content', 'products');
@@ -48,8 +49,19 @@ const priceOwners = new Map();
 
 for (const file of files) {
   const source = await readFile(path.join(productsDir, file), 'utf8');
-  const frontmatter = readFrontmatter(source, file);
-  const id = file.replace(/\.mdx?$/, '');
+  const parent = readFrontmatter(source, file);
+  const parentId = file.replace(/\.mdx?$/, '');
+  if (parent.variants !== undefined) {
+    if (!Array.isArray(parent.variants) || !parent.variants.length) fail(`${file}: variants must be a nonempty list`);
+    const seen = new Set();
+    for (const variant of parent.variants) {
+      if (!variant || typeof variant.cjVariantId !== 'string' || !variant.cjVariantId.trim() || seen.has(variant.cjVariantId)) fail(`${file}: missing or duplicate variant ID`);
+      if (typeof variant.label !== 'string' || !variant.label.trim()) fail(`${file}: missing variant label`);
+      seen.add(variant.cjVariantId);
+    }
+  }
+  for (const offer of productOffers(parentId, parent)) {
+  const { id, ...frontmatter } = offer;
 
   // Drafts need no Stripe objects and must never become checkout products.
   if (!readBoolean(frontmatter, 'live', file, false)) continue;
@@ -87,6 +99,7 @@ for (const file of files) {
     inStock: readBoolean(frontmatter, 'inStock', file, true),
     live: readBoolean(frontmatter, 'live', file, false),
   });
+  }
 }
 
 const catalog = Object.fromEntries(entries.map(({ id, ...product }) => [id, product]));

@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { createCJClient } from '../scripts/lib/cj-client.mjs';
 import { makeDraft, parseProduct, serializeProduct, selectVariant, pricePence, validateSlug, imageUrls } from '../scripts/lib/product-files.mjs';
 import { trustedImageUrl, syncStripe, importProduct } from '../scripts/cj.mjs';
+import { productOffers } from '../src/lib/products.mjs';
 
 const now = Date.parse('2026-12-05T12:00:00Z');
 const tokens = { accessToken: 'private-access', refreshToken: 'private-refresh',
@@ -182,4 +183,52 @@ test('import writes local assets and an editable draft; re-imports cannot overwr
   await assert.rejects(importProduct(cj, 'p1', options, dependencies), /slug already exists/);
   await assert.rejects(importProduct(cj, 'p1', { ...options, slug: 'other' }, dependencies), /already imported/);
   assert.equal(await readFile(path.join(directory, 'blue-bottle.md'), 'utf8'), original);
+});
+
+test('grouped import, Stripe sync and generated catalogue preserve every variant and retry without duplicates', async t => {
+  const workspace = await temporary(t);
+  const directory = path.join(workspace, 'src/content/products');
+  await mkdir(directory, { recursive: true });
+  const p = { ...product, variants: [...product.variants, { ...product.variants[0], vid: 'v2', variantSku: 'CJ-GREEN', variantKey: 'Green' }] };
+  await importProduct({ product: async () => p }, 'p1', { variants: 'all', slug: 'bottle', price: '20', category: 'accessories', type: 'bottle' },
+    { workspace, download: async () => Buffer.from('image') });
+  const file = path.join(directory, 'bottle.md');
+  let { data } = parseProduct(await readFile(file, 'utf8'));
+  assert.equal(data.variants.length, 2); assert.equal(data.cjVariantId, undefined);
+  data.variants[1].price = 25;
+  await writeFile(file, serializeProduct(data));
+  const products = new Map(), prices = new Map();
+  const stripeClient = {
+    products: {
+      create: async p => { const obj = { ...p, id: `prod_${products.size}`, livemode: false }; products.set(obj.id, obj); return obj; },
+      retrieve: async id => products.get(id),
+      update: async (id, p) => ({ ...products.get(id), ...p }),
+    },
+    prices: {
+      create: async p => { const obj = { ...p, id: `price_${prices.size}`, active: true, type: 'one_time' }; prices.set(obj.id, obj); return obj; },
+      retrieve: async id => prices.get(id),
+    },
+  };
+  await syncStripe('bottle', 'test', { directory, key: 'sk_test_fake', stripeClient });
+  await syncStripe('bottle', 'test', { directory, key: 'sk_test_fake', stripeClient });
+  assert.equal(products.size, 2); assert.equal(prices.size, 2);
+  assert.deepEqual([...products.values()].map(p => p.metadata.cj_variant_id), ['v1', 'v2']);
+  data = parseProduct(await readFile(file, 'utf8')).data;
+  data.live = true; data.inStock = true; data.variants[0].inStock = true;
+  await writeFile(file, serializeProduct(data));
+  const generate = () => spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/generate-catalog.mjs', import.meta.url))], { cwd: workspace, encoding: 'utf8' });
+  assert.equal(generate().status, 0);
+  const catalog = JSON.parse(await readFile(path.join(workspace, 'functions/_data/catalog.json'), 'utf8'));
+  assert.deepEqual(Object.keys(catalog), productOffers('bottle', data).map(o => o.id));
+  assert.equal(catalog['bottle::v2'].unitAmount, 2500);
+  assert.equal(catalog['bottle::v2'].inStock, false);
+  assert.equal(catalog.bottle, undefined);
+  data.stripePriceId = 'price_parent';
+  delete data.variants[1].stripePriceId;
+  await writeFile(file, serializeProduct(data));
+  assert.match(generate().stderr, /stripePriceId/);
+  data.variants[1].stripePriceId = 'price_1';
+  data.variants[1].cjVariantId = 'v1';
+  await writeFile(file, serializeProduct(data));
+  assert.match(generate().stderr, /duplicate variant ID/);
 });

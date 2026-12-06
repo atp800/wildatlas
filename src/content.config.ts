@@ -62,6 +62,16 @@ const products = defineCollection({
 		cjSku: z.string().optional(),
 		cjVariantName: z.string().optional(),
 		cjImportedAt: z.string().optional(),
+		variants: z.array(z.object({
+			label: z.string().min(1),
+			cjVariantId: z.string().min(1),
+			cjSku: z.string().min(1),
+			price: z.number().positive(),
+			stripePriceId: z.string().default(''),
+			stripeProductId: z.string().optional(),
+			inStock: z.boolean().default(false),
+			image: image().optional(),
+		})).min(1).optional(),
 		
 		// CATEGORIZATION
 		physical: z.boolean(), // Helps you decide whether to collect shipping info

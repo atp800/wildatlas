@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import BaseHead from '../../components/BaseHead.astro';
 import Nav from '../../components/Nav.astro';
 import { siteConfig } from '../../config';
+import { productOffers } from '../../lib/products.mjs';
 
 // 1. Generate pages for all LIVE products
 export async function getStaticPaths() {
@@ -21,6 +22,10 @@ export async function getStaticPaths() {
 const { product } = Astro.props;
 const storeActive = siteConfig.store.isActive;
 const { Content } = await render(product);
+const offers = productOffers(product.id, product.data);
+const initialOffer = offers.find(o => o.inStock) || offers[0];
+const variantOptions = offers.map(o => ({ id: o.id, label: o.label, name: o.title, price: o.price,
+  priceId: o.stripePriceId, image: o.image.src, inStock: o.inStock }));
 
 // 3. Fallback to just the main image if no gallery is provided
 const galleryImages = product.data.gallery && product.data.gallery.length > 0 
@@ -85,7 +90,15 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
           </p>
 
           <h1 class="product-title">{product.data.title}</h1>
-          <p class="product-price">£{product.data.price.toFixed(2)}</p>
+          <p class="product-price" id="selected-price" aria-live="polite">£{initialOffer.price.toFixed(2)}</p>
+          {product.data.variants && <div class="variant-picker">
+            <label for="product-variant">Choose an option</label>
+            <select id="product-variant">
+              {offers.map(o => <option value={o.id} selected={o.id === initialOffer.id}>{o.label} — £{o.price.toFixed(2)}{o.inStock ? '' : ' — Sold out'}</option>)}
+            </select>
+            <p id="variant-availability" aria-live="polite"></p>
+          </div>}
+          <script is:inline type="application/json" id="variant-options" set:html={JSON.stringify(variantOptions).replace(/</g, '\\u003c')} />
           
           <div class="product-description">
             <Content />
@@ -102,15 +115,17 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
           <button 
             class="btn add-to-cart-btn" 
             id="add-to-cart-btn"
-            disabled={!storeActive || !product.data.inStock}
-            data-id={product.id}
-            data-name={product.data.title}
-            data-price-id={product.data.stripePriceId}
-            data-price={product.data.price}
-            data-image={product.data.image.src}
+            disabled={!storeActive || !initialOffer.inStock}
+            data-store-active={String(storeActive)}
+            data-unavailable-label={siteConfig.store.unavailableLabel}
+            data-id={initialOffer.id}
+            data-name={initialOffer.title}
+            data-price-id={initialOffer.stripePriceId}
+            data-price={initialOffer.price}
+            data-image={initialOffer.image.src}
             data-physical={product.data.physical ? "true" : "false"}
           >
-            {!storeActive ? siteConfig.store.unavailableLabel : product.data.inStock ? 'Add to Cart' : 'Sold Out'}
+            {!storeActive ? siteConfig.store.unavailableLabel : initialOffer.inStock ? 'Add to Cart' : 'Sold Out'}
           </button>
         </div>
       </div>
@@ -118,6 +133,9 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
     <Footer />
 
     <style is:global>
+      .variant-picker { margin-bottom: 24px; }
+      .variant-picker label { display: block; margin-bottom: 8px; }
+      .variant-picker select { width: 100%; padding: 12px; font: inherit; color: var(--text, #222); background: var(--surface, white); border: 1px solid var(--border, #ccc); border-radius: 6px; }
       .product-page-container {
         max-width: 1200px;
         margin: 0 auto;
@@ -296,9 +314,41 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
 
         // 2. ADD TO CART LOGIC
         const addToCartBtn = document.getElementById('add-to-cart-btn') as HTMLButtonElement;
+        const selector = document.getElementById('product-variant') as HTMLSelectElement | null;
+        let feedbackTimer: ReturnType<typeof setTimeout>;
+        if (selector && addToCartBtn) {
+          const options = JSON.parse(document.getElementById('variant-options')!.textContent!);
+          const updateVariant = () => {
+            clearTimeout(feedbackTimer);
+            const option = options.find((o: { id: string }) => o.id === selector.value);
+            if (!option) { addToCartBtn.disabled = true; return; }
+            Object.assign(addToCartBtn.dataset, { id: option.id, name: option.name, priceId: option.priceId,
+              price: String(option.price), image: option.image });
+            const active = addToCartBtn.dataset.storeActive === 'true';
+            addToCartBtn.disabled = !active || !option.inStock;
+            addToCartBtn.textContent = !active ? addToCartBtn.dataset.unavailableLabel! : option.inStock ? 'Add to Cart' : 'Sold Out';
+            addToCartBtn.style.backgroundColor = '';
+            document.getElementById('selected-price')!.textContent = `£${option.price.toFixed(2)}`;
+            document.getElementById('variant-availability')!.textContent = option.inStock ? 'In stock' : 'This option is currently sold out.';
+            // Show the selected variant's image without changing the shared gallery.
+            let preview = document.getElementById('variant-preview') as HTMLImageElement | null;
+            if (!preview) {
+              preview = document.createElement('img'); preview.id = 'variant-preview';
+              preview.className = 'main-gallery-img';
+              document.querySelector('.main-image-wrapper')!.append(preview);
+            }
+            document.querySelectorAll('.main-gallery-img').forEach(img => img.classList.remove('active'));
+            preview.src = option.image; preview.alt = option.name; preview.classList.add('active');
+            thumbnails.forEach(t => t.classList.remove('active-thumb'));
+          };
+          selector.addEventListener('change', updateVariant);
+          updateVariant();
+          thumbnails.forEach(t => t.addEventListener('click', () => document.getElementById('variant-preview')?.classList.remove('active')));
+        }
         
         if (addToCartBtn) {
           addToCartBtn.addEventListener('click', () => {
+            if (addToCartBtn.disabled) return;
             const id = addToCartBtn.dataset.id!;
             const name = addToCartBtn.dataset.name!;
             const priceId = addToCartBtn.dataset.priceId!;
@@ -312,7 +362,8 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
             addToCartBtn.innerText = "Added to Cart!";
             addToCartBtn.style.backgroundColor = "#2e7d32";
             
-            setTimeout(() => {
+            clearTimeout(feedbackTimer);
+            feedbackTimer = setTimeout(() => {
               addToCartBtn.innerText = originalText;
               addToCartBtn.style.backgroundColor = "";
             }, 1500);

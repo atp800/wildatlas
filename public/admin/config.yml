@@ -59,7 +59,7 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: description, label: Short description, widget: text }
-      - { name: price, label: Retail price (GBP), widget: number, value_type: float, min: 0.01, step: 0.01 }
+      - { name: price, label: Retail price (GBP), widget: number, value_type: float, min: 0.01, step: 0.01, hint: 'For grouped products, edit prices in Variants below. This field is only used for single-option products.' }
       - { name: stripePriceId, label: Stripe price ID, widget: string, required: false, hint: 'Required before going live. For CJ products use the cj stripe command after changing the price.' }
       - { name: stripeProductId, label: Stripe product ID, widget: string, required: false }
       - { name: physical, label: Physical product, widget: boolean, default: true }
@@ -84,6 +84,21 @@ collections:
       - { name: cjSku, label: CJ SKU, widget: string, required: false }
       - { name: cjVariantName, label: CJ variant, widget: string, required: false }
       - { name: cjImportedAt, label: CJ import timestamp, widget: string, required: false }
+      - name: variants
+        label: Variants
+        widget: list
+        required: false
+        summary: '{{fields.label}} — £{{fields.price}}'
+        hint: 'Grouped listings use these prices and stock flags. The main In stock switch must also be on. Keep CJ IDs unchanged.'
+        fields:
+          - { name: label, label: Option label, widget: string }
+          - { name: cjVariantId, label: CJ variant ID, widget: string }
+          - { name: cjSku, label: CJ SKU, widget: string }
+          - { name: price, label: Retail price (GBP), widget: number, value_type: float, min: 0.01, step: 0.01 }
+          - { name: image, label: Variant image, widget: image, required: false }
+          - { name: inStock, label: In stock, widget: boolean, default: false }
+          - { name: stripePriceId, label: Stripe price ID, widget: string, required: false }
+          - { name: stripeProductId, label: Stripe product ID, widget: string, required: false }
       - { name: body, label: Product description, widget: markdown }
 
   - name: nature

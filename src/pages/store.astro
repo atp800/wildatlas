@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Nav from '../components/Nav.astro';
 import { siteConfig } from '../config';
+import { productOffers } from '../lib/products.mjs';
 
 // Fetch all products from the markdown collection
 const allProducts = await getCollection('products');
@@ -65,7 +66,11 @@ const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'
 
       <!-- PRODUCT GRID -->
       <div class="product-grid" id="product-grid">
-        {liveProducts.map((product) => (
+        {liveProducts.map((product) => {
+          const offers = productOffers(product.id, product.data);
+          const available = offers.some(o => o.inStock);
+          const minPrice = Math.min(...offers.map(o => o.price));
+          return (
           <div 
             class="product-card" 
             data-category={product.data.category} 
@@ -81,7 +86,7 @@ const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'
                   height={600} 
                   class="product-img"
                 />
-                {!product.data.inStock && <span class="out-of-stock-badge">Out of Stock</span>}
+                {!available && <span class="out-of-stock-badge">Out of Stock</span>}
               </div>
             </a>
             
@@ -91,9 +96,9 @@ const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'
               <a href={`/product/${product.id}`} class="product-title-link">
                 <h2 class="product-title">{product.data.title}</h2>
               </a>
-              <p class="product-price">£{product.data.price.toFixed(2)}</p>
+              <p class="product-price">{product.data.variants ? 'From ' : ''}£{minPrice.toFixed(2)}</p>
               
-              <button 
+              {product.data.variants ? <a class="choose-options" href={`/product/${product.id}`}>Choose options</a> : <button
                 class="add-to-cart-btn" 
                 disabled={!storeActive || !product.data.inStock}
                 data-id={product.id}
@@ -104,10 +109,10 @@ const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'
                 data-physical={product.data.physical ? "true" : "false"}
               >
                 {!storeActive ? siteConfig.store.unavailableLabel : product.data.inStock ? 'Add to Cart' : 'Sold Out'}
-              </button>
+              </button>}
             </div>
           </div>
-        ))}
+        ); })}
       </div>
       
       <!-- Empty State (Hidden by default) -->
@@ -119,6 +124,7 @@ const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'
     <Footer />
 
     <style>
+      .choose-options { display: block; text-align: center; padding: 12px; background: var(--button, #222939); color: white; border-radius: 4px; text-decoration: none; margin-top: auto; }
       .store-container {
         max-width: 1200px;
         margin: 0 auto;

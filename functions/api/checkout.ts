@@ -1,5 +1,5 @@
 import Stripe from 'stripe';
-import catalog from '../_data/catalog.json';
+import catalog from '../_data/catalog.json' with { type: 'json' };
 import { CONSERVATION_PROGRAM } from '../../src/lib/conservation.ts';
 
 export const ALLOWED_COUNTRIES = [
@@ -180,12 +180,14 @@ export async function verifyStripePrice(stripe: Stripe, id: string, product: Cat
   return price;
 }
 
-export async function onRequestPost({ request, env }) {
+export function createCheckoutHandler(products: Record<string, CatalogProduct> = PRODUCTS,
+  createStripe = (key: string) => new Stripe(key, {
+    // @ts-expect-error Preserve the existing Stripe API contract.
+    apiVersion: '2023-10-16', httpClient: Stripe.createFetchHttpClient(),
+  })) {
+return async function ({ request, env }) {
   try {
-    const stripe = new Stripe(env.STRIPE_SECRET_KEY.trim(), {
-      apiVersion: '2023-10-16',
-      httpClient: Stripe.createFetchHttpClient()
-    });
+    const stripe = createStripe(env.STRIPE_SECRET_KEY.trim());
 
     let body: any;
     try {
@@ -212,7 +214,7 @@ export async function onRequestPost({ request, env }) {
         return jsonResponse({ error: 'Invalid item in cart.' }, 400);
       }
 
-      const product = PRODUCTS[id];
+      const product = Object.hasOwn(products, id) ? products[id] : undefined;
       if (!product || !product.live || !product.inStock) {
         return jsonResponse({ error: 'One of the items in your cart is no longer available.' }, 400);
       }
@@ -233,7 +235,7 @@ export async function onRequestPost({ request, env }) {
     // Confirm Stripe still charges exactly what the product pages show.
     const ids = Array.from(quantities.keys());
     try {
-      await Promise.all(ids.map((id) => verifyStripePrice(stripe, id, PRODUCTS[id])));
+      await Promise.all(ids.map((id) => verifyStripePrice(stripe, id, products[id])));
     } catch (error) {
       if (error instanceof PriceCheckError) {
         console.error(`❌ Price check failed for ${error.productId}: ${error.message}`);
@@ -243,11 +245,11 @@ export async function onRequestPost({ request, env }) {
     }
 
     const lineItems = Array.from(quantities, ([id, quantity]) => ({
-      price: PRODUCTS[id].priceId,
+      price: products[id].priceId,
       quantity,
     }));
 
-    const requiresShipping = Array.from(quantities.keys()).some((id) => PRODUCTS[id].physical);
+    const requiresShipping = Array.from(quantities.keys()).some((id) => products[id].physical);
 
     const url = new URL(request.url);
     const sessionConfig = buildSessionConfig(url.origin, lineItems, requiresShipping);
@@ -267,3 +269,6 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: 'We could not start checkout. Please try again.' }, 500);
   }
 }
+}
+
+export const onRequestPost = createCheckoutHandler();
