@@ -228,11 +228,14 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
         gap: 32px;
         justify-content: center;
         overflow-x: auto;
-        padding: 0 4px 10px;
-        margin: 8px 0 34px;
+        /* Padding keeps the hover scale inside the scrollport, which clips at
+           its padding edge, so the circle never gets cut off. */
+        padding: 14px 8px 16px;
+        margin: 0 0 24px;
       }
 
       .category-bubble {
+        position: relative;
         flex: 0 0 auto;
         display: flex;
         flex-direction: column;
@@ -273,7 +276,12 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
         color: var(--muted, #888);
       }
 
-      .category-bubble:hover .bubble-image { transform: scale(1.04); }
+      /* Lift the hovered bubble so the enlarged circle paints above later sections. */
+      .category-bubble:hover,
+      .category-bubble:focus-visible { z-index: 1; }
+
+      .category-bubble:hover .bubble-image,
+      .category-bubble:focus-visible .bubble-image { transform: scale(1.04); }
       .category-bubble.active .bubble-image { border-color: var(--text, #444); }
 
       .bubble-label {
