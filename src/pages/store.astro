@@ -15,6 +15,12 @@ const storeActive = siteConfig.store.isActive;
 // Extract unique categories and types from LIVE products only
 const categories =['all', ...new Set(liveProducts.map((p) => p.data.category))];
 const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'))];
+
+// Subcategory is optional (digital prints have none), so the tab list and every
+// card share one fallback. That keeps "Uncategorised" selectable and stops an
+// `undefined` tab and a missing data attribute from breaking the filters.
+const UNCATEGORISED = 'uncategorised';
+const subcategories = ['all', ...new Set(liveProducts.map((p) => p.data.subcategory || UNCATEGORISED))];
 ---
 
 
@@ -48,6 +54,21 @@ const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'
           </div>
         </div>
 
+        <div class="filter-group" id="subcategory-group" data-fallback={UNCATEGORISED} style={subcategories.some(s => s !== 'all' && s !== UNCATEGORISED) ? 'display: flex;' : 'display: none;'}>
+          <span class="filter-label">Subcategory:</span>
+          <div class="filter-tabs" id="subcategory-filters">
+            {subcategories.map(subcategory => (
+              <button 
+                class={`filter-btn ${subcategory === 'all' ? 'active' : ''}`} 
+                data-filter-type="subcategory" 
+                data-value={subcategory}
+              >
+                {subcategory.charAt(0).toUpperCase() + subcategory.slice(1)}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div class="filter-group">
           <span class="filter-label">Type:</span>
           <div class="filter-tabs" id="type-filters">
@@ -74,6 +95,7 @@ const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'
           <div 
             class="product-card" 
             data-category={product.data.category} 
+            data-subcategory={product.data.subcategory || UNCATEGORISED}
             data-type={product.data.type || 'product'}
           >
             {/* <!-- ✨ LINK TO PRODUCT PAGE ✨ --> */}
@@ -312,13 +334,74 @@ const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'
         const productCards = document.querySelectorAll('.product-card') as NodeListOf<HTMLElement>;
         const noProductsMsg = document.getElementById('no-products-msg');
         
-        // Grab specifically the Type buttons so we can show/hide them
+        // Grab specifically the Subcategory and Type buttons so we can show/hide them
+        const subcategoryBtns = document.querySelectorAll('.filter-btn[data-filter-type="subcategory"]') as NodeListOf<HTMLElement>;
+        const subcategoryGroup = document.getElementById('subcategory-group');
+        // Read the fallback bucket from the page so its name is defined in one place.
+        const uncategorisedValue = subcategoryGroup?.dataset.fallback || 'uncategorised';
         const typeBtns = document.querySelectorAll('.filter-btn[data-filter-type="type"]') as NodeListOf<HTMLElement>;
 
         let currentFilters = {
           category: 'all',
+          subcategory: 'all',
           type: 'all'
         };
+
+        const matchesCategory = (card: HTMLElement) =>
+          currentFilters.category === 'all' || card.dataset.category === currentFilters.category;
+
+        const matchesSubcategory = (card: HTMLElement) =>
+          currentFilters.subcategory === 'all' || card.dataset.subcategory === currentFilters.subcategory;
+
+        // Collect the values that exist among the cards a filter still allows, so
+        // we never offer a tab that would empty the grid.
+        function collectValues(predicate: (card: HTMLElement) => boolean, key: 'subcategory' | 'type') {
+          const values = new Set(['all']);
+          productCards.forEach(card => {
+            if (predicate(card)) values.add(card.dataset[key]!);
+          });
+          return values;
+        }
+
+        function showOnlyValidButtons(btns: NodeListOf<HTMLElement>, valid: Set<string>) {
+          btns.forEach(btn => {
+            btn.style.display = valid.has(btn.dataset.value!) ? 'inline-block' : 'none';
+          });
+        }
+
+        function resetFilter(filter: 'subcategory' | 'type', btns: NodeListOf<HTMLElement>) {
+          currentFilters[filter] = 'all';
+          btns.forEach(btn => btn.classList.remove('active'));
+          const allBtn = document.querySelector(`.filter-btn[data-filter-type="${filter}"][data-value="all"]`);
+          if (allBtn) allBtn.classList.add('active');
+        }
+
+        // Subcategory sits under category and type under both, so changing a row
+        // re-derives the rows below it. Products without a subcategory always match
+        // through the "Uncategorised" tab or "All".
+        function refreshDependentFilters(changed: 'category' | 'subcategory' | 'type') {
+          if (changed === 'type') return;
+
+          if (changed === 'category') {
+            const validSubcategories = collectValues(matchesCategory, 'subcategory');
+            showOnlyValidButtons(subcategoryBtns, validSubcategories);
+            if (subcategoryGroup) {
+              // Hide the row when this category has no named subcategory to choose;
+              // "Uncategorised" alone is not a useful choice.
+              const hasNamed = Array.from(validSubcategories).some(v => v !== 'all' && v !== uncategorisedValue);
+              subcategoryGroup.style.display = hasNamed ? 'flex' : 'none';
+            }
+            if (!validSubcategories.has(currentFilters.subcategory)) {
+              resetFilter('subcategory', subcategoryBtns);
+            }
+          }
+
+          const validTypes = collectValues(card => matchesCategory(card) && matchesSubcategory(card), 'type');
+          showOnlyValidButtons(typeBtns, validTypes);
+          if (!validTypes.has(currentFilters.type)) {
+            resetFilter('type', typeBtns);
+          }
+        }
 
         filterBtns.forEach(btn => {
           btn.addEventListener('click', (e) => {
@@ -334,49 +417,18 @@ const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'
             siblings.forEach(s => s.classList.remove('active'));
             target.classList.add('active');
 
-            // ✨ NEW LOGIC: Dynamic Type Visibility ✨
-            if (filterType === 'category') {
-              // 1. Figure out which types exist inside this specific category
-              const validTypes = new Set(['all']);
-              
-              productCards.forEach(card => {
-                if (filterValue === 'all' || card.dataset.category === filterValue) {
-                  validTypes.add(card.dataset.type);
-                }
-              });
-
-              // 2. Hide or show the Type buttons based on validTypes
-              typeBtns.forEach(typeBtn => {
-                const btnTypeValue = typeBtn.dataset.value!;
-                if (validTypes.has(btnTypeValue)) {
-                  typeBtn.style.display = 'inline-block'; // Show it
-                } else {
-                  typeBtn.style.display = 'none'; // Hide it
-                }
-              });
-
-              // 3. UX FIX: If their currently selected Type doesn't exist in the new Category,
-              // reset the Type filter back to 'all' so they don't get an empty screen.
-              if (!validTypes.has(currentFilters.type)) {
-                currentFilters.type = 'all';
-                typeBtns.forEach(b => b.classList.remove('active'));
-                
-                const allTypeBtn = document.querySelector('.filter-btn[data-filter-type="type"][data-value="all"]');
-                if (allTypeBtn) allTypeBtn.classList.add('active');
-              }
-            }
+            // ✨ NEW LOGIC: Dynamic Subcategory / Type Visibility ✨
+            // Keep the rows below the changed filter in step with it, resetting any
+            // selection that no longer exists so the grid never goes unexpectedly empty.
+            refreshDependentFilters(filterType);
 
             // Filter the actual products based on the combined active filters
             let visibleCount = 0;
 
             productCards.forEach(card => {
-              const cardCategory = card.dataset.category;
-              const cardType = card.dataset.type;
+              const matchesType = currentFilters.type === 'all' || currentFilters.type === card.dataset.type;
 
-              const matchesCategory = currentFilters.category === 'all' || currentFilters.category === cardCategory;
-              const matchesType = currentFilters.type === 'all' || currentFilters.type === cardType;
-
-              if (matchesCategory && matchesType) {
+              if (matchesCategory(card) && matchesSubcategory(card) && matchesType) {
                 card.style.display = 'flex';
                 visibleCount++;
               } else {
