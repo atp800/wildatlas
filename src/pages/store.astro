@@ -12,15 +12,23 @@ const allProducts = await getCollection('products');
 const liveProducts = allProducts.filter((p) => p.data.live === true);
 const storeActive = siteConfig.store.isActive;
 
-// Extract unique categories and types from LIVE products only
-const categories =['all', ...new Set(liveProducts.map((p) => p.data.category))];
-const types =['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'))];
+const capitalise = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
-// Subcategory is optional (digital prints have none), so the tab list and every
-// card share one fallback. That keeps "Uncategorised" selectable and stops an
-// `undefined` tab and a missing data attribute from breaking the filters.
+// Bubbles are built from categories that actually have live products, so every
+// bubble leads somewhere. The first product's image stands in as the category
+// cover until per-category artwork exists.
+const categories = [...new Set(liveProducts.map((p) => p.data.category))].sort().map((category) => {
+  const products = liveProducts.filter((p) => p.data.category === category);
+  return { value: category, label: capitalise(category), image: products[0].data.image };
+});
+
+// Subcategory is optional (digital prints have none), so the tab list, the select
+// and every card share one fallback. That keeps "Uncategorised" selectable and
+// stops an `undefined` tab and a missing data attribute from breaking the filters.
 const UNCATEGORISED = 'uncategorised';
 const subcategories = ['all', ...new Set(liveProducts.map((p) => p.data.subcategory || UNCATEGORISED))];
+const types = ['all', ...new Set(liveProducts.map((p) => p.data.type || 'product'))];
+const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNCATEGORISED);
 ---
 
 
@@ -36,25 +44,27 @@ const subcategories = ['all', ...new Set(liveProducts.map((p) => p.data.subcateg
 
     <main class="store-container page-content">
       <h1 class="page-title">Store</h1>
+      <p class="store-category-title" id="store-category-title" hidden></p>
 
-      <!-- FILTERS -->
-      <div class="filters-container">
-        <div class="filter-group">
-          <span class="filter-label">Category:</span>
-          <div class="filter-tabs" id="category-filters">
-            {categories.map(category => (
-              <button 
-                class={`filter-btn ${category === 'all' ? 'active' : ''}`} 
-                data-filter-type="category" 
-                data-value={category}
-              >
-                {category.charAt(0).toUpperCase() + category.slice(1)}
-              </button>
-            ))}
-          </div>
-        </div>
+      <!-- CATEGORY BUBBLES -->
+      <nav class="category-bubbles" id="category-bubbles" aria-label="Shop by category">
+        <button class="category-bubble active" data-category="all" data-label="" aria-pressed="true">
+          <span class="bubble-image bubble-image--all" aria-hidden="true">All</span>
+          <span class="bubble-label">All</span>
+        </button>
+        {categories.map((category) => (
+          <button class="category-bubble" data-category={category.value} data-label={category.label} aria-pressed="false">
+            <span class="bubble-image">
+              <Image src={category.image} alt="" width={200} height={200} />
+            </span>
+            <span class="bubble-label">{category.label}</span>
+          </button>
+        ))}
+      </nav>
 
-        <div class="filter-group" id="subcategory-group" data-fallback={UNCATEGORISED} style={subcategories.some(s => s !== 'all' && s !== UNCATEGORISED) ? 'display: flex;' : 'display: none;'}>
+      <!-- DEFAULT VIEW: BUBBLE FILTERS -->
+      <div class="filters-container" id="chip-filters">
+        <div class="filter-group" id="subcategory-group" data-fallback={UNCATEGORISED} hidden={!hasNamedSubcategories}>
           <span class="filter-label">Subcategory:</span>
           <div class="filter-tabs" id="subcategory-filters">
             {subcategories.map(subcategory => (
@@ -69,7 +79,7 @@ const subcategories = ['all', ...new Set(liveProducts.map((p) => p.data.subcateg
           </div>
         </div>
 
-        <div class="filter-group">
+        <div class="filter-group" id="type-group">
           <span class="filter-label">Type:</span>
           <div class="filter-tabs" id="type-filters">
             {types.map(type => (
@@ -85,18 +95,76 @@ const subcategories = ['all', ...new Set(liveProducts.map((p) => p.data.subcateg
         </div>
       </div>
 
+      <!-- CATEGORY VIEW: DROPDOWN FILTERS -->
+      <div class="filters-bar" id="dropdown-filters" hidden>
+        <span class="filters-bar-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+            <circle cx="9" cy="6" r="2.4" fill="currentColor" stroke="none" />
+            <circle cx="15" cy="12" r="2.4" fill="currentColor" stroke="none" />
+            <circle cx="8" cy="18" r="2.4" fill="currentColor" stroke="none" />
+          </svg>
+          Filters
+        </span>
+
+        <label class="filter-select">
+          <span>Type</span>
+          <select id="type-select">
+            {types.map(type => (
+              <option value={type}>{type === 'all' ? 'All types' : capitalise(type)}</option>
+            ))}
+          </select>
+        </label>
+
+        <label class="filter-select">
+          <span>Subcategory</span>
+          <select id="subcategory-select">
+            {subcategories.map(subcategory => (
+              <option value={subcategory}>{subcategory === 'all' ? 'All subcategories' : capitalise(subcategory)}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <!-- SEARCH + SORT -->
+      <div class="store-toolbar">
+        <div class="search-field">
+          <input id="store-search" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off" />
+        </div>
+        <label class="sort-field">
+          <span>Sort by</span>
+          <select id="sort-select">
+            <option value="default">Best selling</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="date-desc">Date added: newest</option>
+            <option value="date-asc">Date added: oldest</option>
+          </select>
+        </label>
+      </div>
+
       <!-- PRODUCT GRID -->
       <div class="product-grid" id="product-grid">
-        {liveProducts.map((product) => {
+        {liveProducts.map((product, index) => {
           const offers = productOffers(product.id, product.data);
           const available = offers.some(o => o.inStock);
           const minPrice = Math.min(...offers.map(o => o.price));
+          const searchIndex = [product.data.title, product.data.category, product.data.subcategory, product.data.type, product.data.description]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
           return (
           <div 
             class="product-card" 
             data-category={product.data.category} 
             data-subcategory={product.data.subcategory || UNCATEGORISED}
             data-type={product.data.type || 'product'}
+            data-price={minPrice}
+            data-date={product.data.created_at ? product.data.created_at.getTime() : 0}
+            data-index={index}
+            data-search={searchIndex}
           >
             {/* <!-- ✨ LINK TO PRODUCT PAGE ✨ --> */}
             <a href={`/product/${product.id}`} class="product-link">
@@ -154,15 +222,92 @@ const subcategories = ['all', ...new Set(liveProducts.map((p) => p.data.subcateg
         padding-bottom: 40px;
       }
 
-      /* Filter Styles */
+      /* Category bubbles */
+      .category-bubbles {
+        display: flex;
+        gap: 32px;
+        justify-content: center;
+        overflow-x: auto;
+        padding: 0 4px 10px;
+        margin: 8px 0 34px;
+      }
+
+      .category-bubble {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        color: var(--text, #444);
+        font-family: 'Urbanist', sans-serif;
+      }
+
+      .bubble-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 140px;
+        height: 140px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        border-radius: 50%;
+        background: var(--surface, #f4f4f4);
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+
+      .bubble-image img {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        object-fit: cover;
+        display: block;
+      }
+
+      .bubble-image--all {
+        font-family: 'Nothing You Could Do', cursive;
+        font-size: 2rem;
+        color: var(--muted, #888);
+      }
+
+      .category-bubble:hover .bubble-image { transform: scale(1.04); }
+      .category-bubble.active .bubble-image { border-color: var(--text, #444); }
+
+      .bubble-label {
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .category-bubble.active .bubble-label {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .store-category-title {
+        margin: -6px 0 26px;
+        text-align: center;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted, #666);
+      }
+
+      .store-category-title[hidden] { display: none; }
+
+      /* Filter Styles (bubble chips) */
       .filters-container {
         display: flex;
         flex-direction: column;
         gap: 20px;
-        margin-bottom: 40px;
-        padding-bottom: 30px;
-        border-bottom: 1px solid var(--border, #eaeaea);
+        margin-bottom: 30px;
       }
+
+      .filters-container[hidden] { display: none; }
 
       .filter-group {
         display: flex;
@@ -170,6 +315,8 @@ const subcategories = ['all', ...new Set(liveProducts.map((p) => p.data.subcateg
         gap: 15px;
         flex-wrap: wrap;
       }
+
+      .filter-group[hidden] { display: none; }
 
       .filter-label {
         font-family: 'Urbanist', sans-serif;
@@ -196,6 +343,8 @@ const subcategories = ['all', ...new Set(liveProducts.map((p) => p.data.subcateg
         transition: all 0.2s ease;
       }
 
+      .filter-btn[hidden] { display: none; }
+
       .filter-btn:hover {
         border-color: var(--border, #444);
       }
@@ -206,11 +355,116 @@ const subcategories = ['all', ...new Set(liveProducts.map((p) => p.data.subcateg
         border-color: var(--border, #444);
       }
 
+      /* Filter Styles (category dropdowns) */
+      .filters-bar {
+        display: flex;
+        align-items: flex-end;
+        gap: 32px;
+        flex-wrap: wrap;
+        padding-bottom: 22px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid var(--border, #eaeaea);
+      }
+
+      .filters-bar[hidden] { display: none; }
+
+      .filters-bar-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 4px;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text, #444);
+      }
+
+      .filter-select {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 180px;
+      }
+
+      .filter-select[hidden] { display: none; }
+
+      .filter-select > span {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted, #888);
+      }
+
+      .filters-bar .filter-select select,
+      .store-toolbar .sort-field select {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 100%;
+        padding: 8px 30px 8px 0;
+        border: 0;
+        border-bottom: 1px solid transparent;
+        background-color: transparent;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 4px center;
+        color: var(--text, #444);
+        font-family: 'Urbanist', sans-serif;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      /* Search + sort */
+      .store-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding-bottom: 24px;
+        margin-bottom: 34px;
+        border-bottom: 1px solid var(--border, #eaeaea);
+      }
+
+      .search-field {
+        flex: 1 1 260px;
+        max-width: 420px;
+      }
+
+      .search-field input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 18px;
+        border: 1px solid var(--border, #ccc);
+        border-radius: 24px;
+        background: transparent;
+        color: var(--text, #444);
+        font-family: 'Urbanist', sans-serif;
+        font-size: 16px;
+      }
+
+      .search-field input::placeholder { color: var(--muted, #888); }
+
+      .sort-field {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        color: var(--muted, #888);
+      }
+
+      .sort-field > span {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .store-toolbar .sort-field select { width: auto; min-width: 170px; }
+
       /* Grid Styles */
       .product-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
         gap: 40px;
+        align-items: start;
       }
 
       .product-card {
@@ -322,126 +576,214 @@ const subcategories = ['all', ...new Set(liveProducts.map((p) => p.data.subcateg
         color: var(--muted, #666);
         font-style: italic;
       }
+
+      @media (max-width: 768px) {
+        .category-bubbles {
+          justify-content: flex-start;
+          gap: 22px;
+        }
+
+        .bubble-image {
+          width: 108px;
+          height: 108px;
+        }
+
+        .bubble-image--all { font-size: 1.6rem; }
+
+        .filters-bar { gap: 20px; }
+
+        .filter-select { flex: 1 1 140px; min-width: 140px; }
+      }
     </style>
 
 <!-- CLIENT-SIDE SCRIPT FOR FILTERING & CART -->
     <script>
       import { addToCart } from '../store/cart.ts';
 
+      type Axis = 'subcategory' | 'type';
+
       function initStore() {
         // --- 1. FILTER LOGIC ---
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const productCards = document.querySelectorAll('.product-card') as NodeListOf<HTMLElement>;
+        const cards = Array.from(document.querySelectorAll('.product-card')) as HTMLElement[];
         const noProductsMsg = document.getElementById('no-products-msg');
-        
-        // Grab specifically the Subcategory and Type buttons so we can show/hide them
-        const subcategoryBtns = document.querySelectorAll('.filter-btn[data-filter-type="subcategory"]') as NodeListOf<HTMLElement>;
+
+        // The category bubbles own the category. The chip rows and the dropdowns
+        // are two presentations of the same subcategory/type state, swapped when a
+        // category is chosen; search and sort stay put in both views.
+        const bubbles = Array.from(document.querySelectorAll('.category-bubble')) as HTMLButtonElement[];
+        const categoryTitle = document.getElementById('store-category-title');
+        const chipFilters = document.getElementById('chip-filters');
+        const dropdownFilters = document.getElementById('dropdown-filters');
+        const chipBtns = Array.from(document.querySelectorAll('.filter-btn')) as HTMLButtonElement[];
         const subcategoryGroup = document.getElementById('subcategory-group');
         // Read the fallback bucket from the page so its name is defined in one place.
         const uncategorisedValue = subcategoryGroup?.dataset.fallback || 'uncategorised';
-        const typeBtns = document.querySelectorAll('.filter-btn[data-filter-type="type"]') as NodeListOf<HTMLElement>;
+        const typeSelect = document.getElementById('type-select') as HTMLSelectElement | null;
+        const subcategorySelect = document.getElementById('subcategory-select') as HTMLSelectElement | null;
+        const searchInput = document.getElementById('store-search') as HTMLInputElement | null;
+        const sortSelect = document.getElementById('sort-select') as HTMLSelectElement | null;
 
-        let currentFilters = {
+        const state = {
           category: 'all',
           subcategory: 'all',
-          type: 'all'
+          type: 'all',
+          search: '',
+          sort: 'default'
         };
 
-        const matchesCategory = (card: HTMLElement) =>
-          currentFilters.category === 'all' || card.dataset.category === currentFilters.category;
+        const pretty = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
-        const matchesSubcategory = (card: HTMLElement) =>
-          currentFilters.subcategory === 'all' || card.dataset.subcategory === currentFilters.subcategory;
+        // A card matches when every active axis agrees. `ignore` lets one axis ask
+        // "which of my values are still reachable?" without excluding itself.
+        function matches(card: HTMLElement, ignore?: Axis | 'category' | 'search') {
+          if (ignore !== 'category' && state.category !== 'all' && card.dataset.category !== state.category) return false;
+          if (ignore !== 'subcategory' && state.subcategory !== 'all' && card.dataset.subcategory !== state.subcategory) return false;
+          if (ignore !== 'type' && state.type !== 'all' && card.dataset.type !== state.type) return false;
+          if (ignore !== 'search' && state.search && !(card.dataset.search || '').includes(state.search)) return false;
+          return true;
+        }
 
-        // Collect the values that exist among the cards a filter still allows, so
-        // we never offer a tab that would empty the grid.
-        function collectValues(predicate: (card: HTMLElement) => boolean, key: 'subcategory' | 'type') {
+        // Options for one axis, gathered from the cards the other axes allow, so
+        // choosing an offered option can never empty the grid.
+        function valuesFor(axis: Axis) {
           const values = new Set(['all']);
-          productCards.forEach(card => {
-            if (predicate(card)) values.add(card.dataset[key]!);
+          cards.forEach(card => {
+            if (matches(card, axis)) values.add(card.dataset[axis] || '');
           });
           return values;
         }
 
-        function showOnlyValidButtons(btns: NodeListOf<HTMLElement>, valid: Set<string>) {
-          btns.forEach(btn => {
-            btn.style.display = valid.has(btn.dataset.value!) ? 'inline-block' : 'none';
+        function fillSelect(select: HTMLSelectElement | null, values: Set<string>, allLabel: string, selected: string, hidden = false) {
+          if (!select) return;
+          const field = select.closest('.filter-select') as HTMLElement | null;
+          const options = Array.from(values);
+          // Only "All" is reachable, or the axis has nothing useful to offer.
+          if (field) field.hidden = hidden || options.length <= 1;
+          select.innerHTML = options
+            .map(value => `<option value="${value}">${value === 'all' ? allLabel : pretty(value)}</option>`)
+            .join('');
+          select.value = selected;
+        }
+
+        // Valid options depend on the other axes, so a selection that is no longer
+        // reachable falls back to "all" instead of leaving a blank grid.
+        // Subcategory resolves first because type depends on it.
+        function refreshFilterOptions() {
+          const subcategoryValues = valuesFor('subcategory');
+          // "Uncategorised" alone is not a choice, so a category with no named
+          // subcategory offers none and drops any stale selection.
+          const namedSubcategories = Array.from(subcategoryValues).filter(v => v !== 'all' && v !== uncategorisedValue);
+          if (namedSubcategories.length === 0) state.subcategory = 'all';
+          if (!subcategoryValues.has(state.subcategory)) state.subcategory = 'all';
+
+          const typeValues = valuesFor('type');
+          if (!typeValues.has(state.type)) state.type = 'all';
+
+          chipBtns.forEach(btn => {
+            const axis = btn.dataset.filterType as Axis;
+            const available = axis === 'subcategory' ? subcategoryValues : typeValues;
+            const value = btn.dataset.value || 'all';
+            btn.hidden = !available.has(value);
+            btn.classList.toggle('active', state[axis] === value);
           });
-        }
 
-        function resetFilter(filter: 'subcategory' | 'type', btns: NodeListOf<HTMLElement>) {
-          currentFilters[filter] = 'all';
-          btns.forEach(btn => btn.classList.remove('active'));
-          const allBtn = document.querySelector(`.filter-btn[data-filter-type="${filter}"][data-value="all"]`);
-          if (allBtn) allBtn.classList.add('active');
-        }
-
-        // Subcategory sits under category and type under both, so changing a row
-        // re-derives the rows below it. Products without a subcategory always match
-        // through the "Uncategorised" tab or "All".
-        function refreshDependentFilters(changed: 'category' | 'subcategory' | 'type') {
-          if (changed === 'type') return;
-
-          if (changed === 'category') {
-            const validSubcategories = collectValues(matchesCategory, 'subcategory');
-            showOnlyValidButtons(subcategoryBtns, validSubcategories);
-            if (subcategoryGroup) {
-              // Hide the row when this category has no named subcategory to choose;
-              // "Uncategorised" alone is not a useful choice.
-              const hasNamed = Array.from(validSubcategories).some(v => v !== 'all' && v !== uncategorisedValue);
-              subcategoryGroup.style.display = hasNamed ? 'flex' : 'none';
-            }
-            if (!validSubcategories.has(currentFilters.subcategory)) {
-              resetFilter('subcategory', subcategoryBtns);
-            }
+          if (subcategoryGroup) {
+            subcategoryGroup.hidden = namedSubcategories.length === 0;
           }
 
-          const validTypes = collectValues(card => matchesCategory(card) && matchesSubcategory(card), 'type');
-          showOnlyValidButtons(typeBtns, validTypes);
-          if (!validTypes.has(currentFilters.type)) {
-            resetFilter('type', typeBtns);
+          fillSelect(subcategorySelect, subcategoryValues, 'All subcategories', state.subcategory, namedSubcategories.length === 0);
+          fillSelect(typeSelect, typeValues, 'All types', state.type);
+        }
+
+        function sortCards() {
+          const priceOf = (card: HTMLElement) => parseFloat(card.dataset.price || '0');
+          const dateOf = (card: HTMLElement) => Number(card.dataset.date || 0);
+          const indexOf = (card: HTMLElement) => Number(card.dataset.index || 0);
+
+          const sorted = cards.slice().sort((a, b) => {
+            switch (state.sort) {
+              case 'price-asc': return priceOf(a) - priceOf(b);
+              case 'price-desc': return priceOf(b) - priceOf(a);
+              case 'date-desc': return dateOf(b) - dateOf(a);
+              case 'date-asc': return dateOf(a) - dateOf(b);
+              // "Best selling" is the curated catalog order until sales data exists.
+              default: return indexOf(a) - indexOf(b);
+            }
+          });
+
+          // Grid items honour `order`, so sorting never moves nodes or listeners.
+          sorted.forEach((card, index) => { card.style.order = String(index); });
+        }
+
+        function render() {
+          refreshFilterOptions();
+
+          let visibleCount = 0;
+          cards.forEach(card => {
+            const show = matches(card);
+            card.style.display = show ? 'flex' : 'none';
+            if (show) visibleCount += 1;
+          });
+
+          sortCards();
+
+          const inCategory = state.category !== 'all';
+          if (chipFilters) chipFilters.hidden = inCategory;
+          if (dropdownFilters) dropdownFilters.hidden = !inCategory;
+
+          if (categoryTitle) {
+            const activeBubble = bubbles.find(b => b.dataset.category === state.category);
+            categoryTitle.textContent = activeBubble?.dataset.label || '';
+            categoryTitle.hidden = !inCategory;
+          }
+
+          bubbles.forEach(bubble => {
+            const active = bubble.dataset.category === state.category;
+            bubble.classList.toggle('active', active);
+            bubble.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+
+          if (noProductsMsg) {
+            noProductsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
           }
         }
 
-        filterBtns.forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            const target = e.currentTarget as HTMLElement;
-            const filterType = target.dataset.filterType!;
-            const filterValue = target.dataset.value!;
-
-            // Update current active state dictionary
-            currentFilters[filterType as keyof typeof currentFilters] = filterValue;
-
-            // Update UI for buttons (remove active class from siblings, add to clicked)
-            const siblings = document.querySelectorAll(`.filter-btn[data-filter-type="${filterType}"]`);
-            siblings.forEach(s => s.classList.remove('active'));
-            target.classList.add('active');
-
-            // ✨ NEW LOGIC: Dynamic Subcategory / Type Visibility ✨
-            // Keep the rows below the changed filter in step with it, resetting any
-            // selection that no longer exists so the grid never goes unexpectedly empty.
-            refreshDependentFilters(filterType);
-
-            // Filter the actual products based on the combined active filters
-            let visibleCount = 0;
-
-            productCards.forEach(card => {
-              const matchesType = currentFilters.type === 'all' || currentFilters.type === card.dataset.type;
-
-              if (matchesCategory(card) && matchesSubcategory(card) && matchesType) {
-                card.style.display = 'flex';
-                visibleCount++;
-              } else {
-                card.style.display = 'none';
-              }
-            });
-
-            // Show empty state message if 0 products match
-            if (noProductsMsg) {
-              noProductsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
-            }
+        bubbles.forEach(bubble => {
+          bubble.addEventListener('click', () => {
+            state.category = bubble.dataset.category || 'all';
+            render();
           });
         });
+
+        chipBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const axis = btn.dataset.filterType as Axis;
+            state[axis] = btn.dataset.value || 'all';
+            render();
+          });
+        });
+
+        subcategorySelect?.addEventListener('change', () => {
+          state.subcategory = subcategorySelect.value;
+          render();
+        });
+
+        typeSelect?.addEventListener('change', () => {
+          state.type = typeSelect.value;
+          render();
+        });
+
+        sortSelect?.addEventListener('change', () => {
+          state.sort = sortSelect.value;
+          sortCards();
+        });
+
+        searchInput?.addEventListener('input', () => {
+          state.search = searchInput.value.trim().toLowerCase();
+          render();
+        });
+
+        render();
 
         // --- 2. ADD TO CART LOGIC ---
         const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
