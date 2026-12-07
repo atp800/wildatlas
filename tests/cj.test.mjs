@@ -9,6 +9,7 @@ import { createCJClient } from '../scripts/lib/cj-client.mjs';
 import { makeDraft, parseProduct, serializeProduct, selectVariant, pricePence, validateSlug, imageUrls } from '../scripts/lib/product-files.mjs';
 import { trustedImageUrl, syncStripe, importProduct } from '../scripts/cj.mjs';
 import { productOffers } from '../src/lib/products.mjs';
+import { createComplianceRecord, renderCompliance, COMPLIANCE_MARKETS } from '../scripts/lib/compliance.mjs';
 
 const now = Date.parse('2026-12-05T12:00:00Z');
 const tokens = { accessToken: 'private-access', refreshToken: 'private-refresh',
@@ -95,6 +96,9 @@ test('drafts preserve exact variant mapping and GBP price without publishing or 
   const unusual = { ...data, title: 'Title: "quoted" # &\nnext line' };
   assert.deepEqual(parseProduct(serializeProduct(unusual)).data, unusual);
   assert.equal(imageUrls(product, product.variants[0]).length, 2);
+  assert.deepEqual(imageUrls({ bigImage: 'https://cf.cjdropshipping.com/1.jpg',
+    productImage: '["https://cf.cjdropshipping.com/1.jpg","https://cf.cjdropshipping.com/2.jpg"]' }, {}),
+    ['https://cf.cjdropshipping.com/1.jpg', 'https://cf.cjdropshipping.com/2.jpg']);
 });
 
 test('invalid prices, traversal, unknown variants and unsafe image URLs fail closed', () => {
@@ -179,6 +183,9 @@ test('import writes local assets and an editable draft; re-imports cannot overwr
   assert.equal(data.cjVariantId, 'v1');
   assert.equal(data.live, false);
   assert.equal(downloads, 2);
+  const compliance = await readFile(path.join(workspace, 'docs/compliance/products/blue-bottle.md'), 'utf8');
+  assert.match(compliance, /CJ-BLUE/);
+  assert.match(compliance, /Not assessed/);
   for (const image of data.gallery) assert.equal(await readFile(path.resolve(directory, image), 'utf8'), 'fixture-image');
   await assert.rejects(importProduct(cj, 'p1', options, dependencies), /slug already exists/);
   await assert.rejects(importProduct(cj, 'p1', { ...options, slug: 'other' }, dependencies), /already imported/);
@@ -195,6 +202,8 @@ test('grouped import, Stripe sync and generated catalogue preserve every variant
   const file = path.join(directory, 'bottle.md');
   let { data } = parseProduct(await readFile(file, 'utf8'));
   assert.equal(data.variants.length, 2); assert.equal(data.cjVariantId, undefined);
+  const compliance = await readFile(path.join(workspace, 'docs/compliance/products/bottle.md'), 'utf8');
+  assert.match(compliance, /CJ-BLUE/); assert.match(compliance, /CJ-GREEN/);
   data.variants[1].price = 25;
   await writeFile(file, serializeProduct(data));
   const products = new Map(), prices = new Map();
@@ -231,4 +240,23 @@ test('grouped import, Stripe sync and generated catalogue preserve every variant
   data.variants[1].cjVariantId = 'v1';
   await writeFile(file, serializeProduct(data));
   assert.match(generate().stderr, /duplicate variant ID/);
+});
+
+test('compliance record includes every launch market, safe product data and no automatic approvals', async t => {
+  assert.equal(COMPLIANCE_MARKETS.length, 36);
+  assert.equal(COMPLIANCE_MARKETS.filter(m => m[2] === 'EU').length, 27);
+  assert.equal(new Set(COMPLIANCE_MARKETS.map(m => m[0])).size, 36);
+  const document = await renderCompliance('bottle', { ...draft(), title: '<script>alert(1)</script>\n# bad | title' }, '2026-12-06');
+  for (const [code, name] of COMPLIANCE_MARKETS) assert.ok(document.includes(`### ${name} (${code})`));
+  assert.ok(!document.includes('<script>')); assert.ok(!document.includes('\n# bad'));
+  assert.ok(!document.includes('{{')); assert.match(document, /None recorded/);
+  assert.match(document, /State\/local screening/);
+  const workspace = await temporary(t);
+  const first = await createComplianceRecord(workspace, 'bottle', draft());
+  assert.equal(first.created, true);
+  await writeFile(first.file, 'Reviewed evidence — preserve this.');
+  const second = await createComplianceRecord(workspace, 'bottle', { ...draft(), title: 'Changed' });
+  assert.equal(second.created, false);
+  assert.equal(await readFile(first.file, 'utf8'), 'Reviewed evidence — preserve this.');
+  await assert.rejects(createComplianceRecord(workspace, '../escape', draft()), /slug/);
 });

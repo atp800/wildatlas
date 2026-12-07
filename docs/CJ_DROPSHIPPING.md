@@ -62,6 +62,10 @@ The command creates:
 - Shared and variant images in `src/assets/products/cj/travel-bottle/`. Images are
   decoded, resized and saved as WebP. No remote images are required during builds.
 - CJ product ID, variant ID, SKU, variant label and import timestamp in the draft.
+- An editable [compliance record](compliance/README.md) in
+  `docs/compliance/products/travel-bottle.md`, covering all launch markets and
+  selected variants. All decisions start as **Not assessed**; no evidence is
+  automatically certified. Existing records are never overwritten.
 
 Use `--variants all` to import all variants (maximum 100), or a comma-separated
 list to choose specific ones. They share one shop card/page with a single option

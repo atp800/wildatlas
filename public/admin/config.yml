@@ -65,6 +65,7 @@ collections:
       - { name: physical, label: Physical product, widget: boolean, default: true }
       - { name: downloadURL, label: Download URL, widget: string, required: false }
       - { name: category, label: Category, widget: string }
+      - { name: subcategory, label: Subcategory, widget: string, required: false }
       - { name: type, label: Type, widget: string }
       - { name: collections, label: Collections, widget: list, required: false }
       - { name: gender, label: Gender, widget: select, options: [men, women, unisex], required: false }

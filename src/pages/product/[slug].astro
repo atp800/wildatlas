@@ -86,7 +86,7 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
         <!-- ✨ RIGHT SIDE: PRODUCT DETAILS ✨ -->
         <div class="details-section">
           <p class="breadcrumbs">
-            <a href="/store">Store</a> / {product.data.category} / <span>{product.data.type}</span>
+            <a href="/store">Store</a> / {product.data.category} / {product.data.subcategory && <>{product.data.subcategory} / </>}<span>{product.data.type}</span>
           </p>
 
           <h1 class="product-title">{product.data.title}</h1>

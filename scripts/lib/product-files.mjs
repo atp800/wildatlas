@@ -36,10 +36,15 @@ export function selectVariant(product, vid) {
 }
 
 export function imageUrls(product, variant) {
-  let images = product.productImageSet ?? [];
-  if (typeof images === 'string') { try { images = JSON.parse(images); } catch { images = []; } }
-  return [...new Set([variant.variantImage, product.bigImage, product.productImage,
-    ...(Array.isArray(images) ? images : [])].filter(url => typeof url === 'string' && url))].slice(0, 6);
+  const unpack = value => {
+    if (Array.isArray(value)) return value;
+    if (typeof value !== 'string' || !value.trim()) return [];
+    try { const parsed = JSON.parse(value); return Array.isArray(parsed) ? parsed : [parsed]; }
+    catch { return [value]; }
+  };
+  return [...new Set([variant.variantImage, product.bigImage,
+    ...unpack(product.productImageSet), ...unpack(product.productImage)]
+    .filter(url => typeof url === 'string' && url))].slice(0, 6);
 }
 
 export function makeDraft(product, variant, { title, price, category, type, images, date = new Date().toISOString() }) {

@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import Stripe from 'stripe';
 import { createCJClient } from './lib/cj-client.mjs';
 import { parseProduct, serializeProduct, validateSlug, pricePence, selectVariant, imageUrls, makeDraft, stripeMetadata } from './lib/product-files.mjs';
+import { createComplianceRecord } from './lib/compliance.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const privateDir = path.join(root, '.cj-local');
@@ -24,8 +25,10 @@ npm run cj -- stock VARIANT_ID
 npm run cj -- import PRODUCT_ID --variants ID1,ID2 --slug travel-bottle --price 24.99 --category accessories --type bottle [--title "Travel bottle"]
 Use --variants all to import all variants, or --variant ID for a legacy single-variant listing.
 npm run cj -- stripe blue-bottle --mode test|live
+npm run cj -- compliance PRODUCT_SLUG
 
 Selected variants share one listing. Edit individual prices and availability in the CMS.
+Every import also creates an editable compliance record under docs/compliance/products/.
 Import does not publish, charge customers, or place CJ orders. Set retail price in GBP yourself;
 CJ supplier costs are USD and exclude your shipping/tax/margin decisions.
 See docs/CJ_DROPSHIPPING.md for editing, Stripe setup, publishing and manual fulfilment.`;
@@ -112,6 +115,7 @@ export async function importProduct(cj, pid, options, { workspace = root, downlo
   await mkdir(path.dirname(assetDir), { recursive: true });
   await mkdir(assetDir);
   const written = [];
+  let compliance;
   try {
     for (const [i, bytes] of images.entries()) {
       const file = path.join(assetDir, `${i + 1}.webp`);
@@ -131,14 +135,17 @@ export async function importProduct(cj, pid, options, { workspace = root, downlo
         image: data.gallery[urls.indexOf(imageUrls(product, v)[0])],
       }));
     }
+    compliance = await createComplianceRecord(workspace, slug, data);
     // Do not insert supplier HTML into Markdown/MDX. Review and write original copy in the CMS.
     await writeFile(output, serializeProduct(data, '\nAdd your reviewed product description here before publishing.\n'), { flag: 'wx' });
   } catch (error) {
     for (const file of written) await unlink(file);
+    if (compliance?.created) await unlink(compliance.file);
     // Leave the empty directory for inspection; never recursively delete paths.
     throw error;
   }
   console.log(`Created draft: src/content/products/${slug}.md\nImages: src/assets/products/cj/${slug}/\nNext: edit copy, review shipping and price, then run npm run cj -- stripe ${slug} --mode test (or live).\nThe draft is hidden and out of stock until you explicitly enable it.`);
+  console.log(`Compliance record: docs/compliance/products/${slug}.md (${compliance.created ? 'created; all markets unassessed' : 'existing record preserved; review variant coverage'}).`);
 }
 
 export async function syncStripe(slug, mode, { directory = productDir,
@@ -195,7 +202,7 @@ async function main() {
     ['page', 'country', 'variant', 'variants', 'slug', 'price', 'category', 'type', 'title', 'mode'].map(key => [key, { type: 'string' }])) });
   const [command, arg] = positionals;
   if (!command || command === 'help') { console.log(help); return; }
-  if (!['connect', 'search', 'details', 'stock', 'import', 'stripe'].includes(command)) throw new Error('Unknown command. Run npm run cj -- help.');
+  if (!['connect', 'search', 'details', 'stock', 'import', 'stripe', 'compliance'].includes(command)) throw new Error('Unknown command. Run npm run cj -- help.');
   if (positionals.length > (command === 'connect' ? 1 : 2) || (command !== 'connect' && !arg)) throw new Error('Check arguments with npm run cj -- help.');
   try { loadEnvFile(path.join(root, '.env.cj.local')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   await mkdir(privateDir, { recursive: true, mode: 0o700 });
@@ -204,6 +211,13 @@ async function main() {
   try { lock = await open(lockFile, 'wx', 0o600); }
   catch (error) { if (error.code !== 'EEXIST') throw error; throw new Error('Another CJ command is running. If it crashed, close it and delete .cj-local/command.lock before retrying.'); }
   try {
+    if (command === 'compliance') {
+      validateSlug(arg);
+      const { data } = parseProduct(await readFile(path.join(productDir, `${arg}.md`), 'utf8'));
+      const result = await createComplianceRecord(root, arg, data);
+      console.log(`${result.created ? 'Created' : 'Preserved existing'} compliance record: docs/compliance/products/${arg}.md`);
+      return;
+    }
     if (command === 'stripe') { await syncStripe(arg, values.mode); return; }
     const cj = client();
     if (command === 'connect') { await cj.connect(); console.log('CJ connected. Tokens are stored privately; no access token needs to be copied.'); }
@@ -220,8 +234,10 @@ async function main() {
     if (command === 'details') {
       const p = await cj.product(arg);
       console.log(JSON.stringify({ id: p.pid, name: p.productNameEn, status: p.status,
+        images: { main: p.bigImage, legacy: p.productImage, gallery: p.productImageSet },
         supplierDescription: p.description, variants: (p.variants ?? []).map(v => ({
           id: v.vid, name: v.variantNameEn, options: v.variantKey, sku: v.variantSku,
+          image: v.variantImage,
           supplierPriceUSD: v.variantSellPrice, inventorySnapshot: v.inventories,
         })) }, null, 2));
     }
