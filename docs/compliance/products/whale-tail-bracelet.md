@@ -13,7 +13,7 @@ Nothing in this document enables or blocks sales automatically.
 
 | Field | Entry |
 | --- | --- |
-| WildAtlas product / file | braided-bracelet — src/content/products/braided-bracelet.md |
+| WildAtlas product / file | whale-tail-bracelet — src/content/products/whale-tail-bracelet.md |
 | Working title | Whale Tail Bracelet |
 | Supplier / CJ product ID (unverified identifiers) | cj / EC1EDC06-F362-4139-98A9-CDF7CD4B354D |
 | Category / type (editorial, not legal classification) | Accessories / Jewellery / Bracelet; unisex |
@@ -27,7 +27,7 @@ Nothing in this document enables or blocks sales automatically.
 | Bill of materials, composition, coatings, dimensions and tolerances | CJ description states “Material: Alloy”. Exact alloy, coating, cord composition and dimensions are unverified and must be obtained from the manufacturer. |
 | Intended use, reasonably foreseeable misuse, user age and vulnerable users | TODO |
 | Intended claims (including environmental, health and performance claims) | TODO |
-| Product, packaging and instruction photos; sample inspection date / sample ID | Supplier variant photos saved in src/assets/products/cj/braided-bracelet/: 1.webp (Black), 7.webp (Navy blue), 3.webp (Gray). No physical sample, packaging or instruction inspection performed. |
+| Product, packaging and instruction photos; sample inspection date / sample ID | Supplier variant photos saved in src/assets/products/cj/whale-tail-bracelet/: whale-tail-bracelet-night-black.webp (Black), whale-tail-bracelet-ocean-blue.webp (Navy blue), whale-tail-bracelet-storm-grey.webp (Gray). No physical sample, packaging or instruction inspection performed. |
 | Batch / lot / serial marking and supplier change-notification agreement | TODO |
 | Sales launch date / territory exceptions / accessory or bundle contents | TODO |
 

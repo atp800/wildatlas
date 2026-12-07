@@ -8,11 +8,11 @@ category: Accessories
 subcategory: Jewellery
 type: Bracelet
 gender: unisex
-image: ../../assets/products/cj/braided-bracelet/1.webp
+image: ../../assets/products/cj/whale-tail-bracelet/whale-tail-bracelet-night-black.webp
 gallery:
-  - ../../assets/products/cj/braided-bracelet/1.webp
-  - ../../assets/products/cj/braided-bracelet/7.webp
-  - ../../assets/products/cj/braided-bracelet/3.webp
+  - ../../assets/products/cj/whale-tail-bracelet/whale-tail-bracelet-night-black.webp
+  - ../../assets/products/cj/whale-tail-bracelet/whale-tail-bracelet-ocean-blue.webp
+  - ../../assets/products/cj/whale-tail-bracelet/whale-tail-bracelet-storm-grey.webp
 inStock: false
 live: true
 supplier: cj
@@ -26,7 +26,7 @@ variants:
     price: 8.5
     stripePriceId: price_1Uk57jIg76PczlPMJSO9kppL
     inStock: false
-    image: ../../assets/products/cj/braided-bracelet/1.webp
+    image: ../../assets/products/cj/whale-tail-bracelet/whale-tail-bracelet-night-black.webp
     stripeProductId: prod_VlcMlzK1ixnoVf
   - label: Ocean Blue
     cjVariantId: AB89D230-3EB6-40B6-9D7E-C4F46E91E906
@@ -34,7 +34,7 @@ variants:
     price: 8.5
     stripePriceId: price_1Uk57kIg76PczlPMxR08ibhM
     inStock: false
-    image: ../../assets/products/cj/braided-bracelet/7.webp
+    image: ../../assets/products/cj/whale-tail-bracelet/whale-tail-bracelet-ocean-blue.webp
     stripeProductId: prod_VlcMG64OPwtacq
   - label: Storm Grey
     cjVariantId: 039FD8F2-420F-494F-8BFF-6AD5B9C0CECF
@@ -42,7 +42,7 @@ variants:
     price: 8.5
     stripePriceId: price_1Uk57kIg76PczlPMLGwBBZKt
     inStock: false
-    image: ../../assets/products/cj/braided-bracelet/3.webp
+    image: ../../assets/products/cj/whale-tail-bracelet/whale-tail-bracelet-storm-grey.webp
     stripeProductId: prod_VlcMX84jcKiqbo
 ---
 
