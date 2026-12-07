@@ -17,6 +17,16 @@ const optionalDate = z
 		return value instanceof Date ? value : new Date(value);
 	});
 
+/**
+ * The CMS rewrites frontmatter without quotes, so an ISO timestamp such as
+ * 2026-12-07T16:49:29.083Z is parsed by YAML into a Date object rather than a
+ * string. Accept either shape and store the value as an ISO string.
+ */
+const isoTimestamp = z
+	.union([z.string(), z.date()])
+	.optional()
+	.transform((value) => (value instanceof Date ? value.toISOString() : value));
+
 const articles = defineCollection({
 	// Tell Astro to load all md and mdx files from this specific folder
 	loader: glob({ 
@@ -61,7 +71,7 @@ const products = defineCollection({
 		cjVariantId: z.string().optional(),
 		cjSku: z.string().optional(),
 		cjVariantName: z.string().optional(),
-		cjImportedAt: z.string().optional(),
+		cjImportedAt: isoTimestamp,
 		variants: z.array(z.object({
 			label: z.string().min(1),
 			cjVariantId: z.string().min(1),

@@ -17,7 +17,7 @@ live: true
 created_at: 2026-12-07
 supplier: cj
 cjProductId: EC1EDC06-F362-4139-98A9-CDF7CD4B354D
-cjImportedAt: 2026-12-07T16:49:29.083Z
+cjImportedAt: '2026-12-07T16:49:29.083Z'
 variants:
   - label: Night Black
     cjVariantId: AA5E2F38-6655-4573-B9FB-105383BF3F5D
