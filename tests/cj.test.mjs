@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createCJClient } from '../scripts/lib/cj-client.mjs';
 import { makeDraft, parseProduct, serializeProduct, selectVariant, pricePence, validateSlug, imageUrls } from '../scripts/lib/product-files.mjs';
@@ -230,6 +230,8 @@ test('grouped import, Stripe sync and generated catalogue preserve every variant
   const catalog = JSON.parse(await readFile(path.join(workspace, 'functions/_data/catalog.json'), 'utf8'));
   assert.deepEqual(Object.keys(catalog), productOffers('bottle', data).map(o => o.id));
   assert.equal(catalog['bottle::v2'].unitAmount, 2500);
+  const generatedModule = await import(pathToFileURL(path.join(workspace, 'functions/_data/catalog.mjs')).href);
+  assert.deepEqual(generatedModule.default, catalog);
   assert.equal(catalog['bottle::v2'].inStock, false);
   assert.equal(catalog.bottle, undefined);
   data.stripePriceId = 'price_parent';

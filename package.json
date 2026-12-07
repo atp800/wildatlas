@@ -5,10 +5,12 @@
   "scripts": {
     "cj": "node scripts/cj.mjs",
     "test:cj": "node --test tests/cj.test.mjs tests/variants.test.ts",
+    "pretest:cj": "npm run catalog",
     "test:conservation": "node --test tests/conservation.test.ts",
     "dev": "astro dev",
     "start": "astro dev",
     "catalog": "node scripts/generate-catalog.mjs",
+    "check:functions": "npm run catalog && npx --yes wrangler@3.114.17 pages functions build --outdir=.wrangler/functions-check",
     "predev": "npm run catalog",
     "prebuild": "npm run catalog",
     "build": "astro build",

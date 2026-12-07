@@ -1,5 +1,5 @@
 import Stripe from 'stripe';
-import catalog from '../_data/catalog.json' with { type: 'json' };
+import catalog from '../_data/catalog.mjs';
 import { CONSERVATION_PROGRAM } from '../../src/lib/conservation.ts';
 
 export const ALLOWED_COUNTRIES = [
