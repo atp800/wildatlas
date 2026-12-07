@@ -94,7 +94,7 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
           {product.data.variants && <div class="variant-picker">
             <label for="product-variant">Choose an option</label>
             <select id="product-variant">
-              {offers.map(o => <option value={o.id} selected={o.id === initialOffer.id}>{o.label} — £{o.price.toFixed(2)}{o.inStock ? '' : ' — Sold out'}</option>)}
+              {offers.map(o => <option value={o.id} selected={o.id === initialOffer.id}>{o.label}{o.inStock ? '' : ' — Sold out'}</option>)}
             </select>
             <p id="variant-availability" aria-live="polite"></p>
           </div>}
