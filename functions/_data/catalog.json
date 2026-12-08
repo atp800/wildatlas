@@ -15,6 +15,54 @@
     "inStock": true,
     "live": true
   },
+  "travel-backpack::1685564067110465536": {
+    "priceId": "price_1UkD2sIg76PczlPMy25ZyTNS",
+    "unitAmount": 3800,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
+  "travel-backpack::1685564067353735168": {
+    "priceId": "price_1UkD2sIg76PczlPM6777X9WS",
+    "unitAmount": 3800,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
+  "travel-backpack::1685564067722833920": {
+    "priceId": "price_1UkD2tIg76PczlPMAuUBDklP",
+    "unitAmount": 3800,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
+  "travel-backpack::2607150749321635400": {
+    "priceId": "price_1UkD2tIg76PczlPM0tPUI88h",
+    "unitAmount": 3800,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
+  "travel-backpack::1685564067173380096": {
+    "priceId": "price_1UkD2uIg76PczlPM4x8drYaJ",
+    "unitAmount": 3800,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
+  "travel-backpack::2501070243061616300": {
+    "priceId": "price_1UkD2uIg76PczlPMnk8eJCSQ",
+    "unitAmount": 3800,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
   "whale-tail-bracelet::AA5E2F38-6655-4573-B9FB-105383BF3F5D": {
     "priceId": "price_1Uk57jIg76PczlPMJSO9kppL",
     "unitAmount": 850,
