@@ -70,7 +70,9 @@ variants:
     stripeProductId: prod_VlkY1eiCbSeLXI
 ---
 
-This travel backpack is the exact same one I've personally used to travel across almost all of South-East Asia and plenty of Europe. It’s compact enough to go underseat or in the cabin on most planes, and the flexible shape lets you squash it down when there’s room inside.
+This  is the exact same travel backpack I've personally used to travel across almost all of South-East Asia and plenty of Europe. It’s compact enough to go underseat or in the cabin on most planes, and the flexible shape lets you squash it down when there’s room inside.
+
+The main compartment opens fully like a suitcase, making it super easy to pack and get to items,  and the adjustable straps are well-padded, so it's very comfortable to wear.
 
 **Features:** water resistant, compression straps, 15-inch laptop pocket, shoe pouch, water resistant toiletries pocket, external USB plug (just attach your own powerbank inside), water bottle side-pocket, secure back-facing pocket
 
