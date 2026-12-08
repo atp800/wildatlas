@@ -24,7 +24,7 @@ variants:
     cjVariantId: '1685564067110465536'
     cjSku: CJNS181099001AZ
     price: 38
-    image: ../../assets/products/cj/travel-backpack/travel-backpack-sand-beige.webp
+    image: ../../assets/products/cj/travel-backpack/travel-backpack-sand-beige-main.jpeg
     inStock: false
     stripePriceId: price_1UkD2sIg76PczlPMy25ZyTNS
     stripeProductId: prod_VlkXG8b2SmLbYO
