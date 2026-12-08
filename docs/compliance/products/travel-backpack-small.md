@@ -27,7 +27,7 @@ Nothing in this document enables or blocks sales automatically.
 | Bill of materials, composition, coatings, dimensions and tolerances | TODO |
 | Intended use, reasonably foreseeable misuse, user age and vulnerable users | TODO |
 | Intended claims (including environmental, health and performance claims) | Water resistance, approximately 41 × 30 × 20 cm, and a main compartment that opens fully. Measure and verify across all five colours before opening sales. |
-| Product, packaging and instruction photos; sample inspection date / sample ID | Supplier gallery images are available. The generated Sand Beige lifestyle image is illustrative. Capture photos of samples, packaging and instructions during inspection. |
+| Product, packaging and instruction photos; sample inspection date / sample ID | Supplier gallery images are available. The five colour photos use AI upscaling, and the generated Sand Beige lifestyle image is illustrative. Capture photos of samples, packaging and instructions during inspection. |
 | Batch / lot / serial marking and supplier change-notification agreement | TODO |
 | Sales launch date / territory exceptions / accessory or bundle contents | TODO |
 

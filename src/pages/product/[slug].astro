@@ -22,6 +22,7 @@ export async function getStaticPaths() {
 // 2. Extract product data
 const { product } = Astro.props;
 const storeActive = siteConfig.store.isActive;
+const detailedBagPhotos = product.data.category === 'Travel' && product.data.type === 'Bag';
 const { Content } = await render(product);
 const offers = productOffers(product.id, product.data);
 const initialOffer = offers.find(o => o.inStock) || offers[0];
@@ -59,13 +60,16 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
         <!-- ✨ LEFT SIDE: IMAGE GALLERY ✨ -->
         <div class="gallery-section">
           <!-- Main Image Display -->
-          <div class="main-image-wrapper">
+          <div class:list={['main-image-wrapper', { 'detailed-bag-photos': detailedBagPhotos }]}>
             {[...galleryViews, ...variantViews].map(view => (
               <Image 
                 src={view.image}
                 alt={view.alt}
-                width={800} 
-                height={800} 
+                width={detailedBagPhotos ? Math.min(800, view.image.width) : 800}
+                height={detailedBagPhotos ? undefined : 800}
+                widths={detailedBagPhotos ? [480, 800, 1200, 1600] : undefined}
+                sizes={detailedBagPhotos ? '(max-width: 900px) calc(100vw - 40px), (max-width: 1199px) calc(54.55vw - 54.55px), 600px' : undefined}
+                quality={detailedBagPhotos ? 90 : undefined}
                 class:list={['main-gallery-img', { active: view.id === mainViewId }]}
                 aria-hidden={view.id !== mainViewId ? 'true' : undefined}
                 id={view.id}
@@ -80,7 +84,7 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
           </div>
 
           {(variantViews.length ? galleryViews.length > 0 : galleryViews.length > 1) && (
-            <div class="thumbnails-container">
+            <div class:list={['thumbnails-container', { 'detailed-bag-photos': detailedBagPhotos }]}>
               {galleryViews.map(view => (
                 <button 
                   type="button"
@@ -90,8 +94,9 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
                   <Image 
                     src={view.image}
                     alt={view.alt}
-                    width={150} 
-                    height={150} 
+                    width={detailedBagPhotos ? 200 : 150}
+                    height={detailedBagPhotos ? undefined : 150}
+                    quality={detailedBagPhotos ? 90 : undefined}
                     class="thumbnail-img"
                   />
                 </button>
@@ -199,6 +204,14 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
       .main-gallery-img.active {
         opacity: 1;
         pointer-events: auto;
+      }
+
+      .main-image-wrapper.detailed-bag-photos {
+        background: #fff;
+      }
+
+      .detailed-bag-photos :is(.main-gallery-img, .thumbnail-img) {
+        object-fit: contain;
       }
 
       .thumbnails-container {

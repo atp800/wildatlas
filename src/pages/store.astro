@@ -150,6 +150,7 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
       <div class="product-grid" id="product-grid">
         {liveProducts.map((product, index) => {
           const offers = productOffers(product.id, product.data);
+          const detailedBagPhotos = product.data.category === 'Travel' && product.data.type === 'Bag';
           const available = offers.some(o => o.inStock);
           const minPrice = Math.min(...offers.map(o => o.price));
           const cardImages = [product.data.image];
@@ -175,7 +176,7 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
             data-index={index}
             data-search={searchIndex}
           >
-            <div class="product-image-wrapper">
+            <div class:list={['product-image-wrapper', { 'detailed-bag-photos': detailedBagPhotos }]}>
               <a href={`/product/${product.id}`} class="product-link" aria-label={product.data.title}>
                 {cardImages.map((image, index) => {
                   const id = cardImageId(index);
@@ -184,8 +185,11 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
                     <Image
                       src={image}
                       alt={index > 0 && variant ? `${product.data.title} — ${variant.label}` : product.data.title}
-                      width={600}
-                      height={600}
+                      width={detailedBagPhotos ? Math.min(600, image.width) : 600}
+                      height={detailedBagPhotos ? undefined : 600}
+                      widths={detailedBagPhotos ? [360, 600, 900, 1200] : undefined}
+                      sizes={detailedBagPhotos ? '(max-width: 639px) calc(100vw - 40px), (max-width: 959px) calc(50vw - 40px), (max-width: 1199px) calc(33.33vw - 40px), 360px' : undefined}
+                      quality={detailedBagPhotos ? 90 : undefined}
                       class="product-img"
                       id={id}
                       aria-hidden={index > 0 ? 'true' : undefined}
@@ -521,8 +525,16 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
         transition: transform 0.5s ease;
       }
 
-      .product-card:hover .product-img {
+      .product-card:hover .product-image-wrapper:not(.detailed-bag-photos) .product-img {
         transform: scale(1.05);
+      }
+
+      .detailed-bag-photos {
+        background: #fff;
+      }
+
+      .detailed-bag-photos .product-img {
+        object-fit: contain;
       }
 
       .product-img[aria-hidden='true'] {
