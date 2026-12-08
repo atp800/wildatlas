@@ -205,6 +205,7 @@ test('grouped import, Stripe sync and generated catalogue preserve every variant
   const compliance = await readFile(path.join(workspace, 'docs/compliance/products/bottle.md'), 'utf8');
   assert.match(compliance, /CJ-BLUE/); assert.match(compliance, /CJ-GREEN/);
   data.variants[1].price = 25;
+  data.variants[1].cjProductId = 'p2';
   await writeFile(file, serializeProduct(data));
   const products = new Map(), prices = new Map();
   const stripeClient = {
@@ -222,7 +223,9 @@ test('grouped import, Stripe sync and generated catalogue preserve every variant
   await syncStripe('bottle', 'test', { directory, key: 'sk_test_fake', stripeClient });
   assert.equal(products.size, 2); assert.equal(prices.size, 2);
   assert.deepEqual([...products.values()].map(p => p.metadata.cj_variant_id), ['v1', 'v2']);
+  assert.deepEqual([...products.values()].map(p => p.metadata.cj_product_id), ['p1', 'p2']);
   data = parseProduct(await readFile(file, 'utf8')).data;
+  assert.deepEqual(productOffers('bottle', data).map(offer => offer.cjProductId), ['p1', 'p2']);
   data.live = true; data.inStock = true; data.variants[0].inStock = true;
   await writeFile(file, serializeProduct(data));
   const generate = () => spawnSync(process.execPath, [fileURLToPath(new URL('../scripts/generate-catalog.mjs', import.meta.url))], { cwd: workspace, encoding: 'utf8' });

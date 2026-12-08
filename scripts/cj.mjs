@@ -166,7 +166,7 @@ export async function syncStripe(slug, mode, { directory = productDir,
   const stripe = stripeClient ?? new Stripe(key);
   for (const row of rows) {
   const amount = pricePence(row.price);
-  const metadata = stripeMetadata({ ...data, ...row }, slug);
+  const metadata = stripeMetadata({ ...data, ...row, cjProductId: row.cjProductId?.trim() || data.cjProductId }, slug);
   const name = data.variants ? `${data.title} — ${row.label}` : data.title;
   let product;
   if (row.stripeProductId) {

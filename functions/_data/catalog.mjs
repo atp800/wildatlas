@@ -16,6 +16,30 @@ export default {
     "inStock": true,
     "live": true
   },
+  "natural-gemstone-bracelet::17155EC7-E222-49CA-B3F0-8D0B82701300": {
+    "priceId": "price_1UkElyIg76PczlPM74aILSTZ",
+    "unitAmount": 1200,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
+  "natural-gemstone-bracelet::2406090835171612600": {
+    "priceId": "price_1UkElzIg76PczlPMTfe1GA76",
+    "unitAmount": 1200,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
+  "natural-gemstone-bracelet::2406090835171612900": {
+    "priceId": "price_1UkElzIg76PczlPMwDTuxjbW",
+    "unitAmount": 1200,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
   "travel-backpack-small::2504150717441609100": {
     "priceId": "price_1UkDqeIg76PczlPMZcU6oLeW",
     "unitAmount": 2800,

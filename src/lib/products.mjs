@@ -9,6 +9,7 @@ export function productOffers(id, data) {
     ...data, ...variant,
     id: variantItemId(id, variant.cjVariantId),
     title: `${data.title} — ${variant.label}`,
+    cjProductId: variant.cjProductId?.trim() || data.cjProductId,
     // Missing variant prices must never fall back to an obsolete parent Stripe ID.
     price: variant.price,
     stripePriceId: variant.stripePriceId || '',

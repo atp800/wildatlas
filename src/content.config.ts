@@ -74,6 +74,7 @@ const products = defineCollection({
 		cjImportedAt: isoTimestamp,
 		variants: z.array(z.object({
 			label: z.string().min(1),
+			cjProductId: z.string().optional(),
 			cjVariantId: z.string().min(1),
 			cjSku: z.string().min(1),
 			price: z.number().positive(),

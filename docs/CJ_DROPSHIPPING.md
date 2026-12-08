@@ -72,6 +72,9 @@ list to choose specific ones. They share one shop card/page with a single option
 selector, such as “Blue / 500 ml”. Each variant has its own label, price, image,
 stock flag and Stripe IDs under **Variants** in the CMS. The import price is an
 initial GBP price for every variant; edit individual prices before syncing Stripe.
+If you manually group variants from different CJ listings, set each variant's
+source CJ product ID in the CMS before syncing Stripe. Variants without a source
+override use the listing's CJ product ID.
 The shop shows the lowest variant price with “From”; the product page shows the
 selected option's exact price. Cart entries keep different options separate.
 

@@ -93,6 +93,7 @@ collections:
         hint: 'Grouped listings use these prices and stock flags. The main In stock switch must also be on. Keep CJ IDs unchanged.'
         fields:
           - { name: label, label: Option label, widget: string }
+          - { name: cjProductId, label: CJ product ID, widget: string, required: false, hint: 'Use the source product ID if this option comes from a different CJ listing. Otherwise leave blank.' }
           - { name: cjVariantId, label: CJ variant ID, widget: string }
           - { name: cjSku, label: CJ SKU, widget: string }
           - { name: price, label: Retail price (GBP), widget: number, value_type: float, min: 0.01, step: 0.01 }
