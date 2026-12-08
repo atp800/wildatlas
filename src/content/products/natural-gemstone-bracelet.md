@@ -7,9 +7,9 @@ category: Accessories
 subcategory: Jewellery
 type: Bracelet
 gender: unisex
-image: ../../assets/products/cj/natural-gemstone-bracelet/1_1411304577058.jpg
+image: ../../assets/products/cj/natural-gemstone-bracelet/Double-Row Tiger’s Eye and Lava Bracelet.png
 gallery:
-  - ../../assets/products/cj/natural-gemstone-bracelet/1_1411304577058.jpg
+  - ../../assets/products/cj/natural-gemstone-bracelet/Double-Row Tiger’s Eye and Lava Bracelet.png
   - ../../assets/products/cj/natural-gemstone-bracelet/natural-gemstone-bracelet-rhodochrosite.webp
   - ../../assets/products/cj/natural-gemstone-bracelet/natural-gemstone-bracelet-turquoise.webp
 inStock: false
