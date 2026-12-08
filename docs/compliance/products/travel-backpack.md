@@ -850,4 +850,4 @@ Review history:
 
 ## Supplier specifications to verify
 
-- CJ lists nylon and dimensions of 43 × 30 × 20 cm for size M. Verify materials, full and lightly packed dimensions, compression to approximately 41 cm, and water resistance on samples across the listed colourways.
+- CJ lists nylon and dimensions of 43 × 30 × 20 cm for size M. Verify materials, full and lightly packed dimensions, compression to approximately 40 cm, and water resistance on samples across the listed colourways.

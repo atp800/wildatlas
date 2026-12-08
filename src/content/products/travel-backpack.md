@@ -72,4 +72,4 @@ variants:
 
 Pack for a short trip with this soft, water-resistant travel backpack. It’s designed for underseat or cabin use, and the flexible shape lets you squash it down when there’s room inside.
 
-CJ lists the bag at **43 × 30 × 20 cm**. When lightly packed and compressed, it can be around **41 × 30 × 20 cm**. The actual size depends on how you pack it. Measure it once packed and check your airline’s cabin and underseat limits before you fly.
+CJ lists the bag at **43 × 30 × 20 cm**. When lightly packed and compressed, it can be around **40 × 30 × 20 cm**. The actual size depends on how you pack it. Measure it once packed and check your airline’s cabin and underseat limits before you fly.
