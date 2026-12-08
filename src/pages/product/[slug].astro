@@ -75,13 +75,14 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
                 id={view.id}
               />
             ))}
-            {variantViews.length > 0 && (
-              <VariantThumbnails
-                variants={variantViews.map(({ id, image, offer }) => ({ id: offer.id, label: offer.label, image, imageId: id }))}
-                selectedId={initialOffer.id}
-              />
-            )}
           </div>
+
+          {variantViews.length > 0 && (
+            <VariantThumbnails
+              variants={variantViews.map(({ id, image, offer }) => ({ id: offer.id, label: offer.label, image, imageId: id }))}
+              selectedId={initialOffer.id}
+            />
+          )}
 
           {(variantViews.length ? galleryViews.length > 0 : galleryViews.length > 1) && (
             <div class:list={['thumbnails-container', { 'detailed-bag-photos': detailedBagPhotos }]}>

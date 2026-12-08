@@ -5,14 +5,14 @@ import { Image } from 'astro:assets';
 interface Props {
   variants: { id: string; label: string; image: ImageMetadata; imageId: string }[];
   selectedId?: string;
-  compact?: boolean;
+  overlay?: boolean;
 }
 
-const { variants, selectedId, compact = false } = Astro.props;
-const size = compact ? 88 : 112;
+const { variants, selectedId, overlay = false } = Astro.props;
+const size = overlay ? 88 : 124;
 ---
 
-<div class:list={['variant-thumbnails', { compact }]} role="group" aria-label="Product variants">
+<div class:list={['variant-thumbnails', { overlay }]} role="group" aria-label="Product variants">
   {variants.map(({ id, label, image, imageId }) => (
     <button
       type="button"
@@ -30,25 +30,26 @@ const size = compact ? 88 : 112;
 
 <style>
   .variant-thumbnails {
-    --thumbnail-size: 56px;
-    --thumbnail-inset: 12px;
-    position: absolute;
-    z-index: 1;
-    inset-inline-start: var(--thumbnail-inset);
-    bottom: var(--thumbnail-inset);
+    --thumbnail-size: 62px;
     display: flex;
     gap: 6px;
-    max-width: calc(100% - 2 * var(--thumbnail-inset));
+    width: max-content;
+    max-width: 100%;
     box-sizing: border-box;
     overflow-x: auto;
     padding: 6px;
     border-radius: 10px;
-    background: var(--surface, rgb(255 255 255 / 65%));
+    background: var(--surface, #fff);
   }
 
-  .compact {
+  .overlay {
     --thumbnail-size: 44px;
     --thumbnail-inset: 8px;
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: var(--thumbnail-inset);
+    bottom: var(--thumbnail-inset);
+    max-width: calc(100% - 2 * var(--thumbnail-inset));
     gap: 4px;
     padding: 4px;
   }

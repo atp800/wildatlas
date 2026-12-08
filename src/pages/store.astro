@@ -198,7 +198,7 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
                 })}
                 {!available && <span class="out-of-stock-badge">Out of Stock</span>}
               </a>
-              {cardVariants.length > 0 && <VariantThumbnails variants={cardVariants} selectedId={coverVariant?.id} compact />}
+              {cardVariants.length > 0 && <VariantThumbnails variants={cardVariants} selectedId={coverVariant?.id} overlay />}
             </div>
             
             <div class="product-info">
