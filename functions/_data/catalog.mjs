@@ -16,6 +16,46 @@ export default {
     "inStock": true,
     "live": true
   },
+  "travel-backpack-small::2504150717441609100": {
+    "priceId": "price_1UkDqeIg76PczlPMZcU6oLeW",
+    "unitAmount": 2800,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
+  "travel-backpack-small::2504150717441609600": {
+    "priceId": "price_1UkDqeIg76PczlPM8otJd7XS",
+    "unitAmount": 2800,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
+  "travel-backpack-small::2504150717441609300": {
+    "priceId": "price_1UkDqfIg76PczlPMkymU9YbC",
+    "unitAmount": 2800,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
+  "travel-backpack-small::2504150717441609800": {
+    "priceId": "price_1UkDqgIg76PczlPMWApVitDJ",
+    "unitAmount": 2800,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
+  "travel-backpack-small::2504150717451600000": {
+    "priceId": "price_1UkDqgIg76PczlPM7M7Cv7IE",
+    "unitAmount": 2800,
+    "currency": "gbp",
+    "physical": true,
+    "inStock": false,
+    "live": true
+  },
   "travel-backpack::1685564067110465536": {
     "priceId": "price_1UkD2sIg76PczlPMy25ZyTNS",
     "unitAmount": 3800,
