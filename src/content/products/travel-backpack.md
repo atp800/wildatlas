@@ -70,9 +70,9 @@ variants:
     stripeProductId: prod_VlkY1eiCbSeLXI
 ---
 
-This water-resistant travel backpack is the exact same one I've personally used to travel across almost all of South-East Asia and plenty of Europe. It’s compact enough to go underseat or in the cabin on most planes, and the flexible shape lets you squash it down when there’s room inside.
+This travel backpack is the exact same one I've personally used to travel across almost all of South-East Asia and plenty of Europe. It’s compact enough to go underseat or in the cabin on most planes, and the flexible shape lets you squash it down when there’s room inside.
 
-**Features:** water resistant (not waterproof), compression straps, laptop/tablet pocket, shoe pouch, water resistant toiletries pocket, external USB plug (just attach your own powerbank inside), water bottle side-pocket, secure back-facing pocket
+**Features:** water resistant, compression straps, 15-inch laptop pocket, shoe pouch, water resistant toiletries pocket, external USB plug (just attach your own powerbank inside), water bottle side-pocket, secure back-facing pocket
 
 **Dimensions:** **approximately**  **42 × 30 × 20 cm**. When lightly packed and compressed, it can be around **40 × 30 × 20 cm**, so measure it once packed and check your airline’s cabin and underseat limits before you fly.
 
