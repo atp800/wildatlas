@@ -24,7 +24,7 @@ variants:
     cjVariantId: 17155EC7-E222-49CA-B3F0-8D0B82701300
     cjSku: CJZBGJNS00150-1style
     price: 12
-    image: ../../assets/products/cj/natural-gemstone-bracelet/natural-gemstone-bracelet-tigers-eye-lava-stone.webp
+    image: ../../assets/products/cj/natural-gemstone-bracelet/Tiger’s Eye and Lava Bead Bracelet.png
     inStock: false
     stripePriceId: price_1UkElyIg76PczlPM74aILSTZ
     stripeProductId: prod_VlmK3wlCmrH0bA
