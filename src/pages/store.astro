@@ -207,7 +207,7 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
               <a href={`/product/${product.id}`} class="product-title-link">
                 <h2 class="product-title">{product.data.title}</h2>
               </a>
-              <p class="product-price">{cardVariants.length ? 'From ' : ''}£{minPrice.toFixed(2)}</p>
+              <p class="product-price">£{minPrice.toFixed(2)}</p>
               
               {cardVariants.length ? <a class="choose-options" href={`/product/${product.id}`}>Choose options</a> : <button
                 class="add-to-cart-btn" 

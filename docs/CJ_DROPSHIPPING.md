@@ -75,8 +75,9 @@ initial GBP price for every variant; edit individual prices before syncing Strip
 If you manually group variants from different CJ listings, set each variant's
 source CJ product ID in the CMS before syncing Stripe. Variants without a source
 override use the listing's CJ product ID.
-The shop shows the lowest variant price with “From”; the product page shows the
-selected option's exact price. Cart entries keep different options separate.
+Keep all variant prices on a listing the same. The shop shows a single price,
+and the product page shows the selected option's price. Cart entries keep
+different options separate.
 
 The old `--variant ID` syntax still creates a single-option listing. Existing
 single-option and non-CJ products continue working. Existing slugs and already
