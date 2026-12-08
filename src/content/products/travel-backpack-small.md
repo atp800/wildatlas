@@ -67,8 +67,8 @@ variants:
     stripeProductId: prod_VllN57k6qSVUn9
 ---
 
-A compact, water-resistant backpack for flights with tighter underseat allowances, for carrying alongside your main luggage or for days out. The main compartment unzips fully like a suitcase, so you can pack it flat and see what’s inside at a glance.
+A compact, water-resistant backpack for flights with tighter underseat allowances, for carrying alongside your main luggage or for days out. The main compartment unzips fully like a suitcase, so you can pack it flat and see what’s inside at a glance. The rear is perfect for a tablet or 15 inch laptop.
 
 **Dimensions: approximately 39 × 25 × 19 cm.** Measure the bag once packed and check your airline’s personal item allowance before flying.
 
-The modelled Sand Beige image is illustrative.
+**Weight: approximately 540g**
