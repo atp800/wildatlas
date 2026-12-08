@@ -1,0 +1,84 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  variants: { id: string; label: string; image: ImageMetadata; imageId: string }[];
+  selectedId?: string;
+  compact?: boolean;
+}
+
+const { variants, selectedId, compact = false } = Astro.props;
+const size = compact ? 88 : 112;
+---
+
+<div class:list={['variant-thumbnails', { compact }]} role="group" aria-label="Product variants">
+  {variants.map(({ id, label, image, imageId }) => (
+    <button
+      type="button"
+      class="variant-thumbnail"
+      data-variant-id={id}
+      data-image-id={imageId}
+      aria-label={label}
+      aria-pressed={String(id === selectedId)}
+      title={label}
+    >
+      <Image src={image} alt="" width={size} height={size} />
+    </button>
+  ))}
+</div>
+
+<style>
+  .variant-thumbnails {
+    --thumbnail-size: 56px;
+    --thumbnail-inset: 12px;
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: var(--thumbnail-inset);
+    bottom: var(--thumbnail-inset);
+    display: flex;
+    gap: 6px;
+    max-width: calc(100% - 2 * var(--thumbnail-inset));
+    box-sizing: border-box;
+    overflow-x: auto;
+    padding: 6px;
+    border-radius: 10px;
+    background: var(--surface, #fff);
+  }
+
+  .compact {
+    --thumbnail-size: 44px;
+    --thumbnail-inset: 8px;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .variant-thumbnail {
+    flex: 0 0 var(--thumbnail-size);
+    height: var(--thumbnail-size);
+    box-sizing: border-box;
+    padding: 2px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .variant-thumbnail[aria-pressed='true'] {
+    border-color: var(--text, #222939);
+  }
+
+  .variant-thumbnail:hover,
+  .variant-thumbnail:focus-visible {
+    outline: 2px solid var(--accent, #2337ff);
+    outline-offset: -2px;
+  }
+
+  .variant-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+</style>

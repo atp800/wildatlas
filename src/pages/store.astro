@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import Nav from '../components/Nav.astro';
+import VariantThumbnails from '../components/VariantThumbnails.astro';
 import { siteConfig } from '../config';
 import { productOffers } from '../lib/products.mjs';
 
@@ -151,6 +152,14 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
           const offers = productOffers(product.id, product.data);
           const available = offers.some(o => o.inStock);
           const minPrice = Math.min(...offers.map(o => o.price));
+          const cardImages = [product.data.image];
+          const cardImageId = (index: number) => `${product.id}-card-image-${index}`;
+          const cardVariants = product.data.variants?.length ? offers.map(offer => {
+            const existingIndex = cardImages.findIndex(image => image.src === offer.image.src);
+            const index = existingIndex >= 0 ? existingIndex : cardImages.push(offer.image) - 1;
+            return { id: offer.id, label: offer.label, image: offer.image, imageId: cardImageId(index) };
+          }) : [];
+          const coverVariant = cardVariants.find(variant => variant.imageId === cardImageId(0));
           const searchIndex = [product.data.title, product.data.category, product.data.subcategory, product.data.type, product.data.description]
             .filter(Boolean)
             .join(' ')
@@ -166,19 +175,27 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
             data-index={index}
             data-search={searchIndex}
           >
-            {/* <!-- ✨ LINK TO PRODUCT PAGE ✨ --> */}
-            <a href={`/product/${product.id}`} class="product-link">
-              <div class="product-image-wrapper">
-                <Image 
-                  src={product.data.image} 
-                  alt={product.data.title} 
-                  width={600} 
-                  height={600} 
-                  class="product-img"
-                />
+            <div class="product-image-wrapper">
+              <a href={`/product/${product.id}`} class="product-link" aria-label={product.data.title}>
+                {cardImages.map((image, index) => {
+                  const id = cardImageId(index);
+                  const variant = cardVariants.find(variant => variant.imageId === id);
+                  return (
+                    <Image
+                      src={image}
+                      alt={index > 0 && variant ? `${product.data.title} — ${variant.label}` : product.data.title}
+                      width={600}
+                      height={600}
+                      class="product-img"
+                      id={id}
+                      aria-hidden={index > 0 ? 'true' : undefined}
+                    />
+                  );
+                })}
                 {!available && <span class="out-of-stock-badge">Out of Stock</span>}
-              </div>
-            </a>
+              </a>
+              {cardVariants.length > 0 && <VariantThumbnails variants={cardVariants} selectedId={coverVariant?.id} compact />}
+            </div>
             
             <div class="product-info">
               <span class="product-type">{(product.data.type || 'product').toUpperCase()}</span>
@@ -186,9 +203,9 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
               <a href={`/product/${product.id}`} class="product-title-link">
                 <h2 class="product-title">{product.data.title}</h2>
               </a>
-              <p class="product-price">{product.data.variants ? 'From ' : ''}£{minPrice.toFixed(2)}</p>
+              <p class="product-price">{cardVariants.length ? 'From ' : ''}£{minPrice.toFixed(2)}</p>
               
-              {product.data.variants ? <a class="choose-options" href={`/product/${product.id}`}>Choose options</a> : <button
+              {cardVariants.length ? <a class="choose-options" href={`/product/${product.id}`}>Choose options</a> : <button
                 class="add-to-cart-btn" 
                 disabled={!storeActive || !product.data.inStock}
                 data-id={product.id}
@@ -491,11 +508,10 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
         margin-bottom: 15px;
       }
 
-      .product-image-wrapper img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
+      .product-link,
+      .product-img {
+        position: absolute;
+        inset: 0;
       }
 
       .product-img {
@@ -507,6 +523,10 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
 
       .product-card:hover .product-img {
         transform: scale(1.05);
+      }
+
+      .product-img[aria-hidden='true'] {
+        opacity: 0;
       }
 
       .product-link, .product-title-link {
@@ -607,6 +627,7 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
 <!-- CLIENT-SIDE SCRIPT FOR FILTERING & CART -->
     <script>
       import { addToCart } from '../store/cart.ts';
+      import { bindVariantThumbnails } from '../lib/variant-thumbnails';
 
       type Axis = 'subcategory' | 'type';
 
@@ -792,6 +813,30 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
         });
 
         render();
+
+        cards.forEach(card => {
+          const controls = card.querySelector('.variant-thumbnails');
+          if (!controls) return;
+
+          const images = card.querySelectorAll<HTMLImageElement>('.product-img');
+          let selectedImageId = images[0].id;
+          const showImage = (imageId: string) => {
+            images.forEach(image => {
+              if (image.id === imageId) image.removeAttribute('aria-hidden');
+              else image.setAttribute('aria-hidden', 'true');
+            });
+          };
+
+          const markSelected = bindVariantThumbnails(controls, {
+            preview: showImage,
+            restore: () => showImage(selectedImageId),
+            select: (variantId, imageId) => {
+              selectedImageId = imageId;
+              showImage(imageId);
+              markSelected(variantId);
+            },
+          });
+        });
 
         // --- 2. ADD TO CART LOGIC ---
         const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');

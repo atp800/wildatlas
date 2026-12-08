@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseHead from '../../components/BaseHead.astro';
 import Nav from '../../components/Nav.astro';
+import VariantThumbnails from '../../components/VariantThumbnails.astro';
 import { siteConfig } from '../../config';
 import { productOffers } from '../../lib/products.mjs';
 
@@ -24,13 +25,22 @@ const storeActive = siteConfig.store.isActive;
 const { Content } = await render(product);
 const offers = productOffers(product.id, product.data);
 const initialOffer = offers.find(o => o.inStock) || offers[0];
-const variantOptions = offers.map(o => ({ id: o.id, label: o.label, name: o.title, price: o.price,
-  priceId: o.stripePriceId, image: o.image.src, inStock: o.inStock }));
+const variantViews = product.data.variants?.length ? offers.map((offer, index) => ({
+  id: `variant-img-${index}`, image: offer.image, alt: offer.title, offer,
+})) : [];
+const variantOptions = variantViews.map(({ id, offer }) => ({
+  id: offer.id, name: offer.title, price: offer.price, priceId: offer.stripePriceId,
+  image: offer.image.src, imageId: id, inStock: offer.inStock,
+}));
 
 // 3. Fallback to just the main image if no gallery is provided
 const galleryImages = product.data.gallery && product.data.gallery.length > 0 
   ? product.data.gallery 
   :[product.data.image];
+const galleryViews = galleryImages
+  .filter(image => !variantViews.some(view => view.image.src === image.src))
+  .map((image, index) => ({ id: `gallery-img-${index}`, image, alt: `${product.data.title} view ${index + 1}` }));
+const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?.id ?? galleryViews[0]?.id;
 ---
 
 <html lang="en">
@@ -50,29 +60,36 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
         <div class="gallery-section">
           <!-- Main Image Display -->
           <div class="main-image-wrapper">
-            {galleryImages.map((img, index) => (
+            {[...galleryViews, ...variantViews].map(view => (
               <Image 
-                src={img} 
-                alt={`${product.data.title} view ${index + 1}`} 
+                src={view.image}
+                alt={view.alt}
                 width={800} 
                 height={800} 
-                class={`main-gallery-img ${index === 0 ? 'active' : ''}`}
-                id={`gallery-img-${index}`}
+                class:list={['main-gallery-img', { active: view.id === mainViewId }]}
+                aria-hidden={view.id !== mainViewId ? 'true' : undefined}
+                id={view.id}
               />
             ))}
+            {variantViews.length > 0 && (
+              <VariantThumbnails
+                variants={variantViews.map(({ id, image, offer }) => ({ id: offer.id, label: offer.label, image, imageId: id }))}
+                selectedId={initialOffer.id}
+              />
+            )}
           </div>
 
-          <!-- Thumbnails (Only show if > 1 image) -->
-          {galleryImages.length > 1 && (
+          {(variantViews.length ? galleryViews.length > 0 : galleryViews.length > 1) && (
             <div class="thumbnails-container">
-              {galleryImages.map((img, index) => (
+              {galleryViews.map(view => (
                 <button 
-                  class={`thumbnail-btn ${index === 0 ? 'active-thumb' : ''}`} 
-                  data-target={`gallery-img-${index}`}
+                  type="button"
+                  class:list={['thumbnail-btn', { 'active-thumb': view.id === mainViewId }]}
+                  data-target={view.id}
                 >
                   <Image 
-                    src={img} 
-                    alt={`Thumbnail ${index + 1}`} 
+                    src={view.image}
+                    alt={view.alt}
                     width={150} 
                     height={150} 
                     class="thumbnail-img"
@@ -91,7 +108,7 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
 
           <h1 class="product-title">{product.data.title}</h1>
           <p class="product-price" id="selected-price" aria-live="polite">£{initialOffer.price.toFixed(2)}</p>
-          {product.data.variants && <div class="variant-picker">
+          {variantViews.length > 0 && <div class="variant-picker">
             <label for="product-variant">Choose an option</label>
             <select id="product-variant">
               {offers.map(o => <option value={o.id} selected={o.id === initialOffer.id}>{o.label}{o.inStock ? '' : ' — Sold out'}</option>)}
@@ -155,6 +172,7 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
         display: flex;
         flex-direction: column;
         gap: 20px;
+        min-width: 0;
       }
 
       .main-image-wrapper {
@@ -292,25 +310,30 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
 
     <script>
       import { addToCart } from '../../store/cart.ts';
+      import { bindVariantThumbnails } from '../../lib/variant-thumbnails';
 
       function initProductPage() {
         // 1. GALLERY LOGIC
-        const thumbnails = document.querySelectorAll('.thumbnail-btn');
+        const thumbnails = document.querySelectorAll<HTMLButtonElement>('.thumbnail-btn');
         const mainImages = document.querySelectorAll('.main-gallery-img');
+        let selectedImageId = document.querySelector('.main-gallery-img.active')?.id ?? '';
 
-        thumbnails.forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            const targetId = (e.currentTarget as HTMLElement).dataset.target;
-            
-            // Remove active classes
-            thumbnails.forEach(t => t.classList.remove('active-thumb'));
-            mainImages.forEach(img => img.classList.remove('active'));
-
-            // Add active class to clicked thumb and associated image
-            (e.currentTarget as HTMLElement).classList.add('active-thumb');
-            document.getElementById(targetId!)?.classList.add('active');
+        const showImage = (id: string) => {
+          mainImages.forEach(img => {
+            const visible = img.id === id;
+            img.classList.toggle('active', visible);
+            if (visible) img.removeAttribute('aria-hidden');
+            else img.setAttribute('aria-hidden', 'true');
           });
-        });
+        };
+
+        const selectImage = (id: string) => {
+          selectedImageId = id;
+          showImage(id);
+          thumbnails.forEach(thumb => thumb.classList.toggle('active-thumb', thumb.dataset.target === id));
+        };
+
+        thumbnails.forEach(thumb => thumb.addEventListener('click', () => selectImage(thumb.dataset.target!)));
 
         // 2. ADD TO CART LOGIC
         const addToCartBtn = document.getElementById('add-to-cart-btn') as HTMLButtonElement;
@@ -318,6 +341,15 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
         let feedbackTimer: ReturnType<typeof setTimeout>;
         if (selector && addToCartBtn) {
           const options = JSON.parse(document.getElementById('variant-options')!.textContent!);
+          const markSelected = bindVariantThumbnails(document, {
+            preview: showImage,
+            restore: () => showImage(selectedImageId),
+            select: variantId => {
+              selector.value = variantId;
+              updateVariant();
+            },
+          });
+
           const updateVariant = () => {
             clearTimeout(feedbackTimer);
             const option = options.find((o: { id: string }) => o.id === selector.value);
@@ -330,20 +362,11 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
             addToCartBtn.style.backgroundColor = '';
             document.getElementById('selected-price')!.textContent = `£${option.price.toFixed(2)}`;
             document.getElementById('variant-availability')!.textContent = option.inStock ? 'In stock' : 'This option is currently sold out.';
-            // Show the selected variant's image without changing the shared gallery.
-            let preview = document.getElementById('variant-preview') as HTMLImageElement | null;
-            if (!preview) {
-              preview = document.createElement('img'); preview.id = 'variant-preview';
-              preview.className = 'main-gallery-img';
-              document.querySelector('.main-image-wrapper')!.append(preview);
-            }
-            document.querySelectorAll('.main-gallery-img').forEach(img => img.classList.remove('active'));
-            preview.src = option.image; preview.alt = option.name; preview.classList.add('active');
-            thumbnails.forEach(t => t.classList.remove('active-thumb'));
+            selectImage(option.imageId);
+            markSelected(option.id);
           };
           selector.addEventListener('change', updateVariant);
           updateVariant();
-          thumbnails.forEach(t => t.addEventListener('click', () => document.getElementById('variant-preview')?.classList.remove('active')));
         }
         
         if (addToCartBtn) {
