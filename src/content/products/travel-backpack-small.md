@@ -69,6 +69,6 @@ variants:
 
 A compact, water-resistant backpack for flights with tighter underseat allowances, for carrying alongside your main luggage or for days out. The main compartment unzips fully like a suitcase, so you can pack it flat and see what’s inside at a glance.
 
-**Dimensions: approximately 41 × 30 × 20 cm.** Measure the bag once packed and check your airline’s personal item allowance before flying.
+**Dimensions: approximately 39 × 25 × 19 cm.** Measure the bag once packed and check your airline’s personal item allowance before flying.
 
 The modelled Sand Beige image is illustrative.
