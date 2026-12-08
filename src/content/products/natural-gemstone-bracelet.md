@@ -7,45 +7,45 @@ category: Accessories
 subcategory: Jewellery
 type: Bracelet
 gender: unisex
-image: ../../assets/products/cj/natural-gemstone-bracelet/natural-gemstone-bracelet-tigers-eye-lava-stone.webp
+image: ../../assets/products/cj/natural-gemstone-bracelet/1_1411304577058.jpg
 gallery:
-  - ../../assets/products/cj/natural-gemstone-bracelet/natural-gemstone-bracelet-tigers-eye-lava-stone.webp
+  - ../../assets/products/cj/natural-gemstone-bracelet/1_1411304577058.jpg
   - ../../assets/products/cj/natural-gemstone-bracelet/natural-gemstone-bracelet-rhodochrosite.webp
   - ../../assets/products/cj/natural-gemstone-bracelet/natural-gemstone-bracelet-turquoise.webp
 inStock: false
 live: true
+created_at: 2026-12-08
 supplier: cj
 cjProductId: 56C64757-0164-47BE-83B2-6CBEDB396DE1
-cjImportedAt: '2026-12-08T03:08:23.709Z'
-created_at: '2026-12-08'
+cjImportedAt: 2026-12-08T03:08:23.709Z
 variants:
   - label: Tiger's Eye & Lava Stone
-    cjProductId: 56C64757-0164-47BE-83B2-6CBEDB396DE1
     cjVariantId: 17155EC7-E222-49CA-B3F0-8D0B82701300
     cjSku: CJZBGJNS00150-1style
     price: 12
-    inStock: false
     image: ../../assets/products/cj/natural-gemstone-bracelet/natural-gemstone-bracelet-tigers-eye-lava-stone.webp
-    stripeProductId: prod_VlmK3wlCmrH0bA
+    inStock: false
     stripePriceId: price_1UkElyIg76PczlPM74aILSTZ
+    stripeProductId: prod_VlmK3wlCmrH0bA
+    cjProductId: 56C64757-0164-47BE-83B2-6CBEDB396DE1
   - label: Rhodochrosite
-    cjProductId: '2406090835171612400'
     cjVariantId: '2406090835171612600'
     cjSku: CJYD205674501AZ
     price: 12
-    inStock: false
     image: ../../assets/products/cj/natural-gemstone-bracelet/natural-gemstone-bracelet-rhodochrosite.webp
-    stripeProductId: prod_VlmKhBRyD7zemg
+    inStock: false
     stripePriceId: price_1UkElzIg76PczlPMTfe1GA76
-  - label: Turquoise
+    stripeProductId: prod_VlmKhBRyD7zemg
     cjProductId: '2406090835171612400'
+  - label: Turquoise
     cjVariantId: '2406090835171612900'
     cjSku: CJYD205674503CX
     price: 12
-    inStock: false
     image: ../../assets/products/cj/natural-gemstone-bracelet/natural-gemstone-bracelet-turquoise.webp
-    stripeProductId: prod_VlmKO8T9pUjiS9
+    inStock: false
     stripePriceId: price_1UkElzIg76PczlPMwDTuxjbW
+    stripeProductId: prod_VlmKO8T9pUjiS9
+    cjProductId: '2406090835171612400'
 ---
 
 Two rows of beads sit on an adjustable woven cord. Warm golden browns and textured black beads give Tiger’s Eye & Lava Stone an earthy look. Pick Rhodochrosite for soft pink tones or Turquoise for a brighter blue-green. Wear it on its own or stack it with other bracelets.
