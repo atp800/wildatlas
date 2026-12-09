@@ -11,6 +11,34 @@ const parent = { title: 'Bottle', price: 20, physical: true, live: true, inStock
     { label: 'Red', cjVariantId: 'red', price: 22, stripePriceId: 'price_red', inStock: false },
   ] };
 const offers = productOffers('bottle', parent);
+
+test('a sale stays on its variant and preview checkout snapshots the price actually charged', async () => {
+  const [blue, green] = productOffers('bottle', { ...parent, variants: [
+    { ...parent.variants[0], price: 25, salePrice: 20, saleStripePriceId: 'price_sale' },
+    parent.variants[1],
+  ] });
+  assert.deepEqual([blue.regularPrice, blue.price, blue.stripePriceId], [25, 20, 'price_sale']);
+  assert.equal(green.stripePriceId, 'price_green');
+  assert.throws(() => productOffers('bad', { price: 25, salePrice: 20 }));
+  let session: any;
+  let sale = '20.00';
+  const stripe = { prices: { retrieve: async () => ({ active: true, type: 'one_time', currency: 'gbp', unit_amount: 2000 }) },
+    checkout: { sessions: { create: async (input: any) => { session = input; return { url: 'https://checkout.stripe.com/test' }; } } } };
+  const run = createCheckoutHandler({ [blue.id]: { priceId: 'price_sale', regularPrice: '25.00', salePrice: sale,
+    unitAmount: 2000, currency: 'gbp', physical: true, live: true, inStock: true, variant: 'Blue', supplierCost: '4.50', supplierCurrency: 'USD' } }, () => stripe as any);
+  const db = { prepare: () => ({ bind: (sku: string) => ({ first: async () => sku === blue.id &&
+    ({ price: '25.00', sale_price: sale, sale_stripe_price_id: 'price_sandbox' }) }) }) };
+  const checkout = () => run({ request: new Request('https://preview.example/api/checkout', { method: 'POST',
+    body: JSON.stringify({ items: [{ id: blue.id, quantity: 1, price: 1 }] }) }),
+    env: { STRIPE_SECRET_KEY: 'sk_test_mock', CONSERVATION_MODE: 'test', SHOP_DB: db } });
+  assert.equal((await checkout()).status, 200);
+  assert.equal(session.line_items[0].price, 'price_sandbox');
+  const saved = JSON.parse(session.metadata.item_1);
+  assert.deepEqual([saved.sku, saved.regularPrice, saved.price, saved.supplierCost, saved.supplierCurrency],
+    [blue.id, '25.00', '20.00', '4.50', 'USD']);
+  sale = '21.00';
+  assert.equal((await checkout()).status, 409);
+});
 const catalog = Object.fromEntries(offers.map(o => [o.id, { priceId: o.stripePriceId, unitAmount: o.price * 100,
   currency: 'gbp', physical: true, live: true, inStock: o.inStock }]));
 

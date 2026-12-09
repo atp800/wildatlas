@@ -19,19 +19,27 @@ export function startConservationTracker() {
       total!.textContent = money.format(data.committedPence / 100);
       total!.removeAttribute('aria-label');
       period!.textContent = data.period;
-      status!.textContent = 'Updates automatically, usually within a minute of payment confirmation.';
+      if (typeof data.reconciledThrough === 'string' && /^\d{4}-\d{2}$/.test(data.reconciledThrough)) {
+        const month = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+          .format(new Date(data.reconciledThrough + '-01T00:00:00Z'));
+        status!.textContent = data.usesBudgetEstimate
+          ? `Estimated using the operating budget. Latest month recorded: ${month}.`
+          : `Latest month recorded: ${month}.`;
+      } else {
+        status!.textContent = 'This quarter’s figures will appear after the first monthly review.';
+      }
       loaded = true;
     } catch {
       status!.textContent = loaded
         ? 'Showing the last available total. Reconnecting…'
-        : 'Live totals are temporarily unavailable. Please check again shortly.';
+        : 'Conservation totals are temporarily unavailable. Please check again shortly.';
       if (!loaded) total!.setAttribute('aria-label', 'Total unavailable');
     } finally {
       pending = false;
     }
   }
   void refresh();
-  const timer = window.setInterval(refresh, 15000);
+  const timer = window.setInterval(refresh, 60000);
   document.addEventListener('visibilitychange', refresh);
   document.addEventListener('astro:before-swap', () => {
     window.clearInterval(timer);

@@ -22,4 +22,4 @@ created_at: 2026-04-24
 ---
 
 A digital art print of the painting Whale Tail, by artist Panay.
-30% of profits go directly to environmental charities.
+Read about the [Wild Atlas conservation fund](/conservation/).

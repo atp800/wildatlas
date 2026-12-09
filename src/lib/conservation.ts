@@ -1,12 +1,13 @@
 // Shared by the Stripe tracker and the public page. Money is always integer pence.
-export const CONSERVATION_PERCENTAGE = 10;
+export const CONSERVATION_PERCENTAGE = 40;
 export const CONSERVATION_PROGRAM = 'wildatlas-v1';
 
+// Original Stripe sales calculation, retained for historical reconciliation.
 export function contributionPence(productPence: number): number {
   if (!Number.isSafeInteger(productPence) || productPence < 0) {
     throw new Error('Invalid product amount');
   }
-  return Math.round(productPence / (100 / CONSERVATION_PERCENTAGE));
+  return Math.round(productPence / 10);
 }
 
 export function conservationQuarter(now = new Date()) {

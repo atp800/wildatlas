@@ -37,7 +37,7 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
   <head>
     <BaseHead 
       title="Store | Wild Atlas" 
-      description="30% of profits go to environmental charities." 
+      description="Shop Wild Atlas products that support conservation charities."
     />
   </head>
   <body>
@@ -207,15 +207,15 @@ const hasNamedSubcategories = subcategories.some((s) => s !== 'all' && s !== UNC
               <a href={`/product/${product.id}`} class="product-title-link">
                 <h2 class="product-title">{product.data.title}</h2>
               </a>
-              <p class="product-price">£{minPrice.toFixed(2)}</p>
+              <p class="product-price">{!cardVariants.length && offers[0].salePrice != null && <del>£{offers[0].regularPrice.toFixed(2)} </del>}£{minPrice.toFixed(2)}</p>
               
               {cardVariants.length ? <a class="choose-options" href={`/product/${product.id}`}>Choose options</a> : <button
                 class="add-to-cart-btn" 
                 disabled={!storeActive || !product.data.inStock}
                 data-id={product.id}
                 data-name={product.data.title}
-                data-price-id={product.data.stripePriceId}
-                data-price={product.data.price}
+                data-price-id={offers[0].stripePriceId}
+                data-price={offers[0].price}
                 data-image={product.data.image.src}
                 data-physical={product.data.physical ? "true" : "false"}
               >

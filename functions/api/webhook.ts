@@ -1,5 +1,7 @@
 import Stripe from 'stripe';
 import { Resend } from 'resend';
+import { liveMode } from '../_lib/conservation.ts';
+import { checkoutLines, savePaidOrder, syncRefund, trackedOrder, type ShopDb } from '../_lib/shop-orders.ts';
 
 function requireEnv(env: any, name: string) {
   const value = env?.[name];
@@ -27,7 +29,8 @@ export async function onRequestPost({ request, env }: { request: Request; env: R
   try {
     // Initialized inside the try so a missing variable returns a readable error
     // instead of throwing before the error handling is set up.
-    const stripe = new Stripe(requireEnv(env, 'STRIPE_SECRET_KEY'), {
+    const key = requireEnv(env, 'STRIPE_SECRET_KEY');
+    const stripe = new Stripe(key, {
       // @ts-expect-error Keep the existing API contract; SDK types only allow their latest version.
       apiVersion: '2023-10-16',
       httpClient: Stripe.createFetchHttpClient()
@@ -43,19 +46,28 @@ export async function onRequestPost({ request, env }: { request: Request; env: R
       return new Response('Invalid signature', { status: 400 });
     }
 
+    const db = env.SHOP_DB as ShopDb | undefined;
+    const live = db ? liveMode({ CONSERVATION_MODE: env.CONSERVATION_MODE as string | undefined }) : undefined;
+    if (db && (event.livemode !== live || !key.match(live ? /^(sk|rk)_live_/ : /^(sk|rk)_test_/))) {
+      return new Response('Stripe mode mismatch', { status: 400 });
+    }
+    if (db && (event.type === 'refund.created' || event.type === 'refund.updated' || event.type === 'refund.failed')) {
+      await syncRefund(db, stripe, event.data.object.id, live!);
+    }
+
     if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
       const session = event.data.object as Stripe.Checkout.Session;
       
       if (session.payment_status === 'paid') {
-        // "expand" tells Stripe to send us the Product Metadata we saved in the dashboard!
-        const lineItems = await stripe.checkout.sessions.listLineItems(session.id, {
-          expand: ['data.price.product']
-        });
+        const lineItems = await checkoutLines(stripe, session.id);
+        if (db && trackedOrder(session)) await savePaidOrder(db, stripe, session, lineItems);
+        // Preview accepts test orders without emailing the addresses used in tests.
+        if (env.CONSERVATION_MODE === 'test') return Response.json({ received: true });
         
         const digitalDownloads: {name: string, url: string}[] =[];
         let hasPhysical = false;
 
-        lineItems.data.forEach(item => {
+        lineItems.forEach(item => {
           // Because we "expanded" the product, item.price.product is a full Product object
           const product = item.price?.product as Stripe.Product;
           
@@ -101,7 +113,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: R
             emailHtml += `<p>We are currently preparing the physical items in your order. We'll send another email as soon as they ship!</p>`;
           }
 
-          const { data: emailData, error: emailError } = await resend.emails.send({
+          const { error: emailError } = await resend.emails.send({
             from: 'Wild Atlas <orders@wildatlas.org>',
             to: customerEmail,
             subject: 'Order Confirmation & Downloads - Wild Atlas',
@@ -109,12 +121,11 @@ export async function onRequestPost({ request, env }: { request: Request; env: R
           }, { idempotencyKey: `order-confirmation/${session.id}` });
           
           if (emailError) {
-            console.error(`❌ Resend delivery failed for ${customerEmail}: ${emailError.name}: ${emailError.message}`);
+            console.error(`Resend delivery failed: ${emailError.name}`);
             // Non-2xx makes Stripe retry the webhook, so the delivery email isn't silently lost
             return new Response(JSON.stringify({ error: 'Order email delivery failed' }), { status: 500 });
           }
 
-          console.log(`✅ Email sent to ${customerEmail} (id: ${emailData?.id})`);
         }
       }
     } 

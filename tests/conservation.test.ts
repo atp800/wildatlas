@@ -1,3 +1,6 @@
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { profitTotals } from '../functions/_lib/profit-tracker.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import Stripe from 'stripe';
@@ -182,48 +185,51 @@ test('Stripe credential mode validation prevents test data entering production',
   assert.ok(stripeClient({ STRIPE_SECRET_KEY: 'sk_test_fake', CONSERVATION_MODE: 'test' }));
 });
 
-test('HTTP endpoint uses Stripe with no database, caches totals, bypasses cache for orders and exposes no private data', async (t) => {
-  let scans = 0;
-  let lookups = 0;
-  t.mock.method(globalThis, 'fetch', async (input: string) => {
-    const url = new URL(String(input));
-    assert.equal(url.hostname, 'api.stripe.com');
-    let data: unknown;
-    if (url.pathname.endsWith('/' + session().id)) {
-      lookups++;
-      data = session();
-    } else {
-      assert.equal(url.pathname, '/v1/checkout/sessions');
-      assert.equal(url.searchParams.get('status'), 'complete');
-      scans++;
-      data = page([session()]);
-    }
-    return new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
-  });
-  const env = { STRIPE_SECRET_KEY: 'sk_test_endpoint', CONSERVATION_MODE: 'test' };
-  const request = new Request('https://wildatlas.org/api/conservation');
-  const response = await onRequestGet({ request, env });
+test('the public tracker reads reconciled months without exposing sales or costs', async () => {
+  const db = new DatabaseSync(':memory:');
+  db.exec(readFileSync(new URL('../migrations/0002_conservation_profit_months.sql', import.meta.url), 'utf8'));
+  const record = db.prepare(`INSERT INTO conservation_profit_months
+    (month, sales, supplier_costs, shipping_costs, payment_fees, marketing_costs, other_costs)
+    VALUES (?, ?, ?, ?, ?, ?, ?)`);
+  record.run('2026-09', '100.00', '20.00', '10.00', '5.00', '10.00', '5.00');
+  record.run('2026-10', '200.00', '70.00', '10.00', '10.00', '40.00', '10.00');
+  record.run('2026-11', '25.00', '30.00', '5.00', '1.00', '9.00', '0.00');
+  record.run('2026-12', '900.00', '100.00', '20.00', '40.00', '10.00', '0.00');
+  db.exec(readFileSync(new URL('../migrations/0003_conservation_operating_budget.sql', import.meta.url), 'utf8'));
+  const binding = { prepare: (sql: string) => ({ bind: (...values: string[]) => ({
+    all: async <T>() => ({ results: db.prepare(sql).all(...values) as unknown as T[] }),
+  }) }) };
+  const close = new Date('2026-12-09T12:00:00Z');
+  const expected = { committedPence: 1600, allTimePence: 3600, period: 'October–December 2026',
+    reconciledThrough: '2026-11', usesBudgetEstimate: false, currency: 'GBP' };
+  assert.deepEqual(await profitTotals(binding, close), expected);
+  db.prepare('UPDATE conservation_profit_months SET sales = ? WHERE month = ?').run('175.00', '2026-10');
+  assert.equal((await profitTotals(binding, close)).committedPence, 600);
+  db.prepare('UPDATE conservation_profit_months SET actual_marketing_spend = ? WHERE month = ?').run('90.00', '2026-11');
+  assert.equal((await profitTotals(binding, close)).committedPence, 0);
+  assert.equal((await profitTotals(binding, close)).allTimePence, 2000);
+  db.exec(`DELETE FROM conservation_profit_months;
+    INSERT INTO conservation_profit_months
+    (month,sales,sales_tax,import_fees,supplier_costs,shipping_costs,payment_fees,planned_marketing_budget)
+    VALUES ('2026-11','250.00','30.00','20.00','70.00','20.00','10.00','25.00')`);
+  const estimate = await profitTotals(binding, close);
+  assert.equal(estimate.committedPence, 2000); // £100 margin, £50 reserve, £20 pledge.
+  assert.equal(estimate.usesBudgetEstimate, true);
+  db.exec("UPDATE conservation_profit_months SET actual_marketing_spend = '60.00'");
+  assert.equal((await profitTotals(binding, close)).committedPence, 1600);
+  db.exec("UPDATE conservation_profit_months SET actual_marketing_spend = '30.00', other_costs = '5.00'");
+  assert.equal((await profitTotals(binding, close)).committedPence, 2600);
+  assert.equal((await profitTotals(binding, close)).usesBudgetEstimate, false);
+  const response = await onRequestGet({ env: { SHOP_DB: binding } });
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
-  assert.equal((await response.json()).allTimePence, 1200);
-  await onRequestGet({ request, env });
-  assert.equal(scans, 1);
-  for (let i = 0; i < 2; i++) {
-    const order = await onRequestGet({ request: new Request(request.url + '?session_id=' + session().id), env });
-    assert.deepEqual(await order.json(), { contributionPence: 1200 });
-  }
-  assert.equal(lookups, 2);
-  assert.equal(scans, 1);
+  assert.deepEqual(Object.keys(await response.json()).sort(), Object.keys(expected).sort());
+  db.close();
 });
 
-test('API returns 503 for failures and rejects malformed session ids before contacting Stripe', async (t) => {
+test('the public tracker fails explicitly without its database binding', async t => {
   t.mock.method(console, 'error', () => {});
-  const request = new Request('https://wildatlas.org/api/conservation');
-  assert.equal((await onRequestGet({ request, env: {} })).status, 503);
-  assert.equal((await onRequestGet({ request: new Request(request.url + '?session_id=invalid'), env: {} })).status, 400);
-  const stripe = fakeStripe();
-  stripe.checkout.sessions.list = (async () => { throw new Error('Stripe unavailable'); }) as unknown as typeof stripe.checkout.sessions.list;
-  await assert.rejects(readTotals(stripe, false, now), /Stripe unavailable/);
+  assert.equal((await onRequestGet({ env: {} })).status, 503);
 });
 
 test('order email webhook still verifies signatures and processes paid orders without storage', async (t) => {

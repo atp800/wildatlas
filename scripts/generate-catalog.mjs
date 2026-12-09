@@ -81,6 +81,17 @@ for (const file of files) {
     fail(`${file} and ${priceOwners.get(priceId)} share the same Stripe price ID (${priceId})`);
   }
   priceOwners.set(priceId, file);
+  const regularId = frontmatter.regularStripePriceId;
+  if (frontmatter.salePrice != null) {
+    if (!/^price_[A-Za-z0-9]+$/.test(regularId ?? '') || priceOwners.has(regularId)) {
+      fail(`${file}: invalid or duplicate regular Stripe price for ${id}`);
+    }
+    priceOwners.set(regularId, file);
+  }
+  const decimal = /^\d+(\.\d{1,2})?$/;
+  if (!decimal.test(String(frontmatter.regularPrice))) fail(`${file}: invalid regular price`);
+  if (frontmatter.supplierCost != null && (!decimal.test(String(frontmatter.supplierCost)) ||
+      !/^[A-Z]{3}$/.test(frontmatter.supplierCurrency ?? ''))) fail(`${file}: invalid supplier cost/currency`);
 
   const price = readValue(frontmatter, 'price');
   if (!price) fail(`${file} is missing "price"`);
@@ -92,6 +103,17 @@ for (const file of files) {
 
   entries.push({
     id,
+    slug: parentId,
+    name: parent.title,
+    variant: frontmatter.label ?? null,
+    regularPrice: Number(frontmatter.regularPrice).toFixed(2),
+    regularPriceId: regularId,
+    salePrice: frontmatter.salePrice == null ? null : Number(frontmatter.salePrice).toFixed(2),
+    supplier: frontmatter.supplier ?? null,
+    supplierSku: frontmatter.cjSku ?? null,
+    supplierCost: frontmatter.supplierCost == null ? null : Number(frontmatter.supplierCost).toFixed(2),
+    supplierCurrency: frontmatter.supplierCurrency ?? null,
+    downloadURL: frontmatter.downloadURL ?? null,
     priceId,
     unitAmount,
     currency: CURRENCY,

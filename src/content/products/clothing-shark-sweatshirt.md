@@ -19,4 +19,4 @@ created_at: 2026-04-24
 
 A minimal sweatshirt featuring a lone shark swimming just beneath the ocean's surface.
 Printed in high resolution on high-quality fabric.
-30% of profits go directly to environmental charities.
+Read about the [Wild Atlas conservation fund](/conservation/).

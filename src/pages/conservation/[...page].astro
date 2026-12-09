@@ -29,7 +29,7 @@ const period = conservationQuarter().label;
   <head>
     <BaseHead
       title={`Conservation | ${SITE_TITLE}`}
-      description="Our plans to support conservation through 10% of product purchases, excluding shipping. Explore the causes and follow our progress."
+      description={`Wild Atlas pledges ${conservation.donationPercentage}% of shop profits to conservation charities. Explore the causes and follow our progress.`}
     />
   </head>
   <body>
@@ -39,8 +39,7 @@ const period = conservationQuarter().label;
     <main class="conservation-page page-content">
       <h1 class="page-title">Conservation</h1>
       <p class="intro">
-        {conservation.donationPercentage}% of product purchases supports conservation charities,<br />
-        including VAT or sales tax and excluding shipping.<br />
+        We donate {conservation.donationPercentage}% of shop profits to conservation charities.<br />
         You’ll help choose where it goes, starting from Jan 2027.
       </p>
 
@@ -49,7 +48,7 @@ const period = conservationQuarter().label;
         <p class="fund-value" id="conservation-total" aria-live="polite" aria-label="Loading total">—</p>
         <p class="period" id="conservation-period">{period}</p>
         <p class="tracker-status" id="conservation-status" role="status">Loading the latest total…</p>
-        <noscript><p>Enable JavaScript to see the live conservation total.</p></noscript>
+        <noscript><p>Enable JavaScript to see the latest conservation total.</p></noscript>
         <p class="paid">{money(conservation.donatedPence)} already donated to date</p>
       </section>
 
@@ -93,10 +92,8 @@ const period = conservationQuarter().label;
           <details>
             <summary>How it will work</summary>
             <p>
-              We put {conservation.donationPercentage}% of the amount paid for products,
-              after discounts, including VAT or sales tax and excluding shipping,
-              into a shared charity fund. Totals update after payment is confirmed.
-              Refunded products will be deducted.
+              We put {conservation.donationPercentage}% of shop profits into a shared charity fund.
+              The tracker updates once the month's figures are confirmed.
             </p>
             <p>
               Each paid order will give you three votes, with one free community

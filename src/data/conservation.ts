@@ -1,7 +1,7 @@
 import { CONSERVATION_PERCENTAGE } from '../lib/conservation';
 
-// Cause content and confirmed charitable transfers. Purchase commitments are
-// calculated from Stripe; donatedPence changes only after an actual donation.
+// Cause content and confirmed transfers. The public commitment comes from
+// reconciled shop profit; donatedPence changes after an actual donation.
 export const conservation = {
   donationPercentage: CONSERVATION_PERCENTAGE,
   donatedPence: 0,

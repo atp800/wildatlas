@@ -12,7 +12,8 @@
 | [Product compliance](compliance/README.md) | Automatic per-product records, variant evidence and launch-market reviews |
 | [Markdown style](markdown-style-guide.md) | Writing conventions and examples |
 | [MDX](using-mdx.mdx) | When to use MDX |
-| [Conservation](CONSERVATION_TRACKING.md) | Stripe-only tracking, calculation, refunds, cache and limits |
+| [Conservation](CONSERVATION_TRACKING.md) | Profit pledge, marketing expenses, monthly reconciliation and refunds |
+| [Shop database](DATABASE.md) | Preview D1 database, table relationships, money fields and migrations |
 | [Testing](TESTING_GUIDE.md) | Automated checks, browser checks and payment verification |
 | [Performance](PERFORMANCE_OPTIMIZATIONS.md) | Current image/font approach and measurement |
 | [Backlog](BACKLOG.md) | Known gaps, follow-up work and preserved ideas |

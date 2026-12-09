@@ -30,7 +30,7 @@ const variantViews = product.data.variants?.length ? offers.map((offer, index) =
   id: `variant-img-${index}`, image: offer.image, alt: offer.title, offer,
 })) : [];
 const variantOptions = variantViews.map(({ id, offer }) => ({
-  id: offer.id, name: offer.title, price: offer.price, priceId: offer.stripePriceId,
+  id: offer.id, name: offer.title, price: offer.price, regularPrice: offer.regularPrice, priceId: offer.stripePriceId,
   image: offer.image.src, imageId: id, inStock: offer.inStock,
 }));
 
@@ -113,7 +113,7 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
           </p>
 
           <h1 class="product-title">{product.data.title}</h1>
-          <p class="product-price" id="selected-price" aria-live="polite">£{initialOffer.price.toFixed(2)}</p>
+          <p class="product-price" aria-live="polite"><del id="regular-price" hidden={initialOffer.salePrice == null}>£{initialOffer.regularPrice.toFixed(2)}</del> <span id="selected-price">£{initialOffer.price.toFixed(2)}</span></p>
           {variantViews.length > 0 && <div class="variant-picker">
             <label for="product-variant">Choose an option</label>
             <select id="product-variant">
@@ -375,6 +375,9 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
             addToCartBtn.textContent = !active ? addToCartBtn.dataset.unavailableLabel! : option.inStock ? 'Add to Cart' : 'Sold Out';
             addToCartBtn.style.backgroundColor = '';
             document.getElementById('selected-price')!.textContent = `£${option.price.toFixed(2)}`;
+            const regular = document.getElementById('regular-price')!;
+            regular.hidden = option.price === option.regularPrice;
+            regular.textContent = `£${option.regularPrice.toFixed(2)}`;
             document.getElementById('variant-availability')!.textContent = option.inStock ? 'In stock' : 'This option is currently sold out.';
             selectImage(option.imageId);
             markSelected(option.id);

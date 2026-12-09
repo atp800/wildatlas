@@ -58,6 +58,14 @@ export const ALLOWED_COUNTRIES = [
 // KR - South Korea
 
 type CatalogProduct = {
+  name?: string;
+  variant?: string | null;
+  regularPrice?: string;
+  salePrice?: string | null;
+  supplier?: string | null;
+  supplierSku?: string | null;
+  supplierCost?: string | null;
+  supplierCurrency?: string | null;
   priceId: string;
   unitAmount: number;
   currency: string;
@@ -187,7 +195,15 @@ export function createCheckoutHandler(products: Record<string, CatalogProduct> =
   })) {
 return async function ({ request, env }) {
   try {
-    const stripe = createStripe(env.STRIPE_SECRET_KEY.trim());
+    const key = env.STRIPE_SECRET_KEY.trim();
+    const preview = env.CONSERVATION_MODE === 'test' && env.SHOP_DB;
+    if (env.PUBLIC_SHOP_PREVIEW === 'true' && !preview) {
+      throw new Error('Preview checkout requires the test environment and SHOP_DB');
+    }
+    if (env.CONSERVATION_MODE === 'test' && !/^(sk|rk)_test_/.test(key)) {
+      throw new Error('Test checkout requires a sandbox key');
+    }
+    const stripe = createStripe(key);
 
     let body: any;
     try {
@@ -234,8 +250,22 @@ return async function ({ request, env }) {
 
     // Confirm Stripe still charges exactly what the product pages show.
     const ids = Array.from(quantities.keys());
+    const selected = new Map<string, CatalogProduct>();
     try {
-      await Promise.all(ids.map((id) => verifyStripePrice(stripe, id, products[id])));
+      await Promise.all(ids.map(async id => {
+        let offer = products[id];
+        if (preview) {
+          const row = await env.SHOP_DB.prepare(
+            'SELECT price, sale_price, stripe_price_id, sale_stripe_price_id FROM product_variants WHERE sku=? AND active=1'
+          ).bind(id).first();
+          if (!row || row.price !== offer.regularPrice || row.sale_price !== offer.salePrice) {
+            throw new PriceCheckError(id, 'Preview catalogue is out of sync');
+          }
+          offer = { ...offer, priceId: row.sale_stripe_price_id ?? row.stripe_price_id };
+        }
+        await verifyStripePrice(stripe, id, offer);
+        selected.set(id, offer);
+      }));
     } catch (error) {
       if (error instanceof PriceCheckError) {
         console.error(`❌ Price check failed for ${error.productId}: ${error.message}`);
@@ -245,7 +275,7 @@ return async function ({ request, env }) {
     }
 
     const lineItems = Array.from(quantities, ([id, quantity]) => ({
-      price: products[id].priceId,
+      price: selected.get(id)!.priceId,
       quantity,
     }));
 
@@ -253,6 +283,17 @@ return async function ({ request, env }) {
 
     const url = new URL(request.url);
     const sessionConfig = buildSessionConfig(url.origin, lineItems, requiresShipping);
+    // Include the charged Price ID so the paid-order webhook can match each
+    // snapshot to a Stripe line even after the catalogue has been edited.
+    ids.forEach((sku, index) => {
+      const offer = selected.get(sku)!;
+      const snapshot = JSON.stringify({ sku, priceId: offer.priceId, name: offer.name,
+        variant: offer.variant, regularPrice: offer.regularPrice, price: (offer.unitAmount / 100).toFixed(2),
+        supplier: offer.supplier, supplierSku: offer.supplierSku, supplierCost: offer.supplierCost,
+        supplierCurrency: offer.supplierCurrency, physical: offer.physical });
+      if (snapshot.length > 500) throw new Error('Catalogue snapshot exceeds Stripe metadata limit for ' + sku);
+      sessionConfig.metadata![`item_${index + 1}`] = snapshot;
+    });
 
     const session = await stripe.checkout.sessions.create(sessionConfig);
 

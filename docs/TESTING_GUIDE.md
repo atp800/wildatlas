@@ -9,6 +9,7 @@ Run these from the project root:
 ```sh
 npm run test:conservation
 npm run test:cj
+node --test tests/shop-orders.test.ts
 npm run build
 npm run check:functions
 ```
@@ -50,15 +51,17 @@ Use the full [test-mode setup](DEPLOYMENT.md#local-preview-with-payments), inclu
 test Stripe price IDs and a test key. Verify:
 
 1. Successful checkout shows the correct product and shipping amounts.
-2. The success page confirms the contribution, and the public fund updates.
+2. D1 records the customer, order and each purchased line. The success page links to the fund.
 3. The order email contains the expected download links or physical-order message.
-4. Full and partial product refunds reduce the total.
-5. Shipping-only refund metadata preserves the product contribution.
-6. Test payments never appear in the production fund.
+4. Full and partial refunds update payment status in D1. Partial shipping refunds retain their shipping breakdown.
+5. A confirmed month updates the public pledge. Current-month entries are excluded and actual marketing spend lowers profit.
+6. Test entries stay in the preview database.
 
-A real Stripe test checkout in Cloudflare remains to be verified; automated test
-success alone is not end-to-end payment verification. See the
-[refund examples](CONSERVATION_TRACKING.md#refunds).
+The Cloudflare preview rollout verified real Stripe sandbox payments for digital,
+physical and mixed baskets, and reconciled partial, full and shipping refunds
+against D1. The email path is covered locally with a mocked Resend response.
+See the [rollout checks and webhook setup](DATABASE.md#paid-orders-and-refunds)
+and the [refund examples](CONSERVATION_TRACKING.md#refunds).
 
 ## Performance and deployment
 

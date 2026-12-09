@@ -1,0 +1,12 @@
+// D1 administration only. This config does not deploy or configure the Pages site.
+{
+  "name": "wildatlas-shop-preview",
+  "compatibility_date": "2026-11-21",
+  "account_id": "8191bd63d4a4abcbb9ac6136144cf70e",
+  "d1_databases": [{
+    "binding": "SHOP_DB",
+    "database_name": "wildatlas-shop-preview",
+    "database_id": "62be1680-071f-4727-bae8-ca88f32c3a88",
+    "migrations_dir": "../migrations"
+  }]
+}

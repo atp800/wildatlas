@@ -4,18 +4,30 @@ export function variantItemId(productId, variantId) {
 }
 
 export function productOffers(id, data) {
-  if (!data.variants?.length) return [{ id, ...data }];
-  return data.variants.map(variant => ({
+  if (!data.variants?.length) return [pricedOffer({ id, ...data })];
+  return data.variants.map(variant => pricedOffer({
     ...data, ...variant,
     id: variantItemId(id, variant.cjVariantId),
     title: `${data.title} — ${variant.label}`,
     cjProductId: variant.cjProductId?.trim() || data.cjProductId,
     // Missing variant prices must never fall back to an obsolete parent Stripe ID.
     price: variant.price,
+    salePrice: variant.salePrice,
+    saleStripePriceId: variant.saleStripePriceId,
     stripePriceId: variant.stripePriceId || '',
     stripeProductId: variant.stripeProductId,
     image: variant.image || data.image,
     live: data.live,
     inStock: data.inStock !== false && variant.inStock === true,
   }));
+}
+
+function pricedOffer(offer) {
+  const { price, stripePriceId, salePrice, saleStripePriceId } = offer;
+  if ((salePrice != null) !== Boolean(saleStripePriceId) ||
+      (salePrice != null && (!Number.isFinite(salePrice) || salePrice <= 0 || salePrice >= price))) {
+    throw new Error(`Invalid sale for ${offer.id}: supply a lower positive salePrice and its saleStripePriceId together.`);
+  }
+  return { ...offer, regularPrice: price, regularStripePriceId: stripePriceId,
+    price: salePrice ?? price, stripePriceId: saleStripePriceId || stripePriceId };
 }

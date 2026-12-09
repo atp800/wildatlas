@@ -51,6 +51,8 @@ It needs repair before being used as the supported authoring workflow.
 
 ## Products and Stripe
 
+For a sale, keep `price` and `stripePriceId` as the regular price and its Stripe ID. Set `salePrice` and `saleStripePriceId` together on the product or individual variant. The sale must be positive and below the regular price. Clear both sale fields to end it. Record known supplier costs with `supplierCost` (per unit) and `supplierCurrency` (e.g. GBP or USD). Leave unknown costs empty. Refresh the [preview catalogue](DATABASE.md#connected-shop-preview) after publishing price edits.
+
 For CJ products, use the [local CJ importer](CJ_DROPSHIPPING.md). The CMS now
 includes a Products collection. Imported drafts can have an empty stripePriceId;
 only live products are included in the generated checkout catalogue, and live

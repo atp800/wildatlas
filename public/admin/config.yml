@@ -61,6 +61,10 @@ collections:
       - { name: description, label: Short description, widget: text }
       - { name: price, label: Retail price (GBP), widget: number, value_type: float, min: 0.01, step: 0.01, hint: 'For grouped products, edit prices in Variants below. This field is only used for single-option products.' }
       - { name: stripePriceId, label: Stripe price ID, widget: string, required: false, hint: 'Required before going live. For CJ products use the cj stripe command after changing the price.' }
+      - { name: salePrice, label: Sale price (GBP), widget: number, required: false, value_type: float, min: 0.01, step: 0.01 }
+      - { name: saleStripePriceId, label: Sale Stripe price ID, widget: string, required: false }
+      - { name: supplierCost, label: Supplier cost per unit, widget: number, required: false, value_type: float, min: 0, step: 0.01 }
+      - { name: supplierCurrency, label: Supplier currency, widget: string, required: false, hint: 'Three letters, such as GBP or USD.' }
       - { name: stripeProductId, label: Stripe product ID, widget: string, required: false }
       - { name: physical, label: Physical product, widget: boolean, default: true }
       - { name: downloadURL, label: Download URL, widget: string, required: false }
@@ -100,6 +104,10 @@ collections:
           - { name: image, label: Variant image, widget: image, required: false }
           - { name: inStock, label: In stock, widget: boolean, default: false }
           - { name: stripePriceId, label: Stripe price ID, widget: string, required: false }
+          - { name: salePrice, label: Sale price (GBP), widget: number, required: false, value_type: float, min: 0.01, step: 0.01 }
+          - { name: saleStripePriceId, label: Sale Stripe price ID, widget: string, required: false }
+          - { name: supplierCost, label: Supplier cost per unit, widget: number, required: false, value_type: float, min: 0, step: 0.01 }
+          - { name: supplierCurrency, label: Supplier currency, widget: string, required: false, hint: 'Three letters, such as GBP or USD.' }
           - { name: stripeProductId, label: Stripe product ID, widget: string, required: false }
       - { name: body, label: Product description, widget: markdown }
 

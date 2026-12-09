@@ -22,7 +22,7 @@ Runtime environment variables belong in Cloudflare Pages settings, not config.ts
 | Variable | Purpose | Production action |
 | --- | --- | --- |
 | `STRIPE_SECRET_KEY` | Checkout and server-side Stripe reads | Keep your existing live secret key |
-| `STRIPE_WEBHOOK_SECRET` | Verifies order-email webhook signatures | Keep the secret for that Stripe endpoint |
+| `STRIPE_WEBHOOK_SECRET` | Verifies payment and refund webhook signatures | Use the secret for this environment's Stripe endpoint |
 | `RESEND_API_KEY` | Sends order confirmation/download emails | Keep your existing key |
 | `CONSERVATION_MODE` | Chooses real or simulated purchases for the tracker | Optional: leave absent, or use live |
 
@@ -48,7 +48,7 @@ configuration for a production Wrangler deployment.
    then /conservation should display them.
 6. Complete the [testing checklist](TESTING_GUIDE.md) before opening the Store.
 
-No database, storage binding or additional conservation webhook is needed.
+The production order webhook uses the `SHOP_DB` binding for `wildatlas-shop`. Apply the [monthly profit migration](CONSERVATION_TRACKING.md#deployment) there before publishing the profit tracker. The [shop preview](DATABASE.md#connected-shop-preview) uses its own D1 database and sandbox Stripe key. For a local build to upload to that preview, set `$env:PUBLIC_SHOP_PREVIEW='true'` in PowerShell before `npm run build`. Clear the variable before a production build.
 The [local CJ importer](CJ_DROPSHIPPING.md) also needs no new Cloudflare bindings
 or secrets: CJ credentials stay on the importing computer.
 The root functions directory must be part of the deployment source; uploading
@@ -56,9 +56,9 @@ only static files does not supply these APIs. Existing checkout/email secrets
 are reused. If using a restricted Stripe key, ensure it can read Checkout
 Sessions, PaymentIntents, Charges and Refunds in addition to checkout permissions.
 
-The email webhook still needs checkout.session.completed and
-checkout.session.async_payment_succeeded, with the existing 2023-10-16 API contract.
-Tracking does not depend on these events; refund events need no new subscription.
+Both [Stripe webhooks](DATABASE.md#paid-orders-and-refunds) use the 2023-10-16 API
+version and listen for checkout completions and refund events. The
+production webhook also sends the customer confirmation and download email.
 
 Git integration behaviour: [Cloudflare's deployment guide](https://developers.cloudflare.com/pages/get-started/git-integration/).
 
@@ -81,6 +81,36 @@ Astro dev/preview alone cannot serve the Cloudflare functions. For a full previe
 For refunds and tracker-specific details, use the [Conservation guide](CONSERVATION_TRACKING.md).
 
 ## Troubleshooting
+
+### Wrangler lists Pages projects but D1 returns authentication error 10000
+
+If Wrangler reports that it is using `CLOUDFLARE_API_TOKEN`, the commands use
+that token's permissions. The Cloudflare connector grant and your account role
+are separate. A successful Pages list confirms Pages read access only.
+
+For database setup, the credential needs **Account → D1 → Edit** on the account
+that owns `wildatlas`. Changing the Pages project's database binding also needs
+**Account → Cloudflare Pages → Edit**. If you maintain a dedicated token, scope
+it to that account. Keep the token value out of chat, source control and logs.
+
+Wrangler can also load `CLOUDFLARE_API_TOKEN` from the project’s local `.env`
+even when PowerShell has no environment variable by that name. For a personal
+OAuth login, use a fresh temporary folder for both login and the access check.
+This keeps project credentials intact.
+
+```powershell
+Remove-Item Env:CLOUDFLARE_API_TOKEN -ErrorAction SilentlyContinue
+$loginFolder = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
+Push-Location $loginFolder.FullName
+npx wrangler login
+npx wrangler d1 list
+Pop-Location
+```
+
+A successful list (including an empty list) confirms D1 read access. Creating
+the preview database is the first verification of D1 write access. Back inside
+the project, Wrangler can load the project token again. Run subsequent OAuth
+commands from the clean folder or use a project token with the required D1 scope.
 
 ### Seeing edits reliably
 

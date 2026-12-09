@@ -64,6 +64,10 @@ const products = defineCollection({
 		
 		// STORE SPECIFIC FIELDS
 		price: z.number(), // e.g., 25.00
+		salePrice: z.number().positive().optional(),
+		saleStripePriceId: z.string().optional(),
+		supplierCost: z.number().nonnegative().optional(),
+		supplierCurrency: z.string().regex(/^[A-Z]{3}$/).optional(),
 		stripePriceId: z.string().default(''), // Draft imports do not have a Stripe price yet.
 		stripeProductId: z.string().optional(),
 		supplier: z.enum(['cj']).optional(),
@@ -78,6 +82,10 @@ const products = defineCollection({
 			cjVariantId: z.string().min(1),
 			cjSku: z.string().min(1),
 			price: z.number().positive(),
+			salePrice: z.number().positive().optional(),
+			saleStripePriceId: z.string().optional(),
+			supplierCost: z.number().nonnegative().optional(),
+			supplierCurrency: z.string().regex(/^[A-Z]{3}$/).optional(),
 			stripePriceId: z.string().default(''),
 			stripeProductId: z.string().optional(),
 			inStock: z.boolean().default(false),

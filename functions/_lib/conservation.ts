@@ -64,15 +64,19 @@ function paidCharge(session: Stripe.Checkout.Session): Stripe.Charge {
   return charge;
 }
 
-export function productRefund(refund: Stripe.Refund): number {
-  if (refund.status !== 'succeeded') return 0;
+export function shippingRefundPence(refund: Stripe.Refund): number {
   if (refund.currency !== 'gbp') throw new Error('Unsupported refund currency');
   const amount = pence(refund.amount);
   const rawShipping = refund.metadata?.conservation_shipping_refund_pence;
   if (rawShipping !== undefined && !/^\d+$/.test(rawShipping)) throw new Error('Invalid shipping refund metadata');
   const shipping = rawShipping === undefined ? 0 : pence(Number(rawShipping));
   if (shipping > amount) throw new Error('Shipping refund exceeds refund');
-  return amount - shipping;
+  return shipping;
+}
+
+export function productRefund(refund: Stripe.Refund): number {
+  if (refund.status !== 'succeeded') return 0;
+  return pence(refund.amount) - shippingRefundPence(refund);
 }
 
 // Bound serverless work; never return a truncated/undercounted total.
