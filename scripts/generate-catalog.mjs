@@ -113,7 +113,6 @@ for (const file of files) {
     supplierSku: frontmatter.cjSku ?? null,
     supplierCost: frontmatter.supplierCost == null ? null : Number(frontmatter.supplierCost).toFixed(2),
     supplierCurrency: frontmatter.supplierCurrency ?? null,
-    downloadURL: frontmatter.downloadURL ?? null,
     priceId,
     unitAmount,
     currency: CURRENCY,

@@ -4,9 +4,12 @@ import BaseHead from '../components/BaseHead.astro';
 import Nav from '../components/Nav.astro';
 import { getCollection } from 'astro:content';
 import { productOffers } from '../lib/products.mjs';
+import { SHIPPING_COUNTRIES } from '../lib/shipping';
 
 const products = await getCollection('products');
 const priceMap = Object.fromEntries(products.flatMap(product => productOffers(product.id, product.data).map(offer => [offer.id, offer.price])));
+const regions = new Intl.DisplayNames('en-GB', { type: 'region' });
+const destinations = [...SHIPPING_COUNTRIES].sort((a, b) => regions.of(a)!.localeCompare(regions.of(b)!));
 ---
 
 <html lang="en">
@@ -41,10 +44,17 @@ const priceMap = Object.fromEntries(products.flatMap(product => productOffers(pr
           
           <div class="summary-row">
             <span>Subtotal</span>
-            <span id="subtotal-amount">$0.00</span>
+            <span id="subtotal-amount">£0.00</span>
           </div>
           
-          <p class="shipping-note">Taxes and shipping calculated at checkout.</p>
+          <div id="shipping-destination" hidden>
+            <label for="shipping-country">Delivery country</label>
+            <select id="shipping-country">
+              <option value="">Select a country</option>
+              {destinations.map(country => <option value={country}>{regions.of(country)}</option>)}
+            </select>
+            <p class="shipping-note" id="shipping-estimate" aria-live="polite"></p>
+          </div>
           
           <button id="checkout-btn" class="btn checkout-btn">Proceed to Checkout</button>
         </div>
@@ -274,6 +284,7 @@ const priceMap = Object.fromEntries(products.flatMap(product => productOffers(pr
     <script>
       import { cart, removeFromCart } from '../store/cart.ts';
       import { siteConfig } from '../config';
+      import { shippingCountry, shippingRate } from '../lib/shipping';
 
       function initCartPage() {
         const container = document.getElementById('cart-items-container')!;
@@ -281,6 +292,13 @@ const priceMap = Object.fromEntries(products.flatMap(product => productOffers(pr
         const content = document.getElementById('cart-content')!;
         const subtotalEl = document.getElementById('subtotal-amount')!;
         const checkoutBtn = document.getElementById('checkout-btn') as HTMLButtonElement;
+        const destination = document.getElementById('shipping-destination')!;
+        const country = document.getElementById('shipping-country') as HTMLSelectElement;
+        const estimate = document.getElementById('shipping-estimate')!;
+        country.addEventListener('change', () => {
+          const selected = shippingCountry(country.value);
+          estimate.textContent = selected ? `Delivery: £${(shippingRate(selected).amount / 100).toFixed(2)}` : '';
+        });
 
         // Re-price the cart from the current build instead of the price cached
         // in localStorage when the item was added.
@@ -294,6 +312,7 @@ const priceMap = Object.fromEntries(products.flatMap(product => productOffers(pr
         // 1. Subscribe to Store Changes
         cart.subscribe((cartData) => {
           const items = Object.values(cartData);
+          destination.hidden = !items.some(item => item.physical);
 
           if (items.length === 0) {
             emptyMsg.style.display = 'block';
@@ -387,6 +406,10 @@ const priceMap = Object.fromEntries(products.flatMap(product => productOffers(pr
             alert(siteConfig.store.inactiveCheckoutMessage);
             return;
           }
+          if (items.some(item => item.physical) && !shippingCountry(country.value)) {
+            country.focus();
+            return alert('Choose your delivery country first.');
+          }
 
           const originalText = checkoutBtn.innerText;
           checkoutBtn.innerText = "Redirecting to Stripe...";
@@ -397,7 +420,7 @@ const priceMap = Object.fromEntries(products.flatMap(product => productOffers(pr
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               // Only ids and quantities: the server resolves prices and shipping
-              body: JSON.stringify({ items: items.map(({ id, quantity }) => ({ id, quantity })) })
+              body: JSON.stringify({ items: items.map(({ id, quantity }) => ({ id, quantity })), shippingCountry: country.value })
             });
             
             const data = await res.json();
@@ -407,6 +430,7 @@ const priceMap = Object.fromEntries(products.flatMap(product => productOffers(pr
               checkoutBtn.innerText = originalText;
               checkoutBtn.disabled = false;
             } else if (data.url) {
+              try { sessionStorage.setItem('wildatlas:checkout', data.sessionId); } catch { /* Checkout still works without storage. */ }
               window.location.href = data.url; 
             }
           } catch(err) {

@@ -9,22 +9,20 @@ import { siteConfig } from '../config';
 
 <html lang="en">
   <head>
-    <BaseHead title="Order Successful | Wild Atlas" description="Thank you for your purchase!" />
+    <BaseHead title="Order Confirmation | Wild Atlas" description="Check your Wild Atlas payment status." />
+    <meta name="referrer" content="no-referrer" />
   </head>
   <body>
     <Nav />
     <main class="message-container">
-      <div class="icon-wrapper success-icon">✓</div>
-
-          <h1>Payment Successful! 🌊</h1>
-          <p>Thank you for supporting Wild Atlas! We've sent a confirmation email with your order details.</p>
-          <p>If you ordered any digital items, you'll receive links to download in your email shortly.</p>
-          <p>Be sure to check your spam/junk folder if this doesn't come through.</p>
-        </>
+      <div class="icon-wrapper success-icon" id="payment-confirmed-icon" hidden aria-hidden="true">✓</div>
+      <h1 id="payment-heading">Order confirmation</h1>
+      <p id="payment-status" role="status">No payment has been confirmed on this page.</p>
+      <noscript><p>Enable JavaScript to check your payment status.</p></noscript>
 
 
       {siteConfig.conservation.isEnabled && (
-        <div>
+        <div id="paid-conservation" hidden>
           <p>Thank you for supporting our conservation fund. Contributions are calculated when the month’s figures are confirmed.</p>
           <a href="/conservation">See the conservation fund</a>
         </div>
@@ -53,6 +51,7 @@ import { siteConfig } from '../config';
         color: white;
       }
       .success-icon { background-color: #2e7d32; }
+      #payment-confirmed-icon[hidden] { display: none; }
       h1 { color: var(--heading, #222939); margin-bottom: 15px; }
       p { color: var(--muted, #666); margin-bottom: 30px; line-height: 1.6; }
       
@@ -120,8 +119,43 @@ import { siteConfig } from '../config';
 
     <script>
       import { clearCart } from '../store/cart.ts';
-      // Empty the cart, order is fulfilled!
-      clearCart();
+      const id = new URLSearchParams(location.search).get('session_id');
+      const message = document.getElementById('payment-status');
+      if (id && message) {
+        message.textContent = 'Checking payment with Stripe…';
+        const checkPayment = async (attempt = 0) => {
+          try {
+            const response = await fetch(`/api/order-status?session_id=${encodeURIComponent(id)}`, {
+              cache: 'no-store', signal: AbortSignal.timeout(8000),
+            });
+            const { state } = await response.json();
+            if (response.ok && state === 'paid') {
+              document.getElementById('payment-heading')!.textContent = 'Payment confirmed';
+              document.getElementById('payment-confirmed-icon')!.hidden = false;
+              const conservation = document.getElementById('paid-conservation');
+              if (conservation) conservation.hidden = false;
+              message.textContent = 'Thank you for your order. Look out for your confirmation email and any digital download links.';
+              try {
+                if (sessionStorage.getItem('wildatlas:checkout') === id) {
+                  sessionStorage.removeItem('wildatlas:checkout');
+                  clearCart();
+                }
+              } catch { /* The confirmation works even with browser storage disabled. */ }
+              return;
+            }
+            if (state === 'unconfirmed') {
+              message.textContent = 'We couldn’t confirm a payment for this checkout.';
+              return;
+            }
+            if (state === 'pending') message.textContent = 'Your payment is pending. We’ll email you when it’s confirmed.';
+            else throw new Error('Unavailable');
+          } catch {
+            message.textContent = 'Payment status is temporarily unavailable. You can check again shortly.';
+          }
+          if (attempt < 11) window.setTimeout(() => void checkPayment(attempt + 1), 5000);
+        };
+        void checkPayment();
+      }
 
     </script>
   </body>

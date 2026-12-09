@@ -6,6 +6,7 @@ type SqlValue = string | number | null;
 interface Statement {
   bind(...values: SqlValue[]): Statement;
   first<T>(): Promise<T | null>;
+  all<T>(): Promise<{ results: T[] }>;
 }
 export interface ShopDb {
   prepare(sql: string): Statement;

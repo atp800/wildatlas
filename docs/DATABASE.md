@@ -29,7 +29,7 @@ Each Checkout Session has an `item_N` metadata entry per distinct SKU. It record
 
 The sandbox endpoint is `https://shop-db-preview.wildatlas.pages.dev/api/webhook`. The live endpoint is `https://wildatlas.org/api/webhook`. Each listens for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `refund.created`, `refund.updated` and `refund.failed`. The Function checks Stripe's signature and matches the event mode to the deployment. Its signing secret belongs in the matching Pages environment. Sandbox orders skip confirmation emails.
 
-A paid shop checkout with catalogue snapshots writes its customer, order and purchased lines in one D1 batch. Stripe IDs make repeat deliveries safe. New orders start with fulfilment marked `unfulfilled`. The live site's confirmation email and existing download links continue to use the existing webhook workflow. The database capture applies to checkouts with the new snapshots and does not import earlier sales.
+A paid shop checkout with catalogue snapshots writes its customer, order and purchased lines in one D1 batch. Stripe IDs make repeat deliveries safe. New orders start with fulfilment marked `unfulfilled`. The confirmation email includes per-order links for files purchased. The database capture applies to checkouts with the new snapshots and does not import earlier sales.
 
 Issue refunds in Stripe. The webhook reads the current refund status and metadata from Stripe, then saves the refund and recalculates the order's payment status from its successful refunds. If a refund arrives first, the webhook looks up and records the matching paid checkout. A full one-transaction order refund can infer its shipping portion. For partial refunds that cover postage, set `conservation_shipping_refund_pence` on the Stripe refund (e.g. `400` for £4.00). Partial refunds otherwise default to product refunds. Reflect successful refunds in the [monthly figures](CONSERVATION_TRACKING.md#refunds-and-totals) used by the tracker.
 
@@ -40,6 +40,16 @@ The deployed preview was verified with a £6.00 Stripe sandbox order for two dig
 The rollout also tested physical-only and mixed Stripe sandbox payments. The mixed order recorded £14.00 of products after a £1.00 checkout discount, plus £4.00 shipping. The £4.00 shipping refund preserved its £1.40 conservation contribution. Refunding the remaining £14.00 reduced it to zero in Stripe and D1. The email payload was tested locally with a mocked Resend response.
 
 Production has the migration and its live webhook. The custom domain accepted a signed no-op event and rejected an invalid signature. No paid live checkout was used for verification. Stripe had no completed live Checkout Sessions at rollout, so there was no order history to import. The Store's current purchase setting remains controlled by [site config](../src/config.ts).
+
+## Private digital downloads
+
+Pages reads R2 through the `SHOP_DOWNLOADS` binding. Production uses the private `wildatlas-downloads` bucket. Preview uses `wildatlas-downloads-preview` with watermarked samples. Each environment has its own encrypted `DOWNLOAD_LINK_SECRET`. Preserve that secret across redeployments so webhook retries can regenerate the same links.
+
+To add a digital product, enter its SKU in `product_variants`, upload the object to the matching private R2 bucket, and create a `digital_files` row with the SKU, customer-facing filename, version and R2 object key. Give replacement files new versioned keys. The webhook keeps prior grants tied to their original file versions. The checkout endpoint checks that a digital file is registered before it creates a payment session.
+
+The download endpoint serves the file only with its private token. D1 stores the token's hash. A fully refunded order loses download access. For partial refunds on mixed orders, review the affected file and set `download_grants.revoked_at` if access should be withdrawn. Keep every bucket's public access disabled.
+
+The new deployment retires the former public URLs. Older Pages deployment snapshots or copies of the repository may still contain the previous files.
 
 ## Access and edit records
 

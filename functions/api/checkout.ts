@@ -1,61 +1,8 @@
 import Stripe from 'stripe';
 import catalog from '../_data/catalog.mjs';
 import { CONSERVATION_PROGRAM } from '../../src/lib/conservation.ts';
+import { shippingCountry, shippingRate } from '../../src/lib/shipping.ts';
 
-export const ALLOWED_COUNTRIES = [
-  // Anglosphere
-  'GB','IE','US','CA','AU','NZ',
-
-  // Western & Northern Europe
-  'DE','FR','NL','BE','LU','SE','DK','NO','FI','CH','AT', 'EE', 'SI', 'LV', 'LT',
-
-  // Eastern & Southern Europe
-  'IT','ES','PT','PL','CZ','SK','HU', 'CY',
-
-  // Asia
-  'SG', 'HK', 'JP', 'AE', 'IL', 'QA', 'KR'
-
-];
-
-// GB - United Kingdom
-// IE - Ireland
-// US - United States
-// CA - Canada
-// AU - Australia
-// NZ - New Zealand
-
-// DE - Germany
-// FR - France
-// NL - Netherlands
-// BE - Belgium
-// ES - Spain
-// PT - Portugal
-// LU - Luxembourg
-// SE - Sweden
-// DK - Denmark
-// NO - Norway
-// FI - Finland
-// CH - Switzerland
-// AT - Austria
-
-// IT - Italy
-// PL - Poland
-// CZ - Czechia (Czech Republic)
-// SK - Slovakia
-// HU - Hungary
-// EE - Estonia
-// SI - Slovenia
-// LV - Latvia
-// LT - Lithuania
-// CY - Cyprus
-
-// SG - Singapore
-// HK - Hong Kong
-// JP - Japan
-// AE - United Arab Emirates
-// IL - Israel
-// QA - Qatar
-// KR - South Korea
 
 type CatalogProduct = {
   name?: string;
@@ -80,43 +27,12 @@ const PRODUCTS = catalog as Record<string, CatalogProduct>;
 const MAX_QUANTITY_PER_ITEM = 10;
 const MAX_DISTINCT_ITEMS = 20;
 
-// Shipping is charged in pence (GBP). Adjust these values to your real rates.
-const SHIPPING_RATES = {
-  uk: { amount: 400, label: 'UK delivery', minDays: 2, maxDays: 4 },
-  international: { amount: 1000, label: 'International delivery', minDays: 5, maxDays: 10 },
-};
-
-export function buildShippingOptions(): Stripe.Checkout.SessionCreateParams.ShippingOption[] {
-  return [
-    {
-      shipping_rate_data: {
-        type: 'fixed_amount',
-        display_name: SHIPPING_RATES.uk.label,
-        fixed_amount: { amount: SHIPPING_RATES.uk.amount, currency: 'gbp' },
-        delivery_estimate: {
-          minimum: { unit: 'business_day', value: SHIPPING_RATES.uk.minDays },
-          maximum: { unit: 'business_day', value: SHIPPING_RATES.uk.maxDays },
-        },
-      },
-    },
-    {
-      shipping_rate_data: {
-        type: 'fixed_amount',
-        display_name: SHIPPING_RATES.international.label,
-        fixed_amount: { amount: SHIPPING_RATES.international.amount, currency: 'gbp' },
-        delivery_estimate: {
-          minimum: { unit: 'business_day', value: SHIPPING_RATES.international.minDays },
-          maximum: { unit: 'business_day', value: SHIPPING_RATES.international.maxDays },
-        },
-      },
-    },
-  ];
-}
 
 export function buildSessionConfig(
   origin: string,
   lineItems: Stripe.Checkout.SessionCreateParams.LineItem[],
-  requiresShipping: boolean
+  destination: ReturnType<typeof shippingCountry>,
+  collectTax: boolean,
 ): Stripe.Checkout.SessionCreateParams {
   const sessionConfig: Stripe.Checkout.SessionCreateParams = {
     // Checkout Sessions select payment methods from the Dashboard by default.
@@ -133,11 +49,20 @@ export function buildSessionConfig(
     adaptive_pricing: { enabled: false },
   };
 
-  if (requiresShipping) {
-    sessionConfig.shipping_address_collection = {
-      allowed_countries: ALLOWED_COUNTRIES as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
-    };
-    sessionConfig.shipping_options = buildShippingOptions();
+  if (collectTax) sessionConfig.automatic_tax = { enabled: true };
+  if (destination) {
+    const rate = shippingRate(destination);
+    sessionConfig.shipping_address_collection = { allowed_countries: [destination] };
+    sessionConfig.shipping_options = [{
+      shipping_rate_data: {
+        type: 'fixed_amount', display_name: rate.label,
+        fixed_amount: { amount: rate.amount, currency: 'gbp' },
+        delivery_estimate: {
+          minimum: { unit: 'business_day', value: rate.minDays },
+          maximum: { unit: 'business_day', value: rate.maxDays },
+        },
+      },
+    }];
   }
 
   return sessionConfig;
@@ -254,6 +179,11 @@ return async function ({ request, env }) {
     try {
       await Promise.all(ids.map(async id => {
         let offer = products[id];
+        if (!offer.physical) {
+          const file = env.SHOP_DB && env.SHOP_DOWNLOADS && env.DOWNLOAD_LINK_SECRET &&
+            await env.SHOP_DB.prepare('SELECT 1 FROM digital_files WHERE sku = ? LIMIT 1').bind(id).first();
+          if (!file) throw new PriceCheckError(id, 'Private download is not configured');
+        }
         if (preview) {
           const row = await env.SHOP_DB.prepare(
             'SELECT price, sale_price, stripe_price_id, sale_stripe_price_id FROM product_variants WHERE sku=? AND active=1'
@@ -281,8 +211,12 @@ return async function ({ request, env }) {
 
     const requiresShipping = Array.from(quantities.keys()).some((id) => products[id].physical);
 
+    const destination = requiresShipping ? shippingCountry(body.shippingCountry) : undefined;
+    if (requiresShipping && !destination) {
+      return jsonResponse({ error: 'Choose a supported delivery country.' }, 400);
+    }
     const url = new URL(request.url);
-    const sessionConfig = buildSessionConfig(url.origin, lineItems, requiresShipping);
+    const sessionConfig = buildSessionConfig(url.origin, lineItems, destination, env.STRIPE_AUTOMATIC_TAX === 'true');
     // Include the charged Price ID so the paid-order webhook can match each
     // snapshot to a Stripe line even after the catalogue has been edited.
     ids.forEach((sku, index) => {
@@ -302,7 +236,7 @@ return async function ({ request, env }) {
       return jsonResponse({ error: 'We could not start checkout. Please try again.' }, 502);
     }
 
-    return jsonResponse({ url: session.url });
+    return jsonResponse({ url: session.url, sessionId: session.id });
   } catch (error: any) {
     // Log the real cause (e.g. a deleted Stripe price) for the site owner,
     // but don't leak Stripe internals to the browser.

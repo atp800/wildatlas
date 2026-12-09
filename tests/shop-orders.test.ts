@@ -4,13 +4,19 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import Stripe from 'stripe';
 import { onRequestPost } from '../functions/api/webhook.ts';
+import { onRequestGet as download } from '../functions/api/download.ts';
+import { orderStatusHandler } from '../functions/api/order-status.ts';
 
 test('signed webhooks reconcile mixed orders and out-of-order refunds in the real schema', async t => {
   const sql = new DatabaseSync(':memory:');
   sql.exec(readFileSync(new URL('../migrations/0001_shop.sql', import.meta.url), 'utf8'));
+  sql.exec(`INSERT INTO product_variants (id,sku,content_slug,name,fulfilment_type,currency,price,stripe_price_id,inventory_type)
+    VALUES ('art','art','art','Art','digital','GBP','3.00','price_art','unlimited');
+    INSERT INTO digital_files VALUES ('file1','art','print.jpg',1,'art/version1.jpg')`);
   const db = {
     prepare: (statement: string) => ({ bind: (...values: any[]) => ({
       first: async () => sql.prepare(statement).get(...values) ?? null,
+      all: async () => ({ results: sql.prepare(statement).all(...values) }),
       run: () => sql.prepare(statement).run(...values),
     }) }),
     batch: async (statements: any[]) => {
@@ -70,7 +76,7 @@ test('signed webhooks reconcile mixed orders and out-of-order refunds in the rea
     throw new Error('Unexpected request ' + path);
   });
   const env = { SHOP_DB: db, CONSERVATION_MODE: 'test', STRIPE_SECRET_KEY: 'sk_test_fake',
-    STRIPE_WEBHOOK_SECRET: 'whsec_test', RESEND_API_KEY: 're_test_only' };
+    STRIPE_WEBHOOK_SECRET: 'whsec_test', RESEND_API_KEY: 're_test_only', DOWNLOAD_LINK_SECRET: 'test-download-secret' };
   const stripe = new Stripe(env.STRIPE_SECRET_KEY);
   async function event(type: string, object: unknown, livemode = false) {
     const payload = JSON.stringify({ type, livemode, data: { object } });
@@ -96,18 +102,55 @@ test('signed webhooks reconcile mixed orders and out-of-order refunds in the rea
   assert.equal((await event('checkout.session.completed', session)).status, 200);
   assert.equal((await event('checkout.session.async_payment_succeeded', session)).status, 200);
   assert.equal(order().payment_status, 'partially_refunded');
+  assert.equal(email, undefined);
+  assert.equal(sql.prepare('SELECT count(*) AS n FROM download_grants').get()?.n, 1);
+  env.CONSERVATION_MODE = 'live';
+  env.STRIPE_SECRET_KEY = 'sk_live_fake';
+  assert.equal((await event('checkout.session.completed', { ...session, livemode: true }, true)).status, 200);
+  assert.equal(email!.key, 'order-confirmation/cs_test_mixed');
+  assert.match(email!.html, /Download print.jpg/);
+  assert.match(email!.html, /preparing the physical items/);
+  const link = email!.html.match(/https:\/\/preview.example\/api\/download\?token=[a-f0-9]{64}/)![0];
+  const requestDownload = (url: string) => download({ request: new Request(url), env: {
+    SHOP_DB: db as any, SHOP_DOWNLOADS: { get: async key => {
+      assert.equal(key, 'art/version1.jpg');
+      return { body: new Response('private image').body! };
+    } },
+  } });
+  assert.equal((await requestDownload('https://preview.example/api/download')).status, 404);
+  const permitted = await requestDownload(link);
+  assert.equal(await permitted.text(), 'private image');
+  assert.equal(permitted.headers.get('Cache-Control'), 'private, no-store');
+  env.CONSERVATION_MODE = 'test';
+  env.STRIPE_SECRET_KEY = 'sk_test_fake';
   refund = { ...refund, id: 're_products', amount: 2200, metadata: {} } as typeof refund;
   assert.equal((await event('refund.created', { id: refund.id })).status, 200);
   assert.equal(order().payment_status, 'refunded');
   assert.equal(sql.prepare('SELECT count(*) AS n FROM refunds').get()?.n, 2);
   assert.equal(sql.prepare('SELECT count(*) AS n FROM customers').get()?.n, 1);
   assert.equal(sql.prepare('SELECT count(*) AS n FROM orders').get()?.n, 1);
-  assert.equal(email, undefined);
-  env.CONSERVATION_MODE = 'live';
-  env.STRIPE_SECRET_KEY = 'sk_live_fake';
-  assert.equal((await event('checkout.session.completed', { ...session, livemode: true }, true)).status, 200);
-  assert.equal(email!.key, 'order-confirmation/cs_test_mixed');
-  assert.match(email!.html, /Download Print/);
-  assert.match(email!.html, /preparing the physical items/);
+  assert.equal((await requestDownload(link)).status, 404);
   sql.close();
+});
+
+test('return page only trusts an actual paid Stripe shop session and exposes no customer data', async () => {
+  const session = { livemode: false, mode: 'payment', status: 'complete', payment_status: 'unpaid',
+    metadata: { conservation_program: 'wildatlas-v1' }, customer_details: { email: 'private@example.com' } };
+  let calls = 0;
+  const handler = orderStatusHandler(() => ({ checkout: { sessions: {
+    retrieve: async () => { calls++; return session; },
+  } } }) as any);
+  const check = (query = '') => handler({
+    request: new Request('https://preview.example/api/order-status' + query),
+    env: { CONSERVATION_MODE: 'test' },
+  });
+  assert.equal((await check()).status, 400);
+  assert.equal((await check('?session_id=cs_live_1234567890')).status, 404);
+  assert.equal(calls, 0);
+  const query = '?session_id=cs_test_1234567890';
+  assert.deepEqual(await (await check(query)).json(), { state: 'pending' });
+  session.payment_status = 'paid';
+  assert.deepEqual(await (await check(query)).json(), { state: 'paid' });
+  session.metadata.conservation_program = '';
+  assert.equal((await check(query)).status, 404);
 });

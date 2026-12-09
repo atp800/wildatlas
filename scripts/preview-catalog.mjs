@@ -22,7 +22,7 @@ async function sandboxPrice(sku, offer, sourceId, amount) {
   const price = existing.data[0] ?? await stripe.prices.create({
     lookup_key: lookup, currency: 'gbp', unit_amount: cents,
     product_data: { name: [offer.name, offer.variant].filter(Boolean).join(' — '),
-      metadata: { sku, physical: String(offer.physical), downloadURL: offer.downloadURL ?? '' } },
+      metadata: { sku, physical: String(offer.physical) } },
   }, { idempotencyKey: lookup });
   if (price.livemode || !price.active || price.currency !== 'gbp' || price.unit_amount !== cents) {
     throw new Error('Invalid sandbox price for ' + sku);

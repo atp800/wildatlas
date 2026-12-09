@@ -29,7 +29,7 @@ test('a sale stays on its variant and preview checkout snapshots the price actua
   const db = { prepare: () => ({ bind: (sku: string) => ({ first: async () => sku === blue.id &&
     ({ price: '25.00', sale_price: sale, sale_stripe_price_id: 'price_sandbox' }) }) }) };
   const checkout = () => run({ request: new Request('https://preview.example/api/checkout', { method: 'POST',
-    body: JSON.stringify({ items: [{ id: blue.id, quantity: 1, price: 1 }] }) }),
+    body: JSON.stringify({ items: [{ id: blue.id, quantity: 1, price: 1 }], shippingCountry: 'GB' }) }),
     env: { STRIPE_SECRET_KEY: 'sk_test_mock', CONSERVATION_MODE: 'test', SHOP_DB: db } });
   assert.equal((await checkout()).status, 200);
   assert.equal(session.line_items[0].price, 'price_sandbox');
@@ -62,11 +62,19 @@ test('checkout charges server prices for separate variants and rejects parent, u
     unit_amount: badPrice ? 1 : id === 'price_blue' ? 2000 : 2500 }) },
     checkout: { sessions: { create: async (params: any) => { created = params; return { url: 'https://checkout.stripe.com/test' }; } } } };
   const handler = createCheckoutHandler(catalog, () => stripe as any);
-  const request = (items: any[]) => handler({ request: new Request('https://wildatlas.org/api/checkout', {
-    method: 'POST', body: JSON.stringify({ items }), headers: { 'Content-Type': 'application/json' },
+  const request = (items: any[], shippingCountry = 'GB') => handler({ request: new Request('https://wildatlas.org/api/checkout', {
+    method: 'POST', body: JSON.stringify({ items, shippingCountry }), headers: { 'Content-Type': 'application/json' },
   }), env: { STRIPE_SECRET_KEY: 'test-only' } });
   assert.equal((await request([{ id: 'bottle::blue', quantity: 2, price: 1 }, { id: 'bottle::green', quantity: 1 }])).status, 200);
   assert.deepEqual(created.line_items, [{ price: 'price_blue', quantity: 2 }, { price: 'price_green', quantity: 1 }]);
+  assert.deepEqual(created.shipping_address_collection.allowed_countries, ['GB']);
+  assert.deepEqual(created.shipping_options.map((option: any) => option.shipping_rate_data.fixed_amount.amount), [400]);
+  assert.equal(created.automatic_tax, undefined);
+  assert.equal((await request([{ id: 'bottle::blue', quantity: 1 }], 'US')).status, 200);
+  assert.deepEqual(created.shipping_address_collection.allowed_countries, ['US']);
+  assert.deepEqual(created.shipping_options.map((option: any) => option.shipping_rate_data.fixed_amount.amount), [1000]);
+  assert.equal((await request([{ id: 'bottle::blue', quantity: 1 }], 'CH')).status, 400);
+  assert.equal((await request([{ id: 'bottle::blue', quantity: 1 }], '')).status, 400);
   for (const id of ['bottle', 'bottle::missing', 'bottle::red', '__proto__']) {
     created = null;
     assert.equal((await request([{ id, quantity: 1 }])).status, 400);

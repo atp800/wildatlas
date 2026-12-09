@@ -1,6 +1,7 @@
 import Stripe from 'stripe';
 import { Resend } from 'resend';
 import { liveMode } from '../_lib/conservation.ts';
+import { grantDownloads } from '../_lib/private-downloads.ts';
 import { checkoutLines, savePaidOrder, syncRefund, trackedOrder, type ShopDb } from '../_lib/shop-orders.ts';
 
 function requireEnv(env: any, name: string) {
@@ -60,40 +61,26 @@ export async function onRequestPost({ request, env }: { request: Request; env: R
       
       if (session.payment_status === 'paid') {
         const lineItems = await checkoutLines(stripe, session.id);
-        if (db && trackedOrder(session)) await savePaidOrder(db, stripe, session, lineItems);
-        // Preview accepts test orders without emailing the addresses used in tests.
-        if (env.CONSERVATION_MODE === 'test') return Response.json({ received: true });
-        
-        const digitalDownloads: {name: string, url: string}[] =[];
-        let hasPhysical = false;
-
-        lineItems.forEach(item => {
-          // Because we "expanded" the product, item.price.product is a full Product object
-          const product = item.price?.product as Stripe.Product;
-          
-          if (product && product.metadata) {
-            // Read metadata directly from Stripe
-            const isPhysical = product.metadata.physical === 'true'; 
-            const downloadURL = product.metadata.downloadURL;
-
-            if (!isPhysical && downloadURL) {
-              // Ensure URL is absolute so it works in the email
-              let fullUrl = downloadURL;
-              if (!fullUrl.startsWith('http')) {
-                const urlObj = new URL(request.url);
-                fullUrl = `${urlObj.origin}${fullUrl.startsWith('/') ? '' : '/'}${fullUrl}`;
-              }
-              digitalDownloads.push({
-                name: product.name,
-                url: fullUrl
-              });
-            } else if (isPhysical) {
-              hasPhysical = true;
-            }
-          }
+        if (db && trackedOrder(session)) {
+          await savePaidOrder(db, stripe, session, lineItems);
+          const order = await db.prepare('SELECT payment_status FROM orders WHERE id = ?')
+            .bind(session.id).first<{ payment_status: string }>();
+          if (order?.payment_status === 'refunded') return Response.json({ received: true });
+        }
+        const customerEmail = session.customer_details?.email ?? session.customer_email;
+        const origin = new URL(request.url).origin;
+        const digitalDownloads = db && trackedOrder(session)
+          ? await grantDownloads(db, session.id, String(env.DOWNLOAD_LINK_SECRET ?? ''), origin) : [];
+        const hasPhysical = lineItems.some(item => {
+          const product = item.price?.product as Stripe.Product | undefined;
+          return product?.metadata?.physical === 'true';
         });
-
-        const customerEmail = session.customer_details?.email;
+        // Preview never emails arbitrary addresses. This inbox simulates
+        // delivery within Resend for the controlled end-to-end test.
+        if (env.CONSERVATION_MODE === 'test' &&
+          !(env.PREVIEW_EMAIL_TEST === 'true' && customerEmail === 'delivered@resend.dev')) {
+          return Response.json({ received: true });
+        }
         const customerName = escapeHtml(session.customer_details?.name || 'there');
 
         if (customerEmail) {
@@ -104,7 +91,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: R
           if (digitalDownloads.length > 0) {
             emailHtml += `<h2>Your Digital Downloads:</h2><ul>`;
             digitalDownloads.forEach(dl => {
-              emailHtml += `<li><a href="${dl.url}" target="_blank">Download ${dl.name}</a></li>`;
+              emailHtml += `<li><a href="${escapeHtml(dl.url)}" target="_blank">Download ${escapeHtml(dl.name)}</a></li>`;
             });
             emailHtml += `</ul>`;
           }

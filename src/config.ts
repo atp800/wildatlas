@@ -7,7 +7,7 @@
 export const siteConfig = {
   store: {
     // When false, products show "Currently Unavailable" instead of an
-    // add-to-cart button, and checkout is blocked with the message below.
+    // add-to-cart button. The cart also blocks its checkout button.
     isActive: import.meta.env.PUBLIC_SHOP_PREVIEW === 'true',
     unavailableLabel: 'Currently Unavailable',
     inactiveCheckoutMessage:

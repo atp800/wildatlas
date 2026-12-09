@@ -24,6 +24,8 @@ Runtime environment variables belong in Cloudflare Pages settings, not config.ts
 | `STRIPE_SECRET_KEY` | Checkout and server-side Stripe reads | Keep your existing live secret key |
 | `STRIPE_WEBHOOK_SECRET` | Verifies payment and refund webhook signatures | Use the secret for this environment's Stripe endpoint |
 | `RESEND_API_KEY` | Sends order confirmation/download emails | Keep your existing key |
+| `DOWNLOAD_LINK_SECRET` | Derives private order download links | Use the existing encrypted value for the deployment environment |
+| `STRIPE_AUTOMATIC_TAX` | Enables Stripe Tax calculation at checkout when set to `true` | Leave absent until tax registrations, Stripe Tax and product tax settings are ready |
 | `CONSERVATION_MODE` | Chooses real or simulated purchases for the tracker | Optional: leave absent, or use live |
 
 **CONSERVATION_MODE defaults to live. You do not need to add it to Cloudflare.**
@@ -59,6 +61,8 @@ Sessions, PaymentIntents, Charges and Refunds in addition to checkout permission
 Both [Stripe webhooks](DATABASE.md#paid-orders-and-refunds) use the 2023-10-16 API
 version and listen for checkout completions and refund events. The
 production webhook also sends the customer confirmation and download email.
+
+Physical checkout allows the UK, EEA, Canada, US, Australia and New Zealand. The buyer selects their destination in the cart. Checkout restricts the address to that country and displays one rate, £4 for the UK or £10 for the other supported destinations. Product stock remains controlled in the Astro catalogue. Verify actual carrier or supplier costs and delivery estimates before enabling physical products.
 
 Git integration behaviour: [Cloudflare's deployment guide](https://developers.cloudflare.com/pages/get-started/git-integration/).
 
