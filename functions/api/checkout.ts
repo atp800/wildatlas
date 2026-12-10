@@ -11,6 +11,7 @@ type CatalogProduct = {
   salePrice?: string | null;
   supplier?: string | null;
   supplierSku?: string | null;
+  supplierVariantId?: string | null;
   supplierCost?: string | null;
   supplierCurrency?: string | null;
   priceId: string;
@@ -52,6 +53,7 @@ export function buildSessionConfig(
   if (collectTax) sessionConfig.automatic_tax = { enabled: true };
   if (destination) {
     const rate = shippingRate(destination);
+    sessionConfig.phone_number_collection = { enabled: true };
     sessionConfig.shipping_address_collection = { allowed_countries: [destination] };
     sessionConfig.shipping_options = [{
       shipping_rate_data: {
@@ -223,7 +225,8 @@ return async function ({ request, env }) {
       const offer = selected.get(sku)!;
       const snapshot = JSON.stringify({ sku, priceId: offer.priceId, name: offer.name,
         variant: offer.variant, regularPrice: offer.regularPrice, price: (offer.unitAmount / 100).toFixed(2),
-        supplier: offer.supplier, supplierSku: offer.supplierSku, supplierCost: offer.supplierCost,
+        supplier: offer.supplier, supplierSku: offer.supplierSku, supplierVariantId: offer.supplierVariantId,
+        supplierCost: offer.supplierCost,
         supplierCurrency: offer.supplierCurrency, physical: offer.physical });
       if (snapshot.length > 500) throw new Error('Catalogue snapshot exceeds Stripe metadata limit for ' + sku);
       sessionConfig.metadata![`item_${index + 1}`] = snapshot;

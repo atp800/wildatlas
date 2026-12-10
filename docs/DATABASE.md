@@ -70,13 +70,13 @@ Saved edits affect the remote preview database. To change the structure of a tab
 
 ## Schema
 
-[0001_shop.sql](../migrations/0001_shop.sql) is the authoritative list of fields, keys and constraints.
+The [numbered migrations](../migrations/) define the fields, keys and constraints. [0001_shop.sql](../migrations/0001_shop.sql) creates the initial tables and later migrations add features.
 
 | Records | Tables | Relationship |
 | --- | --- | --- |
 | Catalogue and buyers | [product_variants](#product_variants), [customers](#customers) | One row per SKU or customer. Email can change independently of the customer ID. |
 | Purchases and refunds | [orders](#orders), [order_items](#order_items), [refunds](#refunds), [refund_items](#refund_items) | Store purchase-time snapshots. A shipping-only refund needs no refund item. Stripe object IDs are unique. |
-| Supplier fulfilment | [supplier_orders](#supplier_orders), [supplier_order_items](#supplier_order_items), [shipments](#shipments), [shipment_items](#shipment_items) | Record which units were ordered from a supplier and which travelled in each parcel. |
+| Supplier fulfilment | [supplier_orders](#supplier_orders), [supplier_order_items](#supplier_order_items), [shipments](#shipments), [shipment_items](#shipment_items), [cj_fulfilment](#cj_fulfilment), [cj_api_session](#cj_api_session) | Record supplier orders and parcels and track automated CJ payment reservations. |
 | Newsletter | [newsletter_subscriptions](#newsletter_subscriptions), [newsletter_consent_events](#newsletter_consent_events) | One subscription per customer and topic, with dated consent history. |
 | Conservation | [voting_periods](#voting_periods), [period_causes](#period_causes), [vote_codes](#vote_codes), [conservation_donations](#conservation_donations) | A vote selects a cause in its own period. Each order can earn one purchase code and each customer one signup code. Donations record actual transfers. |
 | Digital and animal access | [digital_files](#digital_files), [download_grants](#download_grants), [marine_animals](#marine_animals), [animal_tracking_codes](#animal_tracking_codes) | File grants identify a purchased line and a file version. Animal codes identify a unit within a purchased line. |
@@ -139,6 +139,7 @@ One row per checkout. The order contains the amounts paid for the whole purchase
 | `email` | Text | Optional | Receipt email used at checkout, preserved separately from the customer’s current email. |
 | `recipient_name` | Text | Optional | Person named on the parcel, including a gift recipient. |
 | `shipping_address` | Text | Optional | Delivery address supplied for this order. Can be empty for digital-only orders. |
+| `shipping_phone` | Text | Optional | Phone number collected during physical checkout for the carrier. |
 | `currency` | Text | Required | Currency the buyer paid in. Line items and refunds inherit this currency. |
 | `product_total` | Text | Required | Final product charges after discounts, including product tax. Starting amount for the conservation calculation. |
 | `product_tax` | Text | Required | Tax already included in the product total. |
@@ -172,6 +173,7 @@ One row per purchased line. For example, two identical bracelets can share a lin
 | `total` | Text | Required | Final amount paid for all units on this line, including tax and after discounts. |
 | `supplier_ref` | Text | Optional | Supplier used for this purchase. |
 | `supplier_sku` | Text | Optional | Supplier’s stock code for the purchased option. |
+| `supplier_variant_id` | Text | Optional | Exact supplier variant identifier snapshotted at checkout and used for CJ submission. |
 | `supplier_cost` | Text | Optional | Supplier charge per unit on this order. Leave empty until known. |
 | `supplier_currency` | Text | Optional | Currency of the supplier charge. Required whenever a supplier cost is supplied. |
 
@@ -217,6 +219,26 @@ One row per order Wild Atlas places with a supplier to fulfil a customer purchas
 | `shipping_cost` | Text | Optional | Shipping cost paid by Wild Atlas to the supplier. |
 | `submitted_at` | Text | Optional | When the order was submitted to the supplier. |
 
+### cj_fulfilment
+
+One automation record per CJ supplier order. See the [CJ fulfilment guide](CJ_DROPSHIPPING.md#automatic-order-fulfilment).
+
+| Field | Type | Presence | Meaning |
+| --- | --- | --- | --- |
+| `supplier_order_id` | Text | Required | Primary key and link to `supplier_orders.id`. |
+| `lease_until` | Integer | Default: 0 | UTC epoch second when another scan may take over this order. |
+| `checked_at` | Integer | Default: 0 | Last scan time in UTC epoch seconds, incremented on each claim to prevent duplicate work. |
+| `payment_parent_id` | Text | Optional | CJ payment group containing the verified supplier order. |
+| `payment_quote_id` | Text | Optional | CJ payment ID used to reserve budget and pay the quoted amount. |
+| `reserved_cents` | Integer | Optional | Amount reserved against both caps, in US cents. |
+| `reserved_day` | Text | Optional | UTC date when budget was reserved. |
+| `observed_paid_day` | Text | Optional | UTC date when CJ payment was first confirmed. Unconfirmed reservations carry forward. |
+| `issue` | Text | Optional | Reason a scan could not proceed, for staff review. |
+
+### cj_api_session
+
+One shared CJ API session cache. `id` is always `1`. `encrypted_tokens` contains the access and refresh tokens encrypted with a key derived from the production CJ secret. The worker manages both fields.
+
 ### supplier_order_items
 
 Lists units requested from each supplier. One purchase line can be split across supplier orders.
@@ -238,9 +260,12 @@ One row per physical parcel. A supplier can send one order in several parcels.
 | `supplier_order_id` | Text | Optional | Supplier order that produced the parcel, via `supplier_orders.id`, if applicable. |
 | `carrier` | Text | Optional | Delivery company handling the parcel. |
 | `tracking_number` | Text | Optional | Parcel tracking reference issued by the carrier. |
+| `tracking_url` | Text | Optional | HTTPS tracking link supplied by CJ. |
 | `status` | Text | Required | Parcel state, e.g. `in_transit` or `delivered`. |
 | `shipped_at` | Text | Optional | When the parcel was dispatched. |
 | `delivered_at` | Text | Optional | When delivery was recorded. |
+| `dispatch_email_started_at` | Integer | Optional | UTC epoch second of the first dispatch email attempt. |
+| `dispatch_email_sent_at` | Integer | Optional | UTC epoch second when Resend accepted the dispatch email. |
 
 ### shipment_items
 
@@ -414,6 +439,14 @@ One enquiry, refund request or erasure request. This table records what was requ
 ### conservation_profit_months
 
 One row per reconciled month. See the [field reference and input example](CONSERVATION_TRACKING.md#record-a-month).
+
+### monthly_profit_reports
+
+One email record per closed month. `month` is the primary key in `YYYY-MM` format.
+`email_body` retains the exact private draft for safe retries. `first_attempt_at`
+is the UTC epoch second that starts the retry window. `provider_id` is set once
+Resend accepts the email. The public tracker reads approved figures from
+`conservation_profit_months`.
 
 ## Migrations
 

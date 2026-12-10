@@ -1,5 +1,5 @@
 import Stripe from 'stripe';
-import { Resend } from 'resend';
+import { sendConfirmation } from '../_lib/order-confirmations.ts';
 import { liveMode } from '../_lib/conservation.ts';
 import { grantDownloads } from '../_lib/private-downloads.ts';
 import { checkoutLines, savePaidOrder, syncRefund, trackedOrder, type ShopDb } from '../_lib/shop-orders.ts';
@@ -13,14 +13,6 @@ function requireEnv(env: any, name: string) {
   return trimmed;
 }
 
-export function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
 
 export async function onRequestPost({ request, env }: { request: Request; env: Record<string, unknown> }) {
   const signature = request.headers.get('stripe-signature');
@@ -67,52 +59,20 @@ export async function onRequestPost({ request, env }: { request: Request; env: R
             .bind(session.id).first<{ payment_status: string }>();
           if (order?.payment_status === 'refunded') return Response.json({ received: true });
         }
-        const customerEmail = session.customer_details?.email ?? session.customer_email;
+        const email = session.customer_details?.email ?? session.customer_email;
         const origin = new URL(request.url).origin;
-        const digitalDownloads = db && trackedOrder(session)
-          ? await grantDownloads(db, session.id, String(env.DOWNLOAD_LINK_SECRET ?? ''), origin) : [];
-        const hasPhysical = lineItems.some(item => {
-          const product = item.price?.product as Stripe.Product | undefined;
-          return product?.metadata?.physical === 'true';
-        });
-        // Preview never emails arbitrary addresses. This inbox simulates
-        // delivery within Resend for the controlled end-to-end test.
         if (env.CONSERVATION_MODE === 'test' &&
-          !(env.PREVIEW_EMAIL_TEST === 'true' && customerEmail === 'delivered@resend.dev')) {
+          !(env.PREVIEW_EMAIL_TEST === 'true' && email === 'delivered@resend.dev')) {
+          if (db && trackedOrder(session)) await grantDownloads(db, session.id, String(env.DOWNLOAD_LINK_SECRET ?? ''), origin);
           return Response.json({ received: true });
         }
-        const customerName = escapeHtml(session.customer_details?.name || 'there');
-
-        if (customerEmail) {
-          const resend = new Resend(requireEnv(env, 'RESEND_API_KEY'));
-          let emailHtml = `<h1>Thank you for your order, ${customerName}! 🌊</h1>`;
-          emailHtml += `<p>Your payment of £${(session.amount_total! / 100).toFixed(2)} was successful.</p>`;
-          
-          if (digitalDownloads.length > 0) {
-            emailHtml += `<h2>Your Digital Downloads:</h2><ul>`;
-            digitalDownloads.forEach(dl => {
-              emailHtml += `<li><a href="${escapeHtml(dl.url)}" target="_blank">Download ${escapeHtml(dl.name)}</a></li>`;
-            });
-            emailHtml += `</ul>`;
-          }
-          
-          if (hasPhysical) {
-            emailHtml += `<p>We are currently preparing the physical items in your order. We'll send another email as soon as they ship!</p>`;
-          }
-
-          const { error: emailError } = await resend.emails.send({
-            from: 'Wild Atlas <orders@wildatlas.org>',
-            to: customerEmail,
-            subject: 'Order Confirmation & Downloads - Wild Atlas',
-            html: emailHtml,
-          }, { idempotencyKey: `order-confirmation/${session.id}` });
-          
-          if (emailError) {
-            console.error(`Resend delivery failed: ${emailError.name}`);
-            // Non-2xx makes Stripe retry the webhook, so the delivery email isn't silently lost
-            return new Response(JSON.stringify({ error: 'Order email delivery failed' }), { status: 500 });
-          }
-
+        if (email) {
+          const result = await sendConfirmation({
+            orderId: session.id, email, origin, env, tracked: trackedOrder(session),
+            total: ((session.amount_total ?? 0) / 100).toFixed(2),
+            physical: lineItems.some(item => (item.price?.product as Stripe.Product | undefined)?.metadata?.physical === 'true'),
+          });
+          if (result.state === 'retry_later') return new Response('Confirmation needs retry', { status: 503 });
         }
       }
     } 

@@ -1,4 +1,4 @@
-# CJ product imports
+# CJ product imports and fulfilment
 
 [Documentation index](README.md)
 
@@ -7,9 +7,8 @@ CJ product can contain multiple variants in one editable Markdown listing with d
 images. Nothing is published until you edit the draft, set it live, commit/push,
 and Cloudflare successfully rebuilds the site.
 
-This is a product importer with Stripe price setup. It does not place/pay CJ
-orders, synchronise stock automatically, calculate checkout freight or send
-tracking updates. Orders must be fulfilled manually in CJ for now.
+Use the local importer to create draft listings and set up Stripe prices. The
+production shop handles paid CJ fulfilment through the hourly shop operations scan.
 
 ## One-time setup
 
@@ -131,28 +130,53 @@ use a separate test copy. Production Cloudflare checkout still uses its existing
    [Testing](TESTING_GUIDE.md). The Store is currently disabled in
    `src/config.ts`; enable it only once shipping and fulfilment are ready.
 
-For each paid Stripe order, use the Stripe Product metadata to find the exact CJ
-SKU/variant, then manually create/pay the corresponding CJ order using the
-customer's shipping address and quantities. Record the Stripe-to-CJ order
-mapping to avoid duplicates. Send the customer tracking information manually.
-The importer never sends customer data to CJ. Check stock periodically and turn
-off `inStock` (then rebuild/deploy) when a variant becomes unavailable.
+Check stock periodically and turn off `inStock` when a variant becomes
+unavailable. Checkout applies the destination-specific shop rate. CJ freight
+is quoted to Wild Atlas after payment and may differ from that rate. Verify
+cost, transit time and import arrangements per market before enabling a physical variant.
 
-**Sales blocker:** checkout currently offers generic UK/international fixed
-shipping options, including delivery estimates; it does not calculate CJ freight
-or restrict each option by destination. Configure appropriate delivery countries,
-rates and estimates before selling physical CJ products. Importing drafts is
-ready independently of this sales setup. No automatic fulfilment is implied by a
-successful payment or confirmation email.
+## Automatic order fulfilment
+
+1. A paid live Stripe checkout writes the selected CJ variant IDs, quantities,
+   shipping address and phone to D1. The [hourly shop scan](SHOP_OPERATIONS.md)
+   queues eligible orders paid from the activation date. It processes one supplier
+   order per scan and can advance additional orders with a staff scan.
+2. The scan requests a route from the configured warehouse country and selects
+   the lowest CJ freight quote. It creates an unpaid supplier order for the CJ
+   items and verifies the order contents and payment group before paying.
+3. The CJ wallet payment uses the quoted payment ID. The cap is **US$100 per
+   supplier order and US$200 per UTC day**, including freight and fees in that
+   quote. An order over the individual cap needs review. A daily cap hold rolls
+   to a later scan. An unconfirmed payment continues to reserve budget until CJ
+   confirms it or staff resolve it. The scan never repeats a reserved payment.
+4. When CJ reports dispatch with a tracking number, the scan updates D1 and
+   emails the buyer. It checks for delivery on subsequent scans. In mixed
+   orders the existing download flow handles the digital items.
+
+Look up exceptions in [shop operations](SHOP_OPERATIONS.md) and use the Wild Atlas
+order number to find the supplier order in My CJ. Check the CJ wallet billing
+history before paying a held order. Review incomplete addresses, split or
+unmatched parcels, closed orders and refunds with the supplier. A Stripe refund
+does not cancel or refund a CJ order. Supplier charges raised after the original
+quote, such as a makeup bill, require manual review.
 
 ## Cloudflare changes
 
-No new Cloudflare secret, KV namespace, D1 database, Worker, Access application
-or CJ webhook is needed for this local import workflow. In particular, do not
-add `CJ_API_KEY` to public/build variables. Keep the existing Pages build command
-`npm run build`, output `dist`, and existing Stripe/Resend runtime secrets.
-Commit/push and a successful Pages deployment are still required for changes to
-reach the public site. Nothing in this setup deploys automatically from your PC.
+The local importer uses `.env.cj.local`. Automatic fulfilment uses these
+**Production** settings in Cloudflare Workers & Pages → wildatlas → Settings
+→ Variables and Secrets.
+
+| Setting | Value |
+| --- | --- |
+| `CJ_API_KEY` | Encrypted secret from your CJ account. |
+| `CJ_FULFILMENT_START` | ISO timestamp in UTC. Only checkouts paid at or after it enter the queue. Leave it unset to pause. Keep the original timestamp when resuming to include orders paid during the pause. |
+| `CJ_FROM_COUNTRY` | Optional two-letter warehouse country, defaults to `CN`. |
+
+Apply `0005_cj_fulfilment.sql` before deploying Pages. Redeploy after changing
+production variables. The existing shop operations Worker triggers the scan.
+Run the staff `cj-check` command for a production credential check. In CJ's
+sandbox you can simulate payment, dispatch and tracking without spending wallet
+funds. Production requires available wallet funds when a live order is paid.
 
 ## Combining previously imported single-option drafts
 
@@ -191,4 +215,5 @@ npm run build
 
 API references: [CJ authentication](https://developers.cjdropshipping.com/en/api/api2/api/auth.html),
 [products and variants](https://developers.cjdropshipping.com/en/api/api2/api/product.html),
+[orders, wallet payment and sandbox](https://developers.cjdropshipping.com/en/api/api2/api/shopping.html),
 [error codes](https://developers.cjdropshipping.com/en/api/api2/standard/ps-code.html).

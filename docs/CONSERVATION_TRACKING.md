@@ -6,7 +6,30 @@ Wild Atlas pledges **40% of shop profits** to conservation charities. The public
 
 ## Record a month
 
-After closing a month, use the payment, refund and supplier records alongside your actual expenses. Record one GBP row in `conservation_profit_months`.
+The shop operations Worker emails a draft for the previous UTC month on its
+first successful hourly run after month-end, normally at 00:17 UTC on the first.
+It uses the configured shop-alert address and sends one report per month. The
+email contains Stripe sales, refunds and processing fees, recorded D1 sales
+tax, differences to investigate, and expenses to confirm. CJ quotes are shown
+in USD when available. Check settled GBP charges and credits before using them.
+The draft is private and publishing requires staff approval.
+
+Use these commands from the project folder with the existing shop operations
+credential. `profit-preview` refreshes the numbers and returns a JSON object
+with `review`, `warnings` and the readable report.
+
+```powershell
+node --env-file=.env.shop-ops.local scripts/shop-ops.mjs profit-preview 2026-11
+node --env-file=.env.shop-ops.local scripts/shop-ops.mjs profit-publish .wrangler/profit-review.json
+```
+
+Copy the contents of the `review` object into the private JSON file, keeping
+the `month` field. Verify the warnings and edit the amounts before publishing.
+Use exact two-decimal GBP strings such as `"12.50"`. Supplier, shipping, import,
+sales tax and payment costs require an explicit amount. The planned marketing
+budget, actual marketing and other operating costs accept JSON `null` for
+figures still unknown. If a late refund changes an earlier month, preview and
+publish that month again.
 
 | Field | What to enter |
 | --- | --- |
@@ -28,7 +51,8 @@ The tracker subtracts sales tax, import fees, supplier costs, shipping costs and
 
 For example, **£100 of direct margin** leaves £50 after the default reserve. Of that £50, **£20 is pledged** and **£30 stays with the business**. You can earmark £25 of the reserve for marketing without changing the pledge.
 
-In Cloudflare D1, open the console for the database running the profit tracker. Enter or correct a closed month with an upsert like the one below. Replace the example values with your figures. Use exact two-decimal GBP text.
+You can also enter or correct a closed month directly in Cloudflare D1 with an
+upsert like the one below. Replace the example amounts with your reviewed figures.
 
 ```sql
 INSERT INTO conservation_profit_months
@@ -55,5 +79,11 @@ The total is a pledge. The “already donated” amount on the page refers to ac
 ## Deployment
 
 Apply `0002_conservation_profit_months.sql` and `0003_conservation_operating_budget.sql` to `SHOP_DB` before deploying this tracker. Test and production use separate D1 databases. Use the matching [migration config](DATABASE.md#migrations). The second migration preserves prior monthly records and their actual costs. They start with zero separately recorded tax because their previous sales figures already excluded it.
+
+For the monthly email, apply `0006_monthly_profit_reports.sql` before deploying
+Pages and the shop operations Worker. A failed run retries hourly. The report
+keeps the same Resend idempotency key for 23 hours after its first send attempt.
+If the retry window expires, verify the message in Resend before taking action.
+See [shop operations](SHOP_OPERATIONS.md#staff-commands).
 
 Run `npm run test:conservation` to check the profit calculation, the public API and the original Stripe reconciliation logic. On the Conservation page, verify that a saved closed-month row changes the total, while a current-month row has no effect.

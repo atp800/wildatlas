@@ -6,10 +6,15 @@ import Stripe from 'stripe';
 import { onRequestPost } from '../functions/api/webhook.ts';
 import { onRequestGet as download } from '../functions/api/download.ts';
 import { orderStatusHandler } from '../functions/api/order-status.ts';
+import { notifyShopAlerts, reconcileShop } from '../functions/_lib/shop-reconciliation.ts';
+import { Resend } from 'resend';
+import { onRequestPost as shopOps } from '../functions/api/shop-ops.ts';
 
 test('signed webhooks reconcile mixed orders and out-of-order refunds in the real schema', async t => {
   const sql = new DatabaseSync(':memory:');
   sql.exec(readFileSync(new URL('../migrations/0001_shop.sql', import.meta.url), 'utf8'));
+  sql.exec(readFileSync(new URL('../migrations/0004_shop_operations.sql', import.meta.url), 'utf8'));
+  sql.exec(readFileSync(new URL('../migrations/0005_cj_fulfilment.sql', import.meta.url), 'utf8'));
   sql.exec(`INSERT INTO product_variants (id,sku,content_slug,name,fulfilment_type,currency,price,stripe_price_id,inventory_type)
     VALUES ('art','art','art','Art','digital','GBP','3.00','price_art','unlimited');
     INSERT INTO digital_files VALUES ('file1','art','print.jpg',1,'art/version1.jpg')`);
@@ -55,6 +60,7 @@ test('signed webhooks reconcile mixed orders and out-of-order refunds in the rea
   let refund = { id: 're_shipping', payment_intent: 'pi_test', currency: 'gbp',
     status: 'pending', amount: 400, created: 1796600002, metadata: { conservation_shipping_refund_pence: '400' } };
   let email: { html: string; key: string | null } | undefined;
+  let sent = 0;
   t.mock.method(globalThis, 'fetch', async (input: string, init: RequestInit) => {
     const url = new URL(input);
     const path = url.pathname;
@@ -70,8 +76,9 @@ test('signed webhooks reconcile mixed orders and out-of-order refunds in the rea
     if (path.endsWith('/promotion_codes/promo_test')) return Response.json({ code: 'SAVE1' });
     if (path.includes('/refunds/')) return Response.json(refund);
     if (url.hostname === 'api.resend.com' && path === '/emails') {
+      sent++;
       email = { ...JSON.parse(init.body as string), key: new Headers(init.headers).get('Idempotency-Key') };
-      return Response.json({ id: 'email_test' });
+      return Response.json({ id: 'email_test_' + sent });
     }
     throw new Error('Unexpected request ' + path);
   });
@@ -110,7 +117,20 @@ test('signed webhooks reconcile mixed orders and out-of-order refunds in the rea
   assert.equal(email!.key, 'order-confirmation/cs_test_mixed');
   assert.match(email!.html, /Download print.jpg/);
   assert.match(email!.html, /preparing the physical items/);
-  const link = email!.html.match(/https:\/\/preview.example\/api\/download\?token=[a-f0-9]{64}/)![0];
+  assert.equal((await event('checkout.session.completed', { ...session, livemode: true }, true)).status, 200);
+  assert.equal(sent, 1);
+  const orderNumber = order().order_number;
+  const staffEnv = { ...env, SHOP_DB: db as any, SHOP_OPS_ADMIN_TOKEN: 'staff-test', SHOP_OPS_CRON_TOKEN: 'schedule-test' };
+  const staff = (token: string) => shopOps({ env: staffEnv, request: new Request('https://wildatlas.org/api/shop-ops', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + token },
+    body: JSON.stringify({ action: 'resend', order: orderNumber, requestId: '00000000-0000-4000-8000-000000000001' }),
+  }) });
+  assert.equal((await staff('schedule-test')).status, 404);
+  assert.equal((await staff('staff-test')).status, 200);
+  assert.equal((await staff('staff-test')).status, 200);
+  assert.equal(sent, 2);
+  assert.equal(sql.prepare('SELECT count(*) AS n FROM orders').get()?.n, 1);
+  const link = email!.html.match(/https:\/\/wildatlas\.org\/api\/download\?token=[a-f0-9]{64}/)![0];
   const requestDownload = (url: string) => download({ request: new Request(url), env: {
     SHOP_DB: db as any, SHOP_DOWNLOADS: { get: async key => {
       assert.equal(key, 'art/version1.jpg');
@@ -123,6 +143,21 @@ test('signed webhooks reconcile mixed orders and out-of-order refunds in the rea
   assert.equal(permitted.headers.get('Cache-Control'), 'private, no-store');
   env.CONSERVATION_MODE = 'test';
   env.STRIPE_SECRET_KEY = 'sk_test_fake';
+  sql.exec("UPDATE order_confirmation_attempts SET delivery_status='bounced' WHERE provider_id='email_test_2'");
+  await reconcileShop(db as any, { charges: { list: async () => ({ has_more: false, data: [
+    { id: 'ch_missing', paid: true, captured: true, livemode: false,
+      metadata: { conservation_program: 'wildatlas-v1' }, payment_intent: 'pi_missing' },
+  ] }) } } as any, false, undefined, 1796600000 + 49 * 3600);
+  assert.deepEqual(sql.prepare('SELECT kind FROM shop_alerts ORDER BY kind').all().map(r => r.kind),
+    ['awaiting_dispatch', 'confirmation_issue', 'missing_order']);
+  const notify = new Resend('re_test_only');
+  assert.equal(await notifyShopAlerts(db as any, notify, 'ops@example.com'), 3);
+  assert.equal(await notifyShopAlerts(db as any, notify, 'ops@example.com'), 0);
+  assert.equal(sent, 3);
+  sql.exec("UPDATE orders SET fulfilment_status='fulfilled'; UPDATE order_confirmation_attempts SET delivery_status='delivered'");
+  await reconcileShop(db as any, { charges: { list: async () => ({ has_more: false, data: [] }) } } as any, false,
+    undefined, 1796600000 + 50 * 3600);
+  assert.deepEqual(sql.prepare('SELECT kind FROM shop_alerts WHERE resolved_at IS NULL').all().map(r => r.kind), ['missing_order']);
   refund = { ...refund, id: 're_products', amount: 2200, metadata: {} } as typeof refund;
   assert.equal((await event('refund.created', { id: refund.id })).status, 200);
   assert.equal(order().payment_status, 'refunded');

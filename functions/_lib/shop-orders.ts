@@ -94,16 +94,17 @@ export async function savePaidOrder(db: ShopDb, stripe: Stripe, session: Stripe.
       id, order_number, customer_id, stripe_checkout_session_id, stripe_payment_intent_id,
       paid_at, email, recipient_name, shipping_address, currency, product_total, product_tax,
       shipping_total, shipping_tax, discount_code, discount, total_paid, payment_status,
-      fulfilment_status, conservation_rate_bps
+      fulfilment_status, conservation_rate_bps, shipping_phone
     ) VALUES (?, ?, (SELECT id FROM customers WHERE stripe_customer_id = ? OR email = ? COLLATE NOCASE
         ORDER BY CASE WHEN stripe_customer_id = ? THEN 0 ELSE 1 END LIMIT 1),
-      ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'paid', 'unfulfilled', ?)
+      ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'paid', 'unfulfilled', ?, ?)
     ON CONFLICT(id) DO NOTHING`).bind(orderId, orderNumber, customerRef, email?.trim() ?? null, customerRef,
     session.id, intent, timestamp(charge.created), email, shippingDetails?.name ?? null,
     shippingDetails?.address ? JSON.stringify(shippingDetails.address) : null, 'GBP', money(product),
     money((session.total_details?.amount_tax ?? 0) - (session.shipping_cost?.amount_tax ?? 0)),
     money(shipping), money(session.shipping_cost?.amount_tax ?? 0), code,
-    money(session.total_details?.amount_discount ?? 0), money(product + shipping), CONSERVATION_PERCENTAGE * 100));
+    money(session.total_details?.amount_discount ?? 0), money(product + shipping), CONSERVATION_PERCENTAGE * 100,
+    shippingDetails && session.customer_details?.phone || null));
 
   for (const item of items) {
     const snapshot = snapshots.get(item.price?.id);
@@ -113,12 +114,14 @@ export async function savePaidOrder(db: ShopDb, stripe: Stripe, session: Stripe.
     }
     statements.push(db.prepare(`INSERT INTO order_items (
       id, order_id, stripe_line_item_id, sku, name_at_purchase, variant_at_purchase, fulfilment_type,
-      quantity, regular_price, price, discount, tax, total, supplier_ref, supplier_sku, supplier_cost, supplier_currency
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`).bind(
+      quantity, regular_price, price, discount, tax, total, supplier_ref, supplier_sku, supplier_cost, supplier_currency,
+      supplier_variant_id
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`).bind(
       item.id, orderId, item.id, snapshot.sku, snapshot.name ?? item.description, snapshot.variant ?? null,
       snapshot.physical ? 'physical' : 'digital', item.quantity, decimal(snapshot.regularPrice),
       decimal(snapshot.price), money(item.amount_discount), money(item.amount_tax), money(item.amount_total),
-      snapshot.supplier ?? null, snapshot.supplierSku ?? null, snapshot.supplierCost ?? null, snapshot.supplierCurrency ?? null));
+      snapshot.supplier ?? null, snapshot.supplierSku ?? null, snapshot.supplierCost ?? null, snapshot.supplierCurrency ?? null,
+      snapshot.supplierVariantId ?? null));
   }
   await writeBatch(db, statements);
 }

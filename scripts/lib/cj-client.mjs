@@ -16,7 +16,7 @@ export function createCJClient({ apiKey, cache, fetcher = fetch, now = Date.now,
     queue = result.catch(() => {});
     return result;
   }
-  async function call(endpoint, { token, body, params } = {}) {
+  async function call(endpoint, { token, body, params, retry = true, emptyOk = false } = {}) {
     const url = new URL(endpoint, BASE);
     for (const [key, value] of Object.entries(params ?? {})) {
       if (value !== undefined) url.searchParams.set(key, String(value));
@@ -27,18 +27,22 @@ export function createCJClient({ apiKey, cache, fetcher = fetch, now = Date.now,
       let response;
       try {
         response = await fetcher(url, {
-          method: body ? 'POST' : 'GET', redirect: 'error', signal: AbortSignal.timeout(20000),
+          // Older Pages compatibility dates accept manual redirects only.
+          // A 3xx fails validation without forwarding credentials.
+          method: body ? 'POST' : 'GET', redirect: 'manual', signal: AbortSignal.timeout(20000),
           headers: { 'Content-Type': 'application/json', ...(token ? { 'CJ-Access-Token': token } : {}) },
           ...(body ? { body: JSON.stringify(body) } : {}),
         });
       } catch { throw new CJError('CJ could not be reached. Check your connection and retry.'); }
-      if ((response.status === 429 || response.status >= 500) && attempt < 2) {
+      if (retry && (response.status === 429 || response.status >= 500) && attempt < 2) {
         const retry = Number(response.headers.get('retry-after'));
         await sleep(Math.min(30000, Math.max(2000 * (attempt + 1), Number.isFinite(retry) ? retry * 1000 : 0)));
         continue;
       }
       const result = await response.json().catch(() => null);
-      if (!response.ok || result?.result !== true || result?.code !== 200 || result.data == null) {
+      const accepted = (result?.result === true && result.code === 200) ||
+        (result?.result === undefined && result?.success === true && (result.code === 200 || result.code === undefined));
+      if (!response.ok || !accepted || (!emptyOk && result.data == null)) {
         // Never echo upstream bodies/messages: they may include credentials.
         const code = Number.isInteger(result?.code) ? result.code : response.status;
         throw new CJError(`CJ request failed (code ${code}). Check API access, quota and credentials in CJ.`, code);
@@ -79,5 +83,21 @@ export function createCJClient({ apiKey, cache, fetcher = fetch, now = Date.now,
     search: (keyword, page = 1, countryCode) => get('product/listV2', { keyWord: keyword, page, size: 20, countryCode }),
     product: pid => get('product/query', { pid }),
     stock: vid => get('product/stock/queryByVid', { vid }),
+    freight: body => serial(async () => call('logistic/freightCalculate', { token: await token(), body })),
+    order: orderId => get('shopping/order/getOrderDetail', { orderId }),
+    shipmentOrders: shipmentOrderId => get('shopping/order/list', { shipmentOrderId, status: 'UNPAID', pageNum: 1, pageSize: 10 }),
+    createOrder: body => serial(async () => call('shopping/order/createOrderV2', { token: await token(), body, retry: false })),
+    addCart: cjOrderId => serial(async () => call('shopping/order/addCart', {
+      token: await token(), body: { cjOrderIdList: [cjOrderId] }, retry: false,
+    })),
+    confirmCart: cjOrderId => serial(async () => call('shopping/order/addCartConfirm', {
+      token: await token(), body: { cjOrderIdList: [cjOrderId] }, retry: false,
+    })),
+    quote: shipmentOrderId => serial(async () => call('shopping/order/saveGenerateParentOrder', {
+      token: await token(), body: { shipmentOrderId }, retry: false,
+    })),
+    pay: (shipmentOrderId, payId) => serial(async () => call('shopping/pay/payBalanceV2', {
+      token: await token(), body: { shipmentOrderId, payId }, retry: false, emptyOk: true,
+    })),
   };
 }

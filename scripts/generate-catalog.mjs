@@ -111,6 +111,7 @@ for (const file of files) {
     salePrice: frontmatter.salePrice == null ? null : Number(frontmatter.salePrice).toFixed(2),
     supplier: frontmatter.supplier ?? null,
     supplierSku: frontmatter.cjSku ?? null,
+    supplierVariantId: frontmatter.cjVariantId ?? null,
     supplierCost: frontmatter.supplierCost == null ? null : Number(frontmatter.supplierCost).toFixed(2),
     supplierCurrency: frontmatter.supplierCurrency ?? null,
     priceId,
