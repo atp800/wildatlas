@@ -1,5 +1,5 @@
-// Shared by the Stripe tracker and the public page. Money is always integer pence.
-export const CONSERVATION_PERCENTAGE = 40;
+// Share the profit pledge rate across the public tracker, reports and order records.
+export const CONSERVATION_PERCENTAGE = 30;
 export const CONSERVATION_PROGRAM = 'wildatlas-v1';
 
 // Original Stripe sales calculation, retained for historical reconciliation.

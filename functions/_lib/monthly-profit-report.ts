@@ -1,6 +1,6 @@
 import type Stripe from 'stripe';
 import type { Resend } from 'resend';
-import { CONSERVATION_PROGRAM } from '../../src/lib/conservation.ts';
+import { CONSERVATION_PERCENTAGE, CONSERVATION_PROGRAM } from '../../src/lib/conservation.ts';
 import { calculateMonthProfit, profitAmountPence, profitPledgePence, type ProfitMonth } from './profit-tracker.ts';
 import type { ShopDb } from './shop-orders.ts';
 
@@ -157,9 +157,9 @@ export async function monthlyProfitDraft(db: ShopDb, stripe: Stripe, month: stri
     ...(estimate ? [
       `Operating reserve at 50% of direct margin: ${gbp(estimate.reserve)}`,
       `Estimated monthly profit: ${gbp(estimate.profit)}`,
-      `Indicative pledge for this month alone: ${gbp(profitPledgePence(estimate.profit))}`,
+      `Indicative pledge for this month alone (at ${CONSERVATION_PERCENTAGE}% of profit): ${gbp(profitPledgePence(estimate.profit))}`,
       ...(published ? [] : ['This estimate assumes £0 for unconfirmed supplier costs, shipping and import fees.']),
-    ] : ['Profit and pledge estimates are pending expense and reconciliation review.']),
+    ] : [`Profit and pledge estimates are pending expense and reconciliation review. The pledge rate is ${CONSERVATION_PERCENTAGE}% of profit.`]),
     '',
     ...[...warnings].map(warning => '- ' + warning),
     '',

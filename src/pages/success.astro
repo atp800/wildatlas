@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Nav from '../components/Nav.astro';
 import { siteConfig } from '../config';
+import { CONSERVATION_PERCENTAGE } from '../lib/conservation';
 
 ---
 
@@ -23,7 +24,7 @@ import { siteConfig } from '../config';
 
       {siteConfig.conservation.isEnabled && (
         <div id="paid-conservation" hidden>
-          <p>Thank you for supporting our conservation fund. Contributions are calculated when the month’s figures are confirmed.</p>
+          <p>Thank you for supporting our conservation fund. We pledge {CONSERVATION_PERCENTAGE}% of shop profits to conservation charities and update the quarterly total as monthly accounts are confirmed.</p>
           <a href="/conservation">See the conservation fund</a>
         </div>
       )}

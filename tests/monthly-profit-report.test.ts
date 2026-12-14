@@ -25,6 +25,7 @@ test('a closed-month report reconciles a late refund, retries consistently and p
   const now = new Date('2027-01-04T00:17:00Z');
   assert.equal(previousMonth(now), '2026-12');
   assert.equal(closedMonth('2027-01', now), false);
+  let hasPendingRefund = true;
   const stripe = {
     charges: { list: async () => ({ has_more: false, data: [{
       id: 'ch_a', livemode: true, paid: true, captured: true, amount_captured: 3000, currency: 'gbp',
@@ -33,13 +34,14 @@ test('a closed-month report reconciles a late refund, retries consistently and p
     }] }) },
     refunds: { list: async () => ({ has_more: false, data: [
       { id: 're_a', charge: 'ch_a', status: 'succeeded', currency: 'gbp', amount: 500, balance_transaction: { currency:'gbp', fee: 0 } },
-      { id: 're_b', charge: 'ch_a', status: 'pending', currency: 'gbp', amount: 100 },
+      ...(hasPendingRefund ? [{ id: 're_b', charge: 'ch_a', status: 'pending', currency: 'gbp', amount: 100 }] : []),
     ] }) },
   } as any;
   let attempts = 0;
   let firstPayload: string;
-  const resend = { emails: { send: async (message: unknown, options: { idempotencyKey: string }) => {
+  const resend = { emails: { send: async (message: { text: string }, options: { idempotencyKey: string }) => {
     assert.equal(options.idempotencyKey, 'monthly-profit/2026-12');
+    assert.match(message.text, /Indicative pledge for this month alone \(at 30% of profit\): £3\.65/);
     attempts++;
     const mapped = JSON.stringify(message);
     if (attempts === 1) { firstPayload = mapped; throw new Error('Transport interrupted'); }
@@ -50,6 +52,8 @@ test('a closed-month report reconciles a late refund, retries consistently and p
   assert.equal(draft.review.sales, '25.00');
   assert.equal(draft.review.payment_fees, '0.65');
   assert.match(draft.text, /1 refund\(s\) are pending/);
+  assert.match(draft.text, /The pledge rate is 30% of profit/);
+  hasPendingRefund = false;
   const send = () => sendMonthlyProfitReport(db, stripe, resend, 'owner@example.com', now);
   await assert.rejects(send, /Transport interrupted/);
   assert.equal((await send()).state, 'sent');

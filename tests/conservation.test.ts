@@ -200,25 +200,25 @@ test('the public tracker reads reconciled months without exposing sales or costs
     all: async <T>() => ({ results: db.prepare(sql).all(...values) as unknown as T[] }),
   }) }) };
   const close = new Date('2026-12-09T12:00:00Z');
-  const expected = { committedPence: 1600, allTimePence: 3600, period: 'October–December 2026',
+  const expected = { committedPence: 1200, allTimePence: 2700, period: 'October–December 2026',
     reconciledThrough: '2026-11', usesBudgetEstimate: false, currency: 'GBP' };
   assert.deepEqual(await profitTotals(binding, close), expected);
   db.prepare('UPDATE conservation_profit_months SET sales = ? WHERE month = ?').run('175.00', '2026-10');
-  assert.equal((await profitTotals(binding, close)).committedPence, 600);
+  assert.equal((await profitTotals(binding, close)).committedPence, 450);
   db.prepare('UPDATE conservation_profit_months SET actual_marketing_spend = ? WHERE month = ?').run('90.00', '2026-11');
   assert.equal((await profitTotals(binding, close)).committedPence, 0);
-  assert.equal((await profitTotals(binding, close)).allTimePence, 2000);
+  assert.equal((await profitTotals(binding, close)).allTimePence, 1500);
   db.exec(`DELETE FROM conservation_profit_months;
     INSERT INTO conservation_profit_months
     (month,sales,sales_tax,import_fees,supplier_costs,shipping_costs,payment_fees,planned_marketing_budget)
     VALUES ('2026-11','250.00','30.00','20.00','70.00','20.00','10.00','25.00')`);
   const estimate = await profitTotals(binding, close);
-  assert.equal(estimate.committedPence, 2000); // £100 margin, £50 reserve, £20 pledge.
+  assert.equal(estimate.committedPence, 1500); // £100 margin, £50 reserve, £15 pledge.
   assert.equal(estimate.usesBudgetEstimate, true);
   db.exec("UPDATE conservation_profit_months SET actual_marketing_spend = '60.00'");
-  assert.equal((await profitTotals(binding, close)).committedPence, 1600);
+  assert.equal((await profitTotals(binding, close)).committedPence, 1200);
   db.exec("UPDATE conservation_profit_months SET actual_marketing_spend = '30.00', other_costs = '5.00'");
-  assert.equal((await profitTotals(binding, close)).committedPence, 2600);
+  assert.equal((await profitTotals(binding, close)).committedPence, 1950);
   assert.equal((await profitTotals(binding, close)).usesBudgetEstimate, false);
   const response = await onRequestGet({ env: { SHOP_DB: binding } });
   assert.equal(response.status, 200);

@@ -2,7 +2,7 @@
 
 [Documentation index](README.md) · [Shop database](DATABASE.md)
 
-Wild Atlas pledges **40% of shop profits** to conservation charities. The public tracker shows the commitment from confirmed monthly accounts, grouped by calendar quarter in UTC. Stripe payments and refunds still reach the order database as they happen. They feed your reconciliation before the public total changes.
+Wild Atlas pledges **30% of shop profits** to conservation charities. The public tracker shows the commitment from confirmed monthly accounts, grouped by calendar quarter in UTC. Stripe payments and refunds still reach the order database as they happen. They feed your reconciliation before the public total changes.
 
 ## Record a month
 
@@ -10,7 +10,9 @@ The shop operations Worker emails a draft for the previous UTC month on its
 first successful hourly run after month-end, normally at 00:17 UTC on the first.
 It uses the configured shop-alert address and sends one report per month. The
 email contains Stripe sales, refunds and processing fees, recorded D1 sales
-tax, differences to investigate, and expenses to confirm. CJ quotes are shown
+tax, differences to investigate, and expenses to confirm. When there is enough
+information to estimate monthly profit, the draft shows an indicative pledge at
+30% of that profit. CJ quotes are shown
 in USD when available. Check settled GBP charges and credits before using them.
 The draft is private and publishing requires staff approval.
 
@@ -49,7 +51,7 @@ publish that month again.
 
 The tracker subtracts sales tax, import fees, supplier costs, shipping costs and payment fees to find the direct margin. By default it reserves **50% of positive margin** for marketing and other operating expenses. If only some actual costs are entered, the estimate uses the larger of that reserve and the costs known so far. When both actuals are entered, their total replaces the reserve. Enter `'0.00'` for a confirmed zero cost and `NULL` if it is still unknown.
 
-For example, **£100 of direct margin** leaves £50 after the default reserve. Of that £50, **£20 is pledged** and **£30 stays with the business**. You can earmark £25 of the reserve for marketing without changing the pledge.
+For example, **£100 of direct margin** leaves £50 after the default reserve. Of that £50, **£15 is pledged** and **£35 stays with the business**. You can earmark £25 of the reserve for marketing without changing the pledge.
 
 You can also enter or correct a closed month directly in Cloudflare D1 with an
 upsert like the one below. Replace the example amounts with your reviewed figures.
@@ -72,9 +74,9 @@ ON CONFLICT(month) DO UPDATE SET
 
 Issue refunds through Stripe. Count successful refunds in the original sale month's net sales and update that row if a later refund changes it. Include any restored stock costs or supplier credits consistently in the revised figures. For the separate D1 order history, a partial refund that includes shipping should still carry `conservation_shipping_refund_pence` on the Stripe refund. See [refund recording](DATABASE.md#paid-orders-and-refunds).
 
-The tracker adds the recorded months' profit or loss within a quarter, then calculates 40% of any positive balance. A loss can reduce the pledge for its own quarter to zero. Losses are not carried into other quarters. The current calendar month is excluded until it closes. The public response includes pledge totals, the period, the latest month recorded and whether the current quarter uses an estimate. Monthly sales and costs stay private.
+The tracker adds the recorded months' profit or loss within a quarter, then calculates 30% of any positive balance. The all-time total sums those quarterly pledges at the same rate. A loss can reduce the pledge for its own quarter to zero. Losses are not carried into other quarters. The current calendar month is excluded until it closes. The public response includes pledge totals, the period, the latest month recorded and whether the current quarter uses an estimate. Monthly sales and costs stay private.
 
-The total is a pledge. The “already donated” amount on the page refers to actual transfers and is still maintained separately. Before switching a live tracker with any existing commitments to this policy, confirm how those commitments should be preserved.
+The “already donated” amount records actual transfers separately from the calculated pledge.
 
 ## Deployment
 

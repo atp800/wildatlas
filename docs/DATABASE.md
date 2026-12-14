@@ -150,7 +150,7 @@ One row per checkout. The order contains the amounts paid for the whole purchase
 | `total_paid` | Text | Required | Original payment before refunds. Must equal product total plus shipping total. |
 | `payment_status` | Text | Required | Current payment state, e.g. `paid` or `partially_refunded`. |
 | `fulfilment_status` | Text | Required | Overall delivery progress, e.g. `partially_fulfilled` when the download is ready and a parcel is outstanding. |
-| `conservation_rate_bps` | Integer | Default: 1000 | Conservation pledge rate at purchase in basis points. 1,000 means 10%. Allowed range is 0–10,000. |
+| `conservation_rate_bps` | Integer | Legacy default: 1000 | Snapshot of the conservation pledge rate. The checkout webhook records 3,000 for the current 30% policy. The public tracker uses quarterly profit to calculate pledges. Allowed range is 0–10,000. |
 
 ### order_items
 

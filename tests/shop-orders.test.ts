@@ -96,6 +96,7 @@ test('signed webhooks reconcile mixed orders and out-of-order refunds in the rea
   assert.equal((await event('checkout.session.completed', session, true)).status, 400);
   assert.equal((await event('refund.created', { id: refund.id })).status, 200);
   assert.equal(order().payment_status, 'paid');
+  assert.equal(order().conservation_rate_bps, 3000);
   assert.equal(order().product_total, '22.00');
   assert.equal(order().product_tax, '3.50');
   assert.equal(order().discount_code, 'SAVE1');
