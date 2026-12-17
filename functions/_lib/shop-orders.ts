@@ -13,6 +13,14 @@ export interface ShopDb {
   batch(statements: Statement[]): Promise<{ success: boolean }[]>;
 }
 
+export function markFullyShipped(db: ShopDb, orderId: string) {
+  return db.prepare(`UPDATE orders SET fulfilment_status='fulfilled' WHERE id=?
+    AND fulfilment_status IN ('unfulfilled','partially_fulfilled') AND NOT EXISTS (
+      SELECT 1 FROM order_items i WHERE i.order_id=orders.id AND i.fulfilment_type='physical' AND i.quantity >
+        (SELECT COALESCE(SUM(si.quantity),0) FROM shipment_items si JOIN shipments s ON s.id=si.shipment_id
+        WHERE si.order_item_id=i.id AND s.order_id=orders.id AND s.shipped_at IS NOT NULL))`).bind(orderId);
+}
+
 function stripeId(value: string | { id: string } | null | undefined) {
   return typeof value === 'string' ? value : value?.id ?? null;
 }
@@ -65,7 +73,10 @@ export async function savePaidOrder(db: ShopDb, stripe: Stripe, session: Stripe.
   const { product, shipping } = productAmount(session);
   const snapshots = new Map(Object.entries(session.metadata ?? {})
     .filter(([key]) => /^item_\d+$/.test(key))
-    .map(([, value]) => { const item = JSON.parse(value); return [item.priceId, item] as const; }));
+    .map(([key, value]) => {
+      const item = JSON.parse(value);
+      return [item.priceId, { ...item, inkthreadableDesigns: session.metadata?.[`ink_${key.slice(5)}`] }] as const;
+    }));
   if (items.length === 0 || snapshots.size !== items.length ||
       items.reduce((sum, item) => sum + item.amount_total, 0) !== product) {
     throw new Error('Checkout lines do not reconcile to the order');
@@ -122,6 +133,11 @@ export async function savePaidOrder(db: ShopDb, stripe: Stripe, session: Stripe.
       decimal(snapshot.price), money(item.amount_discount), money(item.amount_tax), money(item.amount_total),
       snapshot.supplier ?? null, snapshot.supplierSku ?? null, snapshot.supplierCost ?? null, snapshot.supplierCurrency ?? null,
       snapshot.supplierVariantId ?? null));
+    if (snapshot.supplier === 'inkthreadable' && typeof snapshot.inkthreadableDesigns === 'string' &&
+        snapshot.inkthreadableDesigns.length >= 2 && snapshot.inkthreadableDesigns.length <= 500) {
+      statements.push(db.prepare(`INSERT INTO inkthreadable_order_artwork (order_item_id,designs) VALUES (?,?)
+        ON CONFLICT DO NOTHING`).bind(item.id, snapshot.inkthreadableDesigns));
+    }
   }
   await writeBatch(db, statements);
 }

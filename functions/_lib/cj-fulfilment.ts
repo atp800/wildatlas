@@ -1,7 +1,7 @@
 import { Resend } from 'resend';
 import { CJError, createCJClient } from '../../scripts/lib/cj-client.mjs';
 import { shippingCountry } from '../../src/lib/shipping.ts';
-import type { ShopDb } from './shop-orders.ts';
+import { markFullyShipped, type ShopDb } from './shop-orders.ts';
 
 const ORDER_CAP = 10_000;
 const DAY_CAP = 20_000;
@@ -108,11 +108,7 @@ async function dispatch(db: ShopDb, job: Job, order: Order, lines: Line[], detai
       delivered_at=COALESCE(shipments.delivered_at,excluded.delivered_at)`)
       .bind(id, job.order_id, job.id, detail.trackingProvider ?? null, tracking, url, status, shippedAt, status === 'delivered' ? at : null),
     ...lines.map(line => db.prepare(`INSERT INTO shipment_items VALUES (?,?,?) ON CONFLICT DO NOTHING`).bind(id, line.id, line.quantity)),
-    db.prepare(`UPDATE orders SET fulfilment_status='fulfilled' WHERE id=?
-      AND fulfilment_status IN ('unfulfilled','partially_fulfilled') AND NOT EXISTS (
-        SELECT 1 FROM order_items i WHERE i.order_id=orders.id AND i.fulfilment_type='physical' AND i.quantity >
-          (SELECT COALESCE(SUM(si.quantity),0) FROM shipment_items si JOIN shipments s ON s.id=si.shipment_id
-          WHERE si.order_item_id=i.id AND s.order_id=orders.id AND s.shipped_at IS NOT NULL))`).bind(job.order_id));
+    markFullyShipped(db, job.order_id));
   if (!order.email) throw new FulfilmentHold('Missing recipient for dispatch email');
   const attempt = await db.prepare(`UPDATE shipments SET dispatch_email_started_at=COALESCE(dispatch_email_started_at,?)
     WHERE id=? AND dispatch_email_sent_at IS NULL AND (dispatch_email_started_at IS NULL OR dispatch_email_started_at>?)

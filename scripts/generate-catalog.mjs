@@ -5,7 +5,8 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseProduct } from './lib/product-files.mjs';
-import { productOffers } from '../src/lib/products.mjs';
+import { optionId, productOffers } from '../src/lib/products.mjs';
+import { printDesigns } from '../src/lib/inkthreadable-designs.mjs';
 
 const root = process.cwd();
 const productsDir = path.join(root, 'src', 'content', 'products');
@@ -55,9 +56,12 @@ for (const file of files) {
     if (!Array.isArray(parent.variants) || !parent.variants.length) fail(`${file}: variants must be a nonempty list`);
     const seen = new Set();
     for (const variant of parent.variants) {
-      if (!variant || typeof variant.cjVariantId !== 'string' || !variant.cjVariantId.trim() || seen.has(variant.cjVariantId)) fail(`${file}: missing or duplicate variant ID`);
+      const variantId = variant && optionId(parent.supplier, variant);
+      if (typeof variantId !== 'string' || !variantId.trim() || seen.has(variantId)) fail(`${file}: missing or duplicate variant ID`);
+      if (parent.supplier === 'inkthreadable' && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(variantId)) fail(`${file}: invalid Inkthreadable option ID`);
+      if (parent.supplier === 'cj' && (typeof variant.cjSku !== 'string' || !variant.cjSku.trim())) fail(`${file}: missing variant cjSku`);
       if (typeof variant.label !== 'string' || !variant.label.trim()) fail(`${file}: missing variant label`);
-      seen.add(variant.cjVariantId);
+      seen.add(variantId);
     }
   }
   for (const offer of productOffers(parentId, parent)) {
@@ -71,6 +75,20 @@ for (const file of files) {
       if (typeof frontmatter[field] !== 'string' || !frontmatter[field].trim()) fail(`${file} is missing ${field}`);
     }
     if (frontmatter.physical !== true) fail(`${file}: CJ products must be physical`);
+  }
+  const isInkthreadable = parent.supplier === 'inkthreadable';
+  let inkthreadableDesigns;
+  if (isInkthreadable) {
+    const sku = frontmatter.inkthreadableSku;
+    if (typeof sku !== 'string' || !sku.trim()) fail(`${file} is missing inkthreadableSku`);
+    if (frontmatter.physical !== true) fail(`${file}: Inkthreadable products must be physical`);
+    if (frontmatter.inkthreadableDesigns !== undefined && !(
+      frontmatter.inkthreadableDesigns && typeof frontmatter.inkthreadableDesigns === 'object' &&
+      !Array.isArray(frontmatter.inkthreadableDesigns) && Object.keys(frontmatter.inkthreadableDesigns).length === 0
+    )) {
+      try { inkthreadableDesigns = printDesigns(frontmatter.inkthreadableDesigns); }
+      catch (error) { fail(`${file}: ${error.message}`); }
+    }
   }
 
   const priceId = readValue(frontmatter, 'stripePriceId');
@@ -110,10 +128,11 @@ for (const file of files) {
     regularPriceId: regularId,
     salePrice: frontmatter.salePrice == null ? null : Number(frontmatter.salePrice).toFixed(2),
     supplier: frontmatter.supplier ?? null,
-    supplierSku: frontmatter.cjSku ?? null,
-    supplierVariantId: frontmatter.cjVariantId ?? null,
+    supplierSku: (isInkthreadable ? frontmatter.inkthreadableSku?.trim() : frontmatter.cjSku) ?? null,
+    supplierVariantId: optionId(parent.supplier, frontmatter) ?? null,
     supplierCost: frontmatter.supplierCost == null ? null : Number(frontmatter.supplierCost).toFixed(2),
     supplierCurrency: frontmatter.supplierCurrency ?? null,
+    inkthreadableDesigns,
     priceId,
     unitAmount,
     currency: CURRENCY,

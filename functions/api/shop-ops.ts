@@ -4,6 +4,9 @@ import { sendConfirmation, type ConfirmationEnv } from '../_lib/order-confirmati
 import { notifyShopAlerts, reconcileShop } from '../_lib/shop-reconciliation.ts';
 import { cjClient, runCjFulfilment } from '../_lib/cj-fulfilment.ts';
 import { CJError } from '../../scripts/lib/cj-client.mjs';
+import { createInkthreadableClient, InkthreadableApiError } from '../../scripts/lib/inkthreadable-client.mjs';
+import { inkthreadableShippingMethods } from '../_lib/inkthreadable-config.ts';
+import { runInkthreadableFulfilment } from '../_lib/inkthreadable-fulfilment.ts';
 import { closedMonth, monthlyProfitDraft, publishProfitMonth, sendMonthlyProfitReport } from '../_lib/monthly-profit-report.ts';
 
 type Env = ConservationEnv & ConfirmationEnv & {
@@ -13,8 +16,25 @@ type Env = ConservationEnv & ConfirmationEnv & {
   CJ_API_KEY?: string;
   CJ_FULFILMENT_START?: string;
   CJ_FROM_COUNTRY?: string;
+  INKTHREADABLE_APP_ID?: string;
+  INKTHREADABLE_SECRET_KEY?: string;
+  INKTHREADABLE_FULFILMENT_START?: string;
+  INKTHREADABLE_SHIPPING_METHODS?: string;
+  INKTHREADABLE_PILOT_ORDER?: string;
+  INKTHREADABLE_BRAND_NAME?: string;
 };
 const reply = (data: object, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
+
+function inkthreadableOptions(env: Env) {
+  const since = env.INKTHREADABLE_FULFILMENT_START?.trim();
+  const pilotOrder = env.INKTHREADABLE_PILOT_ORDER?.trim() || undefined;
+  if (!since || !/^\d{4}-\d{2}-\d{2}T.*Z$/.test(since) || !Number.isFinite(Date.parse(since))) {
+    throw new Error('Set INKTHREADABLE_FULFILMENT_START to a UTC ISO timestamp.');
+  }
+  if (pilotOrder && !/^WA-[A-Z0-9]{1,24}$/.test(pilotOrder)) throw new Error('Invalid Inkthreadable pilot order number.');
+  return { since, pilotOrder, brandName: env.INKTHREADABLE_BRAND_NAME?.trim(),
+    routes: inkthreadableShippingMethods(env.INKTHREADABLE_SHIPPING_METHODS) };
+}
 
 async function matchesSecret(header: string | null, secret?: string) {
   if (!secret || !header?.startsWith('Bearer ') || header.length > 256) return false;
@@ -54,7 +74,18 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
           console.error('CJ fulfilment scan failed');
         }
       }
-      await reconcileShop(db, stripeClient(env), live, resend, undefined, cjFailed);
+      let inkthreadableFailed = false;
+      if (live && env.INKTHREADABLE_FULFILMENT_START) {
+        try {
+          if (!resend) throw new Error('Inkthreadable dispatch requires Resend');
+          const supplier = createInkthreadableClient({ appId: env.INKTHREADABLE_APP_ID, secretKey: env.INKTHREADABLE_SECRET_KEY });
+          await runInkthreadableFulfilment(db, supplier, resend, inkthreadableOptions(env));
+        } catch {
+          inkthreadableFailed = true;
+          console.error('Inkthreadable fulfilment scan failed');
+        }
+      }
+      await reconcileShop(db, stripeClient(env), live, resend, undefined, cjFailed, inkthreadableFailed);
       const notified = resend && env.SHOP_ALERT_EMAIL ? await notifyShopAlerts(db, resend, env.SHOP_ALERT_EMAIL) : 0;
       return reply({ ok: true, notified });
     }
@@ -84,6 +115,23 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
         throw error;
       }
       return reply({ connected: true, enabled: !!env.CJ_FULFILMENT_START });
+    }
+    if (input?.action === 'ink-check') {
+      if (!liveMode(env) || !env.INKTHREADABLE_APP_ID?.trim() || !env.INKTHREADABLE_SECRET_KEY?.trim()) {
+        return reply({ error: 'Production Inkthreadable credentials are unavailable' }, 503);
+      }
+      try {
+        await createInkthreadableClient({ appId: env.INKTHREADABLE_APP_ID, secretKey: env.INKTHREADABLE_SECRET_KEY }).connect();
+        await db.prepare('SELECT 1 FROM inkthreadable_fulfilment LIMIT 1').bind().first();
+        await db.prepare('SELECT 1 FROM inkthreadable_order_artwork LIMIT 1').bind().first();
+        const options = env.INKTHREADABLE_FULFILMENT_START ? inkthreadableOptions(env) : null;
+        const routes = options?.routes ?? (env.INKTHREADABLE_SHIPPING_METHODS ? inkthreadableShippingMethods(env.INKTHREADABLE_SHIPPING_METHODS) : null);
+        return reply({ connected: true, migrationReady: true, emailConfigured: !!env.RESEND_API_KEY,
+          enabled: !!options, pilotOrder: options?.pilotOrder ?? null, destinations: [...(routes?.keys() ?? [])] });
+      } catch (error) {
+        return reply({ error: error instanceof InkthreadableApiError ? error.message :
+          'Check the Inkthreadable configuration, D1 migration and API credentials' }, 503);
+      }
     }
     if (input?.action === 'list') {
       const { results } = await db.prepare(`SELECT a.kind, COALESCE(o.order_number,a.reference) AS reference,

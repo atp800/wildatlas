@@ -15,11 +15,11 @@ Nothing in this document enables or blocks sales automatically.
 | --- | --- |
 | WildAtlas product / file | {{SLUG}} — src/content/products/{{SLUG}}.md |
 | Working title | {{TITLE}} |
-| Supplier / CJ product ID (unverified identifiers) | {{SUPPLIER}} / {{PRODUCT_ID}} |
+| Supplier / {{PRODUCT_ID_LABEL}} (unverified identifiers) | {{SUPPLIER}} / {{PRODUCT_ID}} |
 | Category / type (editorial, not legal classification) | {{CATEGORY}} / {{TYPE}} |
 | Record created | {{DATE}} |
 | Template guidance reviewed | 2026-12-06 — recheck sources when assessing a product |
-| CJ product page URL and dated listing snapshot | TODO |
+| {{PRODUCT_PAGE_LABEL}} product page URL and dated listing snapshot | TODO |
 | Record owner / reviewer / version / next review | TODO |
 | Manufacturer legal name, brand, model and factory address | TODO |
 | Manufacturer postal/electronic contact; supplier contact | TODO |
@@ -37,7 +37,7 @@ The record covers the listing, but evidence must match every offered variant.
 Colours, materials, sizes, electrical ratings, batteries or factories may change
 the assessment. Record why a family test covers a variant; do not assume it does.
 
-| Option | CJ variant ID | SKU | Materials / specification differences | Evidence IDs / family coverage rationale | Review status |
+| Option | {{VARIANT_ID_LABEL}} | SKU | Materials / specification differences | Evidence IDs / family coverage rationale | Review status |
 | --- | --- | --- | --- | --- | --- |
 {{VARIANTS}}
 

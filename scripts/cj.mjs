@@ -5,10 +5,10 @@ import { mkdir, readFile, writeFile, readdir, open, unlink, rename, access } fro
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import Stripe from 'stripe';
 import { createCJClient } from './lib/cj-client.mjs';
 import { parseProduct, serializeProduct, validateSlug, pricePence, selectVariant, imageUrls, makeDraft, stripeMetadata } from './lib/product-files.mjs';
 import { createComplianceRecord } from './lib/compliance.mjs';
+import { requireStripeKey, syncProductPrices } from './lib/stripe-product.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const privateDir = path.join(root, '.cj-local');
@@ -151,8 +151,7 @@ export async function importProduct(cj, pid, options, { workspace = root, downlo
 export async function syncStripe(slug, mode, { directory = productDir,
   key = process.env.CJ_STRIPE_SECRET_KEY?.trim(), stripeClient } = {}) {
   validateSlug(slug);
-  if (!['test', 'live'].includes(mode)) throw new Error('Choose --mode test or --mode live explicitly.');
-  if (!key?.match(new RegExp(`^(sk|rk)_${mode}_`))) throw new Error(`Set a ${mode} CJ_STRIPE_SECRET_KEY in .env.cj.local. This must belong to the same Stripe account/mode as checkout.`);
+  requireStripeKey(mode, key, 'CJ_STRIPE_SECRET_KEY', '.env.cj.local');
   const file = path.join(directory, `${slug}.md`);
   const { data, body } = parseProduct(await readFile(file, 'utf8'));
   if (data.supplier !== 'cj' || !data.cjProductId || data.physical !== true) throw new Error('This is not a valid imported CJ product.');
@@ -161,40 +160,10 @@ export async function syncStripe(slug, mode, { directory = productDir,
   for (const row of rows) {
     if (!row.cjVariantId || !row.cjSku) throw new Error('Missing CJ variant ID or SKU.');
     if (data.variants && (typeof row.label !== 'string' || !row.label.trim())) throw new Error('Every variant needs an option label.');
-    pricePence(row.price);
   }
-  const stripe = stripeClient ?? new Stripe(key);
-  for (const row of rows) {
-  const amount = pricePence(row.price);
-  const metadata = stripeMetadata({ ...data, ...row, cjProductId: row.cjProductId?.trim() || data.cjProductId }, slug);
-  const name = data.variants ? `${data.title} — ${row.label}` : data.title;
-  let product;
-  if (row.stripeProductId) {
-    product = await stripe.products.retrieve(row.stripeProductId);
-    if (product.deleted || product.livemode !== (mode === 'live') || product.metadata.cj_variant_id !== row.cjVariantId) {
-      throw new Error('Existing Stripe product does not match this variant/account mode. Use separate test product files for test mode.');
-    }
-    product = await stripe.products.update(product.id, { name, metadata });
-  } else {
-    const params = { name, metadata };
-    product = await stripe.products.create(params, { idempotencyKey: `cj-product-${hash(JSON.stringify(params))}` });
-    // Persist immediately so a price API failure can be retried without creating another product.
-    row.stripeProductId = product.id;
-    await writeFile(file, serializeProduct(data, body));
-  }
-  let price;
-  if (row.stripePriceId) {
-    price = await stripe.prices.retrieve(row.stripePriceId);
-    if (price.product !== product.id) throw new Error('Existing Stripe price belongs to a different product.');
-  }
-  if (!price?.active || price.unit_amount !== amount || price.currency !== 'gbp' || price.type !== 'one_time') {
-    const params = { product: product.id, currency: 'gbp', unit_amount: amount };
-    price = await stripe.prices.create(params, { idempotencyKey: `cj-price-${hash(JSON.stringify({ ...params, previousPrice: row.stripePriceId || '' }))}` });
-  }
-  row.stripePriceId = price.id;
-  await writeFile(file, serializeProduct(data, body));
-  console.log(`Saved ${mode} Stripe price ${price.id} (£${(amount / 100).toFixed(2)}) to ${slug}.md. Publishing status was preserved.`);
-  }
+  await syncProductPrices({ file, data, body, mode, key, stripeClient, identityFields: ['cj_variant_id'],
+    getMetadata: row => stripeMetadata({ ...data, ...row, cjProductId: row.cjProductId?.trim() || data.cjProductId }, slug),
+  });
 }
 
 async function main() {

@@ -60,7 +60,7 @@ collections:
       - { name: title, label: Title, widget: string }
       - { name: description, label: Short description, widget: text }
       - { name: price, label: Retail price (GBP), widget: number, value_type: float, min: 0.01, step: 0.01, hint: 'For grouped products, edit prices in Variants below. This field is only used for single-option products.' }
-      - { name: stripePriceId, label: Stripe price ID, widget: string, required: false, hint: 'Required before going live. For CJ products use the cj stripe command after changing the price.' }
+      - { name: stripePriceId, label: Stripe price ID, widget: string, required: false, hint: 'Required before going live. Run the supplier Stripe command after changing the price.' }
       - { name: salePrice, label: Sale price (GBP), widget: number, required: false, value_type: float, min: 0.01, step: 0.01 }
       - { name: saleStripePriceId, label: Sale Stripe price ID, widget: string, required: false }
       - { name: supplierCost, label: Supplier cost per unit, widget: number, required: false, value_type: float, min: 0, step: 0.01 }
@@ -80,26 +80,37 @@ collections:
         required: false
         field: { name: image, label: Image, widget: image }
       - { name: features, label: Features, widget: list, required: false }
-      - { name: inStock, label: In stock, widget: boolean, default: false, hint: 'CJ stock is not synced automatically. Check the selected variant before enabling.' }
+      - { name: inStock, label: In stock, widget: boolean, default: false, hint: 'Confirm supplier availability before enabling.' }
       - { name: live, label: Published, widget: boolean, default: false, hint: 'Enable only after copy, price, shipping and fulfilment are ready.' }
       - { name: created_at, label: Created, widget: datetime, type: date, required: false }
-      - { name: supplier, label: Supplier, widget: string, required: false }
+      - name: supplier
+        label: Supplier
+        widget: select
+        required: false
+        options:
+          - { label: CJ Dropshipping, value: cj }
+          - { label: Inkthreadable, value: inkthreadable }
       - { name: cjProductId, label: CJ product ID, widget: string, required: false }
       - { name: cjVariantId, label: CJ variant ID, widget: string, required: false }
       - { name: cjSku, label: CJ SKU, widget: string, required: false }
       - { name: cjVariantName, label: CJ variant, widget: string, required: false }
       - { name: cjImportedAt, label: CJ import timestamp, widget: string, required: false }
+      - { name: inkthreadableSku, label: Inkthreadable part number (single option), widget: string, required: false }
+      - { name: inkthreadableDesigns, label: Inkthreadable artwork, widget: keyvalue, required: false, key_label: Print placement, value_label: Public HTTPS print file }
       - name: variants
         label: Variants
         widget: list
         required: false
         summary: '{{fields.label}} — £{{fields.price}}'
-        hint: 'Grouped listings use these prices and stock flags. The main In stock switch must also be on. Keep CJ IDs unchanged.'
+        hint: 'Grouped listings use these prices and stock flags. The main In stock switch must also be on. Keep existing option IDs unchanged.'
         fields:
           - { name: label, label: Option label, widget: string }
           - { name: cjProductId, label: CJ product ID, widget: string, required: false, hint: 'Use the source product ID if this option comes from a different CJ listing. Otherwise leave blank.' }
-          - { name: cjVariantId, label: CJ variant ID, widget: string }
-          - { name: cjSku, label: CJ SKU, widget: string }
+          - { name: cjVariantId, label: CJ variant ID, widget: string, required: false }
+          - { name: cjSku, label: CJ SKU, widget: string, required: false }
+          - { name: variantId, label: Inkthreadable option ID, widget: string, required: false, hint: 'A unique ID on this listing, such as black-small.' }
+          - { name: inkthreadableSku, label: Inkthreadable part number, widget: string, required: false }
+          - { name: inkthreadableDesigns, label: Inkthreadable artwork override, widget: keyvalue, required: false, key_label: Print placement, value_label: Public HTTPS print file }
           - { name: price, label: Retail price (GBP), widget: number, value_type: float, min: 0.01, step: 0.01 }
           - { name: image, label: Variant image, widget: image, required: false }
           - { name: inStock, label: In stock, widget: boolean, default: false }

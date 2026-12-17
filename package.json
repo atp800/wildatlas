@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "cj": "node scripts/cj.mjs",
+    "inkthreadable": "node scripts/inkthreadable.mjs",
     "test:cj": "node --test tests/cj.test.mjs tests/variants.test.ts",
     "pretest:cj": "npm run catalog",
     "test:conservation": "node --test tests/conservation.test.ts",

@@ -7,7 +7,7 @@ const HOUR = 3600;
 type Alert = { kind: string; reference: string };
 
 export async function reconcileShop(db: ShopDb, stripe: Stripe, live: boolean, resend?: Resend,
-  now = Math.floor(Date.now() / 1000), cjFailed = false) {
+  now = Math.floor(Date.now() / 1000), cjFailed = false, inkthreadableFailed = false) {
   const eligible = new Set<string>();
   let cursor: string | undefined;
   let incomplete = false;
@@ -74,11 +74,18 @@ export async function reconcileShop(db: ShopDb, stripe: Stripe, live: boolean, r
       WHERE s.status IN ('review','awaiting_budget') OR f.issue IS NOT NULL
       UNION SELECT 'cj_dispatch_email_issue', sh.order_id FROM shipments sh JOIN cj_fulfilment f ON f.supplier_order_id=sh.supplier_order_id
       WHERE sh.shipped_at IS NOT NULL AND sh.dispatch_email_sent_at IS NULL
-    )`)
+    )
+    UNION ALL SELECT 'inkthreadable_fulfilment_issue', s.order_id FROM supplier_orders s
+      WHERE s.supplier_ref='inkthreadable' AND s.status IN ('review','awaiting_payment','submission_uncertain',
+        'tracking_uncertain','missing_tracking','supplier_query')
+    UNION ALL SELECT DISTINCT 'inkthreadable_dispatch_email_issue', sh.order_id FROM shipments sh
+      JOIN supplier_orders s ON s.id=sh.supplier_order_id WHERE s.supplier_ref='inkthreadable'
+      AND sh.shipped_at IS NOT NULL AND sh.dispatch_email_sent_at IS NULL`)
     .bind(JSON.stringify([...eligible]), now - 15 * 60, now - HOUR, now - 48 * HOUR).all<Alert>();
   if (stripeUnavailable || incomplete) alerts.push({ kind: 'stripe_scan_incomplete', reference: 'stripe' });
   if (emailUnavailable) alerts.push({ kind: 'email_scan_incomplete', reference: 'resend' });
   if (cjFailed) alerts.push({ kind: 'cj_scan_incomplete', reference: 'cj' });
+  if (inkthreadableFailed) alerts.push({ kind: 'inkthreadable_scan_incomplete', reference: 'inkthreadable' });
 
   const found = JSON.stringify(alerts);
   await db.batch([
@@ -109,6 +116,9 @@ export async function notifyShopAlerts(db: ShopDb, resend: Resend, recipient: st
     cj_fulfilment_issue: 'CJ supplier order needs attention',
     cj_dispatch_email_issue: 'CJ dispatch email needs attention',
     cj_scan_incomplete: 'CJ fulfilment scan incomplete',
+    inkthreadable_fulfilment_issue: 'Inkthreadable supplier order needs attention',
+    inkthreadable_dispatch_email_issue: 'Inkthreadable dispatch email needs attention',
+    inkthreadable_scan_incomplete: 'Inkthreadable fulfilment scan incomplete',
   };
   const text = results.map(row => `${label[row.kind] ?? row.kind} (${row.reference})`).join('\n');
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(results)));

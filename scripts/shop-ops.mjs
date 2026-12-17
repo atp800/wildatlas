@@ -2,9 +2,9 @@ import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
 const [action, order, requestId = randomUUID()] = process.argv.slice(2);
-if (!['list', 'scan', 'resend', 'cj-check', 'profit-email', 'profit-preview', 'profit-publish'].includes(action) ||
+if (!['list', 'scan', 'resend', 'cj-check', 'ink-check', 'profit-email', 'profit-preview', 'profit-publish'].includes(action) ||
   (['resend', 'profit-preview', 'profit-publish'].includes(action) && !order)) {
-  throw new Error('Usage: shop-ops.mjs list | scan | resend ORDER_NUMBER [REQUEST_ID] | cj-check | profit-email | profit-preview MONTH | profit-publish FILE');
+  throw new Error('Usage: shop-ops.mjs list | scan | resend ORDER_NUMBER [REQUEST_ID] | cj-check | ink-check | profit-email | profit-preview MONTH | profit-publish FILE');
 }
 const token = process.env.SHOP_OPS_ADMIN_TOKEN;
 if (!token) throw new Error('Load your local SHOP_OPS_ADMIN_TOKEN before running shop operations');

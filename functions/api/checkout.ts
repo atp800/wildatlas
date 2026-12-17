@@ -2,6 +2,7 @@ import Stripe from 'stripe';
 import catalog from '../_data/catalog.mjs';
 import { CONSERVATION_PROGRAM } from '../../src/lib/conservation.ts';
 import { shippingCountry, shippingRate } from '../../src/lib/shipping.ts';
+import { inkthreadableShippingMethods } from '../_lib/inkthreadable-config.ts';
 
 
 type CatalogProduct = {
@@ -14,6 +15,7 @@ type CatalogProduct = {
   supplierVariantId?: string | null;
   supplierCost?: string | null;
   supplierCurrency?: string | null;
+  inkthreadableDesigns?: string;
   priceId: string;
   unitAmount: number;
   currency: string;
@@ -217,6 +219,15 @@ return async function ({ request, env }) {
     if (requiresShipping && !destination) {
       return jsonResponse({ error: 'Choose a supported delivery country.' }, 400);
     }
+    const inkthreadableOffers = [...selected.values()].filter(offer => offer.supplier === 'inkthreadable');
+    if (inkthreadableOffers.length && env.CONSERVATION_MODE !== 'test' && env.INKTHREADABLE_FULFILMENT_START) {
+      if (!destination || !inkthreadableShippingMethods(env.INKTHREADABLE_SHIPPING_METHODS).has(destination)) {
+        return jsonResponse({ error: 'Some items in your cart aren’t available for delivery to that country.' }, 400);
+      }
+      if (inkthreadableOffers.some(offer => !offer.inkthreadableDesigns)) {
+        return jsonResponse({ error: 'One of the items in your cart is temporarily unavailable. Please try again later.' }, 409);
+      }
+    }
     const url = new URL(request.url);
     const sessionConfig = buildSessionConfig(url.origin, lineItems, destination, env.STRIPE_AUTOMATIC_TAX === 'true');
     // Include the charged Price ID so the paid-order webhook can match each
@@ -230,6 +241,9 @@ return async function ({ request, env }) {
         supplierCurrency: offer.supplierCurrency, physical: offer.physical });
       if (snapshot.length > 500) throw new Error('Catalogue snapshot exceeds Stripe metadata limit for ' + sku);
       sessionConfig.metadata![`item_${index + 1}`] = snapshot;
+      if (offer.supplier === 'inkthreadable' && offer.inkthreadableDesigns) {
+        sessionConfig.metadata![`ink_${index + 1}`] = offer.inkthreadableDesigns;
+      }
     });
 
     const session = await stripe.checkout.sessions.create(sessionConfig);

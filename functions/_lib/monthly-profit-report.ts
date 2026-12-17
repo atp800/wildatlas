@@ -163,7 +163,7 @@ export async function monthlyProfitDraft(db: ShopDb, stripe: Stripe, month: stri
     '',
     ...[...warnings].map(warning => '- ' + warning),
     '',
-    'Verify CJ charges and credits at their settled GBP cost, plus actual business expenses. The public tracker uses approved months and calculates the pledge on quarterly profit.',
+    'Verify supplier charges and credits at their settled GBP cost, including any CJ and Inkthreadable orders, plus actual business expenses. The public tracker uses approved months and calculates the pledge on quarterly profit.',
     'Use the profit-preview and profit-publish staff commands in the Wild Atlas conservation guide to review and approve.',
   ].join('\n');
   return { review, warnings: [...warnings], text };

@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSlug } from './product-files.mjs';
+import { optionId } from '../../src/lib/products.mjs';
 
 export const COMPLIANCE_MARKETS = [
   ['AT', 'Austria', 'EU'], ['BE', 'Belgium', 'EU'], ['BG', 'Bulgaria', 'EU'],
@@ -31,11 +32,15 @@ export async function renderCompliance(slug, data, date = new Date().toISOString
   validateSlug(slug);
   const template = await readFile(fileURLToPath(new URL('../../docs/compliance/PRODUCT_TEMPLATE.md', import.meta.url)), 'utf8');
   const variants = data.variants?.length ? data.variants : [{ ...data, label: data.cjVariantName || 'Single product' }];
+  const isInkthreadable = data.supplier === 'inkthreadable';
   const replacements = {
     TITLE: markdownText(data.title), SLUG: slug, DATE: date,
-    SUPPLIER: markdownText(data.supplier || 'TODO'), PRODUCT_ID: markdownText(data.cjProductId || 'TODO'),
+    SUPPLIER: markdownText(data.supplier || 'TODO'), PRODUCT_ID: markdownText((isInkthreadable ? data.inkthreadableSku : data.cjProductId) || 'TODO'),
+    PRODUCT_ID_LABEL: isInkthreadable ? 'Inkthreadable part number' : 'CJ product ID',
+    PRODUCT_PAGE_LABEL: isInkthreadable ? 'Inkthreadable' : 'CJ',
+    VARIANT_ID_LABEL: isInkthreadable ? 'WildAtlas option ID' : 'CJ variant ID',
     CATEGORY: markdownText(data.category || 'TODO'), TYPE: markdownText(data.type || 'TODO'),
-    VARIANTS: variants.map(v => `| ${markdownText(v.label)} | ${markdownText(v.cjVariantId || 'TODO')} | ${markdownText(v.cjSku || 'TODO')} | TODO | TODO | Not assessed |`).join('\n'),
+    VARIANTS: variants.map(v => `| ${markdownText(v.label)} | ${markdownText(optionId(data.supplier, v) || 'TODO')} | ${markdownText((isInkthreadable ? v.inkthreadableSku : v.cjSku) || 'TODO')} | TODO | TODO | Not assessed |`).join('\n'),
     MARKETS: COMPLIANCE_MARKETS.map(([code, name, regime]) => `### ${name} (${code})\n\n` +
       `Shared worksheet: ${regime}. Decision: **Not assessed**.\n\n` +
       `| Local review field | Entry |\n| --- | --- |\n` +

@@ -18,6 +18,8 @@ pnpm-debug.log*
 .env.production
 .env.*.local
 .cj-local/
+.inkthreadable-local/
+/src/content/products/*.stripe.lock
 .dev.vars
 .wrangler/
 

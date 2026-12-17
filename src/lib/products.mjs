@@ -3,13 +3,21 @@ export function variantItemId(productId, variantId) {
   return `${productId}::${encodeURIComponent(variantId)}`;
 }
 
+export function optionId(supplier, variant) {
+  return supplier === 'inkthreadable' ? variant.variantId : variant.cjVariantId;
+}
+
 export function productOffers(id, data) {
   if (!data.variants?.length) return [pricedOffer({ id, ...data })];
   return data.variants.map(variant => pricedOffer({
     ...data, ...variant,
-    id: variantItemId(id, variant.cjVariantId),
+    id: variantItemId(id, optionId(data.supplier, variant)),
     title: `${data.title} — ${variant.label}`,
+    supplier: data.supplier,
     cjProductId: variant.cjProductId?.trim() || data.cjProductId,
+    inkthreadableSku: variant.inkthreadableSku,
+    inkthreadableDesigns: !variant.inkthreadableDesigns || Object.keys(variant.inkthreadableDesigns).length === 0
+      ? data.inkthreadableDesigns : variant.inkthreadableDesigns,
     // Missing variant prices must never fall back to an obsolete parent Stripe ID.
     price: variant.price,
     salePrice: variant.salePrice,

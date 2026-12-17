@@ -11,8 +11,11 @@ The production Worker `wildatlas-shop-ops` checks the shop hourly at 17 minutes 
 | `cj_fulfilment_issue` | Look up the order's `supplier_orders` row and `cj_fulfilment.issue`. Check My CJ and wallet history before taking manual action. Orders held by the daily cap are checked again on a later run. |
 | `cj_dispatch_email_issue` | Check the shipment tracking and Resend activity. An unsettled dispatch email is retried with the same idempotency key for up to 23 hours. After that, confirm delivery in Resend before contacting the customer. |
 | `cj_scan_incomplete` | Run `cj-check` and verify the production CJ key, activation date and D1 migration. |
+| `inkthreadable_fulfilment_issue` | Look up the supplier order by its `INK-WA-…` submission reference. Review `inkthreadable_fulfilment.issue` in D1. For unpaid orders, check the Inkthreadable credits or pay the existing supplier order. For an uncertain submission, check the supplier account before placing any replacement. |
+| `inkthreadable_dispatch_email_issue` | Check the Inkthreadable tracking number and delivery in Resend. Automated retries use the same idempotency key for up to 23 hours. Verify the delivery before sending a manual copy. |
+| `inkthreadable_scan_incomplete` | Run `ink-check` and verify the Cloudflare Pages secrets, shipping map, activation date, Resend key and D1 migration. |
 
-New incidents are stored in `shop_alerts` and included in an email digest to the configured owner. Alerts resolve on later scans when their condition clears. Scan and delivery errors are visible in Cloudflare Worker and Pages logs. The same hourly scan also runs [CJ fulfilment](CJ_DROPSHIPPING.md#automatic-order-fulfilment) when enabled.
+New incidents are stored in `shop_alerts` and included in an email digest to the configured owner. Alerts resolve on later scans when their condition clears. Scan and delivery errors are visible in Cloudflare Worker and Pages logs. The same hourly scan runs enabled supplier jobs. [CJ fulfilment](CJ_DROPSHIPPING.md#automatic-order-fulfilment) · [Inkthreadable fulfilment](INKTHREADABLE.md#turn-on-automatic-fulfilment)
 
 ## Staff commands
 
@@ -23,6 +26,7 @@ node --env-file=.env.shop-ops.local scripts/shop-ops.mjs list
 node --env-file=.env.shop-ops.local scripts/shop-ops.mjs scan
 node --env-file=.env.shop-ops.local scripts/shop-ops.mjs resend WA-ORDERNUMBER
 node --env-file=.env.shop-ops.local scripts/shop-ops.mjs cj-check
+node --env-file=.env.shop-ops.local scripts/shop-ops.mjs ink-check
 node --env-file=.env.shop-ops.local scripts/shop-ops.mjs profit-email
 ```
 
