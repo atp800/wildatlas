@@ -34,7 +34,36 @@ WildAtlas imports Inkthreadable product details and mockups into its local Git c
 
    The command creates an unpublished, out-of-stock Markdown product, local WebP mockups and a product compliance record. It preserves any listing or compliance record already using that slug. Edit the draft under **Products** in `/admin/` or directly in `src/content/products/`.
 
-4. Set the **Inkthreadable artwork** fields for automated fulfilment. Each entry pairs a print placement such as `front` or `back` with a publicly accessible HTTPS URL to the print-ready file. Confirm the exact placement and product codes with Inkthreadable. The file URLs must remain reachable while orders are pending. Use a new URL when replacing the artwork so older orders keep their original design. Checkout saves the URLs at purchase. Keep each complete placement map to 500 characters when written as compact JSON. [Inkthreadable API order fields](https://help.inkthreadable.co.uk/en/articles/426593-creating-and-processing-orders-through-inkthreadable-s-api) · [Stripe metadata limits](https://support.stripe.com/questions/metadata-limits?locale=en-GB)
+4. Set the **Inkthreadable artwork** fields for basic print placements such as `front` and `back`. For embroidery or an exact print placement, use **Inkthreadable print and embroidery placements** as shown below. Confirm the exact placement and product codes with Inkthreadable. Use publicly accessible HTTPS URLs and keep them reachable while orders are pending. Give replacement artwork a new URL so older orders keep their original design. Checkout saves the artwork settings at purchase. The compact JSON settings for each variant must fit in one 500-character Stripe metadata value. [Inkthreadable API schema](https://www.inkthreadable.co.uk/api/openapi.yml) · [Stripe metadata limits](https://support.stripe.com/questions/metadata-limits?locale=en-GB)
+
+## Add an embroidered product
+
+1. Open the product in Inkthreadable’s designer. Choose the embroidery position, upload the artwork at the intended stitch size, and check **Choose threads**. The black Beechfield Organic Cotton 6-Panel Cap uses `BC054-BLK`. Its designer lists `Embroidery` and `Front`, which form the API title `Embroidery Front`. The listing gives a maximum size of 12 × 5.5 cm. For other products, copy the decoration name and side from that product’s designer. [Cap listing](https://www.inkthreadable.co.uk/beechfield-organic-cotton-6-panel-cap) · [Inkthreadable embroidery guide](https://help.inkthreadable.co.uk/en/articles/5508592-how-to-create-sell-embroidered-products) · [Inkthreadable API schema](https://www.inkthreadable.co.uk/api/openapi.yml)
+2. Have Inkthreadable digitise the design at the size you want and confirm which design-file URL to send if you’re reusing an existing digitisation. Use the approved artwork at that size for `src` and export the mockup separately. WildAtlas sends the chosen decoration and palette with each order. Digitising and confirming the physical stitch size happen in Inkthreadable. [Inkthreadable artwork and digitising guidelines](https://help.inkthreadable.co.uk/en/articles/598083-embroidery-design-guidelines)
+3. Use `decorations` in the import file. The following example shows the black cap. Replace the URL and example colours with your own settings. Keep the thread hex codes in the order selected for the design.
+
+   ```json
+   {
+     "slug": "ocean-cap",
+     "title": "Ocean Cap",
+     "category": "clothing",
+     "type": "cap",
+     "price": 24.00,
+     "image": "ocean-cap-black.png",
+     "sku": "BC054-BLK",
+     "decorations": [
+       {
+         "title": "Embroidery Front",
+         "src": "https://assets.example.com/embroidery/ocean-cap-v1.png",
+         "palette": ["#CB333B", "#43B02A"]
+       }
+     ]
+   }
+   ```
+
+   Use one to six approved thread colours as `#RRGGBB` values. You can add other exact placements to the same list. A variant with its own `decorations` or simple `designs` replaces the full listing-level artwork settings for that variant. Each product or variant can use one of those two fields. To update an existing draft, use the CMS fields under **Inkthreadable print and embroidery placements** or edit `inkthreadableDecorations` in the Markdown.
+
+4. Run the [paid pilot](#turn-on-automatic-fulfilment) with one embroidered variant. Check the physical sample’s placement, dimensions and thread colours against the design before using the setup for customer orders.
 
 ## Prepare Stripe and publish
 

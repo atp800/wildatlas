@@ -97,6 +97,15 @@ collections:
       - { name: cjImportedAt, label: CJ import timestamp, widget: string, required: false }
       - { name: inkthreadableSku, label: Inkthreadable part number (single option), widget: string, required: false }
       - { name: inkthreadableDesigns, label: Inkthreadable artwork, widget: keyvalue, required: false, key_label: Print placement, value_label: Public HTTPS print file }
+      - name: inkthreadableDecorations
+        label: Inkthreadable print and embroidery placements
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
+        fields: &inkthreadable_decoration_fields
+          - { name: title, label: Exact Inkthreadable decoration title, widget: string }
+          - { name: src, label: Public HTTPS artwork URL, widget: string }
+          - { name: palette, label: Embroidery thread colours, widget: list, required: false, hint: 'Enter the Inkthreadable hex codes, in thread order.' }
       - name: variants
         label: Variants
         widget: list
@@ -111,6 +120,12 @@ collections:
           - { name: variantId, label: Inkthreadable option ID, widget: string, required: false, hint: 'A unique ID on this listing, such as black-small.' }
           - { name: inkthreadableSku, label: Inkthreadable part number, widget: string, required: false }
           - { name: inkthreadableDesigns, label: Inkthreadable artwork override, widget: keyvalue, required: false, key_label: Print placement, value_label: Public HTTPS print file }
+          - name: inkthreadableDecorations
+            label: Inkthreadable print and embroidery placement overrides
+            widget: list
+            required: false
+            summary: '{{fields.title}}'
+            fields: *inkthreadable_decoration_fields
           - { name: price, label: Retail price (GBP), widget: number, value_type: float, min: 0.01, step: 0.01 }
           - { name: image, label: Variant image, widget: image, required: false }
           - { name: inStock, label: In stock, widget: boolean, default: false }

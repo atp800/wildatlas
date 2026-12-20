@@ -53,6 +53,12 @@ const articles = defineCollection({
 });
 
 
+const inkthreadableDecorations = z.array(z.object({
+	title: z.string(),
+	src: z.string(),
+	palette: z.array(z.string()).optional(),
+})).optional();
+
 const products = defineCollection({
 	loader: glob({ 
 		pattern: "**/*.{md,mdx}", 
@@ -78,11 +84,13 @@ const products = defineCollection({
 		cjImportedAt: isoTimestamp,
 		inkthreadableSku: z.string().trim().optional(),
 		inkthreadableDesigns: z.record(z.string(), z.string()).optional(),
+		inkthreadableDecorations,
 		variants: z.array(z.object({
 			label: z.string().min(1),
 			variantId: z.string().optional(),
 			inkthreadableSku: z.string().trim().optional(),
 			inkthreadableDesigns: z.record(z.string(), z.string()).optional(),
+			inkthreadableDecorations,
 			cjProductId: z.string().optional(),
 			cjVariantId: z.string().optional(),
 			cjSku: z.string().optional(),

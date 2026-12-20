@@ -8,7 +8,7 @@ import { createComplianceRecord } from './lib/compliance.mjs';
 import { createInkthreadableClient } from './lib/inkthreadable-client.mjs';
 import { parseProduct, pricePence, serializeProduct, validateSlug } from './lib/product-files.mjs';
 import { requireStripeKey, syncProductPrices } from './lib/stripe-product.mjs';
-import { printDesigns } from '../src/lib/inkthreadable-designs.mjs';
+import { artworkSnapshot } from '../src/lib/inkthreadable-designs.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const envFile = '.env.inkthreadable.local';
@@ -25,6 +25,13 @@ unpublished drafts. Use your Inkthreadable account to place and pay for orders.`
 function requiredText(value, field) {
   if (typeof value !== 'string' || !value.trim()) throw new Error(`Enter ${field} as text.`);
   return value.trim();
+}
+
+function artworkFields({ designs, decorations } = {}) {
+  const snapshot = artworkSnapshot({ designs, decorations });
+  if (!snapshot) return {};
+  const artwork = JSON.parse(snapshot);
+  return Array.isArray(artwork) ? { inkthreadableDecorations: artwork } : { inkthreadableDesigns: artwork };
 }
 
 function requireOptionList(options) {
@@ -84,7 +91,7 @@ export async function importProduct(manifest, { workspace = root } = {}) {
     price, category: requiredText(draft.category, 'a category'), type: requiredText(draft.type, 'a type'),
     image, gallery, physical: true, supplier: 'inkthreadable', inStock: false, live: false,
     stripePriceId: '', created_at: new Date().toISOString().slice(0, 10),
-    ...(draft.designs === undefined ? {} : { inkthreadableDesigns: JSON.parse(printDesigns(draft.designs)) }),
+    ...artworkFields(draft),
   };
   if (draft.variants !== undefined) {
     requireOptionList(draft.variants);
@@ -95,7 +102,7 @@ export async function importProduct(manifest, { workspace = root } = {}) {
       price: option?.price === undefined ? price : pricePence(option.price) / 100,
       stripePriceId: '', inStock: false,
       ...(option?.image === undefined ? {} : { image: addImage(option.image) }),
-      ...(option?.designs === undefined ? {} : { inkthreadableDesigns: JSON.parse(printDesigns(option.designs)) }),
+      ...artworkFields(option),
     }));
     validateOptions(data.variants);
   } else {

@@ -57,13 +57,14 @@ function fixture(t) {
 
 test('paid checkout snapshots artwork, recovers a timed-out Inkthreadable POST and sends one mixed-order dispatch email', async t => {
   const { db, sql, save } = fixture(t);
-  const offer = { name: 'Shark sweatshirt', regularPrice: '35.00', priceId: 'price_ink', unitAmount: 3500,
+  const embroidery = [{ title: 'Embroidery Front', src: 'https://art.example.com/shark-v1.png', palette: ['#CB333B', '#43B02A'] }];
+  const offer = { name: 'Shark cap', regularPrice: '35.00', priceId: 'price_ink', unitAmount: 3500,
     currency: 'gbp', physical: true, live: true, inStock: true };
   let sessionConfig: any;
   const stripe = { prices: { retrieve: async () => ({ active: true, type: 'one_time', currency: 'gbp', unit_amount: 3500 }) },
     checkout: { sessions: { create: async body => { sessionConfig = body; return { url: 'https://checkout.stripe.com/test' }; } } } };
-  const checkout = createCheckoutHandler({ ink: { ...offer, supplier: 'inkthreadable', supplierSku: 'INK-BLK-S',
-    inkthreadableDesigns: JSON.stringify(designs) }, cj: { ...offer, priceId: 'price_cj', supplier: 'cj' } }, () => stripe as any);
+  const checkout = createCheckoutHandler({ ink: { ...offer, supplier: 'inkthreadable', supplierSku: 'BC054-BLK',
+    inkthreadableDesigns: JSON.stringify(embroidery) }, cj: { ...offer, priceId: 'price_cj', supplier: 'cj' } }, () => stripe as any);
   const choose = (shippingCountry: string) => checkout({
     request: new Request('https://wildatlas.org/api/checkout', { method: 'POST', body: JSON.stringify({
       shippingCountry, items: [{id:'ink', quantity:1, designs: { front: 'https://ignored.example.com' }}, {id:'cj', quantity:1}],
@@ -71,14 +72,14 @@ test('paid checkout snapshots artwork, recovers a timed-out Inkthreadable POST a
   });
   assert.equal((await choose('US')).status, 400);
   assert.equal((await choose('GB')).status, 200);
-  assert.deepEqual(JSON.parse(sessionConfig.metadata.ink_1), designs);
+  assert.deepEqual(JSON.parse(sessionConfig.metadata.ink_1), embroidery);
   const id = 'cs_live_ink';
   const lines = [{ id: 'li_cj', price: 'price_cj' }, { id: 'li_ink', price: 'price_ink' }];
   await save(id, sessionConfig.metadata, lines);
   // A repeated webhook cannot replace the artwork already stored against the paid Stripe line.
   await save(id, { ...sessionConfig.metadata, ink_1: '{"front":"https://art.example.com/shark-v2.png"}' }, lines);
   assert.deepEqual(sql.prepare('SELECT * FROM inkthreadable_order_artwork').all().map(row => [row.order_item_id, row.designs]),
-    [['li_ink', JSON.stringify(designs)]]);
+    [['li_ink', JSON.stringify(embroidery)]]);
   const number = sql.prepare('SELECT order_number FROM orders').get()?.order_number;
   const reference = 'INK-' + number;
   let state = 'received';
@@ -94,7 +95,9 @@ test('paid checkout snapshots artwork, recovers a timed-out Inkthreadable POST a
         external_id: reference, brandName: 'Wild Atlas',
         shipping_address: { firstName: 'Sample', lastName: 'Recipient', address1: '1 Sample Street', address2: '',
           city: 'London', county: '', postcode: 'SW1A 1AA', country: 'United Kingdom', phone1: '+447700900123' },
-        shipping: { shippingMethod: 'recorded' }, items: [{ pn: 'INK-BLK-S', quantity: 1, designs }],
+        shipping: { shippingMethod: 'recorded' }, items: [{ pn: 'BC054-BLK', quantity: 1, designs: [
+          { title: embroidery[0].title, src: embroidery[0].src, decoration: { palette: embroidery[0].palette } },
+        ] }],
       });
       throw new Error('Connection ended after supplier accepted the order');
     }
@@ -104,7 +107,7 @@ test('paid checkout snapshots artwork, recovers a timed-out Inkthreadable POST a
       return Response.json({ orders: [{ id: '4567', external_id: reference }] });
     }
     assert.equal(url.searchParams.get('id'), '4567');
-    return Response.json({ order: { id: '4567', status: state, external_id: reference, items: [{ pn: 'INK-BLK-S', quantity: '1' }],
+    return Response.json({ order: { id: '4567', status: state, external_id: reference, items: [{ pn: 'BC054-BLK', quantity: '1' }],
       shipping: { trackingNumber: tracking, shiped_at: '2026-12-09T13:00:00Z' }, summary: { currency: 'GBP', shippingPrice: '4.00' },
     } });
   } });

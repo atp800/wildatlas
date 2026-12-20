@@ -9,6 +9,7 @@ import test from 'node:test';
 import sharp from 'sharp';
 import { importProduct, syncStripe } from '../scripts/inkthreadable.mjs';
 import { createInkthreadableClient } from '../scripts/lib/inkthreadable-client.mjs';
+import { artworkSnapshot, inkthreadableOrderDesigns } from '../src/lib/inkthreadable-designs.mjs';
 import { parseProduct, serializeProduct } from '../scripts/lib/product-files.mjs';
 
 test('Inkthreadable signs the exact query, checks connection and returns only tracking fields', async () => {
@@ -57,7 +58,23 @@ test('Inkthreadable probes the list endpoint if order count returns HTTP 500', a
   assert.deepEqual(paths.slice(0, 2), [['/api/orders/count.php', 'GET'], ['/api/orders.php', 'GET']]);
 });
 
-test('Inkthreadable drafts can be retried after a bad image and keep each SKU in checkout', async t => {
+test('embroidery needs a valid ordered palette and HTTPS artwork before it can enter checkout', () => {
+  const title = 'Embroidery Left chest';
+  const src = 'https://print.example.com/shark.png';
+  for (const palette of [undefined, [], ['black'], ['#123'], Array(7).fill('#ff0000')]) {
+    assert.throws(() => artworkSnapshot({ decorations: [{ title, src, palette }] }), /one to six/);
+  }
+  const decoration = { title, src, palette: ['#ffffff', '#005EB8', '#000000'] };
+  assert.throws(() => artworkSnapshot({ decorations: [{ ...decoration, src: 'http://example.com/art.png' }] }), /public HTTPS/);
+  assert.throws(() => artworkSnapshot({ decorations: [decoration, decoration] }), /unique title/);
+  assert.throws(() => artworkSnapshot({ designs: { front: src }, decorations: [decoration] }), /Choose either/);
+  assert.deepEqual(inkthreadableOrderDesigns(artworkSnapshot({ designs: {}, decorations: [decoration] })), [
+    { title, src, decoration: { palette: decoration.palette } },
+  ]);
+  assert.deepEqual(inkthreadableOrderDesigns(JSON.stringify({ front: src })), { front: src });
+});
+
+test('Inkthreadable drafts can be retried after a bad image and keep each SKU and artwork in checkout', async t => {
   const workspace = await mkdtemp(path.join(os.tmpdir(), 'wildatlas-ink-'));
   t.after(() => rm(workspace, { recursive: true, force: true }));
   await mkdir(path.join(workspace, 'src/content/products'), { recursive: true });
@@ -66,7 +83,7 @@ test('Inkthreadable drafts can be retried after a bad image and keep each SKU in
     type: 'sweatshirt', price: 35, image: 'mockup.png', designs: { front: 'https://print.example.com/black.png' }, variants: [
       { id: 'black-small', label: 'Black / S', sku: 'INK-BLK-S' },
       { id: 'blue-medium', label: 'Blue / M', sku: 'INK-BLU-M', price: 36, image: 'blue.png',
-        designs: { back: 'https://print.example.com/blue.png' } },
+        decorations: [{ title: 'Embroidery Left chest', src: 'https://print.example.com/blue.png', palette: ['#FFFFFF', '#003057'] }] },
     ],
   };
   await writeFile(manifest, JSON.stringify(product));
@@ -79,6 +96,7 @@ test('Inkthreadable drafts can be retried after a bad image and keep each SKU in
   const { data } = parseProduct(await readFile(output, 'utf8'));
   assert.equal(data.supplier, 'inkthreadable');
   assert.equal(data.live, false);
+  assert.deepEqual(data.variants[1].inkthreadableDecorations, product.variants[1].decorations);
   assert.ok(data.variants.every(variant => !variant.inStock && !variant.stripePriceId));
   assert.match(await readFile(compliance.file, 'utf8'), /INK-BLU-M/);
   await assert.rejects(importProduct(manifest, { workspace }), /already exists/);
@@ -132,7 +150,7 @@ test('Inkthreadable drafts can be retried after a bad image and keep each SKU in
   assert.equal(catalog['ocean-sweatshirt::blue-medium'].supplierVariantId, 'blue-medium');
   assert.equal(catalog['ocean-sweatshirt::blue-medium'].unitAmount, 3600);
   assert.deepEqual(JSON.parse(catalog['ocean-sweatshirt::black-small'].inkthreadableDesigns), product.designs);
-  assert.deepEqual(JSON.parse(catalog['ocean-sweatshirt::blue-medium'].inkthreadableDesigns), product.variants[1].designs);
+  assert.deepEqual(JSON.parse(catalog['ocean-sweatshirt::blue-medium'].inkthreadableDesigns), product.variants[1].decorations);
   updated.data.inkthreadableSku = 'PARENT-SKU';
   delete updated.data.variants[1].inkthreadableSku;
   await writeFile(output, serializeProduct(updated.data));

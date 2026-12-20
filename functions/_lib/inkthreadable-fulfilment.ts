@@ -1,6 +1,6 @@
 import type { Resend } from 'resend';
 import { createInkthreadableClient, InkthreadableApiError } from '../../scripts/lib/inkthreadable-client.mjs';
-import { printDesigns } from '../../src/lib/inkthreadable-designs.mjs';
+import { inkthreadableOrderDesigns } from '../../src/lib/inkthreadable-designs.mjs';
 import { shippingCountry } from '../../src/lib/shipping.ts';
 import { inkthreadableShippingMethods } from './inkthreadable-config.ts';
 import { markFullyShipped, type ShopDb } from './shop-orders.ts';
@@ -43,8 +43,8 @@ function submission(job: Job, order: Order, lines: Line[], options: Options) {
   const items = lines.map(line => {
     if (!line.designs) throw new FulfilmentHold('An Inkthreadable item has no artwork saved at checkout');
     let designs;
-    try { designs = JSON.parse(printDesigns(JSON.parse(line.designs))); }
-    catch { throw new FulfilmentHold('An Inkthreadable item has invalid artwork saved at checkout'); }
+    try { designs = inkthreadableOrderDesigns(line.designs); }
+    catch { throw new FulfilmentHold('An Inkthreadable item has invalid artwork or decoration settings saved at checkout'); }
     return { pn: clean(line.supplier_sku), quantity: line.quantity, designs };
   });
   return {

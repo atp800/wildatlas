@@ -16,8 +16,6 @@ export function productOffers(id, data) {
     supplier: data.supplier,
     cjProductId: variant.cjProductId?.trim() || data.cjProductId,
     inkthreadableSku: variant.inkthreadableSku,
-    inkthreadableDesigns: !variant.inkthreadableDesigns || Object.keys(variant.inkthreadableDesigns).length === 0
-      ? data.inkthreadableDesigns : variant.inkthreadableDesigns,
     // Missing variant prices must never fall back to an obsolete parent Stripe ID.
     price: variant.price,
     salePrice: variant.salePrice,

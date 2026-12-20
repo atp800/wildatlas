@@ -6,7 +6,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseProduct } from './lib/product-files.mjs';
 import { optionId, productOffers } from '../src/lib/products.mjs';
-import { printDesigns } from '../src/lib/inkthreadable-designs.mjs';
+import { artworkSnapshot } from '../src/lib/inkthreadable-designs.mjs';
 
 const root = process.cwd();
 const productsDir = path.join(root, 'src', 'content', 'products');
@@ -42,6 +42,13 @@ function readBoolean(frontmatter, key, file, fallback) {
   fail(`${file} has a non-boolean "${key}": ${value}`);
 }
 
+function readArtwork(data, file) {
+  if (!data) return undefined;
+  try {
+    return artworkSnapshot({ designs: data.inkthreadableDesigns, decorations: data.inkthreadableDecorations });
+  } catch (error) { fail(`${file}: ${error.message}`); }
+}
+
 const files = (await readdir(productsDir)).filter((file) => /\.mdx?$/.test(file)).sort();
 if (files.length === 0) fail(`no products found in ${path.relative(root, productsDir)}`);
 
@@ -64,7 +71,9 @@ for (const file of files) {
       seen.add(variantId);
     }
   }
-  for (const offer of productOffers(parentId, parent)) {
+  const isInkthreadable = parent.supplier === 'inkthreadable';
+  const parentArtwork = isInkthreadable && readBoolean(parent, 'live', file, false) ? readArtwork(parent, file) : undefined;
+  for (const [index, offer] of productOffers(parentId, parent).entries()) {
   const { id, ...frontmatter } = offer;
 
   // Drafts need no Stripe objects and must never become checkout products.
@@ -76,19 +85,12 @@ for (const file of files) {
     }
     if (frontmatter.physical !== true) fail(`${file}: CJ products must be physical`);
   }
-  const isInkthreadable = parent.supplier === 'inkthreadable';
   let inkthreadableDesigns;
   if (isInkthreadable) {
     const sku = frontmatter.inkthreadableSku;
     if (typeof sku !== 'string' || !sku.trim()) fail(`${file} is missing inkthreadableSku`);
     if (frontmatter.physical !== true) fail(`${file}: Inkthreadable products must be physical`);
-    if (frontmatter.inkthreadableDesigns !== undefined && !(
-      frontmatter.inkthreadableDesigns && typeof frontmatter.inkthreadableDesigns === 'object' &&
-      !Array.isArray(frontmatter.inkthreadableDesigns) && Object.keys(frontmatter.inkthreadableDesigns).length === 0
-    )) {
-      try { inkthreadableDesigns = printDesigns(frontmatter.inkthreadableDesigns); }
-      catch (error) { fail(`${file}: ${error.message}`); }
-    }
+    inkthreadableDesigns = readArtwork(parent.variants?.[index], file) ?? parentArtwork;
   }
 
   const priceId = readValue(frontmatter, 'stripePriceId');
