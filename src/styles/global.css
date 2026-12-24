@@ -13,16 +13,9 @@
 	font-style: italic;
 	font-display: swap;
 }
-@font-face {
-	font-family: 'Nothing You Could Do';
-	src: url('/fonts/NothingYouCouldDo-Regular.woff2') format('woff2');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
 :root {
 	color-scheme: light;
+	--display-font: 'Book Antiqua', 'Palatino Linotype', Palatino, Georgia, serif;
 	--accent: #2337ff;
 	--accent-dark: #000d8a;
 	--black: 15, 18, 25;
@@ -131,7 +124,7 @@ h5 { font-size: 1.25em; }
 .page-title {
 	margin: 0 0 16px;
 	color: var(--text, #444);
-	font-family: 'Nothing You Could Do', cursive;
+	font-family: var(--display-font);
 	font-size: 4rem;
 	font-weight: 400;
 	line-height: 1.2;

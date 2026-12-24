@@ -8,6 +8,7 @@
 | --- | --- |
 | [Setup and deployment](DEPLOYMENT.md) | Site switches, environment variables, live/test mode, Cloudflare, local testing |
 | [Content](CONTENT.md) | Articles, product pricing, CMS and image paths |
+| [Design guidelines](DESIGN_GUIDELINES.md) | Fonts, colour palette, layout and design history |
 | [CJ Dropshipping](CJ_DROPSHIPPING.md) | Product imports, Stripe setup, automated supplier payments and tracking |
 | [Inkthreadable](INKTHREADABLE.md) | Print-on-demand product imports, Stripe setup, automated fulfilment and tracking |
 | [Product compliance](compliance/README.md) | Automatic per-product records, variant evidence and launch-market reviews |

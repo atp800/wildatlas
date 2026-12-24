@@ -8,9 +8,10 @@ The site generates static Astro pages, with build-managed images in src/assets.
 Inspect the relevant route/component when changing image sizes or loading priority.
 The former OptimizedImage.astro component referenced in old guides no longer exists.
 
-Fonts are self-hosted in public/fonts. global.css declares Urbanist and Nothing You
-Could Do with font-display: swap; BaseHead preloads the main font files. The active
-approach is not the old Google Fonts preload scheme.
+Urbanist is self-hosted in `public/fonts` with `font-display: swap`. `BaseHead`
+preloads the regular Urbanist file. Display titles use Book Antiqua from the
+device, with serif fallbacks defined in the shared stylesheet.
+[Design guidelines](DESIGN_GUIDELINES.md)
 
 BaseHead defers the Google Tag Manager script until interaction or a timeout after
 load. GTMBodyNoScript provides the separate fallback where included. This is a

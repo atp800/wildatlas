@@ -7,10 +7,9 @@ import Nav from '../components/Nav.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { siteConfig } from '../config';
 import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import '../styles/global.css';
 
-import atlasLogo from '../assets/general/atlas.png'; 
 import heroImageFile from '../assets/general/homepage-image.jpg';
 
 const optimisedHomepageImage = await getImage({ 
@@ -25,20 +24,6 @@ const optimisedHomepageImage = await getImage({
 <head>
   <!-- <ClientRouter /> -->
   <link rel="preload" as="image" href={optimisedHomepageImage.src} type="image/webp">
-  <!-- <link 
-    rel="preload" 
-    href="/fonts/Urbanist-VariableFont_wght.woff2" 
-    as="font" 
-    type="font/woff2" 
-    crossorigin="anonymous" 
-  />
-	<link 
-    rel="preload" 
-    href="/fonts/NothingYouCouldDo-Regular.woff2" 
-    as="font" 
-    type="font/woff2" 
-    crossorigin="anonymous" 
-  /> -->
   <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
   <style>
     .hero-image {
@@ -53,20 +38,16 @@ const optimisedHomepageImage = await getImage({
       color: white; /* Forces the Nav component items to be white here */
     }
     
-    .hero-text {
-      text-align: center;
-      font-family: 'Nothing You Could Do', cursive;
-      font-size: clamp(4rem, 15vw, 8rem); /* Fluid typography: adjusts size automatically */
-      color: white;
-      font-weight: 400; 
-      letter-spacing: 2px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-      line-height: 1.1;
+    .hero-title {
+      width: min(100%, 52rem);
       margin: 0;
     }
 
-    .hero-break {
-      display: none;
+    .hero-title img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 2px 10px rgb(0 0 0 / 30%));
     }
 
     .overlay {
@@ -78,11 +59,6 @@ const optimisedHomepageImage = await getImage({
       padding: 20px;
     }
 
-    @media (max-width: 768px) {
-      .hero-break {
-        display: block;
-      }
-    }
   </style>
 </head>
 <body>
@@ -93,8 +69,13 @@ const optimisedHomepageImage = await getImage({
     <Nav />
 
     <div class="overlay">
-      <h1 class="hero-text">
-        Wild <br class="hero-break" /> Atlas
+      <h1 class="hero-title">
+        <img
+          src="/Atlas%20Grecian%20Text%20With%20Leaves%20-%20White%20-%20VECTORISED.svg"
+          alt="Wild Atlas"
+          width="925"
+          height="159"
+        />
       </h1>
     </div>
   </header>
