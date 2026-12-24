@@ -39,7 +39,8 @@ export async function renderCompliance(slug, data, date = new Date().toISOString
     PRODUCT_ID_LABEL: isInkthreadable ? 'Inkthreadable part number' : 'CJ product ID',
     PRODUCT_PAGE_LABEL: isInkthreadable ? 'Inkthreadable' : 'CJ',
     VARIANT_ID_LABEL: isInkthreadable ? 'WildAtlas option ID' : 'CJ variant ID',
-    CATEGORY: markdownText(data.category || 'TODO'), TYPE: markdownText(data.type || 'TODO'),
+    CATEGORY: markdownText(data.category || 'TODO'),
+    TYPE: markdownText(data.type || '—'), SUBCATEGORY: markdownText(data.subcategory || 'TODO'),
     VARIANTS: variants.map(v => `| ${markdownText(v.label)} | ${markdownText(optionId(data.supplier, v) || 'TODO')} | ${markdownText((isInkthreadable ? v.inkthreadableSku : v.cjSku) || 'TODO')} | TODO | TODO | Not assessed |`).join('\n'),
     MARKETS: COMPLIANCE_MARKETS.map(([code, name, regime]) => `### ${name} (${code})\n\n` +
       `Shared worksheet: ${regime}. Decision: **Not assessed**.\n\n` +

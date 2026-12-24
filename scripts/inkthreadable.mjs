@@ -86,9 +86,13 @@ export async function importProduct(manifest, { workspace = root } = {}) {
   const image = addImage(draft.image);
   if (draft.gallery !== undefined && !Array.isArray(draft.gallery)) throw new Error('Enter gallery paths as a list.');
   const gallery = [...new Set([image, ...(draft.gallery ?? []).map(addImage)])];
+  // Older manifests have a type field where current manifests use subcategory.
+  const legacyTaxonomy = draft.subcategory === undefined;
+  const subcategory = requiredText(legacyTaxonomy ? draft.type : draft.subcategory, 'a subcategory');
+  const type = !legacyTaxonomy && draft.type !== undefined ? requiredText(draft.type, 'a type') : undefined;
   const data = {
     title, description: draft.description === undefined ? title : requiredText(draft.description, 'a description'),
-    price, category: requiredText(draft.category, 'a category'), type: requiredText(draft.type, 'a type'),
+    price, category: requiredText(draft.category, 'a category'), ...(type ? { type } : {}), subcategory,
     image, gallery, physical: true, supplier: 'inkthreadable', inStock: false, live: false,
     stripePriceId: '', created_at: new Date().toISOString().slice(0, 10),
     ...artworkFields(draft),

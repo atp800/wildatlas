@@ -35,7 +35,7 @@ The build passes because Vite strips types; this is type-surface drift, not proo
 
 12. Metadata placeholders and host mismatch. [carried over + new] SITE_DESCRIPTION is still 'Welcome to my website!'; it is the homepage and category meta description. SITE_URL is https://www.wildatlas.org, but astro.config uses https://wildatlas.org; canonical/sitemap are non-www, RSS is www. Pick one host and make SITE_URL match Astro.site.
 
-13. type is optional in the product schema but required by the UI. [new] store.astro calls product.data.type.toUpperCase() and builds filter buttons with type.charAt(...); a product without type crashes the build. [category] and product breadcrumbs also render undefined. Either make type required or guard the UI.
+13. [resolved] The store supplies a fallback for missing Subcategory values, and product breadcrumbs omit empty Type and Subcategory fields.
 
 14. The sweatshirt still has the old Stripe price. [carried over, low/medium] Catalog: clothing-shark-sweatshirt → price_1TPf4sEV07gy7tTCx2Mt6LMw, live:false, inStock:false. It is not sold today, but flipping live:true without a new price ID will fail price verification (409) unless that old price still exists and matches £35.
 

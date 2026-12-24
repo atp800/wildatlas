@@ -16,7 +16,7 @@ Nothing in this document enables or blocks sales automatically.
 | WildAtlas product / file | natural-gemstone-bracelet — src/content/products/natural-gemstone-bracelet.md |
 | Working title | Natural Gemstone Bracelet |
 | Supplier / CJ product ID (unverified identifiers) | cj / 56C64757-0164-47BE-83B2-6CBEDB396DE1 |
-| Category / type (editorial, not legal classification) | Accessories / Bracelet |
+| Store category / Type / Subcategory | Accessories / Jewellery / Bracelet |
 | Record created | 2026-12-08 |
 | Template guidance reviewed | 2026-12-06 — recheck sources when assessing a product |
 | CJ product page URL and dated listing snapshot | [Tiger’s Eye and Lava Stone](https://www.cjdropshipping.com/product/tigers-eye-lava-stone-bracelet-p-56C64757-0164-47BE-83B2-6CBEDB396DE1.html) and [double-row stone bracelet](https://www.cjdropshipping.com/product/double-row-bracelet-natural-stone-double-woven-adjustable-bracelet-p-2406090835171612400.html), reviewed 2026-12-08. Snapshots to capture. |

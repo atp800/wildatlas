@@ -6,7 +6,7 @@ import { serializeProduct } from '../scripts/lib/product-files.mjs';
 const slug = `variant-render-check-${process.pid}`;
 const file = new URL(`../src/content/products/${slug}.md`, import.meta.url);
 const data = { title: 'Variant render check', description: 'Test only', price: 20, physical: true,
-  category: 'test', type: 'bottle', image: '../../assets/products/art_lone_shark/art_lone_shark_1.jpeg',
+  category: 'test', subcategory: 'bottle', image: '../../assets/products/art_lone_shark/art_lone_shark_1.jpeg',
   live: true, inStock: true, supplier: 'cj', cjProductId: 'fixture', variants: [
     { label: 'Blue / 500 ml', cjVariantId: 'fixture-blue', cjSku: 'blue', price: 20, stripePriceId: 'price_fixtureblue', inStock: true },
     { label: 'Green / 1 L', cjVariantId: 'fixture-green', cjSku: 'green', price: 25, stripePriceId: 'price_fixturegreen', inStock: false },

@@ -47,12 +47,12 @@ export function imageUrls(product, variant) {
     .filter(url => typeof url === 'string' && url))].slice(0, 6);
 }
 
-export function makeDraft(product, variant, { title, price, category, type, images, date = new Date().toISOString() }) {
+export function makeDraft(product, variant, { title, price, category, type, subcategory, images, date = new Date().toISOString() }) {
   if (!images.length) throw new Error('At least one product image is required.');
   const name = title || variant.variantNameEn || `${product.productNameEn} — ${variant.variantKey || variant.variantSku}`;
   return {
     title: name, description: name, price: pricePence(price) / 100,
-    stripePriceId: '', physical: true, category, type,
+    stripePriceId: '', physical: true, category, ...(type ? { type } : {}), subcategory,
     image: images[0], gallery: images, inStock: false, live: false,
     supplier: 'cj', cjProductId: product.pid, cjVariantId: variant.vid,
     cjSku: variant.variantSku, cjVariantName: variant.variantKey || variant.variantNameEn || variant.variantSku,

@@ -4,7 +4,7 @@ description: A compact water-resistant backpack that opens flat like a suitcase.
 price: 28
 physical: true
 category: Travel
-type: Bag
+subcategory: Bag
 image: ../../assets/products/cj/travel-backpack-small/travel-backpack-small-sand-beige.webp
 gallery:
   - ../../assets/products/cj/travel-backpack-small/travel-backpack-small-sand-beige.webp

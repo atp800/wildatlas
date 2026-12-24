@@ -4,7 +4,7 @@ description: A soft, water-resistant travel backpack for underseat or cabin use,
 price: 38
 physical: true
 category: Travel
-type: Bag
+subcategory: Bag
 image: ../../assets/products/cj/travel-backpack/travel-backpack-sand-beige-main.jpeg
 gallery:
   - ../../assets/products/cj/travel-backpack/travel-backpack-sand-beige-main.jpeg

@@ -16,7 +16,7 @@ Nothing in this document enables or blocks sales automatically.
 | WildAtlas product / file | {{SLUG}} — src/content/products/{{SLUG}}.md |
 | Working title | {{TITLE}} |
 | Supplier / {{PRODUCT_ID_LABEL}} (unverified identifiers) | {{SUPPLIER}} / {{PRODUCT_ID}} |
-| Category / type (editorial, not legal classification) | {{CATEGORY}} / {{TYPE}} |
+| Store category / Type / Subcategory | {{CATEGORY}} / {{TYPE}} / {{SUBCATEGORY}} |
 | Record created | {{DATE}} |
 | Template guidance reviewed | 2026-12-06 — recheck sources when assessing a product |
 | {{PRODUCT_PAGE_LABEL}} product page URL and dated listing snapshot | TODO |

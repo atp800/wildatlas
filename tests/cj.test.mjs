@@ -80,7 +80,7 @@ const product = { pid: 'p1', productNameEn: 'Bottle', status: '3', bigImage: 'ht
   productImageSet: '["https://cf.cjdropshipping.com/2.jpg"]',
   variants: [{ vid: 'v1', pid: 'p1', variantSku: 'CJ-BLUE', variantKey: 'Blue', variantNameEn: 'Blue bottle', variantSellPrice: 3.5 }] };
 function draft() { return makeDraft(product, selectVariant(product, 'v1'), {
-  price: '24.99', category: 'accessories', type: 'bottle', images: ['../../assets/products/test.webp'], date: '2026-12-05T12:00:00Z',
+  price: '24.99', category: 'accessories', subcategory: 'bottle', images: ['../../assets/products/test.webp'], date: '2026-12-05T12:00:00Z',
 }); }
 
 test('drafts preserve exact variant mapping and GBP price without publishing or supplier HTML', () => {
@@ -181,6 +181,8 @@ test('import writes local assets and an editable draft; re-imports cannot overwr
   const original = await readFile(path.join(directory, 'blue-bottle.md'), 'utf8');
   const { data } = parseProduct(original);
   assert.equal(data.cjVariantId, 'v1');
+  assert.equal(data.subcategory, 'bottle');
+  assert.equal(data.type, undefined);
   assert.equal(data.live, false);
   assert.equal(downloads, 2);
   const compliance = await readFile(path.join(workspace, 'docs/compliance/products/blue-bottle.md'), 'utf8');
@@ -197,12 +199,15 @@ test('grouped import, Stripe sync and generated catalogue preserve every variant
   const directory = path.join(workspace, 'src/content/products');
   await mkdir(directory, { recursive: true });
   const p = { ...product, variants: [...product.variants, { ...product.variants[0], vid: 'v2', variantSku: 'CJ-GREEN', variantKey: 'Green' }] };
-  await importProduct({ product: async () => p }, 'p1', { variants: 'all', slug: 'bottle', price: '20', category: 'accessories', type: 'bottle' },
+  await importProduct({ product: async () => p }, 'p1', { variants: 'all', slug: 'bottle', price: '20', category: 'accessories', type: 'drinkware', subcategory: 'bottle' },
     { workspace, download: async () => Buffer.from('image') });
   const file = path.join(directory, 'bottle.md');
   let { data } = parseProduct(await readFile(file, 'utf8'));
   assert.equal(data.variants.length, 2); assert.equal(data.cjVariantId, undefined);
+  assert.equal(data.type, 'drinkware');
+  assert.equal(data.subcategory, 'bottle');
   const compliance = await readFile(path.join(workspace, 'docs/compliance/products/bottle.md'), 'utf8');
+  assert.match(compliance, /accessories \/ drinkware \/ bottle/);
   assert.match(compliance, /CJ-BLUE/); assert.match(compliance, /CJ-GREEN/);
   data.variants[1].price = 25;
   data.variants[1].cjProductId = 'p2';

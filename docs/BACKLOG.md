@@ -29,7 +29,7 @@ rechecking before implementation.
 - Review social-preview image URLs, metadata defaults, canonical/RSS host consistency
   and indexing of cart/success/cancel/empty pages.
 - Add project-wide TypeScript/Astro checks and address remaining unused/broken code.
-- Require or guard product type in the UI; review legacy article and image scripts.
+- Review legacy article and image scripts.
 - Review consent handling, mobile-menu keyboard behaviour, external-link attributes,
   image sizes, article spacing and shared colour variables.
 - Prioritise editorial plans and design ideas from the archived notes; retained

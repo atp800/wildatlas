@@ -80,7 +80,7 @@ test('Inkthreadable drafts can be retried after a bad image and keep each SKU an
   await mkdir(path.join(workspace, 'src/content/products'), { recursive: true });
   const manifest = path.join(workspace, 'product.json');
   const product = { slug: 'ocean-sweatshirt', title: 'Ocean Sweatshirt', category: 'clothing',
-    type: 'sweatshirt', price: 35, image: 'mockup.png', designs: { front: 'https://print.example.com/black.png' }, variants: [
+    type: 'tops', subcategory: 'sweatshirt', price: 35, image: 'mockup.png', designs: { front: 'https://print.example.com/black.png' }, variants: [
       { id: 'black-small', label: 'Black / S', sku: 'INK-BLK-S' },
       { id: 'blue-medium', label: 'Blue / M', sku: 'INK-BLU-M', price: 36, image: 'blue.png',
         decorations: [{ title: 'Embroidery Left chest', src: 'https://print.example.com/blue.png', palette: ['#FFFFFF', '#003057'] }] },
@@ -95,6 +95,8 @@ test('Inkthreadable drafts can be retried after a bad image and keep each SKU an
   assert.equal((await sharp(await readFile(path.join(assetDir, '2.webp'))).metadata()).format, 'webp');
   const { data } = parseProduct(await readFile(output, 'utf8'));
   assert.equal(data.supplier, 'inkthreadable');
+  assert.equal(data.type, 'tops');
+  assert.equal(data.subcategory, 'sweatshirt');
   assert.equal(data.live, false);
   assert.deepEqual(data.variants[1].inkthreadableDecorations, product.variants[1].decorations);
   assert.ok(data.variants.every(variant => !variant.inStock && !variant.stripePriceId));

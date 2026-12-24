@@ -5,7 +5,7 @@ price: 3.00
 stripePriceId: "price_1UYBBIIg76PczlPMiO4pCcJJ"
 physical: false
 category: "art"
-type: "digital print"
+subcategory: "digital print"
 collections: ["ocean"]
 image: "../../assets/products/art_whale_tail/art_whale_tail_1.jpg"
 gallery: 

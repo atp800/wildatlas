@@ -22,7 +22,7 @@ npm run cj -- connect
 npm run cj -- search "travel bottle" [--page 2] [--country GB]
 npm run cj -- details PRODUCT_ID
 npm run cj -- stock VARIANT_ID
-npm run cj -- import PRODUCT_ID --variants ID1,ID2 --slug travel-bottle --price 24.99 --category accessories --type bottle [--title "Travel bottle"]
+npm run cj -- import PRODUCT_ID --variants ID1,ID2 --slug travel-bottle --price 24.99 --category accessories --subcategory bottle [--type drinkware] [--title "Travel bottle"]
 Use --variants all to import all variants, or --variant ID for a legacy single-variant listing.
 npm run cj -- stripe blue-bottle --mode test|live
 npm run cj -- compliance PRODUCT_SLUG
@@ -86,9 +86,11 @@ export async function importProduct(cj, pid, options, { workspace = root, downlo
   const productDir = path.join(workspace, 'src/content/products');
   const slug = validateSlug(options.slug);
   pricePence(options.price);
-  for (const field of ['category', 'type']) {
-    if (!options[field]?.trim()) throw new Error(`Import requires --${field}.`);
-  }
+  // An older import command supplies the subcategory under --type alone.
+  const subcategory = (options.subcategory ?? options.type)?.trim();
+  const type = options.subcategory === undefined ? undefined : options.type?.trim() || undefined;
+  if (!options.category?.trim()) throw new Error('Import requires --category.');
+  if (!subcategory) throw new Error('Import requires --subcategory.');
   const output = path.join(productDir, `${slug}.md`);
   if (await exists(output) || await exists(path.join(productDir, `${slug}.mdx`))) throw new Error('That product slug already exists. Existing content was not changed.');
   if (!!options.variant === !!options.variants) throw new Error('Choose either --variant ID or --variants ID1,ID2 (or all).');
@@ -122,7 +124,7 @@ export async function importProduct(cj, pid, options, { workspace = root, downlo
       await writeFile(file, bytes, { flag: 'wx' });
       written.push(file);
     }
-    const data = makeDraft(product, variant, { ...options,
+    const data = makeDraft(product, variant, { ...options, type, subcategory,
       images: images.map((_, i) => `../../assets/products/cj/${slug}/${i + 1}.webp`) });
     if (options.variants) {
       data.title = options.title || product.productNameEn;
@@ -168,7 +170,7 @@ export async function syncStripe(slug, mode, { directory = productDir,
 
 async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: Object.fromEntries(
-    ['page', 'country', 'variant', 'variants', 'slug', 'price', 'category', 'type', 'title', 'mode'].map(key => [key, { type: 'string' }])) });
+    ['page', 'country', 'variant', 'variants', 'slug', 'price', 'category', 'type', 'subcategory', 'title', 'mode'].map(key => [key, { type: 'string' }])) });
   const [command, arg] = positionals;
   if (!command || command === 'help') { console.log(help); return; }
   if (!['connect', 'search', 'details', 'stock', 'import', 'stripe', 'compliance'].includes(command)) throw new Error('Unknown command. Run npm run cj -- help.');

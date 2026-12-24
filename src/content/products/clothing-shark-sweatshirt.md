@@ -5,7 +5,7 @@ price: 35.00
 stripePriceId: "price_1TPf4sEV07gy7tTCx2Mt6LMw"
 physical: true
 category: "clothing"
-type: "sweatshirt"
+subcategory: "sweatshirt"
 collections: ["ocean"]
 gender: "unisex"
 image: "../../assets/products/placeholder_image_coming_soon.webp"

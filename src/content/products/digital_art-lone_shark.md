@@ -5,7 +5,7 @@ price: 3.00
 stripePriceId: "price_1UYBE2Ig76PczlPMNYDg24NO"
 physical: false
 category: "art"
-type: "digital print"
+subcategory: "digital print"
 collections: ["ocean"]
 image: "../../assets/products/art_lone_shark/art_lone_shark_1.jpeg"
 gallery: 

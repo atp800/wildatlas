@@ -16,7 +16,7 @@ Nothing in this document enables or blocks sales automatically.
 | WildAtlas product / file | travel-backpack-small — src/content/products/travel-backpack-small.md |
 | Working title | Travel Backpack \(Small\) |
 | Supplier / CJ product ID (unverified identifiers) | cj / 2504150717441608800 |
-| Category / type (editorial, not legal classification) | Travel / Bag |
+| Store category / Type / Subcategory | Travel / — / Bag |
 | Record created | 2026-12-08 |
 | Template guidance reviewed | 2026-12-06 — recheck sources when assessing a product |
 | CJ product page URL and dated listing snapshot | [CJ product listing](https://www.cjdropshipping.com/product/womens-high-grade-large-capacity-backpack-mens-commuter-business-travel-bag-p-2504150717441608800.html), reviewed 2026-12-08. Snapshot to capture. |

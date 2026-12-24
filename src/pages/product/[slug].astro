@@ -22,7 +22,7 @@ export async function getStaticPaths() {
 // 2. Extract product data
 const { product } = Astro.props;
 const storeActive = siteConfig.store.isActive;
-const detailedBagPhotos = product.data.category === 'Travel' && product.data.type === 'Bag';
+const detailedBagPhotos = product.data.category === 'Travel' && product.data.subcategory === 'Bag';
 const { Content } = await render(product);
 const offers = productOffers(product.id, product.data);
 const initialOffer = offers.find(o => o.inStock) || offers[0];
@@ -109,7 +109,9 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
         <!-- ✨ RIGHT SIDE: PRODUCT DETAILS ✨ -->
         <div class="details-section">
           <p class="breadcrumbs">
-            <a href="/store">Store</a> / {product.data.category} / {product.data.subcategory && <>{product.data.subcategory} / </>}<span>{product.data.type}</span>
+            <a href="/store">Store</a> / {product.data.category}
+            {product.data.type && <> / {product.data.type}</>}
+            {product.data.subcategory && <> / <span>{product.data.subcategory}</span></>}
           </p>
 
           <h1 class="product-title">{product.data.title}</h1>

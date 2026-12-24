@@ -48,10 +48,11 @@ listV2 API. Supplier costs are USD; the store's retail prices are GBP. Stock
 results are a snapshot, not a reservation or a delivery guarantee.
 
 Choose the exact size/colour/variant from `details`. Import it with an explicit
-retail price, category and type:
+retail price, category and subcategory. Add `--type` when the product belongs to
+a named group such as drinkware.
 
 ```sh
-npm run cj -- import PRODUCT_ID --variants VARIANT_ID_1,VARIANT_ID_2 --slug travel-bottle --price 24.99 --category accessories --type bottle --title "Travel bottle"
+npm run cj -- import PRODUCT_ID --variants VARIANT_ID_1,VARIANT_ID_2 --slug travel-bottle --price 24.99 --category accessories --subcategory bottle --type drinkware --title "Travel bottle"
 ```
 
 The command creates:

@@ -109,8 +109,8 @@ const products = defineCollection({
 		physical: z.boolean(), // Helps you decide whether to collect shipping info
 		downloadURL: z.string().optional(), // For digital products, provide a download link after purchase
 		category: z.string(), // e.g., "clothing", "ebook", "digital-print", "eco"
-		subcategory: z.string().optional(),
-		type: z.string().optional(), // e.g., "t-shirt", "hoodie", "poster", "guide"
+		type: z.string().optional(), // e.g., "Jewellery"
+		subcategory: z.string().optional(), // e.g., "Bracelet", "Bag", "digital print"
 		collections: z.array(z.string()).optional(), // e.g., ["summer-collection", "best-sellers"]
 		gender: z.enum(["men", "women", "unisex"]).optional(), // If applicable
 

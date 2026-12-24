@@ -4,8 +4,8 @@ description: A braided cord bracelet with a whale-tail clasp, available in Night
 price: 8.5
 physical: true
 category: Accessories
-subcategory: Jewellery
-type: Bracelet
+type: Jewellery
+subcategory: Bracelet
 gender: unisex
 image: ../../assets/products/cj/whale-tail-bracelet/whale-tail-bracelet-night-black.webp
 gallery:

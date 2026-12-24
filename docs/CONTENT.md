@@ -63,9 +63,10 @@ recursive, but scripts/generate-catalog.mjs scans only this top-level directory.
 Copy a current product as a starting point.
 
 Required fields include title, description, price, stripePriceId, physical,
-category and image. Although type is optional in the schema, provide it because
-the Store UI expects it. Use live and inStock to control availability. Price is
-in pounds; the generated server catalogue converts it to GBP pence.
+category and image. Set `subcategory` to the product label shown on the store
+card, such as `Bracelet` or `Bag`. Add `type` when the product belongs to a named
+group such as `Jewellery`. Use `live` and `inStock` to control availability. Enter
+prices in pounds. The generated server catalogue converts them to GBP pence.
 
 1. Create an active one-time GBP price in Stripe and record its price ID.
 2. Keep the site's price and stripePriceId aligned with that Stripe price.

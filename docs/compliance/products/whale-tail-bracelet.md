@@ -16,7 +16,7 @@ Nothing in this document enables or blocks sales automatically.
 | WildAtlas product / file | whale-tail-bracelet — src/content/products/whale-tail-bracelet.md |
 | Working title | Whale Tail Bracelet |
 | Supplier / CJ product ID (unverified identifiers) | cj / EC1EDC06-F362-4139-98A9-CDF7CD4B354D |
-| Category / type (editorial, not legal classification) | Accessories / Jewellery / Bracelet; unisex |
+| Store category / Type / Subcategory | Accessories / Jewellery / Bracelet; unisex |
 | Record created | 2026-12-07 |
 | Template guidance reviewed | 2026-12-06 — recheck sources when assessing a product |
 | CJ product page URL and dated listing snapshot | [CJ product page](https://www.cjdropshipping.com/product/umbrella-bracelet-bracelet-style-bracelet-p-EC1EDC06-F362-4139-98A9-CDF7CD4B354D.html); API product/variant data checked 2026-12-07. Supplier information only, not compliance evidence. |

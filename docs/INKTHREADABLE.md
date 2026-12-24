@@ -12,7 +12,7 @@ WildAtlas imports Inkthreadable product details and mockups into its local Git c
      "slug": "ocean-sweatshirt",
      "title": "Ocean Sweatshirt",
      "category": "clothing",
-     "type": "sweatshirt",
+     "subcategory": "sweatshirt",
      "price": 35.00,
      "image": "black-front.png",
      "gallery": ["black-back.png"],
@@ -24,7 +24,7 @@ WildAtlas imports Inkthreadable product details and mockups into its local Git c
    }
    ```
 
-   For a single-option product, use a top-level `"sku"` field and omit `"variants"`. `gallery` is optional. Each variant can override the listing’s `price`, `image` and complete `designs` map. The `id` identifies an option in WildAtlas, so keep it stable after publishing. Use lowercase letters, numbers and hyphens. Use the same supplier part number on different listings if they use the same blank for different artwork.
+   Add a `"type"` field when the product belongs to a named group such as `"tops"`. For a single-option product, use a top-level `"sku"` field and omit `"variants"`. `gallery` is optional. Each variant can override the listing’s `price`, `image` and complete `designs` map. The `id` identifies an option in WildAtlas, so keep it stable after publishing. Use lowercase letters, numbers and hyphens. Use the same supplier part number on different listings if they use the same blank for different artwork.
 
 3. Run the import from the project root. It works without API credentials.
 
@@ -47,7 +47,7 @@ WildAtlas imports Inkthreadable product details and mockups into its local Git c
      "slug": "ocean-cap",
      "title": "Ocean Cap",
      "category": "clothing",
-     "type": "cap",
+     "subcategory": "cap",
      "price": 24.00,
      "image": "ocean-cap-black.png",
      "sku": "BC054-BLK",

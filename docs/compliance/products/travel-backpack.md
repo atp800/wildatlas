@@ -16,7 +16,7 @@ Nothing in this document enables or blocks sales automatically.
 | WildAtlas product / file | travel-backpack — src/content/products/travel-backpack.md |
 | Working title | Travel Backpack |
 | Supplier / CJ product ID (unverified identifiers) | cj / 1685564066787504128 |
-| Category / type (editorial, not legal classification) | Travel / Bag |
+| Store category / Type / Subcategory | Travel / — / Bag |
 | Record created | 2026-12-08 |
 | Template guidance reviewed | 2026-12-06 — recheck sources when assessing a product |
 | CJ product page URL and dated listing snapshot | [CJ product listing](https://www.cjdropshipping.com/product/fashion-large-capacity-travel-backpack-student-school-bags-p-1685564066787504128.html), reviewed 2026-12-08. Snapshot to capture. |

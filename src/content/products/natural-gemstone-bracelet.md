@@ -4,8 +4,8 @@ description: 'A unisex stone bead bracelet in three styles: Tiger’s Eye & Lava
 price: 12
 physical: true
 category: Accessories
-subcategory: Jewellery
-type: Bracelet
+type: Jewellery
+subcategory: Bracelet
 gender: unisex
 image: ../../assets/products/cj/natural-gemstone-bracelet/Tiger’s Eye and Lava Bead Bracelet.png
 gallery:
