@@ -18,7 +18,7 @@ deleted_at: 'null'
 
 Nature is not a perfectly stable system. As much as Pocahontas might try to convince you, even without humans, species will go extinct, ecosystems can change and habitats can be destroyed. But these changes generally happen over very long time periods. There is still a considerable amount of stability, and even in the longer term, life continues to adapt. While species do naturally go extinct, new ones are also constantly evolving to take their place.
 
-![A lizard on a rock overlooking the ocean](../../../assets/nature/importance-of-the-wild/Lizard.jpeg "Lizard #medium")
+![A lizard on a rock overlooking the ocean](../../../assets/nature/importance-of-the-wild/Lizard.jpeg "Lizard #small")
 
 In either case, whether you take a more long or short-term view of nature, it’s an extremely complex system, built on millions of interacting species. An ancient woodland, for example, isn't just a collection of trees. It's also the fungi decomposing fallen branches and recycling nutrients, the insects living in the bark and leaf litter, the birds feeding on those insects, and the animals dispersing seeds. Many of these species rely on one another, and on conditions that would take decades or even centuries to develop in a newly planted woodland. If you destroy part of that system, the entire thing becomes more unstable, and potentially risks collapse at a far greater pace than natural evolution is necessarily able to deal with. So biodiversity loss isn’t just some vague distant thing to be sad about. It can kick off a negative spiral of extinctions, that is further exacerbated as species die out that other species were dependent on.
 
@@ -34,7 +34,7 @@ Speaking of climate change, nature is essential for sequestering carbon dioxide 
 
 The wild also holds many benefits to us that are less easily quantified. Spending time in nature is extremely beneficial to both your mental and physical wellbeing. And while we can get many of these benefits from a local park or garden, there's something different about walking through a wild forest, encountering an animal in its natural habitat, or exploring a landscape that hasn't been designed around us. I firmly believe there’s a great deal of value in experiencing a world that exists independently of us and how we’ve shaped our environment.
 
-![A waterfall and forest overlooking English fields](../../../assets/nature/importance-of-the-wild/UK%20Forests%20and%20Fields.jpeg "Forests and Fields #medium")
+![A waterfall and forest overlooking English fields](../../../assets/nature/importance-of-the-wild/UK%20Forests%20and%20Fields.jpeg "Forests and Fields #small")
 
 There's also the question of whether other species should need to provide some benefit to humans for us to feel that they're worth protecting. Even if an area of woodland had no measurable economic or health benefits to us, would that make the loss of everything living within it any less significant? Earth is the only planet that we know of with life. It may be the only place in the universe. Even if there are microorganisms somewhere, complex life could very well be unique to here. And even if it does exist elsewhere, it’s almost certain to be very different. It seems unbelievably to take such a rare and incredible phenomena for granted.
 
@@ -48,7 +48,7 @@ The remaining 91.1% is non-developed use. That includes golf courses, residentia
 
 So 83.2% is forests, water, open land, rolling hills and wide open fields. That still doesn’t sound too bad.
 
-![Fields in the English countryside](../../../assets/nature/importance-of-the-wild/UK%20Fields.jpeg "Rolling fields of the English countryside #medium")
+![Fields in the English countryside](../../../assets/nature/importance-of-the-wild/UK%20Fields.jpeg "Rolling fields of the English countryside #small")
 
 _Rolling fields of the English countryside_
 
@@ -82,7 +82,7 @@ Around 8,000 years ago, an estimated 70–80% of Britain's landscape was covered
 
 As long as we still have those big green fields, it feels like there’s plenty of wilderness out there. But those fields are far from wild, and that rolling green countryside is actually largely the result of thousands of years of deforestation. And this doesn’t just apply to the UK.
 
-![Rice plantations in Indonesia](../../../assets/nature/importance-of-the-wild/Indonesia%20plantations.jpeg "Indonesian Rice Plantations #medium")
+![Rice plantations in Indonesia](../../../assets/nature/importance-of-the-wild/Indonesia%20plantations.jpeg "Indonesian Rice Plantations #small")
 
 _Indonesian rice plantations – about 6.4% SE Asia’s total land area is dedicated to rice farming_
 
