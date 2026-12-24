@@ -96,7 +96,7 @@ _Indonesian rice plantations – about 6.4% SE Asia’s total land area is dedic
 
 <br/>
 
-**Making space for the wild**
+#### **Rewilding**
 
 Of course, none of this is to say that land managed by humans has no ecological value, or that we should stop farming. Some of our most biodiverse wildflower meadows are a product of traditional farming practices, and actually rely on some degree of human management to maintain them. Parks, gardens and hedgerows are also all capable of providing valuable habitats, and with a continuously growing population, it’d be hard to cut back on agriculture without a major cultural shift and reduction in food waste.
 
@@ -104,15 +104,15 @@ Nor does restoring nature necessarily mean planting trees everywhere. We have a 
 
 But I think there's something important about allowing nature to exist outside of what we want it to look like or how we want to use it. Allowing trees to fall and decompose, rivers to meander and sometimes flood the land around them, and animals to play a role in shaping the landscape they inhabit.
 
-Beavers are a good example. By returning a single native species to a river, we can allow it to create wetlands that then provide habitats for a whole range of other species. We don't have to design every aspect of that ecosystem ourselves.
+Beavers are a good example. By returning a single native species to a river, we can allow it to create wetlands that then provide habitats for a whole range of other species. Meanwhile, bringing back natural predators, like the lynx and wolf, can help control other animal populations, help vegetation regenerate, and subsequently allow other species to recover.
 
-There's a difference between creating spaces in which humans can enjoy being surrounded by greenery, and creating spaces in which other species can live and thrive. It’s not enough to just keep Britain, and the world, green. We need to keep it wild.
+There's a difference between creating spaces in which humans can enjoy being surrounded by greenery, and creating spaces in which other species can live and thrive. It’s not enough to just keep the world, green. We need to keep it wild.
 
  ![Views of mountains and forests in Yosemite national park](../../../assets/nature/importance-of-the-wild/Yosemite.jpeg "Yosemite #medium")
 
 <br/>
 
-**Sources**
+#### **Sources**
 
 The assessment report on pollinators, pollination and food production: [https://files.ipbes.net/ipbes-web-prod-public-files/spm_deliverable_3a_pollination_20170222.pdf](https://files.ipbes.net/ipbes-web-prod-public-files/spm_deliverable_3a_pollination_20170222.pdf)
 
