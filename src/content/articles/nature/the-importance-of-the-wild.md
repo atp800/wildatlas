@@ -18,9 +18,9 @@ deleted_at: 'null'
 
 Nature is not a perfectly stable system. As much as Pocahontas might try to convince you, even without humans, species will go extinct, ecosystems can change and habitats can be destroyed. But these changes generally happen over very long time periods. There is still a considerable amount of stability, and even in the longer term, life continues to adapt. While species do naturally go extinct, new ones are also constantly evolving to take their place.
 
-![Eurasian Lynx](../../../assets/nature/importance-of-the-wild/Lynx.jpeg "Eurasian Lynx #medium")
-
 In either case, whether you take a more long or short-term view of nature, it’s an extremely complex system, built on millions of interacting species. An ancient woodland, for example, isn't just a collection of trees. It's also the fungi decomposing fallen branches and recycling nutrients, the insects living in the bark and leaf litter, the birds feeding on those insects, and the animals dispersing seeds. Many of these species rely on one another, and on conditions that would take decades or even centuries to develop in a newly planted woodland. If you destroy part of that system, the entire thing becomes more unstable, and potentially risks collapse at a far greater pace than natural evolution is necessarily able to deal with. So biodiversity loss isn’t just some vague distant thing to be sad about. It can kick off a negative spiral of extinctions, that is further exacerbated as species die out that other species were dependent on.
+
+![Eurasian Lynx](../../../assets/nature/importance-of-the-wild/Lynx.jpeg "Eurasian Lynx #medium")
 
 While this should be disturbing in itself, this has a far greater impact on humans than many people realise. It’s no secret that farms around the world seem to be increasingly struggling. Many people would place the blame on retailers squeezing them to make a profit, or on poor weather, perhaps as a result of climate change. These are both absolutely factors, but as is the availability of pollinators. Over 75% of major global crops benefit from animal pollination, accounting for 35% of overall production. So we should look after the animals doing the pollinating, and the ecosystems that they rely on right?
 
