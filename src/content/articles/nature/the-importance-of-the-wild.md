@@ -38,6 +38,8 @@ The wild also holds many benefits to us that are less easily quantified. Spendin
 
 There's also the question of whether other species should need to provide some benefit to humans for us to feel that they're worth protecting. Even if an area of woodland had no measurable economic or health benefits to us, would that make the loss of everything living within it any less significant? Earth is the only planet that we know of with life. It may be the only place in the universe. Even if there are microorganisms somewhere, complex life could very well be unique to here. And even if it does exist elsewhere, it’s almost certain to be very different. It seems unbelievably to take such a rare and incredible phenomena for granted.
 
+<br/>
+
 **Green space is not nature**
 
 Only 8.7% of land in England is considered developed. That might seem like a reassuring statistic; surely that means the whole remaining 91.3% is undeveloped nature then?
@@ -51,6 +53,8 @@ So 83.2% is forests, water, open land, rolling hills and wide open fields. That 
 ![Fields in the English countryside](../../../assets/nature/importance-of-the-wild/UK%20Fields.jpeg "Rolling fields of the English countryside #small")
 
 _Rolling fields of the English countryside_
+
+<br/>
 
 But how much of that is really _nature_? When most people think of the natural landscape and countryside of Britain, we often think of rolling hills, endless green fields, and occasional patches of woodland. But the sad reality is, much of this woodland is actually for commercial logging, or recently planted man-made forestry. And all those rolling fields? Each one is a space that’s been cleared of everything that was living there, and replaced usually with a monoculture of a single plant; whether that’s potatoes, grain, or just grass.
 
@@ -67,6 +71,8 @@ Even within our national parks, much of the landscape has been shaped by centuri
 ![Sheep grazing in a English field](../../../assets/nature/importance-of-the-wild/Sheep.jpeg "Sheep #medium")
 
 _Grazers like sheep and deer can wreak havoc on vegetation and larger ecosystems when their populations aren’t controlled by predators_
+
+<br/>
 
 Meanwhile, we've lost an estimated 97% of our species-rich grasslands since the 1930s. But of course, we still have enormous amounts of grassland. To someone looking out of a train window, it's still green. But most of what was once home to a diverse range of plants, insects, fungi and other animals has been replaced by grassland managed primarily to feed livestock.
 
@@ -86,6 +92,8 @@ As long as we still have those big green fields, it feels like there’s plenty 
 
 _Indonesian rice plantations – about 6.4% SE Asia’s total land area is dedicated to rice farming_
 
+<br/>
+
 **Making space for the wild**
 
 Of course, none of this is to say that land managed by humans has no ecological value, or that we should stop farming. Some of our most biodiverse wildflower meadows are a product of traditional farming practices, and actually rely on some degree of human management to maintain them. Parks, gardens and hedgerows are also all capable of providing valuable habitats, and with a continuously growing population, it’d be hard to cut back on agriculture without a major cultural shift and reduction in food waste.
@@ -99,6 +107,8 @@ Beavers are a good example. By returning a single native species to a river, we 
 There's a difference between creating spaces in which humans can enjoy being surrounded by greenery, and creating spaces in which other species can live and thrive. It’s not enough to just keep Britain, and the world, green. We need to keep it wild.
 
  ![Views of mountains and forests in Yosemite national park](../../../assets/nature/importance-of-the-wild/Yosemite.jpeg "Yosemite #medium")
+
+<br/>
 
 **Sources**
 
