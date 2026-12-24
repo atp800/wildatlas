@@ -14,7 +14,7 @@ updated_at: 2026-12-24
 deleted_at: 'null'
 ---
 
-**Why the wild matters**
+#### **Why the wild matters**
 
 Nature is not a perfectly stable system. As much as Pocahontas might try to convince you, even without humans, species will go extinct, ecosystems can change and habitats can be destroyed. But these changes generally happen over very long time periods. There is still a considerable amount of stability, and even in the longer term, life continues to adapt. While species do naturally go extinct, new ones are also constantly evolving to take their place.
 
@@ -40,7 +40,7 @@ There's also the question of whether other species should need to provide some b
 
 <br/>
 
-**Green space is not nature**
+#### **Green space is not nature**
 
 Only 8.7% of land in England is considered developed. That might seem like a reassuring statistic; surely that means the whole remaining 91.3% is undeveloped nature then?
 
@@ -60,7 +60,9 @@ But how much of that is really _nature_? When most people think of the natural l
 
 Acres of ancient woodland, heathland, wetlands and peat bogs, destroyed to make uniforms squares of productivity. Any species that would have grown there are actively removed, and any animals that thrived in that habitat go with them. It took millions of years for trees to evolve, and centuries more for many for them to grow; yet globally they are cut down at a rate of about 10.9 million hectares very single year. Sadly, for the UK especially, very little natural landscape is actually natural – the concept of ‘the wild’ here is more or less dead.
 
-**How much nature does the UK actually have left?**
+<br/>
+
+#### **How much nature does the UK actually have left?**
 
 The UK is one of the most nature-depleted countries in the world. In 2021, researchers at the Natural History Museum estimated our biodiversity intactness at around 53%fral, putting us in the bottom 10% of countries globally.
 
