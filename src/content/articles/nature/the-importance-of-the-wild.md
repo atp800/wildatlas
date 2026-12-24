@@ -34,7 +34,7 @@ Speaking of climate change, nature is essential for sequestering carbon dioxide 
 
 The wild also holds many benefits to us that are less easily quantified. Spending time in nature is extremely beneficial to both your mental and physical wellbeing. And while we can get many of these benefits from a local park or garden, there's something different about walking through a wild forest, encountering an animal in its natural habitat, or exploring a landscape that hasn't been designed around us. I firmly believe there’s a great deal of value in experiencing a world that exists independently of us and how we’ve shaped our environment.
 
-![A waterfall and forest overlooking English fields](../../../assets/nature/importance-of-the-wild/UK%20Forests%20and%20Fields.jpeg "Forests and Fields")
+![A waterfall and forest overlooking English fields](../../../assets/nature/importance-of-the-wild/UK%20Forests%20and%20Fields.jpeg "Forests and Fields #medium")
 
 There's also the question of whether other species should need to provide some benefit to humans for us to feel that they're worth protecting. Even if an area of woodland had no measurable economic or health benefits to us, would that make the loss of everything living within it any less significant? Earth is the only planet that we know of with life. It may be the only place in the universe. Even if there are microorganisms somewhere, complex life could very well be unique to here. And even if it does exist elsewhere, it’s almost certain to be very different. It seems unbelievably to take such a rare and incredible phenomena for granted.
 
@@ -48,11 +48,11 @@ The remaining 91.1% is non-developed use. That includes golf courses, residentia
 
 So 83.2% is forests, water, open land, rolling hills and wide open fields. That still doesn’t sound too bad.
 
-![](../../../assets/nature/importance-of-the-wild/UK%20Fields.jpeg)
+![Fields in the English countryside](../../../assets/nature/importance-of-the-wild/UK%20Fields.jpeg "Rolling fields of the English countryside #medium")
 
-_Rolling fields of the England_
+_Rolling fields of the English countryside_
 
-But how much of that is really _nature_? When most people think of the natural landscape and countryside of Britain, we often think of rolling hills, endless green fields, and occasional pathces of woodland. But the sad reality is, much of this woodland is actually for commercial logging, or recently planted man-made forestry. And all those rolling fields? Each one is a space that’s been cleared of everything that was living there, and replaced usually with a monoculture of a single plant; whether that’s potatoes, grain, or just grass.
+But how much of that is really _nature_? When most people think of the natural landscape and countryside of Britain, we often think of rolling hills, endless green fields, and occasional patches of woodland. But the sad reality is, much of this woodland is actually for commercial logging, or recently planted man-made forestry. And all those rolling fields? Each one is a space that’s been cleared of everything that was living there, and replaced usually with a monoculture of a single plant; whether that’s potatoes, grain, or just grass.
 
 Acres of ancient woodland, heathland, wetlands and peat bogs, destroyed to make uniforms squares of productivity. Any species that would have grown there are actively removed, and any animals that thrived in that habitat go with them. It took millions of years for trees to evolve, and centuries more for many for them to grow; yet globally they are cut down at a rate of about 10.9 million hectares very single year. Sadly, for the UK especially, very little natural landscape is actually natural – the concept of ‘the wild’ here is more or less dead.
 
@@ -64,7 +64,7 @@ Despite centuries of habitat loss before widespread ecological monitoring began,
 
 Even within our national parks, much of the landscape has been shaped by centuries of agriculture and other human activity. Hunting and habitat loss killed off pretty much all of the UK’s larger predators, like lynxes and wolves. This, and domestic breeding, has created a boom in the population of grazers like sheep and deer, decimating vegetation and trees, and preventing regeneration. This results in further habitat loss, and more species become endangered or extinct.
 
-![Sheep grazing in a English field](../../../assets/nature/importance-of-the-wild/Sheep.jpeg "Sheep")
+![Sheep grazing in a English field](../../../assets/nature/importance-of-the-wild/Sheep.jpeg "Sheep #medium")
 
 _Grazers like sheep and deer can wreak havoc on vegetation and larger ecosystems when their populations aren’t controlled by predators_
 
@@ -72,7 +72,7 @@ Meanwhile, we've lost an estimated 97% of our species-rich grasslands since the 
 
 This illusion of nature is a key part of the problem. We’ve been living in an increasingly altered landscape for so long that very few of us have a good reference point for what a healthy British ecosystem would look like. Endless monoculture fields _look_ like a beautiful slice of nature. Modern woodlands of almost exclusively conifers _feel_ like wilderness. Many people have never even seen ancient forest to compare them to, because there’re so few left.
 
-![Ancient temperate rainforest](../../../assets/nature/importance-of-the-wild/Wistmans%20Wood%20Dartmoor%20Rainforest.jpg "Wistman's Wood, Dartmoor")
+![Ancient temperate rainforest](../../../assets/nature/importance-of-the-wild/Wistmans%20Wood%20Dartmoor%20Rainforest.jpg "Wistman's Wood, Dartmoor #medium")
 
 _Wistman’s Wood in Dartmoor – on of the UK’s (and the world’s) few surviving temperate rainforests_
 
@@ -82,7 +82,7 @@ Around 8,000 years ago, an estimated 70–80% of Britain's landscape was covered
 
 As long as we still have those big green fields, it feels like there’s plenty of wilderness out there. But those fields are far from wild, and that rolling green countryside is actually largely the result of thousands of years of deforestation. And this doesn’t just apply to the UK.
 
-![Rice plantations in Indonesia](../../../assets/nature/importance-of-the-wild/Indonesia%20plantations.jpeg "Indonesian Rice Plantations")
+![Rice plantations in Indonesia](../../../assets/nature/importance-of-the-wild/Indonesia%20plantations.jpeg "Indonesian Rice Plantations #medium")
 
 _Indonesian rice plantations – about 6.4% SE Asia’s total land area is dedicated to rice farming_
 
@@ -98,7 +98,7 @@ Beavers are a good example. By returning a single native species to a river, we 
 
 There's a difference between creating spaces in which humans can enjoy being surrounded by greenery, and creating spaces in which other species can live and thrive. It’s not enough to just keep Britain, and the world, green. We need to keep it wild.
 
- ![Views of mountains and forests in Yosemite national park](../../../assets/nature/importance-of-the-wild/Yosemite.jpeg "Yosemite")
+ ![Views of mountains and forests in Yosemite national park](../../../assets/nature/importance-of-the-wild/Yosemite.jpeg "Yosemite #medium")
 
 **Sources**
 
