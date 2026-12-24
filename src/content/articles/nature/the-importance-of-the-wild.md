@@ -84,6 +84,8 @@ This illusion of nature is a key part of the problem. We’ve been living in an 
 
 _Wistman’s Wood in Dartmoor – on of the UK’s (and the world’s) few surviving temperate rainforests_
 
+<br/>
+
 Each generation grows up accepting the landscape it inherits as normal, without necessarily being aware of how much has already been lost. So a few more housing developments or forests cut don’t seem _that_ bad. An unfortunate necessity, but it’s just a tiny bit more. This is called ‘**shifting baseline syndrome**’. These small changes stack up over time, but since they span across generations, most people have no idea just how dramatic the impact has been.
 
 Around 8,000 years ago, an estimated 70–80% of Britain's landscape was covered by woodland. Today, woodland covers just 10% of England, and ancient woodland less than 3%.
