@@ -43,4 +43,4 @@ Choose from a range of sizes and colours, with lid options that include a classi
 - **Awards** — Red Dot Product Design Award winner in 2020 and IndyBest’s Best Bottle for Handbags in 2025.
 - **Impact** — Ocean Bottle funds the collection of 11.4 kg of ocean-bound plastic per bottle sold.
 
-Read our [Ocean Bottle review](/eco/ocean-bottle-review/) for a closer look at the bottle and how it compares with other options.
+Read our [Ocean Bottle review](/eco/ocean-bottle-review/) for a closer look at the bottle and how it compares with other options. Although actually I need to rewrite this - I spend a lot of time talking about it being expensive, but they've since upgraded it and made the original much cheaper.
