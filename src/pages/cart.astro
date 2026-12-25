@@ -18,7 +18,7 @@ const destinations = [...SHIPPING_COUNTRIES].sort((a, b) => regions.of(a)!.local
     <BaseHead title="Your Cart | Wild Atlas" description="Review your eco-friendly products before checkout." />
   </head>
   <body class="shop">
-    <Nav shop />
+    <Nav />
 
     <script is:inline type="application/json" id="product-prices" set:html={JSON.stringify(priceMap).replace(/</g, '\\u003c')}></script>
 

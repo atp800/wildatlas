@@ -1,15 +1,14 @@
 @import '@fontsource-variable/newsreader/standard.css';
 @import '@fontsource-variable/newsreader/standard-italic.css';
-@import '@fontsource-variable/public-sans';
 
 body.shop {
   --shop-serif: 'Newsreader Variable', Georgia, serif;
-  --shop-ink: #202c29;
-  --shop-paper: #faf9f5;
+  --shop-ink: var(--header-ink);
+  --shop-paper: var(--header-paper);
   --shop-muted: #606762;
-  --shop-line: #d9dbd3;
+  --shop-line: var(--header-line);
   --shop-panel: #efeee7;
-  --shop-gutter: clamp(20px, 4.5vw, 86px);
+  --shop-gutter: var(--header-gutter);
   --shop-action: #203c34;
   --shop-hover: #33584c;
   background: var(--shop-paper);
@@ -18,10 +17,7 @@ body.shop {
 }
 
 :root[data-theme='dark'] body.shop {
-  --shop-ink: #f3f2eb;
-  --shop-paper: #131815;
   --shop-muted: #b9c1b9;
-  --shop-line: #3e4942;
   --shop-panel: #202822;
   --shop-action: #375c4c;
   --shop-hover: #466f5c;

@@ -27,7 +27,9 @@ const optimisedHomepageImage = await getImage({
   <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
   <style>
     .hero-image {
-      height: 100vh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #202c29;
       background-position: center;
       background-repeat: no-repeat;
       background-size: cover;
@@ -35,7 +37,6 @@ const optimisedHomepageImage = await getImage({
       flex-direction: column;
       filter: saturate(1.2);
       position: relative;
-      color: white; /* Forces the Nav component items to be white here */
     }
     
     .hero-title {
@@ -65,10 +66,8 @@ const optimisedHomepageImage = await getImage({
 <body>
   <GTMBodyNoScript />
 	
-  <header class="hero-image" style={`background-image: url('${optimisedHomepageImage.src}');`}>
-    
-    <Nav />
-
+  <Nav />
+  <div class="hero-image" style={`background-image: url('${optimisedHomepageImage.src}');`}>
     <div class="overlay">
       <h1 class="hero-title">
         <img
@@ -79,7 +78,7 @@ const optimisedHomepageImage = await getImage({
         />
       </h1>
     </div>
-  </header>
+  </div>
 
   {siteConfig.home.showAbout && (
     <main>

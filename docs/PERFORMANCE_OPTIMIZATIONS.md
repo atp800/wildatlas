@@ -11,7 +11,8 @@ The former OptimizedImage.astro component referenced in old guides no longer exi
 Urbanist is self-hosted in `public/fonts` with `font-display: swap`. `BaseHead`
 preloads the regular Urbanist file. Display titles use Book Antiqua from the
 device, with serif fallbacks defined in the shared stylesheet.
-Shopping pages load Newsreader and Public Sans locally through Fontsource.
+All pages load Public Sans locally for navigation. Shopping pages also load
+Newsreader for headings. Both fonts come from Fontsource.
 [Design guidelines](DESIGN_GUIDELINES.md)
 
 BaseHead defers the Google Tag Manager script until interaction or a timeout after
@@ -41,15 +42,15 @@ the current page. Without JavaScript the site stays light and the toggle is hidd
 
 Theme colours live in the data-theme='dark' section of src/styles/global.css.
 Component styles use semantic variables with the original light colours as fallbacks.
-The document and standard navigation backgrounds share --background. BaseHead
-uses the global stylesheet for these colours. Set --background to a complete CSS
+The document uses --background. The header and store share --header-paper and
+--header-ink for their background and text. Set --background to a complete CSS
 colour, such as #202622 or rgb(32, 38, 34), just like --footer. Do not use bare
 comma-separated numbers for --background; its consumers use var(--background)
 directly. The older --gray-* channel variables still use comma-separated numbers
 inside rgb(...) and have a different format.
 
-BaseHead must not add fixed body colours that override global.css; the homepage navigation
-remains transparent over its photograph.
+Keep body colours in global.css. On the homepage the transparent header overlays
+the full-height photograph without taking up space in the page layout.
 Keep photo overlays and button text legible; do not invert photographs to create
 dark mode. This theme applies to the website, not Stripe's hosted checkout or the
 separate CMS interface.

@@ -1,3 +1,4 @@
+@import '@fontsource-variable/public-sans';
 
 @font-face {
 	font-family: 'Urbanist';
@@ -15,6 +16,11 @@
 }
 :root {
 	color-scheme: light;
+	--header-height: 80px;
+	--header-gutter: clamp(20px, 4.5vw, 86px);
+	--header-paper: #faf9f5;
+	--header-ink: #202c29;
+	--header-line: #d9dbd3;
 	--display-font: 'Book Antiqua', 'Palatino Linotype', Palatino, Georgia, serif;
 	--accent: #2337ff;
 	--accent-dark: #000d8a;
@@ -37,6 +43,9 @@
    fallbacks stay beside their declarations to preserve the original palette. */
 :root[data-theme='dark'] {
 	color-scheme: dark;
+	--header-paper: #131815;
+	--header-ink: #f3f2eb;
+	--header-line: #3e4942;
 	--background: #101210;
 	--gray-dark: 229, 233, 228;
 	--gray-medium: 229, 233, 228;
@@ -57,6 +66,10 @@
 	--notice-text: #beddf3;
 	--danger: #f28c85;
 	--logo-brightness: 1;
+}
+
+@media (max-width: 1000px) {
+	:root { --header-height: 68px; }
 }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
