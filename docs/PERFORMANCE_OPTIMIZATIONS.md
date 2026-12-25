@@ -30,15 +30,16 @@ pages. Keep this layout shared; no fixed positioning or per-page spacer is neede
 
 The shared footer has a Dark mode toggle at the far right (on its own right-aligned
 row on narrow screens). It is present on shop, cart, product and payment-result
-pages as well as the editorial pages. The initial theme is always light;
-a visitor's choice is saved locally as wildatlas-theme and takes precedence.
+pages as well as the editorial pages. Dark mode is the default. A visitor’s choice is saved locally as
+`wildatlas-theme` and takes precedence.
 
 ThemeInit.astro runs in BaseHead before paint to avoid a light flash. It updates
 the toggle's pressed state and
 synchronises changes between tabs. With blocked storage, toggling still works on
-the current page. Without JavaScript the site stays light and the toggle is hidden.
+the current page. Without JavaScript the site uses dark mode and the toggle is hidden.
 
-Theme colours live in the data-theme='dark' section of src/styles/global.css.
+Theme colours live in `src/styles/global.css`. The dark palette applies unless
+the root has `data-theme='light'`.
 Component styles use semantic variables with the original light colours as fallbacks.
 The document uses --background. The header and store share --header-paper and
 --header-ink for their background and text. Set --background to a complete CSS

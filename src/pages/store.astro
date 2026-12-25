@@ -18,8 +18,8 @@ const storeActive = siteConfig.store.isActive;
 const capitalise = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
 const categories = [...new Set(liveProducts.map(product => product.data.category))].sort();
-const oceanPrints = new Set(liveProducts.filter(({ data }) =>
-  data.category === 'art' && data.collections?.includes('ocean') && data.subcategory === 'digital print'
+const oceanProducts = new Set(liveProducts.filter(({ data }) =>
+  data.collections?.includes('ocean')
 ));
 
 // Alternate categories so the first row represents the range of the shop.
@@ -52,15 +52,14 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
 
     <main class="store-container">
       <h1 class="sr-only">Wild Atlas Store</h1>
-      {oceanPrints.size > 0 && (
+      {oceanProducts.size > 0 && (
         <section class="collection" aria-labelledby="collection-title">
           <Image src={oceanPhoto} alt="" widths={[640, 960, 1440, 1920, 2400]} sizes="100vw"
             class="collection-photo" loading="eager" fetchpriority="high" />
           <div>
-            <p class="eyebrow">Digital prints by Panay</p>
             <h2 id="collection-title">The <em>Ocean</em><br />Collection</h2>
-            <a href="#catalogue" id="explore-prints">
-              Explore prints
+            <a href="#catalogue" id="explore-ocean">
+              Explore the collection
               <svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                 <path d="M0 8h22m-7-7 7 7-7 7" />
               </svg>
@@ -152,7 +151,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
                 data-category={product.data.category}
                 data-subcategory={product.data.subcategory || 'product'}
                 data-type={product.data.type || UNSPECIFIED_TYPE}
-                data-ocean-print={String(oceanPrints.has(product))}
+                data-ocean-collection={String(oceanProducts.has(product))}
                 data-price={minPrice}
                 data-date={product.data.created_at ? product.data.created_at.getTime() : 0}
                 data-index={index}
@@ -261,7 +260,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         letter-spacing: -0.035em;
       }
 
-      #explore-prints {
+      #explore-ocean {
         display: inline-flex;
         align-items: center;
         gap: 20px;
@@ -270,8 +269,8 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         text-decoration: none;
         font-size: 14px;
       }
-      #explore-prints:hover { gap: 26px; }
-      #explore-prints:focus-visible { outline-color: white; }
+      #explore-ocean:hover { gap: 26px; }
+      #explore-ocean:focus-visible { outline-color: white; }
 
       #catalogue {
         max-width: 1740px;
@@ -364,7 +363,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
       @media (prefers-reduced-motion: no-preference) {
         .product-img { transition: transform 500ms ease, opacity 180ms ease; }
         .product-link:hover .product-img { transform: scale(1.025); }
-        #explore-prints { transition: gap 200ms ease; }
+        #explore-ocean { transition: gap 200ms ease; }
       }
       .product-info { padding-top: 18px; }
       .product-meta, .product-heading {
@@ -457,7 +456,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
 
         const state = {
           category: 'all',
-          oceanPrints: false,
+          oceanCollection: false,
           subcategory: 'all',
           type: 'all',
           search: '',
@@ -469,7 +468,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         // A card matches when every active axis agrees. `ignore` lets one axis ask
         // "which of my values are still reachable?" without excluding itself.
         function matches(card: HTMLElement, ignore?: Axis | 'category' | 'search') {
-          if (state.oceanPrints && card.dataset.oceanPrint !== 'true') return false;
+          if (state.oceanCollection && card.dataset.oceanCollection !== 'true') return false;
           if (ignore !== 'category' && state.category !== 'all' && card.dataset.category !== state.category) return false;
           if (ignore !== 'subcategory' && state.subcategory !== 'all' && card.dataset.subcategory !== state.subcategory) return false;
           if (ignore !== 'type' && state.type !== 'all' && card.dataset.type !== state.type) return false;
@@ -555,8 +554,8 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
 
           const activeFilters = Number(state.type !== 'all') + Number(state.subcategory !== 'all');
           filterLabel.textContent = activeFilters ? `Filters (${activeFilters})` : 'Filters';
-          summary.hidden = !activeFilters && !state.search && !state.oceanPrints;
-          const context = state.oceanPrints ? 'Ocean Collection · ' : '';
+          summary.hidden = !activeFilters && !state.search && !state.oceanCollection;
+          const context = state.oceanCollection ? 'Ocean Collection · ' : '';
           count.textContent = `${context}${visibleCount} ${visibleCount === 1 ? 'product' : 'products'}`;
           if (noProductsMsg) noProductsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
         }
@@ -564,7 +563,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         function clearFilters() {
           state.type = 'all';
           state.subcategory = 'all';
-          state.oceanPrints = false;
+          state.oceanCollection = false;
           state.search = '';
           if (searchInput) searchInput.value = '';
         }
@@ -572,15 +571,15 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         categories.forEach(button => {
           button.addEventListener('click', () => {
             state.category = button.dataset.category || 'all';
-            state.oceanPrints = false;
+            state.oceanCollection = false;
             render();
           });
         });
 
-        document.getElementById('explore-prints')?.addEventListener('click', () => {
+        document.getElementById('explore-ocean')?.addEventListener('click', () => {
           clearFilters();
-          state.category = 'art';
-          state.oceanPrints = true;
+          state.category = 'all';
+          state.oceanCollection = true;
           render();
         });
 

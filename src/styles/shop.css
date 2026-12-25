@@ -16,7 +16,7 @@ body.shop {
   font: 400 16px/1.55 var(--body-font);
 }
 
-:root[data-theme='dark'] body.shop {
+:root:not([data-theme='light']) body.shop {
   --shop-muted: #b9c1b9;
   --shop-panel: #202822;
   --shop-action: #375c4c;

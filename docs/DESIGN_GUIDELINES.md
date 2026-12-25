@@ -27,14 +27,14 @@ Check long titles on narrow screens and let them wrap.
 | Header and store text | `#202C29` | `#F3F2EB` |
 | Store action buttons | `#203C34` | `#375C4C` |
 
-Use the shared theme colours for new UI and check contrast in both modes.
+Dark mode is the default. Use shared theme colours and check contrast in both modes.
 The stylesheet defines the theme variables and display font.
 [Shared stylesheet](../src/styles/global.css) · [Store stylesheet](../src/styles/shop.css)
 
 ## Layout and images
 
 - Centre section titles and keep article body text left-aligned.
-- On the homepage, overlay white navigation on the full-height photograph. Show the Grecian wordmark only in the centre of the photo.
+- On the homepage, overlay white navigation on the full-height photograph, including the open mobile menu. Show the Grecian wordmark only in the centre of the photo.
 - Use the shared header and footer. Keep controls keyboard-accessible and make focus visible.
 - On other pages, centre the header wordmark and underline the current section. Collapse site navigation into a menu at 1000px and below.
 - Lead the store with a collection photograph. Keep product images square and place variant previews below them.
@@ -42,6 +42,7 @@ The stylesheet defines the theme variables and display font.
 
 ## Legacy
 
+- Default theme — light → dark
 - Homepage navigation — solid header and second wordmark → transparent overlay
 - Site navigation — left-aligned logo → centred wordmark with links on both sides
 - Store headings — Book Antiqua → Newsreader

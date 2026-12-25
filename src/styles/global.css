@@ -29,7 +29,7 @@
 
 /* Semantic theme colours are shared by scoped page/component styles. Light-mode
    fallbacks stay beside their declarations to preserve the original palette. */
-:root[data-theme='dark'] {
+:root:not([data-theme='light']) {
 	color-scheme: dark;
 	--header-paper: #131815;
 	--header-ink: #f3f2eb;
@@ -70,7 +70,7 @@ html::-webkit-scrollbar {
 	display: none;
 }
 
-:root[data-theme='dark'] :is(input, textarea, select) {
+:root:not([data-theme='light']) :is(input, textarea, select) {
 	background-color: var(--surface);
 	color: var(--text);
 	border-color: var(--border);

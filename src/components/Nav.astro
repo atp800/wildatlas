@@ -105,6 +105,8 @@ function currentSection(href: string) {
   nav a:hover { opacity: 0.6; }
   nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
 
+  .home-header nav a { text-shadow: 0 1px 4px rgb(0 0 0 / 65%); }
+
   .cart-link { position: relative; display: flex; }
   #cart-badge:not([hidden]) {
     position: absolute;
@@ -132,7 +134,6 @@ function currentSection(href: string) {
 
   @media (min-width: 1001px) {
     nav a:nth-child(4) { margin-left: auto; }
-    .home-header nav a { text-shadow: 0 1px 4px rgb(0 0 0 / 65%); }
     .home-header nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
   }
 
@@ -153,6 +154,11 @@ function currentSection(href: string) {
       color: var(--header-ink);
       background: var(--header-paper);
       border-bottom: 1px solid var(--header-line);
+    }
+    .home-header nav {
+      color: inherit;
+      background: transparent;
+      border: 0;
     }
     .menu-icon[aria-expanded="true"] + nav { display: flex; }
   }

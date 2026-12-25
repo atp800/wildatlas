@@ -1,11 +1,11 @@
-<!-- Run before paint so a saved dark theme never flashes a light page. -->
+<!-- Run before paint so the saved theme is applied before the page is visible. -->
 <script is:inline>
   (() => {
     const key = 'wildatlas-theme';
     let choice;
     try { choice = localStorage.getItem(key); } catch { /* Storage may be blocked. */ }
     const valid = value => value === 'dark' || value === 'light';
-    const theme = () => valid(choice) ? choice : 'light';
+    const theme = () => valid(choice) ? choice : 'dark';
     const sync = () => {
       document.documentElement.dataset.theme = theme();
       document.querySelectorAll('[data-theme-toggle]').forEach(button => {

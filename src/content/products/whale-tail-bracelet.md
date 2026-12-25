@@ -6,6 +6,7 @@ physical: true
 category: Accessories
 type: Jewellery
 subcategory: Bracelet
+collections: ["ocean"]
 gender: unisex
 image: ../../assets/products/cj/whale-tail-bracelet/whale-tail-bracelet-night-black.webp
 gallery:
