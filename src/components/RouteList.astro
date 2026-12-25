@@ -1,0 +1,16 @@
+---
+import { routes } from '../data/travel';
+import Icon from './TravelIcon.astro';
+---
+<div class="route-list">
+  {routes.map(({ id, title, points }) => (
+    <button class="travel-row" data-route={id}>
+      <span>
+        <span class="travel-name">{title}</span>
+        <small>{points[0].name} to {points.at(-1)?.short ?? points.at(-1)?.name}</small>
+      </span>
+      <small>{points.length} stops</small>
+      <Icon name="arrow" />
+    </button>
+  ))}
+</div>

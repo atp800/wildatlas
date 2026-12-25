@@ -5,9 +5,10 @@ import BaseHead from '../components/BaseHead.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
+import RouteList from '../components/RouteList.astro';
 import Icon from '../components/TravelIcon.astro';
 import { SITE_TITLE } from '../consts';
-import { experiences, animals, months, route, places, worldLabels } from '../data/travel';
+import { experiences, animals, months, routes, places, type Stop, worldLabels } from '../data/travel';
 import coastline from '../assets/travel/world.svg?raw';
 import '../styles/travel.css';
 
@@ -45,13 +46,13 @@ function position(point: Parameters<typeof project>[0]) {
   const { x, y } = project(point);
   return { left: x / 360 + '%', top: y / 180 + '%' };
 }
-const routePath = route.points.map(project).map(({ x, y }, index, points) => {
-  if (!index) return `M${x} ${y}`;
-  const previous = points[index - 1];
-  const cx = (previous.x + x) / 2 + (y - previous.y) / 4;
-  const cy = (previous.y + y) / 2 - (x - previous.x) / 4;
-  return `Q${cx} ${cy} ${x} ${y}`;
-}).join(' ');
+function routePath(stops: Stop[]) {
+  return stops.flatMap(stop => [
+    ...(stop.via ?? []).map(([longitude, latitude]) => project({ longitude, latitude })),
+    project(stop),
+  ]).map(({ x, y }, index) => (index ? 'L' : 'M') + x + ' ' + y).join(' ');
+}
+const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
 ---
 <!doctype html>
 <html lang="en">
@@ -72,15 +73,29 @@ const routePath = route.points.map(project).map(({ x, y }, index, points) => {
         </div>
         <div class="travel-panel" id="atlas-panel">
           <div data-layer="route">
-            <div class="travel-label"><Icon name="route" />{route.eyebrow}</div>
-            <h2>{route.title}</h2>
-            <p>{route.description}</p>
-            {route.points.map((point, index) => (
-              <button class="travel-row" data-point={'route' + index} aria-pressed="false">
-                <Image src={experiences[point.experience].image} alt="" width={144} height={130} />
-                <span><small>{point.detail}</small><span class="travel-name">{point.name}</span></span>
-                <Icon name="arrow" />
-              </button>
+            <div data-route-list>
+              <div class="travel-label"><Icon name="route" /> Southeast Asia</div>
+              <RouteList />
+            </div>
+            {routes.map(route => (
+              <div data-itinerary={route.id} hidden>
+                <button class="all-routes" data-zoom="reset"><Icon name="back" />All routes</button>
+                <h2>{route.title}</h2>
+                <p>{route.description}</p>
+                {route.points.map((point, index) => (
+                  <button class="travel-row stop" data-point={stopId(route.id, index)} aria-pressed="false">
+                    {point.experience
+                      ? <Image src={experiences[point.experience].image} alt="" width={144} height={130} />
+                      : <span class="stop-index">{index + 1}</span>}
+                    <span>
+                      <span class="travel-name">{point.name}</span>
+                      {point.detail && <small>{point.detail}</small>}
+                    </span>
+                    <Icon name="arrow" />
+                  </button>
+                ))}
+                {route.onward && <button class="travel-action" data-route={route.onward.route}>{route.onward.label}<Icon name="arrow" /></button>}
+              </div>
             ))}
             <button class="travel-action" data-expand aria-haspopup="dialog">Expand the map <Icon name="arrow" /></button>
           </div>
@@ -137,17 +152,22 @@ const routePath = route.points.map(project).map(({ x, y }, index, points) => {
               {worldLabels.map(place => <span aria-hidden="true" class:list={['place', 'world-label', place.style || 'island']} style={position(place)}>{place.name}</span>)}
               {places.map(place => <span aria-hidden="true" class:list={['place', 'local-label', place.style]} style={position(place)}>{place.name}</span>)}
               <div class="route" data-layer="route">
-                <button class="map-pin region" style={position({longitude:122, latitude:12})} data-region>
-                  <Icon name="route" /><span>The Philippines</span>
+                <button class="map-pin region" style={position({longitude:107, latitude:10})} data-open="routes" aria-haspopup="dialog">
+                  <Icon name="route" /><span>Southeast Asia</span>
                 </button>
-                <svg class="route-line" viewBox="0 0 36000 18000" preserveAspectRatio="none" aria-hidden="true">
-                  <path d={routePath} fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" />
-                </svg>
-                {route.points.map((point, index) => (
-                  <button class:list={['map-pin', point.label]} style={position(point)} data-point={'route' + index}
-                    aria-label={point.name + ', ' + point.detail} aria-pressed="false">
-                    {index + 1}<span>{point.name}</span>
-                  </button>
+                {routes.map(route => (
+                  <div data-trail={route.id} data-title={route.title} hidden>
+                    <svg class="route-line" viewBox="0 0 36000 18000" preserveAspectRatio="none" aria-hidden="true">
+                      <path d={routePath(route.points)} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" />
+                    </svg>
+                    {route.points.map((point, index) => (
+                      <button class="map-pin stop-pin" style={position(point)} data-point={stopId(route.id, index)}
+                        data-lon={point.longitude} data-lat={point.latitude} data-title={point.name}
+                        aria-label={(index + 1) + '. ' + point.name} aria-pressed="false">
+                        {index + 1}<span>{point.short ?? point.name}</span>
+                      </button>
+                    ))}
+                  </div>
                 ))}
               </div>
               <div class="wildlife" data-layer="wildlife" hidden>
@@ -178,17 +198,26 @@ const routePath = route.points.map(project).map(({ x, y }, index, points) => {
             <button data-zoom="reset" aria-label="Show whole world" title="Show whole world"><Icon name="reset" /></button>
           </div>
           <div aria-live="polite">
-            <button class="map-card" data-card="overview" data-region>
-              <Image src={experiences.coron.image} width={180} height={180} alt="" />
+            <button class="map-card" data-card="overview" data-open="routes" aria-haspopup="dialog">
+              <Icon name="route" />
               <span>
-                <span class="travel-label">{route.eyebrow}</span>
-                <span class="travel-name">{route.title}</span>
-                <small>View route</small>
+                <span class="travel-label">Backpacking routes</span>
+                <span class="travel-name">Southeast Asia</span>
+                <small>Explore {routes.length} routes</small>
               </span>
               <Icon name="arrow" />
             </button>
-            {route.points.map((point, index) => (
-              <button class="map-card" data-card={'route' + index} data-open={'experience-' + point.experience} hidden>
+            <div class="map-card route-card" hidden>
+              <div>
+                <button class="route-caption" data-open="routes" aria-haspopup="dialog"><span class="travel-label"></span><Icon name="chevron" /></button>
+                <span class="travel-name"></span>
+                <small></small>
+              </div>
+              <button data-step="-1" aria-label="Previous stop"><Icon name="back" /></button>
+              <button data-step="1" aria-label="Next stop"><Icon name="arrow" /></button>
+            </div>
+            {routes.map(route => route.points.map((point, index) => point.experience && (
+              <button class="map-card" data-card={stopId(route.id, index)} data-open={'experience-' + point.experience} hidden>
                 <Image src={experiences[point.experience].image} width={180} height={180} alt="" />
                 <span>
                   <span class="travel-label">Philippines</span>
@@ -197,7 +226,7 @@ const routePath = route.points.map(project).map(({ x, y }, index, points) => {
                 </span>
                 <Icon name="up" />
               </button>
-            ))}
+            )))}
             {sites.map(site => {
               const Tag = site.guide ? 'a' : 'button';
               return (
@@ -222,6 +251,13 @@ const routePath = route.points.map(project).map(({ x, y }, index, points) => {
         </section>
       </div>
       <dialog id="expanded-map" aria-label="Expanded Atlas map"></dialog>
+      <dialog class="travel-dialog" id="routes" aria-label="Southeast Asia routes">
+        <div class="dialog-heading">
+          <h2>Southeast Asia</h2>
+          <button data-close aria-label="Close"><Icon name="close" /></button>
+        </div>
+        <RouteList />
+      </dialog>
       <dialog class="travel-dialog" id="wildlife-filters" aria-label="Wildlife filters">
         <div class="dialog-heading">
           <h2>Wildlife filters</h2>

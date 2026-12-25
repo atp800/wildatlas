@@ -1,3 +1,5 @@
+import { arrangeStops } from './arrangeStops';
+
 const layout = document.querySelector<HTMLElement>('.travel-layout')!;
 const map = layout.querySelector<HTMLElement>('.travel-map')!;
 const slot = layout.querySelector<HTMLElement>('.map-slot')!;
@@ -15,7 +17,14 @@ const form = filters.querySelector('form')!;
 let applied = new FormData(form);
 let matches = sites;
 let mode: 'route' | 'wildlife' = 'route';
-let selected = 'overview';
+const routeList = layout.querySelector<HTMLElement>('[data-route-list]')!;
+const routePicker = layout.querySelector<HTMLDialogElement>('#routes')!;
+const routeCard = map.querySelector<HTMLElement>('.route-card')!;
+const sidebar = layout.querySelector<HTMLElement>('.travel-sidebar')!;
+let trail: HTMLElement | null = null;
+let stops: HTMLButtonElement[] = [];
+let currentStop = 0;
+let fitRoute = false;
 
 function showSection(section: string) {
   for (const tab of tabs) {
@@ -26,11 +35,19 @@ function showSection(section: string) {
 }
 
 function selectPoint(point: string) {
-  selected = point;
   for (const button of points) {
     button.setAttribute('aria-pressed', String(button.dataset.point === point));
   }
   for (const card of cards) card.hidden = card.dataset.card !== point;
+  currentStop = stops.findIndex(pin => pin.dataset.point === point);
+  routeCard.hidden = currentStop < 0 || !!map.querySelector('[data-card]:not([hidden])');
+  if (!routeCard.hidden) {
+    routeCard.querySelector('.travel-label')!.textContent = trail!.dataset.title!;
+    routeCard.querySelector('.travel-name')!.textContent = stops[currentStop].dataset.title!;
+    routeCard.querySelector('small')!.textContent = 'Stop ' + (currentStop + 1) + ' of ' + stops.length;
+    routeCard.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled = currentStop === 0;
+    routeCard.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled = currentStop === stops.length - 1;
+  }
 }
 
 const cluster = map.querySelector<HTMLButtonElement>('.wildlife [data-region]')!;
@@ -91,13 +108,40 @@ function worldScale() {
   return Math.min((surface.clientWidth - 24) / 360, (surface.clientHeight - 100) / (180 * stretch));
 }
 
+function setRoute(id?: string) {
+  trail = id ? map.querySelector<HTMLElement>(`[data-trail="${id}"]`) : null;
+  stops = trail ? [...trail.querySelectorAll<HTMLButtonElement>('[data-point]')] : [];
+  routeList.hidden = !!trail;
+  for (const view of layout.querySelectorAll<HTMLElement>('[data-itinerary], [data-trail]')) {
+    view.hidden = (view.dataset.itinerary ?? view.dataset.trail) !== id;
+  }
+  map.classList.toggle('on-route', !!trail);
+  fitRoute = !!trail;
+  sidebar.scrollTop = 0;
+}
+
+function frameRoute(width: number, height: number) {
+  const lon = stops.map(pin => Number(pin.dataset.lon));
+  const lat = stops.map(pin => Number(pin.dataset.lat));
+  const west = Math.min(...lon), east = Math.max(...lon);
+  const south = Math.min(...lat), north = Math.max(...lat);
+  const top = expanded.open ? 162 : 102;
+  const bottom = width <= 610 ? 150 : 175;
+  const size = Math.min((width - Math.min(240, width * .43)) / (east - west),
+    Math.max(100, height - top - bottom) / ((north - south) * stretch));
+  camera.zoom = size / worldScale();
+  camera.lon = (west + east) / 2;
+  camera.lat = (south + north) / 2 + (top - bottom) / (2 * stretch * size);
+}
+
 function draw() {
   const width = surface.clientWidth;
   const height = surface.clientHeight;
   if (!width || !height) return;
+  if (fitRoute) frameRoute(width, height);
   scale = worldScale() * camera.zoom;
   const local = scale >= 24;
-  const y = height * (local ? .4 : .47);
+  const y = height * (trail ? .5 : local ? .4 : .47);
   plane.style.setProperty('--unit', String(100 / scale));
   camera.lon = clamp(camera.lon, Math.max(0, 180 - width * .45 / scale));
   camera.lat = clamp(camera.lat, Math.max(0, 90 - height * .4 / (scale * stretch)));
@@ -108,13 +152,11 @@ function draw() {
   map.classList.toggle('local', local);
   map.classList.toggle('overview', camera.zoom < 2.5);
   if (cluster.hidden !== (local || nearby.length < 2)) updatePins(local);
-  if (mode === 'route') {
-    if (!local && selected !== 'overview') selectPoint('overview');
-    if (local && selected === 'overview') selectPoint('route0');
-  }
+  if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height);
 }
 
 function resetView() {
+  if (trail) setRoute();
   for (const empty of layout.querySelectorAll<HTMLElement>('[data-empty]')) empty.hidden = mode !== 'wildlife' || matches.length > 0;
   camera.lon = camera.lat = 0;
   camera.zoom = 1;
@@ -123,11 +165,12 @@ function resetView() {
 }
 
 function zoomBy(factor: number, x = surface.clientWidth / 2, y = surface.clientHeight * .48) {
+  fitRoute = false;
   const old = camera.zoom;
-  camera.zoom = Math.max(1, Math.min(120, old * factor));
+  camera.zoom = Math.max(1, Math.min(300, old * factor));
   const delta = (1 - old / camera.zoom) / scale;
   camera.lon += (x - surface.clientWidth / 2) * delta;
-  camera.lat -= (y - surface.clientHeight * .48) * delta / stretch;
+  camera.lat -= (y - surface.clientHeight * (trail ? .5 : .48)) * delta / stretch;
   if (camera.zoom === 1) resetView();
   else draw();
 }
@@ -141,7 +184,15 @@ function showRegion() {
 
 function revealPoint(point: string) {
   const pin = map.querySelector<HTMLElement>(`[data-point="${point}"]`)!;
-  if (mode === 'route' || pin.hasAttribute('data-local')) showRegion();
+  if (mode === 'route') {
+    const id = pin.closest<HTMLElement>('[data-trail]')!.dataset.trail;
+    if (trail?.dataset.trail !== id) setRoute(id);
+    if (!fitRoute) {
+      camera.lon = Number(pin.dataset.lon);
+      camera.lat = Number(pin.dataset.lat);
+    }
+    draw();
+  } else if (pin.hasAttribute('data-local')) showRegion();
   else {
     camera.lon = parseFloat(pin.style.left) * 3.6 - 180;
     camera.lat = 90 - parseFloat(pin.style.top) * 1.8;
@@ -178,6 +229,7 @@ surface.addEventListener('pointermove', event => {
     const bounds = surface.getBoundingClientRect();
     zoomBy(pinchDistance() / distance, (a.clientX + b.clientX) / 2 - bounds.left, (a.clientY + b.clientY) / 2 - bounds.top);
   } else {
+    fitRoute = false;
     camera.lon -= (event.clientX - previous.clientX) / scale;
     camera.lat += (event.clientY - previous.clientY) / (scale * stretch);
     draw();
@@ -237,6 +289,17 @@ layout.addEventListener('click', event => {
   const data = button.dataset;
   if (data.tab) showSection(data.tab);
   if (data.mode && mode !== data.mode) showMode(data.mode as typeof mode);
+  if (data.route) {
+    routePicker.close();
+    showSection('atlas');
+    setRoute(data.route);
+    revealPoint(stops[0].dataset.point!);
+    revealMap();
+  }
+  if (data.step) {
+    const pin = stops[currentStop + Number(data.step)];
+    if (pin) revealPoint(pin.dataset.point!);
+  }
   if (data.region !== undefined) {
     showRegion();
     if (mode === 'wildlife') selectPoint(matches.find(pin => pin.hasAttribute('data-local'))!.dataset.point!);
