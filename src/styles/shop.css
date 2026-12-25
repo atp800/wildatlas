@@ -13,7 +13,7 @@ body.shop {
   --shop-hover: #33584c;
   background: var(--shop-paper);
   color: var(--shop-ink);
-  font: 400 16px/1.55 'Public Sans Variable', Arial, sans-serif;
+  font: 400 16px/1.55 var(--body-font);
 }
 
 :root[data-theme='dark'] body.shop {

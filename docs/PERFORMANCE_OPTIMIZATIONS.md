@@ -8,11 +8,9 @@ The site generates static Astro pages, with build-managed images in src/assets.
 Inspect the relevant route/component when changing image sizes or loading priority.
 The former OptimizedImage.astro component referenced in old guides no longer exists.
 
-Urbanist is self-hosted in `public/fonts` with `font-display: swap`. `BaseHead`
-preloads the regular Urbanist file. Display titles use Book Antiqua from the
-device, with serif fallbacks defined in the shared stylesheet.
-All pages load Public Sans locally for navigation. Shopping pages also load
-Newsreader for headings. Both fonts come from Fontsource.
+The shared stylesheet loads Public Sans locally through Fontsource. Section and
+article titles use Book Antiqua from the device with serif fallbacks. The store
+stylesheet loads Newsreader locally through Fontsource for shop headings.
 [Design guidelines](DESIGN_GUIDELINES.md)
 
 BaseHead defers the Google Tag Manager script until interaction or a timeout after

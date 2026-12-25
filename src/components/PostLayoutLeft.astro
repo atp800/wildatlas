@@ -68,7 +68,7 @@ const { title, description, published_at, updated_at, image } = Astro.props as P
       display: contents; 
   }
   .prose {
-      font-family: 'Urbanist', sans-serif;
+      font-family: var(--body-font);
       font-size: 20px;
       color: var(--text, #444);
       max-width: 85%;
@@ -82,14 +82,14 @@ const { title, description, published_at, updated_at, image } = Astro.props as P
       margin-top: 10px;
   }
   .description{
-      font-family: 'Urbanist', sans-serif;
+      font-family: var(--body-font);
       font-size: 20px;
       color: var(--text, #444);
       font-style: italic;
   }
   .date,
   .last-updated-on {
-      font-family: 'Urbanist', sans-serif;
+      font-family: var(--body-font);
       font-size: 20px;
       color: var(--muted, #999);
   }

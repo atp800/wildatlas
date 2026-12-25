@@ -5,12 +5,13 @@
 | Role | Font |
 | --- | --- |
 | Section and article titles | Book Antiqua |
-| Body text and controls outside the store | Urbanist |
 | Store, product, cart and checkout status headings | Newsreader |
-| Site navigation and store prices, body text and controls | Public Sans |
+| Wild Atlas Grecian SVG wordmark | Based on Book Antiqua |
+| Body text, navigation, prices and controls | Public Sans |
 
-Use `--shop-serif` for store headings and `--display-font` for other display titles. On devices without Book Antiqua, the
-stack falls back to Palatino Linotype, Palatino, Georgia, then the system serif.
+Use `--display-font` for section and article titles, `--shop-serif` for store headings,
+and `--body-font` for body text. The Book Antiqua stack falls back to Palatino Linotype,
+Palatino, Georgia, then the system serif.
 Check long titles on narrow screens and let them wrap.
 
 ## Colours
@@ -43,7 +44,8 @@ The stylesheet defines the theme variables and display font.
 
 - Homepage navigation — solid header and second wordmark → transparent overlay
 - Site navigation — left-aligned logo → centred wordmark with links on both sides
-- Store typography — Book Antiqua and Urbanist → Newsreader and Public Sans
+- Store headings — Book Antiqua → Newsreader
+- Body typography — Urbanist → Public Sans
 - Category navigation — image circles → text links
 - Display font — Nothing You Could Do → Book Antiqua. [Original font file](../public/fonts/NothingYouCouldDo-Regular.woff2)
 - Homepage title — live Book Antiqua text → white Grecian wordmark

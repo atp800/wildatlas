@@ -1,19 +1,6 @@
 @import '@fontsource-variable/public-sans';
+@import '@fontsource-variable/public-sans/wght-italic.css';
 
-@font-face {
-	font-family: 'Urbanist';
-	src: url('/fonts/Urbanist-VariableFont_wght.woff2') format('woff2-variations');
-	font-weight: 100 900;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Urbanist';
-	src: url('/fonts/Urbanist-Italic-VariableFont_wght.woff2') format('woff2-variations');
-	font-weight: 100 900;
-	font-style: italic;
-	font-display: swap;
-}
 :root {
 	color-scheme: light;
 	--header-height: 80px;
@@ -22,6 +9,7 @@
 	--header-ink: #202c29;
 	--header-line: #d9dbd3;
 	--display-font: 'Book Antiqua', 'Palatino Linotype', Palatino, Georgia, serif;
+	--body-font: 'Public Sans Variable', Arial, sans-serif;
 	--accent: #2337ff;
 	--accent-dark: #000d8a;
 	--black: 15, 18, 25;
@@ -94,7 +82,7 @@ body {
 	min-height: 100dvh;
 	display: flex;
 	flex-direction: column;
-	font-family: 'Urbanist', sans-serif; /* Applied Urbanist globally */
+	font-family: var(--body-font);
 	margin: 0;
 	padding: 0;
 	text-align: left;
@@ -118,7 +106,7 @@ h1, h2, h3, h4, h5, h6 {
 	margin: 0 0 0.5rem 0;
 	color: rgb(var(--gray-medium)); /* Changed from --white so headings are visible on light-beige */
 	line-height: 1.2;
-	font-weight: 700; /* Urbanist looks great bold */
+	font-weight: 700;
 }
 
 h1 { font-size: 3.052em; }
@@ -169,7 +157,7 @@ a:hover {
 
 /* Form Elements */
 textarea, input {
-	font-family: 'Urbanist', sans-serif;
+	font-family: var(--body-font);
 	font-size: 16px;
 	padding: 8px;
 }
