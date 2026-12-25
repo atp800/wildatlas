@@ -1,7 +1,9 @@
 ---
+import '../styles/shop.css';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import oceanPhoto from '../assets/nature/learning-to-talk-to-whales-using-ai/learning-to-talk-to-whales-using-ai.jpg';
 import BaseHead from '../components/BaseHead.astro';
 import Nav from '../components/Nav.astro';
 import VariantThumbnails from '../components/VariantThumbnails.astro';
@@ -15,13 +17,20 @@ const storeActive = siteConfig.store.isActive;
 
 const capitalise = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
-// Bubbles are built from categories that actually have live products, so every
-// bubble leads somewhere. The first product's image stands in as the category
-// cover until per-category artwork exists.
-const categories = [...new Set(liveProducts.map((p) => p.data.category))].sort().map((category) => {
-  const products = liveProducts.filter((p) => p.data.category === category);
-  return { value: category, label: capitalise(category), image: products[0].data.image };
-});
+const categories = [...new Set(liveProducts.map(product => product.data.category))].sort();
+const oceanPrints = new Set(liveProducts.filter(({ data }) =>
+  data.category === 'art' && data.collections?.includes('ocean') && data.subcategory === 'digital print'
+));
+
+// Alternate categories so the first row represents the range of the shop.
+const groups = categories.map(category => liveProducts.filter(product => product.data.category === category));
+const featuredProducts: typeof liveProducts = [];
+const largestGroup = Math.max(0, ...groups.map(group => group.length));
+for (let index = 0; index < largestGroup; index++) {
+  for (const group of groups) {
+    if (group[index]) featuredProducts.push(group[index]);
+  }
+}
 
 // Products without a type share a selectable fallback in the filter.
 const UNSPECIFIED_TYPE = 'unspecified';
@@ -38,507 +47,389 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
       description="Shop Wild Atlas products that support conservation charities."
     />
   </head>
-  <body>
-    <Nav />
+  <body class="shop">
+    <Nav shop />
 
-    <main class="store-container page-content">
-      <h1 class="page-title">Store</h1>
-      <p class="store-category-title" id="store-category-title" hidden></p>
+    <main class="store-container">
+      <h1 class="sr-only">Wild Atlas Store</h1>
+      {oceanPrints.size > 0 && (
+        <section class="collection" aria-labelledby="collection-title">
+          <Image src={oceanPhoto} alt="" widths={[640, 960, 1440, 1920, 2400]} sizes="100vw"
+            class="collection-photo" loading="eager" fetchpriority="high" />
+          <div>
+            <p class="eyebrow">Digital prints by Panay</p>
+            <h2 id="collection-title">The <em>Ocean</em><br />Collection</h2>
+            <a href="#catalogue" id="explore-prints">
+              Explore prints
+              <svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M0 8h22m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </section>
+      )}
 
-      <!-- CATEGORY BUBBLES -->
-      <nav class="category-bubbles" id="category-bubbles" aria-label="Shop by category">
-        <button class="category-bubble active" data-category="all" data-label="" aria-pressed="true">
-          <span class="bubble-image bubble-image--all" aria-hidden="true">All</span>
-          <span class="bubble-label">All</span>
-        </button>
-        {categories.map((category) => (
-          <button class="category-bubble" data-category={category.value} data-label={category.label} aria-pressed="false">
-            <span class="bubble-image">
-              <Image src={category.image} alt="" width={200} height={200} />
-            </span>
-            <span class="bubble-label">{category.label}</span>
-          </button>
-        ))}
-      </nav>
-
-      <div class="filters-bar">
-        <span class="filters-bar-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-            <circle cx="9" cy="6" r="2.4" fill="currentColor" stroke="none" />
-            <circle cx="15" cy="12" r="2.4" fill="currentColor" stroke="none" />
-            <circle cx="8" cy="18" r="2.4" fill="currentColor" stroke="none" />
-          </svg>
-          Filters
-        </span>
-
-        <label class="filter-select">
-          <span>Subcategory</span>
-          <select id="subcategory-select">
-            {subcategories.map(subcategory => (
-              <option value={subcategory}>{subcategory === 'all' ? 'All subcategories' : capitalise(subcategory)}</option>
+      <section id="catalogue" aria-label="Products">
+        <div class="catalogue-nav">
+          <nav class="categories" aria-label="Shop by category">
+            <button class="category" data-category="all" aria-pressed="true">Shop all</button>
+            {categories.map(category => (
+              <button class="category" data-category={category} aria-pressed="false">{capitalise(category)}</button>
             ))}
-          </select>
-        </label>
-
-        <label class="filter-select" hidden={!hasNamedTypes}>
-          <span>Type</span>
-          <select id="type-select" data-fallback={UNSPECIFIED_TYPE}>
-            {types.map(type => (
-              <option value={type}>{type === 'all' ? 'All types' : capitalise(type)}</option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <!-- SEARCH + SORT -->
-      <div class="store-toolbar">
-        <div class="search-field">
+          </nav>
+          <div class="tools">
+            <button type="button" id="toggle-search" aria-controls="search-panel" aria-expanded="false" aria-label="Search products">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+              </svg>
+            </button>
+            <button type="button" id="toggle-filters" aria-controls="filter-panel" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M2 7h5m5 0h10M2 17h10m5 0h5" /><circle cx="9.5" cy="7" r="2.5" /><circle cx="14.5" cy="17" r="2.5" />
+              </svg>
+              <span id="filter-label">Filters</span>
+            </button>
+            <label class="sort-field">
+              <span id="sort-label">Sort by</span>
+              <select id="sort-select" aria-label="Sort by">
+                <option value="default">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="date-desc">Newest first</option>
+                <option value="date-asc">Oldest first</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="search-panel" class="tool-panel" hidden>
           <input id="store-search" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off" />
         </div>
-        <label class="sort-field">
-          <span>Sort by</span>
-          <select id="sort-select">
-            <option value="default">Best selling</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
-            <option value="date-desc">Date added: newest</option>
-            <option value="date-asc">Date added: oldest</option>
-          </select>
-        </label>
-      </div>
+        <div id="filter-panel" class="tool-panel" hidden>
+          <label class="filter-select">
+            <span>Subcategory</span>
+            <select id="subcategory-select" class="shop-select">
+              {subcategories.map(subcategory => (
+                <option value={subcategory}>{subcategory === 'all' ? 'All subcategories' : capitalise(subcategory)}</option>
+              ))}
+            </select>
+          </label>
+          <label class="filter-select" hidden={!hasNamedTypes}>
+            <span>Type</span>
+            <select id="type-select" class="shop-select" data-fallback={UNSPECIFIED_TYPE}>
+              {types.map(type => (
+                <option value={type}>{type === 'all' ? 'All types' : capitalise(type)}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div id="results-summary" hidden>
+          <span id="results-count" aria-live="polite"></span>
+          <button id="clear-filters" type="button">Clear filters</button>
+        </div>
 
-      <!-- PRODUCT GRID -->
-      <div class="product-grid" id="product-grid">
-        {liveProducts.map((product, index) => {
-          const offers = productOffers(product.id, product.data);
-          const detailedBagPhotos = product.data.category === 'Travel' && product.data.subcategory === 'Bag';
-          const available = offers.some(o => o.inStock);
-          const minPrice = Math.min(...offers.map(o => o.price));
-          const cardImages = [product.data.image];
-          const cardImageId = (index: number) => `${product.id}-card-image-${index}`;
-          const cardVariants = product.data.variants?.length ? offers.map(offer => {
-            const existingIndex = cardImages.findIndex(image => image.src === offer.image.src);
-            const index = existingIndex >= 0 ? existingIndex : cardImages.push(offer.image) - 1;
-            return { id: offer.id, label: offer.label, image: offer.image, imageId: cardImageId(index) };
-          }) : [];
-          const coverVariant = cardVariants.find(variant => variant.imageId === cardImageId(0));
-          const searchIndex = [product.data.title, product.data.category, product.data.type, product.data.subcategory, product.data.description]
-            .filter(Boolean)
-            .join(' ')
-            .toLowerCase();
-          return (
-          <div 
-            class="product-card" 
-            data-category={product.data.category} 
-            data-subcategory={product.data.subcategory || 'product'}
-            data-type={product.data.type || UNSPECIFIED_TYPE}
-            data-price={minPrice}
-            data-date={product.data.created_at ? product.data.created_at.getTime() : 0}
-            data-index={index}
-            data-search={searchIndex}
-          >
-            <div class:list={['product-image-wrapper', { 'detailed-bag-photos': detailedBagPhotos }]}>
-              <a href={`/product/${product.id}`} class="product-link" aria-label={product.data.title}>
-                {cardImages.map((image, index) => {
-                  const id = cardImageId(index);
-                  const variant = cardVariants.find(variant => variant.imageId === id);
-                  return (
-                    <Image
-                      src={image}
-                      alt={index > 0 && variant ? `${product.data.title} — ${variant.label}` : product.data.title}
-                      width={detailedBagPhotos ? Math.min(600, image.width) : 600}
-                      height={detailedBagPhotos ? undefined : 600}
-                      widths={detailedBagPhotos ? [360, 600, 900, 1200] : undefined}
-                      sizes={detailedBagPhotos ? '(max-width: 639px) calc(100vw - 40px), (max-width: 959px) calc(50vw - 40px), (max-width: 1199px) calc(33.33vw - 40px), 360px' : undefined}
-                      quality={detailedBagPhotos ? 90 : undefined}
-                      class="product-img"
-                      id={id}
-                      aria-hidden={index > 0 ? 'true' : undefined}
-                    />
-                  );
-                })}
-                {!available && <span class="out-of-stock-badge">Out of Stock</span>}
-              </a>
-              {cardVariants.length > 0 && <VariantThumbnails variants={cardVariants} selectedId={coverVariant?.id} overlay />}
-            </div>
-            
-            <div class="product-info">
-              <span class="product-subcategory">{(product.data.subcategory || 'product').toUpperCase()}</span>
-              {/* <!-- ✨ LINK TITLE TO PRODUCT PAGE ✨ --> */}
-              <a href={`/product/${product.id}`} class="product-title-link">
-                <h2 class="product-title">{product.data.title}</h2>
-              </a>
-              <p class="product-price">{!cardVariants.length && offers[0].salePrice != null && <del>£{offers[0].regularPrice.toFixed(2)} </del>}£{minPrice.toFixed(2)}</p>
-              
-              {cardVariants.length ? <a class="choose-options" href={`/product/${product.id}`}>Choose options</a> : <button
-                class="add-to-cart-btn" 
-                disabled={!storeActive || !product.data.inStock}
-                data-id={product.id}
-                data-name={product.data.title}
-                data-price-id={offers[0].stripePriceId}
-                data-price={offers[0].price}
-                data-image={product.data.image.src}
-                data-physical={product.data.physical ? "true" : "false"}
+        <!-- PRODUCT GRID -->
+        <div class="product-grid" id="product-grid">
+          {featuredProducts.map((product, index) => {
+            const offers = productOffers(product.id, product.data);
+            const studioPhoto = product.data.subcategory === 'Bag' || product.id === 'whale-tail-bracelet';
+            const shortTitle = product.data.title.replace(/^Ocean Collection - /, '');
+            const available = offers.some(o => o.inStock);
+            const minPrice = Math.min(...offers.map(o => o.price));
+            const cardImages = [product.data.image];
+            const cardImageId = (index: number) => `${product.id}-card-image-${index}`;
+            const cardVariants = product.data.variants?.length ? offers.map(offer => {
+              const existingIndex = cardImages.findIndex(image => image.src === offer.image.src);
+              const index = existingIndex >= 0 ? existingIndex : cardImages.push(offer.image) - 1;
+              return { id: offer.id, label: offer.label, image: offer.image, imageId: cardImageId(index) };
+            }) : [];
+            const coverVariant = cardVariants.find(variant => variant.imageId === cardImageId(0));
+            const searchIndex = [product.data.title, product.data.category, product.data.type, product.data.subcategory, product.data.description]
+              .filter(Boolean)
+              .join(' ')
+              .toLowerCase();
+            return (
+              <div class="product-card"
+                data-category={product.data.category}
+                data-subcategory={product.data.subcategory || 'product'}
+                data-type={product.data.type || UNSPECIFIED_TYPE}
+                data-ocean-print={String(oceanPrints.has(product))}
+                data-price={minPrice}
+                data-date={product.data.created_at ? product.data.created_at.getTime() : 0}
+                data-index={index}
+                data-search={searchIndex}
               >
-                {!storeActive ? siteConfig.store.unavailableLabel : product.data.inStock ? 'Add to Cart' : 'Sold Out'}
-              </button>}
-            </div>
-          </div>
-        ); })}
-      </div>
-      
-      <!-- Empty State (Hidden by default) -->
-      <div id="no-products-msg" class="no-products" style="display: none;">
-        No products match your selected filters.
-      </div>
+                <a class:list={['product-link', { 'studio-photo': studioPhoto }]} href={`/product/${product.id}`} aria-label={product.data.title}>
+                  {cardImages.map((image, index) => {
+                    const id = cardImageId(index);
+                    const variant = cardVariants.find(variant => variant.imageId === id);
+                    return (
+                      <Image
+                        src={image}
+                        alt={index > 0 && variant ? `${product.data.title} — ${variant.label}` : product.data.title}
+                        width={Math.min(720, image.width)}
+                        widths={[360, 540, 720, 960, 1200]}
+                        sizes="(max-width: 370px) 90vw, (max-width: 900px) 44vw, 30vw"
+                        quality={85}
+                        class="product-img"
+                        id={id}
+                        aria-hidden={index > 0 ? 'true' : undefined}
+                      />
+                    );
+                  })}
+                </a>
+                <div class="product-info">
+                  <div class="product-meta">
+                    <span class="eyebrow">{product.data.subcategory || 'Product'}</span>
+                    {!available && <span>Out of stock</span>}
+                  </div>
+                  <div class="product-heading">
+                    <a href={`/product/${product.id}`} class="product-title-link">
+                      <h2 class="product-title">{shortTitle}</h2>
+                    </a>
+                    <p class="product-price">
+                      {!cardVariants.length && offers[0].salePrice != null && <del>£{offers[0].regularPrice.toFixed(2)}</del>}
+                      {offers.some(offer => offer.price !== minPrice) ? 'From ' : ''}£{minPrice.toFixed(2)}
+                    </p>
+                  </div>
+                  {cardVariants.length > 0 && <VariantThumbnails variants={cardVariants} selectedId={coverVariant?.id} compact />}
+                  {cardVariants.length ? <a class="card-action" href={`/product/${product.id}`}>Choose options</a> : <button
+                    class="add-to-cart-btn card-action"
+                    disabled={!storeActive || !product.data.inStock}
+                    data-id={product.id}
+                    data-name={product.data.title}
+                    data-price-id={offers[0].stripePriceId}
+                    data-price={offers[0].price}
+                    data-image={product.data.image.src}
+                    data-physical={product.data.physical ? "true" : "false"}
+                  >
+                    {!storeActive ? siteConfig.store.unavailableLabel : product.data.inStock ? 'Add to Cart' : 'Sold Out'}
+                  </button>}
+                </div>
+              </div>
+            ); })}
+        </div>
 
+        <!-- Empty State (Hidden by default) -->
+        <div id="no-products-msg" class="no-products" style="display: none;">
+          No products match your selected filters.
+        </div>
+      </section>
     </main>
     <Footer />
 
     <style>
-      .choose-options { display: block; text-align: center; padding: 12px; background: var(--button, #222939); color: white; border-radius: 4px; text-decoration: none; margin-top: auto; }
-      .store-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding-inline: 20px;
-        padding-bottom: 40px;
-      }
+      main.store-container { max-width: none; padding: 0; }
 
-      /* Category bubbles */
-      .category-bubbles {
-        display: flex;
-        gap: 32px;
-        justify-content: center;
-        overflow-x: auto;
-        /* Padding keeps the hover scale inside the scrollport, which clips at
-           its padding edge, so the circle never gets cut off. */
-        padding: 14px 8px 16px;
-        margin: 0 0 24px;
-      }
-
-      .category-bubble {
+      .collection {
         position: relative;
-        flex: 0 0 auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        padding: 0;
-        border: 0;
-        background: none;
-        cursor: pointer;
-        color: var(--text, #444);
-        font-family: 'Urbanist', sans-serif;
-      }
-
-      .bubble-image {
+        isolation: isolate;
         display: flex;
         align-items: center;
-        justify-content: center;
-        width: 140px;
-        height: 140px;
-        overflow: hidden;
-        border: 2px solid transparent;
-        border-radius: 50%;
-        background: var(--surface, #f4f4f4);
-        transition: transform 0.25s ease, border-color 0.25s ease;
+        min-height: clamp(360px, 32vw, 550px);
+        padding: 48px 6vw;
+        color: #fff;
+        background: #264651;
       }
 
-      .bubble-image img {
+      .collection-photo, .collection::after {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
-        border-radius: 0;
+        z-index: -1;
         object-fit: cover;
-        display: block;
+        object-position: 50% 52%;
       }
 
-      .bubble-image--all {
-        font-family: var(--display-font);
-        font-size: 2rem;
-        color: var(--muted, #888);
+      .collection::after {
+        content: '';
+        background: linear-gradient(90deg, rgb(6 30 39 / 64%), rgb(6 30 39 / 12%) 53%, transparent);
       }
 
-      /* Lift the hovered bubble so the enlarged circle paints above later sections. */
-      .category-bubble:hover,
-      .category-bubble:focus-visible { z-index: 1; }
-
-      .category-bubble:hover .bubble-image,
-      .category-bubble:focus-visible .bubble-image { transform: scale(1.04); }
-      .category-bubble.active .bubble-image { border-color: var(--text, #444); }
-
-      .bubble-label {
-        font-size: 17px;
-        font-weight: 700;
-        line-height: 1.2;
-      }
-
-      .category-bubble.active .bubble-label {
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-
-      .store-category-title {
-        margin: -6px 0 26px;
-        text-align: center;
-        font-size: 1.25rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 500;
         text-transform: uppercase;
-        color: var(--muted, #666);
+        letter-spacing: 0.16em;
       }
 
-      .store-category-title[hidden] { display: none; }
-
-      /* Product filters */
-      .filters-bar {
-        display: flex;
-        align-items: flex-end;
-        gap: 32px;
-        flex-wrap: wrap;
-        padding-bottom: 22px;
-        margin-bottom: 22px;
-        border-bottom: 1px solid var(--border, #eaeaea);
+      #collection-title {
+        margin: 20px 0 24px;
+        font-size: clamp(52px, 6.1vw, 104px);
+        font-weight: 350;
+        line-height: 0.97;
+        letter-spacing: -0.035em;
       }
 
-      .filters-bar-title {
-        display: flex;
+      #explore-prints {
+        display: inline-flex;
         align-items: center;
-        gap: 10px;
-        padding-bottom: 4px;
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--text, #444);
-      }
-
-      .filter-select {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        min-width: 180px;
-      }
-
-      .filter-select[hidden] { display: none; }
-
-      .filter-select > span {
-        font-size: 13px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--muted, #888);
-      }
-
-      .filters-bar .filter-select select,
-      .store-toolbar .sort-field select {
-        appearance: none;
-        -webkit-appearance: none;
-        width: 100%;
-        padding: 8px 30px 8px 0;
-        border: 0;
-        border-bottom: 1px solid transparent;
-        background-color: transparent;
-        background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 4px center;
-        color: var(--text, #444);
-        font-family: 'Urbanist', sans-serif;
-        font-size: 18px;
-        cursor: pointer;
-      }
-
-      /* Search + sort */
-      .store-toolbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
         gap: 20px;
-        flex-wrap: wrap;
-        padding-bottom: 24px;
-        margin-bottom: 34px;
-        border-bottom: 1px solid var(--border, #eaeaea);
+        border-bottom: 1px solid;
+        padding-bottom: 6px;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      #explore-prints:hover { gap: 26px; }
+      #explore-prints:focus-visible { outline-color: white; }
+
+      #catalogue {
+        max-width: 1740px;
+        margin-inline: auto;
+        padding: 16px var(--shop-gutter) 80px;
       }
 
-      .search-field {
-        flex: 1 1 260px;
-        max-width: 420px;
-      }
-
-      .search-field input {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 10px 18px;
-        border: 1px solid var(--border, #ccc);
-        border-radius: 24px;
-        background: transparent;
-        color: var(--text, #444);
-        font-family: 'Urbanist', sans-serif;
-        font-size: 16px;
-      }
-
-      .search-field input::placeholder { color: var(--muted, #888); }
-
-      .sort-field {
+      .catalogue-nav, .categories, .tools, .tools button, .sort-field, .tool-panel, #results-summary {
         display: flex;
         align-items: center;
-        gap: 10px;
-        font-size: 15px;
-        color: var(--muted, #888);
       }
 
-      .sort-field > span {
-        font-size: 13px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+      .catalogue-nav, #results-summary { justify-content: space-between; }
+      .catalogue-nav { border-bottom: 1px solid var(--shop-line); }
+      .categories, .tools { gap: clamp(18px, 2.5vw, 40px); }
+      .categories { flex-wrap: wrap; row-gap: 0; }
+      .tools { font-size: 14px; }
+      .tools button, .sort-field { gap: 9px; }
+      .sort-field { position: relative; white-space: nowrap; min-height: 44px; }
+      .sort-field::after {
+        content: '';
+        width: 7px;
+        height: 7px;
+        transform: translateY(-2px) rotate(45deg);
+        border: solid currentColor;
+        border-width: 0 1px 1px 0;
+      }
+      .sort-field select { position: absolute; inset: 0; opacity: 0; width: 100%; }
+      .sort-field:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+      .catalogue-nav button, #clear-filters {
+        background: none;
+        border: none;
+        padding: 0;
+        min-height: 44px;
       }
 
-      .store-toolbar .sort-field select { width: auto; min-width: 170px; }
+      .categories .category {
+        position: relative;
+        padding-block: 20px;
+        color: var(--shop-muted);
+      }
+      .categories .category[aria-pressed="true"], .categories .category:hover { color: var(--shop-ink); }
+      .category[aria-pressed="true"]::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        background: currentColor;
+      }
+      .tools button[aria-expanded="true"], #clear-filters { text-decoration: underline; text-underline-offset: 4px; }
+      .tool-panel {
+        gap: 22px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--shop-line);
+      }
+      .tool-panel[hidden], #results-summary[hidden] { display: none; }
+      .filter-select { flex: 0 1 250px; min-width: 0; }
+      .filter-select span { display: block; margin-bottom: 6px; font-size: 13px; }
+      #store-search { padding: 10px 0; width: 100%; background: transparent; border: 0; }
+      #store-search::placeholder { color: var(--shop-muted); }
+      #results-summary { font-size: 14px; margin-top: 12px; }
 
-      /* Grid Styles */
       .product-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 40px;
-        align-items: start;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 54px clamp(16px, 2.1vw, 34px);
+        margin-top: 30px;
       }
 
-      .product-card {
-        display: flex;
-        flex-direction: column;
-        transition: opacity 0.3s ease;
-      }
-
-      .product-image-wrapper {
+      .product-card { display: flex; flex-direction: column; min-width: 0; }
+      .product-link {
+        display: block;
         position: relative;
-        width: 100%;
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 1;
         overflow: hidden;
-        border-radius: 8px;
-        background: var(--surface, #f4f4f4);
-        margin-bottom: 15px;
+        background: var(--shop-panel);
       }
 
-      .product-link,
       .product-img {
         position: absolute;
         inset: 0;
-      }
-
-      .product-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.5s ease;
       }
-
-      .product-card:hover .product-image-wrapper:not(.detailed-bag-photos) .product-img {
-        transform: scale(1.05);
+      .product-img[aria-hidden="true"] { opacity: 0; }
+      .studio-photo { background: #f2f1ec; }
+      .studio-photo .product-img { object-fit: contain; mix-blend-mode: multiply; }
+      @media (prefers-reduced-motion: no-preference) {
+        .product-img { transition: transform 500ms ease, opacity 180ms ease; }
+        .product-link:hover .product-img { transform: scale(1.025); }
+        #explore-prints { transition: gap 200ms ease; }
       }
-
-      .detailed-bag-photos {
-        background: #fff;
-      }
-
-      .detailed-bag-photos .product-img {
-        object-fit: contain;
-      }
-
-      .product-img[aria-hidden='true'] {
-        opacity: 0;
-      }
-
-      .product-link, .product-title-link {
-        text-decoration: none;
-        color: inherit;
-        display: block; /* Ensures the image wrapper is fully clickable */
-      }
-
-      .product-title-link:hover .product-title {
-        text-decoration: underline;
-      }
-
-      .out-of-stock-badge {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        background: rgba(0,0,0,0.7);
-        color: white;
-        padding: 4px 10px;
-        border-radius: 4px;
-        font-size: 12px;
-        font-family: 'Urbanist', sans-serif;
-      }
-
-      .product-info {
+      .product-info { padding-top: 18px; }
+      .product-meta, .product-heading {
         display: flex;
-        flex-direction: column;
-        flex-grow: 1;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .product-meta { color: var(--shop-muted); font-size: 12px; margin-bottom: 8px; }
+      .product-meta .eyebrow { font-size: 10px; }
+      .product-title-link { text-decoration: none; }
+      .product-title-link:hover { text-decoration: underline; }
+      .product-card .product-title { font-size: clamp(22px, 2vw, 32px); margin: 0; }
+      .product-price { font-size: 15px; white-space: nowrap; margin: 0; }
+      .product-price del { display: block; color: var(--shop-muted); }
+      .product-info .card-action {
+        display: inline-block;
+        padding: 8px 0;
+        margin-top: 3px;
+        background: transparent;
+        border: 0;
+        font-size: 13px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .product-info .card-action:disabled { color: var(--shop-muted); text-decoration: none; }
+      .no-products { text-align: center; padding: 52px 0; }
+
+      @media (max-width: 900px) {
+        .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .collection { padding-inline: var(--shop-gutter); }
+        #collection-title { font-size: 6.2vw; }
       }
 
-      .product-subcategory {
-        font-size: 12px;
-        color: var(--muted, #888);
-        letter-spacing: 1px;
-      }
-
-      .product-title {
-        font-size: 20px;
-        margin: 5px 0 10px 0;
-        line-height: 1.3;
-      }
-
-      .product-price {
-        font-weight: bold;
-        font-size: 18px;
-        margin-bottom: 15px;
-      }
-
-      .add-to-cart-btn {
-        margin-top: auto;
-        background: var(--button, #222939);
-        color: white;
-        border: none;
-        padding: 12px;
-        border-radius: 4px;
-        cursor: pointer;
-        font-family: 'Urbanist', sans-serif;
-        font-size: 16px;
-        font-weight: bold;
-        transition: background 0.2s;
-      }
-
-      .add-to-cart-btn:hover:not(:disabled) {
-        background: var(--button-hover, #444);
-      }
-
-      .add-to-cart-btn:disabled {
-        background: var(--disabled, #ccc);
-        cursor: not-allowed;
-      }
-
-      .no-products {
-        text-align: center;
-        padding: 50px;
-        color: var(--muted, #666);
-        font-style: italic;
-      }
-
-      @media (max-width: 768px) {
-        .category-bubbles {
-          justify-content: flex-start;
-          gap: 22px;
+      @media (max-width: 700px) {
+        .collection {
+          min-height: 420px;
+          align-items: end;
+          padding-block: 32px;
+          overflow: hidden;
         }
-
-        .bubble-image {
-          width: 108px;
-          height: 108px;
+        .collection-photo {
+          left: 50%;
+          transform: translateX(-50%);
+          min-width: 420px;
+          object-position: 50% calc(52% - 90px);
         }
-
-        .bubble-image--all { font-size: 1.6rem; }
-
-        .filters-bar { gap: 20px; }
-
-        .filter-select { flex: 1 1 140px; min-width: 140px; }
+        .collection::after { background: linear-gradient(0deg, rgb(3 24 32 / 78%), transparent 70%); }
+        #collection-title { font-size: clamp(46px, 10vw, 60px); margin-block: 12px; }
+        .catalogue-nav { flex-direction: column; align-items: stretch; }
+        .categories { font-size: 14px; justify-content: space-between; gap: 0 14px; }
+        .categories .category { padding-block: 12px; }
+        .tools { flex-wrap: wrap; row-gap: 0; border-top: 1px solid var(--shop-line); gap: 24px; padding-block: 4px; font-size: 13px; }
+        .sort-field { margin-left: auto; }
+        .tool-panel { flex-wrap: wrap; gap: 14px; }
+        .filter-select { flex: 1 1 180px; }
+        .product-grid { gap: 32px 14px; margin-top: 20px; }
+        .product-heading, .product-meta { flex-direction: column; gap: 4px; }
+        .product-info { padding-top: 12px; }
+        .product-card .product-title { font-size: 21px; }
+        .product-price { font-size: 14px; }
+      }
+      @media (max-width: 370px) {
+        .product-grid { grid-template-columns: 1fr; }
+        .categories { font-size: 13px; column-gap: 9px; }
       }
     </style>
 
@@ -554,8 +445,10 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         const cards = Array.from(document.querySelectorAll('.product-card')) as HTMLElement[];
         const noProductsMsg = document.getElementById('no-products-msg');
 
-        const bubbles = Array.from(document.querySelectorAll('.category-bubble')) as HTMLButtonElement[];
-        const categoryTitle = document.getElementById('store-category-title');
+        const categories = document.querySelectorAll<HTMLButtonElement>('.category');
+        const summary = document.getElementById('results-summary')!;
+        const count = document.getElementById('results-count')!;
+        const filterLabel = document.getElementById('filter-label')!;
         const typeSelect = document.getElementById('type-select') as HTMLSelectElement | null;
         const subcategorySelect = document.getElementById('subcategory-select') as HTMLSelectElement | null;
         const unspecifiedType = typeSelect?.dataset.fallback;
@@ -564,6 +457,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
 
         const state = {
           category: 'all',
+          oceanPrints: false,
           subcategory: 'all',
           type: 'all',
           search: '',
@@ -575,6 +469,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         // A card matches when every active axis agrees. `ignore` lets one axis ask
         // "which of my values are still reachable?" without excluding itself.
         function matches(card: HTMLElement, ignore?: Axis | 'category' | 'search') {
+          if (state.oceanPrints && card.dataset.oceanPrint !== 'true') return false;
           if (ignore !== 'category' && state.category !== 'all' && card.dataset.category !== state.category) return false;
           if (ignore !== 'subcategory' && state.subcategory !== 'all' && card.dataset.subcategory !== state.subcategory) return false;
           if (ignore !== 'type' && state.type !== 'all' && card.dataset.type !== state.type) return false;
@@ -634,7 +529,6 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
               case 'price-desc': return priceOf(b) - priceOf(a);
               case 'date-desc': return dateOf(b) - dateOf(a);
               case 'date-asc': return dateOf(a) - dateOf(b);
-              // "Best selling" is the curated catalog order until sales data exists.
               default: return indexOf(a) - indexOf(b);
             }
           });
@@ -655,29 +549,60 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
 
           sortCards();
 
-          if (categoryTitle) {
-            const activeBubble = bubbles.find(b => b.dataset.category === state.category);
-            categoryTitle.textContent = activeBubble?.dataset.label || '';
-            categoryTitle.hidden = state.category === 'all';
-          }
-
-          bubbles.forEach(bubble => {
-            const active = bubble.dataset.category === state.category;
-            bubble.classList.toggle('active', active);
-            bubble.setAttribute('aria-pressed', active ? 'true' : 'false');
+          categories.forEach(button => {
+            button.setAttribute('aria-pressed', String(button.dataset.category === state.category));
           });
 
-          if (noProductsMsg) {
-            noProductsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
-          }
+          const activeFilters = Number(state.type !== 'all') + Number(state.subcategory !== 'all');
+          filterLabel.textContent = activeFilters ? `Filters (${activeFilters})` : 'Filters';
+          summary.hidden = !activeFilters && !state.search && !state.oceanPrints;
+          const context = state.oceanPrints ? 'Ocean Collection · ' : '';
+          count.textContent = `${context}${visibleCount} ${visibleCount === 1 ? 'product' : 'products'}`;
+          if (noProductsMsg) noProductsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
         }
 
-        bubbles.forEach(bubble => {
-          bubble.addEventListener('click', () => {
-            state.category = bubble.dataset.category || 'all';
+        function clearFilters() {
+          state.type = 'all';
+          state.subcategory = 'all';
+          state.oceanPrints = false;
+          state.search = '';
+          if (searchInput) searchInput.value = '';
+        }
+
+        categories.forEach(button => {
+          button.addEventListener('click', () => {
+            state.category = button.dataset.category || 'all';
+            state.oceanPrints = false;
             render();
           });
         });
+
+        document.getElementById('explore-prints')?.addEventListener('click', () => {
+          clearFilters();
+          state.category = 'art';
+          state.oceanPrints = true;
+          render();
+        });
+
+        document.getElementById('clear-filters')?.addEventListener('click', () => {
+          clearFilters();
+          render();
+        });
+
+        for (const control of document.querySelectorAll<HTMLButtonElement>('.tools button[aria-controls]')) {
+          const panel = document.getElementById(control.getAttribute('aria-controls')!)!;
+          control.addEventListener('click', () => {
+            panel.hidden = !panel.hidden;
+            control.setAttribute('aria-expanded', String(!panel.hidden));
+            if (!panel.hidden) panel.querySelector('input')?.focus();
+          });
+          panel.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+              control.click();
+              control.focus();
+            }
+          });
+        }
 
         subcategorySelect?.addEventListener('change', () => {
           state.subcategory = subcategorySelect.value;
@@ -691,6 +616,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
 
         sortSelect?.addEventListener('change', () => {
           state.sort = sortSelect.value;
+          document.getElementById('sort-label')!.textContent = state.sort === 'default' ? 'Sort by' : sortSelect.selectedOptions[0].text;
           sortCards();
         });
 
@@ -744,12 +670,11 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
 
             // Visual feedback
             const originalText = target.innerText;
+            target.disabled = true;
             target.innerText = "Added!";
-            target.style.backgroundColor = "#2e7d32"; // Green success color
-            
             setTimeout(() => {
               target.innerText = originalText;
-              target.style.backgroundColor = ""; // Revert to CSS default
+              target.disabled = false;
             }, 1500);
           });
         });

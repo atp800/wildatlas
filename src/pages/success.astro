@@ -1,4 +1,5 @@
 ---
+import '../styles/shop.css';
 import Footer from '../components/Footer.astro';
 // success.astro
 import BaseHead from '../components/BaseHead.astro';
@@ -13,10 +14,9 @@ import { CONSERVATION_PERCENTAGE } from '../lib/conservation';
     <BaseHead title="Order Confirmation | Wild Atlas" description="Check your Wild Atlas payment status." />
     <meta name="referrer" content="no-referrer" />
   </head>
-  <body>
-    <Nav />
+  <body class="shop">
+    <Nav shop />
     <main class="message-container">
-      <div class="icon-wrapper success-icon" id="payment-confirmed-icon" hidden aria-hidden="true">✓</div>
       <h1 id="payment-heading">Order confirmation</h1>
       <p id="payment-status" role="status">No payment has been confirmed on this page.</p>
       <noscript><p>Enable JavaScript to check your payment status.</p></noscript>
@@ -28,95 +28,10 @@ import { CONSERVATION_PERCENTAGE } from '../lib/conservation';
           <a href="/conservation">See the conservation fund</a>
         </div>
       )}
-      <a href="/store" class="btn outline-btn mt-4">Return to Store</a>
+      <a href="/store" class="shop-action">Return to Store</a>
     </main>
     <Footer />
 
-    <style is:global>
-      .message-container {
-        text-align: center;
-        padding: 100px 20px;
-        max-width: 650px;
-        margin: 0 auto;
-        font-family: 'Urbanist', sans-serif;
-      }
-      .icon-wrapper {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 40px;
-        margin: 0 auto 20px;
-        color: white;
-      }
-      .success-icon { background-color: #2e7d32; }
-      #payment-confirmed-icon[hidden] { display: none; }
-      h1 { color: var(--heading, #222939); margin-bottom: 15px; }
-      p { color: var(--muted, #666); margin-bottom: 30px; line-height: 1.6; }
-      
-      /* New Download Styles */
-      .downloads-card {
-        background: var(--surface, #f8f9fa);
-        border: 1px solid var(--border, #eaeaea);
-        border-radius: 12px;
-        padding: 30px;
-        margin: 40px 0;
-        text-align: left;
-      }
-      .downloads-card h2 {
-        margin-top: 0;
-        color: var(--heading, #222939);
-        margin-bottom: 5px;
-      }
-      .download-list {
-        list-style: none;
-        padding: 0;
-        margin: 20px 0 0 0;
-      }
-      .download-list li {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 15px 0;
-        border-top: 1px solid var(--border, #eaeaea);
-      }
-      .file-name {
-        font-weight: 600;
-        color: var(--text, #333);
-      }
-      
-      .shipping-notice {
-        background: var(--notice, #eef5ff);
-        color: var(--notice-text, #004085);
-        padding: 20px;
-        border-radius: 8px;
-        margin-bottom: 30px;
-        text-align: left;
-      }
-      .shipping-notice p {
-        margin: 0;
-        color: inherit;
-      }
-
-      .btn {
-        display: inline-block;
-        background: var(--button, #222939);
-        color: white;
-        padding: 12px 30px;
-        border-radius: 6px;
-        text-decoration: none;
-        font-weight: bold;
-        transition: background 0.2s;
-        border: 2px solid var(--border, #222939);
-        cursor: pointer;
-      }
-      .btn:hover { background: var(--button-hover, #444); border-color: var(--border, #444); color: white;}
-      .download-btn { padding: 8px 20px; font-size: 14px; }
-      .outline-btn { background: transparent; color: var(--heading, #222939); }
-      .mt-4 { margin-top: 20px; }
-    </style>
 
     <script>
       import { clearCart } from '../store/cart.ts';
@@ -132,7 +47,6 @@ import { CONSERVATION_PERCENTAGE } from '../lib/conservation';
             const { state } = await response.json();
             if (response.ok && state === 'paid') {
               document.getElementById('payment-heading')!.textContent = 'Payment confirmed';
-              document.getElementById('payment-confirmed-icon')!.hidden = false;
               const conservation = document.getElementById('paid-conservation');
               if (conservation) conservation.hidden = false;
               message.textContent = 'Thank you for your order. Look out for your confirmation email and any digital download links.';

@@ -1,4 +1,5 @@
 ---
+import '../../styles/shop.css';
 import Footer from '../../components/Footer.astro';
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -25,6 +26,7 @@ const storeActive = siteConfig.store.isActive;
 const detailedBagPhotos = product.data.category === 'Travel' && product.data.subcategory === 'Bag';
 const { Content } = await render(product);
 const offers = productOffers(product.id, product.data);
+const hasPriceRange = offers.some(offer => offer.price !== offers[0].price);
 const initialOffer = offers.find(o => o.inStock) || offers[0];
 const variantViews = product.data.variants?.length ? offers.map((offer, index) => ({
   id: `variant-img-${index}`, image: offer.image, alt: offer.title, offer,
@@ -51,10 +53,11 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
       description={product.data.description} 
     />
   </head>
-  <body>
-    <Nav />
+  <body class="shop">
+    <Nav shop />
 
     <main class="product-page-container">
+      <a class="back-link" href="/store">← Shop all</a>
       <div class="product-layout">
         
         <!-- ✨ LEFT SIDE: IMAGE GALLERY ✨ -->
@@ -65,10 +68,9 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
               <Image 
                 src={view.image}
                 alt={view.alt}
-                width={detailedBagPhotos ? Math.min(800, view.image.width) : 800}
-                height={detailedBagPhotos ? undefined : 800}
-                widths={detailedBagPhotos ? [480, 800, 1200, 1600] : undefined}
-                sizes={detailedBagPhotos ? '(max-width: 900px) calc(100vw - 40px), (max-width: 1199px) calc(54.55vw - 54.55px), 600px' : undefined}
+                width={Math.min(960, view.image.width)}
+                widths={[480, 800, 1200, 1600]}
+                sizes="(max-width: 800px) 92vw, 48vw"
                 quality={detailedBagPhotos ? 90 : undefined}
                 class:list={['main-gallery-img', { active: view.id === mainViewId }]}
                 aria-hidden={view.id !== mainViewId ? 'true' : undefined}
@@ -109,36 +111,28 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
         <!-- ✨ RIGHT SIDE: PRODUCT DETAILS ✨ -->
         <div class="details-section">
           <p class="breadcrumbs">
-            <a href="/store">Store</a> / {product.data.category}
+            {product.data.category}
             {product.data.type && <> / {product.data.type}</>}
             {product.data.subcategory && <> / <span>{product.data.subcategory}</span></>}
           </p>
 
-          <h1 class="product-title">{product.data.title}</h1>
+          <h1 class="product-title">{product.data.title.replace(/^Ocean Collection - /, '')}</h1>
           <p class="product-price" aria-live="polite"><del id="regular-price" hidden={initialOffer.salePrice == null}>£{initialOffer.regularPrice.toFixed(2)}</del> <span id="selected-price">£{initialOffer.price.toFixed(2)}</span></p>
           {variantViews.length > 0 && <div class="variant-picker">
             <label for="product-variant">Choose an option</label>
-            <select id="product-variant">
-              {offers.map(o => <option value={o.id} selected={o.id === initialOffer.id}>{o.label}{o.inStock ? '' : ' — Sold out'}</option>)}
+            <select id="product-variant" class="shop-select">
+              {offers.map(offer => (
+                <option value={offer.id} selected={offer.id === initialOffer.id}>
+                  {offer.label}{hasPriceRange ? ` — £${offer.price.toFixed(2)}` : ''}{offer.inStock ? '' : ' — Sold out'}
+                </option>
+              ))}
             </select>
-            <p id="variant-availability" aria-live="polite"></p>
+            <p id="variant-availability" class="sr-only" aria-live="polite"></p>
           </div>}
           <script is:inline type="application/json" id="variant-options" set:html={JSON.stringify(variantOptions).replace(/</g, '\\u003c')} />
           
-          <div class="product-description">
-            <Content />
-          </div>
-
-          {product.data.features && product.data.features.length > 0 && (
-            <ul class="features-list">
-              {product.data.features.map(feature => (
-                <li>{feature}</li>
-              ))}
-            </ul>
-          )}
-
           <button 
-            class="btn add-to-cart-btn" 
+            class="shop-action add-to-cart-btn"
             id="add-to-cart-btn"
             disabled={!storeActive || !initialOffer.inStock}
             data-store-active={String(storeActive)}
@@ -152,175 +146,121 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
           >
             {!storeActive ? siteConfig.store.unavailableLabel : initialOffer.inStock ? 'Add to Cart' : 'Sold Out'}
           </button>
+
+          <div class="product-description">
+            <Content />
+          </div>
+
+          {product.data.features && product.data.features.length > 0 && (
+            <ul class="features-list">
+              {product.data.features.map(feature => (
+                <li>{feature}</li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </main>
     <Footer />
 
-    <style is:global>
-      .variant-picker { margin-bottom: 24px; }
-      .variant-picker label { display: block; margin-bottom: 8px; }
-      .variant-picker select { width: 100%; padding: 12px; font: inherit; color: var(--text, #222); background: var(--surface, white); border: 1px solid var(--border, #ccc); border-radius: 6px; }
-      .product-page-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 40px 20px;
-        font-family: 'Urbanist', sans-serif;
+    <style>
+      main.product-page-container {
+        padding-top: 26px;
+        max-width: 1480px;
       }
+
+      .back-link {
+        display: inline-block;
+        text-decoration: none;
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      .back-link:hover { text-decoration: underline; }
 
       .product-layout {
         display: grid;
-        grid-template-columns: 1.2fr 1fr;
-        gap: 60px;
+        grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+        gap: clamp(42px, 7vw, 110px);
         align-items: start;
       }
 
-      /* Gallery Styles */
       .gallery-section {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        min-width: 0;
+        position: sticky;
+        top: 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
       }
 
       .main-image-wrapper {
         position: relative;
         width: 100%;
-        aspect-ratio: 1 / 1;
-        background: var(--surface, #f4f4f4);
-        border-radius: 12px;
-        overflow: hidden;
+        aspect-ratio: 1;
+        background: var(--shop-panel);
       }
 
       .main-gallery-img {
         position: absolute;
-        top: 0;
-        left: 0;
+        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
         opacity: 0;
-        transition: opacity 0.3s ease-in-out;
         pointer-events: none;
       }
 
-      .main-gallery-img.active {
-        opacity: 1;
-        pointer-events: auto;
+      @media (prefers-reduced-motion: no-preference) {
+        .main-gallery-img { transition: opacity 220ms ease; }
       }
-
-      .main-image-wrapper.detailed-bag-photos {
-        background: #fff;
-      }
-
-      .detailed-bag-photos :is(.main-gallery-img, .thumbnail-img) {
-        object-fit: contain;
-      }
-
+      .main-gallery-img.active { opacity: 1; pointer-events: auto; }
+      .detailed-bag-photos .main-gallery-img { background: #fff; object-fit: contain; }
       .thumbnails-container {
         display: flex;
-        gap: 15px;
-        overflow-x: auto; /* Scrollable if many thumbnails */
-        padding-bottom: 10px;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 0;
       }
-
       .thumbnail-btn {
-        flex-shrink: 0;
-        width: 100px;
-        height: 100px;
-        padding: 0;
-        border: 2px solid transparent;
-        border-radius: 8px;
-        overflow: hidden;
-        cursor: pointer;
+        flex: 0 0 72px;
+        height: 72px;
+        padding: 2px;
+        border: 1px solid transparent;
         background: none;
-        transition: border-color 0.2s;
       }
+      .thumbnail-btn.active-thumb { border-color: currentColor; }
+      .thumbnail-btn:focus-visible { outline-offset: -2px; }
+      .thumbnail-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-      .thumbnail-btn.active-thumb {
-        border-color: var(--border, #222939);
-      }
-
-      .thumbnail-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      /* Details Styles */
+      .details-section { padding-top: 5%; }
       .breadcrumbs {
-        color: var(--muted, #888);
-        font-size: 14px;
-        margin-bottom: 20px;
+        margin: 0 0 20px;
+        color: var(--shop-muted);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
       }
-      .breadcrumbs a {
-        color: var(--muted, #888);
-        text-decoration: none;
-      }
-      .breadcrumbs a:hover {
-        text-decoration: underline;
-      }
-      .breadcrumbs span {
-        color: var(--heading, #222939);
-        font-weight: 600;
-        text-transform: capitalize;
-      }
-
-      .product-title {
-        font-size: 2.5em;
-        margin: 0 0 15px 0;
-        line-height: 1.2;
-        color: var(--heading, #222939);
-      }
-
-      .product-price {
-        font-size: 1.8em;
-        font-weight: bold;
-        color: var(--text, #444);
-        margin: 0 0 30px 0;
-      }
-
+      .details-section .product-title { font-size: clamp(38px, 4.1vw, 64px); margin: 0 0 16px; }
+      .product-price { font-size: 20px; margin: 0 0 28px; }
+      #regular-price { color: var(--shop-muted); }
+      .variant-picker label { display: block; margin-bottom: 8px; font-size: 14px; }
+      .variant-picker { margin-bottom: 20px; }
+      .add-to-cart-btn { width: 100%; }
       .product-description {
-        color: var(--muted, #555);
-        line-height: 1.8;
-        margin-bottom: 30px;
-        font-size: 1.1em;
+        padding-top: 26px;
+        margin-top: 32px;
+        border-top: 1px solid var(--shop-line);
       }
+      .product-description :global(p), .features-list { line-height: 1.75; }
+      .product-description :global(a) { text-decoration: underline; }
+      .features-list { padding-left: 18px; }
 
-      .features-list {
-        margin: 0 0 40px 0;
-        padding-left: 20px;
-        color: var(--muted, #555);
-        line-height: 1.6;
+      @media (max-height: 800px), (max-width: 800px) {
+        .gallery-section { position: static; }
       }
-
-      .btn {
-        width: 100%;
-        padding: 18px;
-        font-size: 18px;
-        background: var(--button, #222939);
-        color: white;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-        font-weight: bold;
-        transition: background 0.2s;
-      }
-
-      .btn:hover:not(:disabled) {
-        background: var(--button-hover, #444);
-      }
-
-      .btn:disabled {
-        background: var(--disabled, #ccc);
-        cursor: not-allowed;
-      }
-
-      @media (max-width: 900px) {
-        .product-layout {
-          grid-template-columns: 1fr;
-          gap: 40px;
-        }
+      @media (max-width: 800px) {
+        .product-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+        .details-section { padding: 0; }
+        .back-link { margin-bottom: 16px; }
       }
     </style>
 
@@ -402,12 +342,12 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
 
             const originalText = addToCartBtn.innerText;
             addToCartBtn.innerText = "Added to Cart!";
-            addToCartBtn.style.backgroundColor = "#2e7d32";
+            addToCartBtn.disabled = true;
             
             clearTimeout(feedbackTimer);
             feedbackTimer = setTimeout(() => {
               addToCartBtn.innerText = originalText;
-              addToCartBtn.style.backgroundColor = "";
+              addToCartBtn.disabled = false;
             }, 1500);
           });
         }

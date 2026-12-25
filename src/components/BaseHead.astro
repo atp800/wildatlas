@@ -24,14 +24,13 @@ const imageSrc = typeof image === 'string' ? image : image.src;
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <ThemeInit />
 
-<!-- Font preloads -->
-<link 
+{!/^\/(store|product|cart|cancel|success)(\/|$)/.test(Astro.url.pathname) && <link
     rel="preload" 
     href="/fonts/Urbanist-VariableFont_wght.woff2" 
     as="font" 
     type="font/woff2" 
-    crossorigin="anonymous" 
-/>
+    crossorigin="anonymous"
+/>}
 <!-- Favicon Icons -->
 <link rel="icon" type="image/png" href="/favicon-96x96.png?v=1" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" />

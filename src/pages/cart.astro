@@ -1,4 +1,5 @@
 ---
+import '../styles/shop.css';
 import Footer from '../components/Footer.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Nav from '../components/Nav.astro';
@@ -16,18 +17,21 @@ const destinations = [...SHIPPING_COUNTRIES].sort((a, b) => regions.of(a)!.local
   <head>
     <BaseHead title="Your Cart | Wild Atlas" description="Review your eco-friendly products before checkout." />
   </head>
-  <body>
-    <Nav />
+  <body class="shop">
+    <Nav shop />
 
     <script is:inline type="application/json" id="product-prices" set:html={JSON.stringify(priceMap).replace(/</g, '\\u003c')}></script>
 
     <main class="cart-container">
-      <h1 class="cart-title">Your Cart</h1>
+      <div class="cart-heading">
+        <h1>Your cart</h1>
+        <a href="/store" id="continue-shopping" hidden>Continue shopping</a>
+      </div>
 
       <!-- Empty Cart State -->
       <div id="empty-cart-msg" class="empty-cart" style="display: none;">
         <p>Your cart is currently empty.</p>
-        <a href="/store" class="btn outline-btn">Continue Shopping</a>
+        <a href="/store" class="shop-action">Explore the store</a>
       </div>
 
       <!-- Active Cart State -->
@@ -40,7 +44,7 @@ const destinations = [...SHIPPING_COUNTRIES].sort((a, b) => regions.of(a)!.local
 
         <!-- Right Side: Order Summary -->
         <div class="order-summary">
-          <h2>Order Summary</h2>
+          <h2>Order summary</h2>
           
           <div class="summary-row">
             <span>Subtotal</span>
@@ -49,14 +53,14 @@ const destinations = [...SHIPPING_COUNTRIES].sort((a, b) => regions.of(a)!.local
           
           <div id="shipping-destination" hidden>
             <label for="shipping-country">Delivery country</label>
-            <select id="shipping-country">
+            <select id="shipping-country" class="shop-select">
               <option value="">Select a country</option>
               {destinations.map(country => <option value={country}>{regions.of(country)}</option>)}
             </select>
             <p class="shipping-note" id="shipping-estimate" aria-live="polite"></p>
           </div>
           
-          <button id="checkout-btn" class="btn checkout-btn">Proceed to Checkout</button>
+          <button id="checkout-btn" class="shop-action">Proceed to checkout</button>
         </div>
 
       </div>
@@ -64,220 +68,72 @@ const destinations = [...SHIPPING_COUNTRIES].sort((a, b) => regions.of(a)!.local
     <Footer />
 
     <style is:global>
-      .cart-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 40px 20px;
+      .shop main.cart-container { max-width: 1440px; }
+      .cart-heading, .summary-row, .cart-item-actions, .qty-controls, .remove-btn {
+        display: flex;
+        align-items: center;
       }
 
-      .cart-title {
-        text-align: center;
-        font-family: var(--display-font);
-        font-size: 3em;
-        margin-bottom: 40px;
-        color: var(--heading, #222939);
-      }
-
-      /* Layout */
+      .cart-heading, .summary-row { justify-content: space-between; gap: 20px; }
+      .cart-heading { padding-bottom: 22px; border-bottom: 1px solid var(--shop-line); }
+      .cart-heading h1 { margin: 0; }
+      .cart-heading a { font-size: 14px; }
       .cart-layout {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 50px;
+        grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr);
+        gap: clamp(36px, 6vw, 90px);
         align-items: start;
+        margin-top: 38px;
       }
 
-      /* Cart Items */
       .cart-item {
-        display: flex;
-        align-items: center;
+        display: grid;
+        grid-template-columns: 20% 1fr auto;
         gap: 20px;
-        padding: 25px 0;
-        border-bottom: 1px solid var(--border, #eaeaea);
+        padding: 26px 0;
+        border-bottom: 1px solid var(--shop-line);
+        align-items: center;
       }
 
-      .cart-item:first-child {
-        padding-top: 0;
-      }
-
+      .cart-item:first-child { padding-top: 0; }
       .cart-item-img {
-        width: 120px;
-        height: 120px;
-        object-fit: cover;
-        border-radius: 8px;
-        background: var(--surface, #f4f4f4);
-      }
-
-      .cart-item-info {
-        flex-grow: 1;
-      }
-
-      .cart-item-title {
-        margin: 0 0 5px 0;
-        font-size: 1.3em;
-        font-family: 'Urbanist', sans-serif;
-      }
-
-      .cart-item-price {
-        margin: 0;
-        color: var(--muted, #666);
-        font-weight: bold;
-      }
-
-      /* ✨ UPGRADED: Quantity & Actions Styling ✨ */
-      .cart-item-actions {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 12px;
-      }
-
-      .qty-controls {
-        display: flex;
-        align-items: center;
-        background: var(--surface, #f8f8f8);
-        border: 1px solid var(--border, #e0e0e0);
-        border-radius: 50px; /* Creates the modern pill shape */
-        padding: 4px;
-      }
-
-      .qty-btn {
-        background: var(--surface, white);
-        border: 1px solid transparent;
-        border-radius: 50%;
-        width: 32px;
-        height: 32px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        color: var(--text, #444);
-        transition: all 0.2s ease;
-      }
-
-      .qty-btn:hover {
-        background: var(--button, #222939);
-        color: white;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      }
-
-      .qty-display {
-        padding: 0 12px;
-        font-weight: 600;
-        font-size: 16px;
-        min-width: 20px;
-        text-align: center;
-        font-family: 'Urbanist', sans-serif;
-      }
-
-      .remove-btn {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        background: none;
-        border: none;
-        color: var(--muted, #888);
-        cursor: pointer;
-        font-size: 14px;
-        font-family: 'Urbanist', sans-serif;
-        transition: color 0.2s;
-        padding: 5px;
-      }
-
-      .remove-btn:hover {
-        color: var(--danger, #d32f2f); /* Turns red on hover */
-      }
-
-      /* Summary Box */
-      .order-summary {
-        background: var(--surface, #f9f9f9);
-        padding: 30px;
-        border-radius: 12px;
-      }
-
-      .order-summary h2 {
-        margin-top: 0;
-        margin-bottom: 25px;
-        font-family: 'Urbanist', sans-serif;
-      }
-
-      .summary-row {
-        display: flex;
-        justify-content: space-between;
-        font-size: 1.2em;
-        font-weight: bold;
-        margin-bottom: 15px;
-      }
-
-      .shipping-note {
-        color: var(--muted, #666);
-        font-size: 0.9em;
-        margin-bottom: 25px;
-      }
-
-      /* Buttons */
-      .btn {
-        display: block;
         width: 100%;
-        text-align: center;
-        background: var(--button, #222939);
-        color: white;
-        border: none;
-        padding: 16px;
-        border-radius: 6px;
-        cursor: pointer;
-        font-family: 'Urbanist', sans-serif;
-        font-size: 18px;
-        font-weight: bold;
-        text-decoration: none;
-        transition: background 0.2s;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: contain;
+        background: var(--shop-panel);
       }
-
-      .btn:hover:not(:disabled) {
-        background: var(--button-hover, #444);
+      .cart-item .cart-item-title { font-size: clamp(22px, 2vw, 30px); margin-bottom: 10px; }
+      .cart-item-price { margin: 0; }
+      .cart-item-actions { flex-direction: column; gap: 8px; }
+      .qty-controls { border: 1px solid var(--shop-line); }
+      .qty-display { min-width: 28px; text-align: center; }
+      .cart-item-actions button { padding: 0; border: none; background: none; }
+      .qty-btn { width: 38px; height: 40px; display: grid; place-items: center; }
+      .qty-btn:hover { background: var(--shop-panel); }
+      .cart-item-actions .remove-btn {
+        gap: 6px;
+        font-size: 13px;
+        min-height: 36px;
+        color: var(--shop-muted);
       }
+      .remove-btn:hover { text-decoration: underline; }
+      .order-summary { background: var(--shop-panel); padding: clamp(24px, 3vw, 44px); }
+      .order-summary h2 { margin-bottom: 22px; }
+      .summary-row { padding: 20px 0; border-top: 1px solid var(--shop-line); }
+      #shipping-destination label { display: block; margin-bottom: 8px; font-size: 14px; }
+      .shipping-note { margin: 10px 0 0; font-size: 14px; color: var(--shop-muted); }
+      #checkout-btn { width: 100%; margin-top: 20px; }
+      .empty-cart { text-align: center; padding: 64px 0; }
+      .empty-cart p { color: var(--shop-muted); margin-bottom: 24px; }
 
-      .outline-btn {
-        background: transparent;
-        color: var(--heading, #222939);
-        border: 2px solid var(--border, #222939);
-        max-width: 250px;
-        margin: 0 auto;
+      @media (max-width: 850px) {
+        .cart-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
       }
-
-      .outline-btn:hover {
-        background: var(--button, #222939);
-        color: white;
-      }
-
-      .empty-cart {
-        text-align: center;
-        padding: 60px 0;
-      }
-
-      .empty-cart p {
-        font-size: 1.3em;
-        margin-bottom: 30px;
-        color: var(--muted, #666);
-      }
-
-      @media (max-width: 768px) {
-        .cart-layout {
-          grid-template-columns: 1fr;
-          gap: 30px;
-        }
-
-        .cart-item {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 15px;
-        }
-
-        .cart-item-actions {
-          flex-direction: row;
-          width: 100%;
-          justify-content: space-between;
-          align-items: center;
-        }
+      @media (max-width: 600px) {
+        .cart-item { grid-template-columns: 26% 1fr; gap: 16px; }
+        .cart-item-actions { grid-column: 2; flex-direction: row; justify-content: space-between; }
+        .cart-item-img { align-self: start; grid-row: 1 / 3; }
+        .cart-heading { flex-wrap: wrap; }
       }
     </style>
 
@@ -288,6 +144,7 @@ const destinations = [...SHIPPING_COUNTRIES].sort((a, b) => regions.of(a)!.local
 
       function initCartPage() {
         const container = document.getElementById('cart-items-container')!;
+        const continueShopping = document.getElementById('continue-shopping')!;
         const emptyMsg = document.getElementById('empty-cart-msg')!;
         const content = document.getElementById('cart-content')!;
         const subtotalEl = document.getElementById('subtotal-amount')!;
@@ -312,6 +169,7 @@ const destinations = [...SHIPPING_COUNTRIES].sort((a, b) => regions.of(a)!.local
         // 1. Subscribe to Store Changes
         cart.subscribe((cartData) => {
           const items = Object.values(cartData);
+          continueShopping.hidden = items.length === 0;
           destination.hidden = !items.some(item => item.physical);
 
           if (items.length === 0) {

@@ -11,6 +11,7 @@ The former OptimizedImage.astro component referenced in old guides no longer exi
 Urbanist is self-hosted in `public/fonts` with `font-display: swap`. `BaseHead`
 preloads the regular Urbanist file. Display titles use Book Antiqua from the
 device, with serif fallbacks defined in the shared stylesheet.
+Shopping pages load Newsreader and Public Sans locally through Fontsource.
 [Design guidelines](DESIGN_GUIDELINES.md)
 
 BaseHead defers the Google Tag Manager script until interaction or a timeout after

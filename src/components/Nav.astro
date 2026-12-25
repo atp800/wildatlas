@@ -3,42 +3,46 @@ import { Image } from 'astro:assets';
 import atlasLogo from '../assets/general/atlas.png';
 import { siteConfig } from '../config';
 
-// Logic to check if we are on the homepage
+interface Props { shop?: boolean }
+const { shop = false } = Astro.props;
 const pathname = new URL(Astro.url).pathname;
 const isHome = pathname === '/' || pathname === '/index.html';
 ---
 
 <!-- class:list dynamically adds the 'home-header' class ONLY if we are on the homepage -->
-<header class:list={["site-header", { "home-header": isHome, "has-conservation": siteConfig.conservation.isEnabled }]}>
+<header class:list={["site-header", { "home-header": isHome, "shop-header": shop, "has-conservation": siteConfig.conservation.isEnabled }]}>
     
     <div class="logo">
         <a href="/">
-            <Image 
-            src={atlasLogo} 
-            alt="Wild Atlas Logo" 
-            height={400}
-            format="png"
-            quality="max"
-            loading="eager" 
-            class="logo-img" />
+            {shop ? (
+              <img class="shop-wordmark" src="/Atlas%20Grecian%20Text%20With%20Leaves%20-%20White%20-%20VECTORISED.svg" alt="Wild Atlas" width="925" height="159" />
+            ) : (
+              <Image
+                src={atlasLogo}
+                alt="Wild Atlas Logo"
+                height={400}
+                format="png"
+                quality="max"
+                loading="eager"
+                class="logo-img" />
+            )}
         </a>
     </div>
 
     <button class="menu-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation">☰</button>
 
     <nav class="top-right-nav" id="main-navigation" aria-label="Main navigation">
-        <!-- The link only renders if we are NOT on the homepage -->
-        {!isHome && <a href="/">HOME</a>}
+
+        {!isHome && !shop && <a href="/">HOME</a>}
         <a href="/travel">TRAVEL</a> 
         <a href="/nature">NATURE</a> 
         <a href="/eco">ECO</a> 
         {siteConfig.conservation.isEnabled && (
             <a href="/conservation" aria-current={pathname.replace(/\/$/, '') === '/conservation' ? 'page' : undefined}>CONSERVATION</a>
         )}
-        <a href="/store">STORE</a> <!-- Added Store Link -->
+        <a href="/store" class="store-link" aria-current={pathname.replace(/\/$/, '') === '/store' ? 'page' : undefined}>STORE</a>
 
-        <!-- Cart Link with SVG Icon -->
-        <a href="/cart" class="cart-link" aria-label="Shopping Cart">
+        {!shop && <a href="/cart" class="cart-link" aria-label="Shopping Cart">
             <svg 
               xmlns="http://www.w3.org/2000/svg" 
               width="26" 
@@ -56,8 +60,17 @@ const isHome = pathname === '/' || pathname === '/index.html';
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
             </svg>
             <span id="cart-badge" class="cart-badge">0</span>
-        </a>
+        </a>}
     </nav>
+    {shop && (
+      <a href="/cart" class="cart-link shop-cart" aria-label="Shopping Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 7h16l1 14H3L4 7Z" />
+          <path d="M8 9V6a4 4 0 0 1 8 0v3" />
+        </svg>
+        <span id="cart-badge" class="cart-badge">0</span>
+      </a>
+    )}
 </header>
 
 <style>
@@ -259,6 +272,84 @@ const isHome = pathname === '/' || pathname === '/index.html';
             color: #111;
         }
     }  
+    .shop-header {
+        padding: 0 var(--shop-gutter);
+        min-height: 80px;
+        background: var(--shop-paper);
+        color: var(--shop-ink);
+        border-bottom: 1px solid var(--shop-line);
+    }
+
+    .shop-header .shop-cart {
+        color: inherit;
+        padding: 0;
+        text-decoration: none;
+    }
+
+    .shop-header .shop-cart .cart-badge {
+        background: var(--shop-ink);
+        color: var(--shop-paper);
+        top: -8px;
+    }
+
+    .shop-header .logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .shop-wordmark {
+        display: block;
+        width: clamp(146px, 16vw, 210px);
+        height: auto;
+        filter: brightness(var(--logo-brightness, 0.16));
+    }
+
+    .shop-header .top-right-nav {
+        font-family: inherit;
+        letter-spacing: 0.08em;
+        margin: 0;
+    }
+
+    .shop-header .store-link[aria-current] {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+    }
+
+    @media (min-width: 1001px) {
+        .shop-header { gap: clamp(22px, 2.5vw, 44px); }
+        .shop-header .top-right-nav {
+            width: 100%;
+            gap: clamp(22px, 2.5vw, 44px);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .shop-header .top-right-nav a:nth-child(4) { margin-left: auto; }
+    }
+
+    @media (max-width: 1000px) {
+        .shop-header { min-height: 68px; }
+        .shop-header .menu-icon { display: block; padding: 0; font-size: 24px; }
+        .shop-header .top-right-nav:not(.active) { display: none; }
+        .shop-header .top-right-nav.active {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            inset: 100% 0 auto;
+            background: var(--shop-paper);
+            width: 100%;
+            height: auto;
+            gap: 24px;
+            padding: 22px var(--shop-gutter) 34px;
+            box-sizing: border-box;
+            border-bottom: 1px solid var(--shop-line);
+        }
+        .shop-header .top-right-nav.active a, .shop-header .menu-icon[aria-expanded] {
+            color: var(--shop-ink);
+        }
+        .shop-header .top-right-nav.active a { font-size: 14px; }
+    }
 </style>
 
 <script>
