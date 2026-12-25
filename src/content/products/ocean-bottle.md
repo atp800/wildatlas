@@ -1,32 +1,36 @@
 ---
 title: Ocean Bottle
 description: A reusable insulated bottle with a wide opening for easy refills and a choice of lids for water, coffee and more.
+affiliateUrl: https://www.awin1.com/cread.php?awinmid=39288&awinaffid=1595444&ued=https%3A%2F%2Foceanbottle.co%2Fcollections
 physical: true
 category: Travel
 subcategory: Water Bottle
-collections: ["ocean"]
-affiliateUrl: 'https://www.awin1.com/cread.php?awinmid=39288&awinaffid=1595444&ued=https%3A%2F%2Foceanbottle.co%2Fcollections'
-image: ../../assets/products/affiliate/ocean_bottle/ocean_bottle_original.webp
+collections:
+  - ocean
+image: ../../assets/products/affiliate/ocean_bottle/ocean_bottle_peaks.png
 gallery:
-  - ../../assets/products/affiliate/ocean_bottle/ocean_bottle_original.webp
-  - ../../assets/products/affiliate/ocean_bottle/ocean_bottle_green.png
-  - ../../assets/products/affiliate/ocean_bottle/ocean_bottle_peak.webp
-  - ../../assets/products/affiliate/ocean_bottle/ocean_bottle_coffee_lid.webp
   - ../../assets/products/affiliate/ocean_bottle/ocean_bottle_peaks.png
   - ../../assets/products/affiliate/ocean_bottle/ocean_bottle_surf.png
+  - ../../assets/products/affiliate/ocean_bottle/ocean_bottle_green.png
   - ../../assets/products/affiliate/ocean_bottle/ocean_bottle_tidal_tones.png
+  - ../../assets/products/affiliate/ocean_bottle/ocean_bottle_peak.webp
+  - ../../assets/products/affiliate/ocean_bottle/ocean_bottle_original.webp
+  - ../../assets/products/affiliate/ocean_bottle/ocean_bottle_coffee_lid.webp
+inStock: false
 live: true
 ---
 
-Take cold water on a hike or hot coffee on your commute with the insulated Ocean Bottle. The dual-opening design gives you a narrow opening for sipping and a wide opening for adding ice, refilling and cleaning.
+#### Every bottle funds the collection of 1,000 plastic bottles’ worth of waste
+
+For every bottle sold, Ocean Bottle funds the collection of 11.4 kg of plastic waste before it reaches the ocean. The company reports that its programme has collected 29.5 million kg of plastic, as of 2026. [See Ocean Bottle’s impact figures](https://oceanbottle.co/pages/ocean-impact).
+
+The dual-opening design gives you a narrow opening for sipping and a wide opening for adding ice, refilling and cleaning. It's also well insulated, keeping water cold on a hike or coffee hot for your morning commute.
 
 Choose from a range of sizes and colours, with lid options that include a classic screw cap, a sports straw and a sip-anywhere Brew Lid.
 
-## Every bottle funds the collection of 1,000 plastic bottles’ worth of waste
+## 
 
-For every bottle sold, Ocean Bottle funds the collection of 11.4 kg of plastic waste before it reaches the ocean. The company reports that its programme has collected 29.5 million kg of plastic to date. [See Ocean Bottle’s impact figures](https://oceanbottle.co/pages/ocean-impact).
-
-## Details
+#### Details
 
 - **Capacity** — 500 ml, 750 ml or 1 L.
 - **Materials** — Stainless steel with 90% recycled content and BPA-free components.
