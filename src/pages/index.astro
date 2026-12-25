@@ -56,7 +56,8 @@ const optimisedHomepageImage = await getImage({
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px 100px;
+      padding-block: 20px;
+      padding-inline: clamp(20px, calc(20vw - 60px), 100px);
     }
 
   </style>
