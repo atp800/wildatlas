@@ -1,0 +1,21 @@
+---
+const paths = {
+  filter: 'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+  arrow: 'M3 12h18m-7-7 7 7-7 7',
+  up: 'M5 19 19 5 M5 5h14v14',
+  back: 'M20 12H4m7-7-7 7 7 7',
+  close: 'M5 5l14 14M5 19 19 5',
+  plus: 'M4 12h16M12 4v16',
+  minus: 'M4 12h16',
+  route: 'M8 5a3 3 0 1 0 0 .1M16 19a3 3 0 1 0 0-.1M8 5h10a3.5 3.5 0 1 1 0 7H6a3.5 3.5 0 1 0 0 7h4',
+  wildlife: 'M7 11a2 3 0 1 1 0-.1M12 6a2 3 0 1 1 0-.1M18 6a2 3 0 1 1 0-.1M23 11a2 3 0 1 1 0-.1M7 16Q12 7 17 16Q22 23 13 20Q1 23 7 16Z',
+  reset: 'M18 8V4h-4M6 8V4h4M6 16v4h4M18 16v4h-4',
+  expand: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5 M4 4l5 5m11-5-5 5m5 11-5-5M4 20l5-5',
+  shrink: 'M4 4l5 5V4M9 9H4m16-5-5 5V4m0 5h5m0 11-5-5v5m0-5h5M4 20l5-5v5m0-5H4',
+};
+interface Props { name: keyof typeof paths }
+const { name } = Astro.props;
+---
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={paths[name]} />
+</svg>

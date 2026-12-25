@@ -10,14 +10,12 @@ import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
 // Import all of your distinct layout components
 import GridLayout from '../components/GridLayout.astro';
 import SmallGridLayout from '../components/SmallGridLayout.astro';
-import ListLayout from '../components/ListLayout.astro';
 
 // 1. Define the categories, their UI titles, and which layout they should use
 export async function getStaticPaths() {
   return[
     { params: { category: 'nature' }, props: { title: 'Nature', Layout: GridLayout } },
     { params: { category: 'eco' }, props: { title: 'Eco', Layout: SmallGridLayout } },
-    { params: { category: 'travel' }, props: { title: 'Travel', Layout: ListLayout } },
   ];
 }
 

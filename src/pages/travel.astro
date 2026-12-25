@@ -1,0 +1,282 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
+import Icon from '../components/TravelIcon.astro';
+import { SITE_TITLE } from '../consts';
+import { experiences, animals, months, route, places, worldLabels } from '../data/travel';
+import coastline from '../assets/travel/world.svg?raw';
+import '../styles/travel.css';
+
+const posts = (await getCollection('articles', post =>
+  post.id.startsWith('travel/') && post.data.status === 'live' && !!post.data.published_at
+)).sort((a, b) => b.data.published_at!.getTime() - a.data.published_at!.getTime());
+
+const articles = posts.map(({ id, data }) => ({
+  id, title: data.title, image: data.image, description: data.description,
+  label: data.topic || 'Travel', href: '/' + id + '/',
+}));
+const activities = Object.entries(experiences).map(([id, item]) => ({
+  id, ...item, label: item.location, href: undefined,
+}));
+const sections = [
+  { id: 'experiences', title: 'Experiences', items: activities, action: 'Explore the experiences' },
+  { id: 'articles', title: 'Articles', items: articles, action: 'See more' },
+];
+const sites = animals.flatMap(animal => animal.sites.map(site => ({
+  ...site, name: animal.name, types: animal.types,
+  season: site.months.map(n => months[n - 1].slice(0, 3)).filter((_, i, all) => i === 0 || i === all.length - 1)
+    .join(site.months.length === 2 ? ' & ' : '–'),
+})));
+const groups = [
+  { name: 'animal', title: 'Animal', options: animals.map(animal => animal.name) },
+  { name: 'type', title: 'Type of animal', options: [...new Set(animals.flatMap(animal => animal.types))] },
+  { name: 'month', title: 'Month', options: months },
+];
+
+// Equirectangular Natural Earth coastline, in hundredths of a degree.
+function project(point: { longitude: number; latitude: number }) {
+  return { x: (180 + point.longitude) * 100, y: (90 - point.latitude) * 100 };
+}
+function position(point: Parameters<typeof project>[0]) {
+  const { x, y } = project(point);
+  return { left: x / 360 + '%', top: y / 180 + '%' };
+}
+const routePath = route.points.map(project).map(({ x, y }, index, points) => {
+  if (!index) return `M${x} ${y}`;
+  const previous = points[index - 1];
+  const cx = (previous.x + x) / 2 + (y - previous.y) / 4;
+  const cy = (previous.y + y) / 2 - (x - previous.x) / 4;
+  return `Q${cx} ${cy} ${x} ${y}`;
+}).join(' ');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={`Travel | ${SITE_TITLE}`} description="Explore travel routes, wildlife encounters, experiences and articles with the Wild Atlas travel map." />
+  </head>
+  <body class="travel-page">
+    <Nav />
+    <GTMBodyNoScript />
+    <main class="travel-layout">
+      <section class="travel-sidebar" aria-label="Travel guide">
+        <h1>Travel</h1>
+        <div class="travel-tabs" role="group" aria-label="Travel sections">
+          <button data-tab="atlas" aria-controls="atlas-panel" aria-pressed="true">Atlas</button>
+          {sections.map(section => (
+            <button data-tab={section.id} aria-controls={section.id + '-panel'} aria-pressed="false">{section.title}</button>
+          ))}
+        </div>
+        <div class="travel-panel" id="atlas-panel">
+          <div data-layer="route">
+            <div class="travel-label"><Icon name="route" />{route.eyebrow}</div>
+            <h2>{route.title}</h2>
+            <p>{route.description}</p>
+            {route.points.map((point, index) => (
+              <button class="travel-row" data-point={'route' + index} aria-pressed="false">
+                <Image src={experiences[point.experience].image} alt="" width={144} height={130} />
+                <span><small>{point.detail}</small><span class="travel-name">{point.name}</span></span>
+                <Icon name="arrow" />
+              </button>
+            ))}
+            <button class="travel-action" data-expand aria-haspopup="dialog">Expand the map <Icon name="arrow" /></button>
+          </div>
+          <div data-layer="wildlife" hidden>
+            <button class="filter-trigger" data-open="wildlife-filters" aria-haspopup="dialog">
+              <Icon name="filter" /> Filters <span data-count></span>
+            </button>
+            {animals.map(animal => (
+              <button class="travel-row animal" data-animal={animal.name} aria-pressed="false">
+                <span class="travel-name">{animal.name}</span>
+                <small></small><Icon name="arrow" />
+              </button>
+            ))}
+            <p data-empty hidden>No animals match these filters.</p>
+            <button class="travel-action" data-clear hidden>Clear filters <Icon name="close" /></button>
+          </div>
+        </div>
+        {sections.map(section => (
+          <div class="travel-panel" id={section.id + '-panel'} hidden>
+            <h2>{section.title}</h2>
+            {section.items.slice(0, 6).map(item => {
+              const Tag = item.href ? 'a' : 'button';
+              return (
+                <Tag class="travel-row preview" href={item.href} data-open={item.href ? undefined : 'experience-' + item.id}>
+                  <Image src={item.image} alt="" width={160} height={140} />
+                  <span><small class="travel-label">{item.label}</small><span class="travel-name">{item.title}</span></span>
+                </Tag>
+              );
+            })}
+            <button class="travel-action" data-open={section.id} aria-haspopup="dialog">{section.action} <Icon name="arrow" /></button>
+          </div>
+        ))}
+        <noscript>
+          <h2>Articles</h2>
+          {articles.map(article => <p><a href={article.href}>{article.title}</a></p>)}
+        </noscript>
+      </section>
+
+      <div class="map-slot">
+        <section class="travel-map" aria-label="World travel map">
+          <div class="map-surface">
+            <div class="map-plane">
+              <Fragment set:html={coastline} />
+              {worldLabels.map(place => <span aria-hidden="true" class:list={['place', 'world-label', place.style || 'island']} style={position(place)}>{place.name}</span>)}
+              {places.map(place => <span aria-hidden="true" class:list={['place', 'local-label', place.style]} style={position(place)}>{place.name}</span>)}
+              <div class="route" data-layer="route">
+                <button class="map-pin region" style={position({longitude:122, latitude:12})} data-region>
+                  <Icon name="route" /><span>The Philippines</span>
+                </button>
+                <svg class="route-line" viewBox="0 0 36000 18000" preserveAspectRatio="none" aria-hidden="true">
+                  <path d={routePath} fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" />
+                </svg>
+                {route.points.map((point, index) => (
+                  <button class:list={['map-pin', point.label]} style={position(point)} data-point={'route' + index}
+                    aria-label={point.name + ', ' + point.detail} aria-pressed="false">
+                    {index + 1}<span>{point.name}</span>
+                  </button>
+                ))}
+              </div>
+              <div class="wildlife" data-layer="wildlife" hidden>
+                <button class="map-pin region" style={position({longitude:122, latitude:12})} data-region aria-label="Explore wildlife in the Philippines"></button>
+                {sites.map((site, index) => (
+                  <button class="map-pin" style={position(site)} data-point={'wildlife' + index}
+                    data-name={site.name} data-types={site.types.join(',')} data-months={site.months.join(',')}
+                    data-local={site.experience ? 'yes' : undefined}
+                    aria-label={site.name + ', ' + site.location + ', ' + site.season} aria-pressed="false">
+                    {site.image && <Image src={site.image} alt="" width={96} height={96} />}
+                    <span>{site.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <button class="map-back" data-close><Icon name="back" />Back</button>
+          <div class="map-modes" role="group" aria-label="Map mode">
+            <button data-mode="route" aria-pressed="true"><Icon name="route" />Routes</button>
+            <button data-mode="wildlife" aria-pressed="false"><Icon name="wildlife" />Wildlife</button>
+          </div>
+          <button class="filter-trigger" data-layer="wildlife" data-open="wildlife-filters" hidden aria-haspopup="dialog">
+            <Icon name="filter" /> Filters <span data-count></span>
+          </button>
+          <div class="map-tools">
+            <button data-zoom="in" aria-label="Zoom in"><Icon name="plus" /></button>
+            <button data-zoom="out" aria-label="Zoom out"><Icon name="minus" /></button>
+            <button data-zoom="reset" aria-label="Show whole world" title="Show whole world"><Icon name="reset" /></button>
+          </div>
+          <div aria-live="polite">
+            <button class="map-card" data-card="overview" data-region>
+              <Image src={experiences.coron.image} width={180} height={180} alt="" />
+              <span>
+                <span class="travel-label">{route.eyebrow}</span>
+                <span class="travel-name">{route.title}</span>
+                <small>View route</small>
+              </span>
+              <Icon name="arrow" />
+            </button>
+            {route.points.map((point, index) => (
+              <button class="map-card" data-card={'route' + index} data-open={'experience-' + point.experience} hidden>
+                <Image src={experiences[point.experience].image} width={180} height={180} alt="" />
+                <span>
+                  <span class="travel-label">Philippines</span>
+                  <span class="travel-name">{point.name}</span>
+                  <small>{point.detail} · View experience</small>
+                </span>
+                <Icon name="up" />
+              </button>
+            ))}
+            {sites.map((site, index) => {
+              const Tag = site.guide ? 'a' : 'button';
+              return (
+                <Tag class="map-card" data-card={'wildlife' + index} href={site.guide} hidden
+                  data-open={site.experience ? 'experience-' + site.experience : undefined}>
+                  {site.image && <Image src={site.image} width={180} height={180} alt="" />}
+                  <span>
+                    <span class="travel-label">Wildlife guide</span>
+                    <span class="travel-name">{site.name}</span>
+                    <small>{site.location} · {site.season}</small>
+                  </span>
+                  <Icon name="up" />
+                </Tag>
+              );
+            })}
+            <div class="map-card" data-empty hidden>No matching locations</div>
+          </div>
+          <button class="map-size" data-expand aria-label="Expand map" aria-haspopup="dialog">
+            <Icon name="expand" /><Icon name="shrink" />
+          </button>
+          <a class="map-source" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth · Illustrative map</a>
+        </section>
+      </div>
+      <dialog id="expanded-map" aria-label="Expanded Atlas map"></dialog>
+      <dialog class="travel-dialog" id="wildlife-filters" aria-label="Wildlife filters">
+        <div class="dialog-heading">
+          <h2>Wildlife filters</h2>
+          <button data-close aria-label="Close"><Icon name="close" /></button>
+        </div>
+        <form>
+          {groups.map(group => (
+            <fieldset>
+              <legend>{group.title}</legend>
+              {group.options.map((option, i) => (
+                <label>
+                  <input type="checkbox" name={group.name} value={group.name === 'month' ? i + 1 : option} />
+                  {option}
+                </label>
+              ))}
+            </fieldset>
+          ))}
+          <div class="filter-actions">
+            <button type="reset">Clear all</button>
+            <button type="submit">Apply filters <Icon name="arrow" /></button>
+          </div>
+        </form>
+      </dialog>
+      {sections.map(section => (
+        <dialog class="travel-dialog" id={section.id} aria-label={section.title}>
+          <div class="dialog-heading">
+            <h2>{section.title}</h2>
+            <button data-close aria-label="Close"><Icon name="close" /></button>
+          </div>
+          <div class="travel-cards">
+            {section.items.map(item => {
+              const Tag = item.href ? 'a' : 'button';
+              return (
+                <Tag class="travel-card" href={item.href} data-open={item.href ? undefined : 'experience-' + item.id}>
+                  <Image src={item.image} alt="" width={650} height={400} loading="lazy" />
+                  <span class="travel-label">{item.label}</span>
+                  <span class="travel-name">{item.title}</span>
+                  <span>{item.description}</span>
+                </Tag>
+              );
+            })}
+          </div>
+        </dialog>
+      ))}
+      {activities.map(item => (
+        <dialog class="travel-dialog" id={'experience-' + item.id} aria-label={item.title}>
+          <div class="dialog-heading">
+            <h2>Experiences</h2>
+            <button data-close aria-label="Close"><Icon name="close" /></button>
+          </div>
+          <div class="travel-detail">
+            <Image src={item.image} alt="" width={900} height={800} loading="lazy" />
+            <div>
+              <span class="travel-label">{item.location}</span>
+              <h2>{item.title}</h2>
+              <p>{item.description}</p>
+              <button class="travel-action" data-locate={item.id}>View on map <Icon name="route" /></button>
+            </div>
+          </div>
+        </dialog>
+      ))}
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/travel';
+    </script>
+  </body>
+</html>
