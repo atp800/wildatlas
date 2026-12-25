@@ -69,7 +69,8 @@ const products = defineCollection({
 		description: z.string(),
 		
 		// STORE SPECIFIC FIELDS
-		price: z.number(), // e.g., 25.00
+		price: z.number().optional(), // Required for products sold through the store.
+		affiliateUrl: z.string().url().startsWith('https://').optional(),
 		salePrice: z.number().positive().optional(),
 		saleStripePriceId: z.string().optional(),
 		supplierCost: z.number().nonnegative().optional(),
@@ -123,6 +124,9 @@ const products = defineCollection({
 		live: z.boolean().default(false),
 		features: z.array(z.string()).optional(), // Bullet points e.g.,["100% Cotton", "Eco-friendly"]
 		created_at: z.coerce.date().optional(),
+	}).refine(data => data.affiliateUrl !== undefined || data.price !== undefined, {
+		path: ['price'],
+		message: 'Products sold through the store require a price.',
 	}),
 });
 

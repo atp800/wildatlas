@@ -137,10 +137,11 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         <div class="product-grid" id="product-grid">
           {featuredProducts.map((product, index) => {
             const offers = productOffers(product.id, product.data);
+            const { affiliateUrl } = product.data;
             const studioPhoto = product.data.subcategory === 'Bag' || product.id === 'whale-tail-bracelet';
             const shortTitle = product.data.title.replace(/^Ocean Collection - /, '');
             const available = offers.some(o => o.inStock);
-            const minPrice = Math.min(...offers.map(o => o.price));
+            const minPrice = offers.length ? Math.min(...offers.map(o => o.price)) : undefined;
             const cardImages = [product.data.image];
             const cardImageId = (index: number) => `${product.id}-card-image-${index}`;
             const cardVariants = product.data.variants?.length ? offers.map(offer => {
@@ -186,19 +187,21 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
                 <div class="product-info">
                   <div class="product-meta">
                     <span class="eyebrow">{product.data.subcategory || 'Product'}</span>
-                    {!available && <span>Out of stock</span>}
+                    {affiliateUrl ? <span>Affiliate product</span> : !available && <span>Out of stock</span>}
                   </div>
                   <div class="product-heading">
                     <a href={`/product/${product.id}`} class="product-title-link">
                       <h2 class="product-title">{shortTitle}</h2>
                     </a>
-                    <p class="product-price">
+                    {minPrice !== undefined && <p class="product-price">
                       {!cardVariants.length && offers[0].salePrice != null && <del>£{offers[0].regularPrice.toFixed(2)}</del>}
                       {offers.some(offer => offer.price !== minPrice) ? 'From ' : ''}£{minPrice.toFixed(2)}
-                    </p>
+                    </p>}
                   </div>
                   {cardVariants.length > 0 && <VariantThumbnails variants={cardVariants} selectedId={coverVariant?.id} compact />}
-                  {cardVariants.length ? <a class="card-action" href={`/product/${product.id}`}>Choose options</a> : <button
+                  {affiliateUrl || cardVariants.length ? (
+                    <a class="card-action" href={`/product/${product.id}`}>{affiliateUrl ? 'View product' : 'Choose options'}</a>
+                  ) : <button
                     class="add-to-cart-btn card-action"
                     disabled={!storeActive || !product.data.inStock}
                     data-id={product.id}
@@ -538,14 +541,18 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         }
 
         function sortCards() {
-          const priceOf = (card: HTMLElement) => parseFloat(card.dataset.price || '0');
+          const comparePrices = (a: HTMLElement, b: HTMLElement, direction: number) => {
+            if (a.dataset.price === undefined) return b.dataset.price === undefined ? 0 : 1;
+            if (b.dataset.price === undefined) return -1;
+            return direction * (Number(a.dataset.price) - Number(b.dataset.price));
+          };
           const dateOf = (card: HTMLElement) => Number(card.dataset.date || 0);
           const indexOf = (card: HTMLElement) => Number(card.dataset.index || 0);
 
           const sorted = cards.slice().sort((a, b) => {
             switch (state.sort) {
-              case 'price-asc': return priceOf(a) - priceOf(b);
-              case 'price-desc': return priceOf(b) - priceOf(a);
+              case 'price-asc': return comparePrices(a, b, 1);
+              case 'price-desc': return comparePrices(a, b, -1);
               case 'date-desc': return dateOf(b) - dateOf(a);
               case 'date-asc': return dateOf(a) - dateOf(b);
               default: return indexOf(a) - indexOf(b);

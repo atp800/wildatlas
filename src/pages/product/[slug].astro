@@ -22,6 +22,7 @@ export async function getStaticPaths() {
 
 // 2. Extract product data
 const { product } = Astro.props;
+const { affiliateUrl } = product.data;
 const storeActive = siteConfig.store.isActive;
 const detailedBagPhotos = product.data.category === 'Travel' && product.data.subcategory === 'Bag';
 const { Content } = await render(product);
@@ -43,7 +44,7 @@ const galleryImages = product.data.gallery && product.data.gallery.length > 0
 const galleryViews = galleryImages
   .filter(image => !variantViews.some(view => view.image.src === image.src))
   .map((image, index) => ({ id: `gallery-img-${index}`, image, alt: `${product.data.title} view ${index + 1}` }));
-const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?.id ?? galleryViews[0]?.id;
+const mainViewId = variantViews.find(view => view.offer.id === initialOffer?.id)?.id ?? galleryViews[0]?.id;
 ---
 
 <html lang="en">
@@ -57,7 +58,10 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
     <Nav />
 
     <main class="product-page-container">
-      <a class="back-link" href="/store">← Shop all</a>
+      <div class="product-topline">
+        <a class="back-link" href="/store">← Shop all</a>
+        {affiliateUrl && <span class="affiliate-badge">Affiliate Product</span>}
+      </div>
       <div class="product-layout">
         
         <!-- ✨ LEFT SIDE: IMAGE GALLERY ✨ -->
@@ -79,7 +83,7 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
             ))}
           </div>
 
-          {variantViews.length > 0 && (
+          {initialOffer && variantViews.length > 0 && (
             <VariantThumbnails
               variants={variantViews.map(({ id, image, offer }) => ({ id: offer.id, label: offer.label, image, imageId: id }))}
               selectedId={initialOffer.id}
@@ -117,35 +121,44 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
           </p>
 
           <h1 class="product-title">{product.data.title.replace(/^Ocean Collection - /, '')}</h1>
-          <p class="product-price" aria-live="polite"><del id="regular-price" hidden={initialOffer.salePrice == null}>£{initialOffer.regularPrice.toFixed(2)}</del> <span id="selected-price">£{initialOffer.price.toFixed(2)}</span></p>
-          {variantViews.length > 0 && <div class="variant-picker">
-            <label for="product-variant">Choose an option</label>
-            <select id="product-variant" class="shop-select">
-              {offers.map(offer => (
-                <option value={offer.id} selected={offer.id === initialOffer.id}>
-                  {offer.label}{hasPriceRange ? ` — £${offer.price.toFixed(2)}` : ''}{offer.inStock ? '' : ' — Sold out'}
-                </option>
-              ))}
-            </select>
-            <p id="variant-availability" class="sr-only" aria-live="polite"></p>
-          </div>}
-          <script is:inline type="application/json" id="variant-options" set:html={JSON.stringify(variantOptions).replace(/</g, '\\u003c')} />
-          
-          <button 
-            class="shop-action add-to-cart-btn"
-            id="add-to-cart-btn"
-            disabled={!storeActive || !initialOffer.inStock}
-            data-store-active={String(storeActive)}
-            data-unavailable-label={siteConfig.store.unavailableLabel}
-            data-id={initialOffer.id}
-            data-name={initialOffer.title}
-            data-price-id={initialOffer.stripePriceId}
-            data-price={initialOffer.price}
-            data-image={initialOffer.image.src}
-            data-physical={product.data.physical ? "true" : "false"}
-          >
-            {!storeActive ? siteConfig.store.unavailableLabel : initialOffer.inStock ? 'Add to Cart' : 'Sold Out'}
-          </button>
+          {affiliateUrl ? (
+            <>
+              <a class="shop-action partner-link" href={affiliateUrl} rel="sponsored" aria-describedby="affiliate-disclosure">Go to partner's website</a>
+              <p id="affiliate-disclosure" class="affiliate-disclosure">Wild Atlas earns a commission on qualifying purchases made through this link.</p>
+            </>
+          ) : initialOffer && (
+            <>
+              <p class="product-price" aria-live="polite"><del id="regular-price" hidden={initialOffer.salePrice == null}>£{initialOffer.regularPrice.toFixed(2)}</del> <span id="selected-price">£{initialOffer.price.toFixed(2)}</span></p>
+              {variantViews.length > 0 && <div class="variant-picker">
+                <label for="product-variant">Choose an option</label>
+                <select id="product-variant" class="shop-select">
+                  {offers.map(offer => (
+                    <option value={offer.id} selected={offer.id === initialOffer.id}>
+                      {offer.label}{hasPriceRange ? ` — £${offer.price.toFixed(2)}` : ''}{offer.inStock ? '' : ' — Sold out'}
+                    </option>
+                  ))}
+                </select>
+                <p id="variant-availability" class="sr-only" aria-live="polite"></p>
+              </div>}
+              <script is:inline type="application/json" id="variant-options" set:html={JSON.stringify(variantOptions).replace(/</g, '\\u003c')} />
+
+              <button
+                class="shop-action add-to-cart-btn"
+                id="add-to-cart-btn"
+                disabled={!storeActive || !initialOffer.inStock}
+                data-store-active={String(storeActive)}
+                data-unavailable-label={siteConfig.store.unavailableLabel}
+                data-id={initialOffer.id}
+                data-name={initialOffer.title}
+                data-price-id={initialOffer.stripePriceId}
+                data-price={initialOffer.price}
+                data-image={initialOffer.image.src}
+                data-physical={product.data.physical ? "true" : "false"}
+              >
+                {!storeActive ? siteConfig.store.unavailableLabel : initialOffer.inStock ? 'Add to Cart' : 'Sold Out'}
+              </button>
+            </>
+          )}
 
           <div class="product-description">
             <Content />
@@ -169,13 +182,25 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
         max-width: 1480px;
       }
 
-      .back-link {
-        display: inline-block;
-        text-decoration: none;
-        font-size: 14px;
+      .product-topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
         margin-bottom: 24px;
       }
+      .back-link {
+        text-decoration: none;
+        font-size: 14px;
+      }
       .back-link:hover { text-decoration: underline; }
+      .affiliate-badge {
+        padding: 4px 10px;
+        border: 1px solid var(--shop-line);
+        color: var(--shop-muted);
+        font-size: 12px;
+        font-weight: 500;
+      }
 
       .product-layout {
         display: grid;
@@ -244,7 +269,8 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
       #regular-price { color: var(--shop-muted); }
       .variant-picker label { display: block; margin-bottom: 8px; font-size: 14px; }
       .variant-picker { margin-bottom: 20px; }
-      .add-to-cart-btn { width: 100%; }
+      .add-to-cart-btn, .partner-link { width: 100%; }
+      .affiliate-disclosure { margin: 8px 0 0; color: var(--shop-muted); font-size: 13px; }
       .product-description {
         padding-top: 26px;
         margin-top: 32px;
@@ -260,7 +286,7 @@ const mainViewId = variantViews.find(view => view.offer.id === initialOffer.id)?
       @media (max-width: 800px) {
         .product-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
         .details-section { padding: 0; }
-        .back-link { margin-bottom: 16px; }
+        .product-topline { margin-bottom: 16px; }
       }
     </style>
 

@@ -8,6 +8,8 @@ export function optionId(supplier, variant) {
 }
 
 export function productOffers(id, data) {
+  // Affiliate listings do not have offers in Wild Atlas checkout.
+  if (data.affiliateUrl) return [];
   if (!data.variants?.length) return [pricedOffer({ id, ...data })];
   return data.variants.map(variant => pricedOffer({
     ...data, ...variant,

@@ -59,8 +59,9 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: description, label: Short description, widget: text }
-      - { name: price, label: Retail price (GBP), widget: number, value_type: float, min: 0.01, step: 0.01, hint: 'For grouped products, edit prices in Variants below. This field is only used for single-option products.' }
-      - { name: stripePriceId, label: Stripe price ID, widget: string, required: false, hint: 'Required before going live. Run the supplier Stripe command after changing the price.' }
+      - { name: price, label: Retail price (GBP), widget: number, required: false, value_type: float, min: 0.01, step: 0.01, hint: 'Required for store checkout products. For grouped products, set individual prices in Variants.' }
+      - { name: affiliateUrl, label: Affiliate URL, widget: string, required: false, hint: 'An HTTPS partner link replaces store checkout on the product page.' }
+      - { name: stripePriceId, label: Stripe price ID, widget: string, required: false, hint: 'Required before going live for store checkout products. Run the supplier Stripe command after changing the price.' }
       - { name: salePrice, label: Sale price (GBP), widget: number, required: false, value_type: float, min: 0.01, step: 0.01 }
       - { name: saleStripePriceId, label: Sale Stripe price ID, widget: string, required: false }
       - { name: supplierCost, label: Supplier cost per unit, widget: number, required: false, value_type: float, min: 0, step: 0.01 }
