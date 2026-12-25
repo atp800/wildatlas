@@ -1,7 +1,7 @@
 ---
 title: Ocean Bottle
 description: A reusable insulated bottle with a wide opening for easy refills and a choice of lids for water, coffee and more.
-affiliateUrl: https://www.awin1.com/cread.php?awinmid=39288&awinaffid=1595444&ued=https%3A%2F%2Foceanbottle.co%2Fcollections
+affiliateUrl: https://www.awin1.com/cread.php?awinmid=39288&awinaffid=1595444&clickref=Affiliate+Product+Page&ued=https%3A%2F%2Foceanbottle.co%2Fcollections%2Fall
 physical: true
 category: Travel
 subcategory: Water Bottle
