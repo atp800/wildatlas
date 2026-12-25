@@ -18,9 +18,7 @@ const storeActive = siteConfig.store.isActive;
 const capitalise = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
 const categories = [...new Set(liveProducts.map(product => product.data.category))].sort();
-const oceanProducts = new Set(liveProducts.filter(({ data }) =>
-  data.collections?.includes('ocean')
-));
+const collections = new Set(liveProducts.flatMap(({ data }) => data.collections ?? []));
 
 // Alternate categories so the first row represents the range of the shop.
 const groups = categories.map(category => liveProducts.filter(product => product.data.category === category));
@@ -52,7 +50,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
 
     <main class="store-container">
       <h1 class="sr-only">Wild Atlas Store</h1>
-      {oceanProducts.size > 0 && (
+      {collections.has('ocean') && (
         <section class="collection" aria-labelledby="collection-title">
           <Image src={oceanPhoto} alt="" widths={[640, 960, 1440, 1920, 2400]} sizes="100vw"
             class="collection-photo" loading="eager" fetchpriority="high" />
@@ -104,6 +102,15 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
           <input id="store-search" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off" />
         </div>
         <div id="filter-panel" class="tool-panel" hidden>
+          <label class="filter-select" hidden={!collections.size}>
+            <span>Collection</span>
+            <select id="collection-select" class="shop-select">
+              <option value="all">All collections</option>
+              {[...collections].map(collection => (
+                <option value={collection}>{capitalise(collection)}</option>
+              ))}
+            </select>
+          </label>
           <label class="filter-select">
             <span>Subcategory</span>
             <select id="subcategory-select" class="shop-select">
@@ -151,7 +158,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
                 data-category={product.data.category}
                 data-subcategory={product.data.subcategory || 'product'}
                 data-type={product.data.type || UNSPECIFIED_TYPE}
-                data-ocean-collection={String(oceanProducts.has(product))}
+                data-collections={JSON.stringify(product.data.collections ?? [])}
                 data-price={minPrice}
                 data-date={product.data.created_at ? product.data.created_at.getTime() : 0}
                 data-index={index}
@@ -437,17 +444,21 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
       import { addToCart } from '../store/cart.ts';
       import { bindVariantThumbnails } from '../lib/variant-thumbnails';
 
-      type Axis = 'subcategory' | 'type';
+      type Axis = 'collection' | 'subcategory' | 'type';
 
       function initStore() {
         // --- 1. FILTER LOGIC ---
         const cards = Array.from(document.querySelectorAll('.product-card')) as HTMLElement[];
+        const cardCollections = new Map(cards.map(card => [
+          card, JSON.parse(card.dataset.collections || '[]') as string[]
+        ]));
         const noProductsMsg = document.getElementById('no-products-msg');
 
         const categories = document.querySelectorAll<HTMLButtonElement>('.category');
         const summary = document.getElementById('results-summary')!;
         const count = document.getElementById('results-count')!;
         const filterLabel = document.getElementById('filter-label')!;
+        const collectionSelect = document.querySelector<HTMLSelectElement>('#collection-select')!;
         const typeSelect = document.getElementById('type-select') as HTMLSelectElement | null;
         const subcategorySelect = document.getElementById('subcategory-select') as HTMLSelectElement | null;
         const unspecifiedType = typeSelect?.dataset.fallback;
@@ -456,7 +467,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
 
         const state = {
           category: 'all',
-          oceanCollection: false,
+          collection: 'all',
           subcategory: 'all',
           type: 'all',
           search: '',
@@ -468,7 +479,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         // A card matches when every active axis agrees. `ignore` lets one axis ask
         // "which of my values are still reachable?" without excluding itself.
         function matches(card: HTMLElement, ignore?: Axis | 'category' | 'search') {
-          if (state.oceanCollection && card.dataset.oceanCollection !== 'true') return false;
+          if (ignore !== 'collection' && state.collection !== 'all' && !cardCollections.get(card)?.includes(state.collection)) return false;
           if (ignore !== 'category' && state.category !== 'all' && card.dataset.category !== state.category) return false;
           if (ignore !== 'subcategory' && state.subcategory !== 'all' && card.dataset.subcategory !== state.subcategory) return false;
           if (ignore !== 'type' && state.type !== 'all' && card.dataset.type !== state.type) return false;
@@ -481,7 +492,12 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         function valuesFor(axis: Axis) {
           const values = new Set(['all']);
           cards.forEach(card => {
-            if (matches(card, axis)) values.add(card.dataset[axis] || '');
+            if (!matches(card, axis)) return;
+            if (axis === 'collection') {
+              cardCollections.get(card)?.forEach(value => values.add(value));
+            } else {
+              values.add(card.dataset[axis] || '');
+            }
           });
           return values;
         }
@@ -501,6 +517,9 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         // Resolve the optional type first. If the subcategory is cleared, types
         // need to be gathered again for the wider selection.
         function refreshFilterOptions() {
+          if (state.collection !== 'all' && !valuesFor('collection').has(state.collection)) {
+            state.collection = 'all';
+          }
           const hasNamedType = (values: Set<string>) => [...values].some(v => v !== 'all' && v !== unspecifiedType);
           let typeValues = valuesFor('type');
           if (!hasNamedType(typeValues) || !typeValues.has(state.type)) {
@@ -513,6 +532,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
             typeValues = valuesFor('type');
           }
 
+          fillSelect(collectionSelect, valuesFor('collection'), 'All collections', state.collection);
           fillSelect(subcategorySelect, subcategoryValues, 'All subcategories', state.subcategory);
           fillSelect(typeSelect, typeValues, 'All types', state.type, !hasNamedType(typeValues));
         }
@@ -552,10 +572,10 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
             button.setAttribute('aria-pressed', String(button.dataset.category === state.category));
           });
 
-          const activeFilters = Number(state.type !== 'all') + Number(state.subcategory !== 'all');
+          const activeFilters = [state.collection, state.type, state.subcategory].filter(value => value !== 'all').length;
           filterLabel.textContent = activeFilters ? `Filters (${activeFilters})` : 'Filters';
-          summary.hidden = !activeFilters && !state.search && !state.oceanCollection;
-          const context = state.oceanCollection ? 'Ocean Collection · ' : '';
+          summary.hidden = !activeFilters && !state.search;
+          const context = state.collection === 'all' ? '' : `${pretty(state.collection)} Collection · `;
           count.textContent = `${context}${visibleCount} ${visibleCount === 1 ? 'product' : 'products'}`;
           if (noProductsMsg) noProductsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
         }
@@ -563,7 +583,7 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         function clearFilters() {
           state.type = 'all';
           state.subcategory = 'all';
-          state.oceanCollection = false;
+          state.collection = 'all';
           state.search = '';
           if (searchInput) searchInput.value = '';
         }
@@ -571,16 +591,24 @@ const hasNamedTypes = types.some((type) => type !== 'all' && type !== UNSPECIFIE
         categories.forEach(button => {
           button.addEventListener('click', () => {
             state.category = button.dataset.category || 'all';
-            state.oceanCollection = false;
+            if (state.category === 'all') state.collection = 'all';
             render();
           });
         });
 
+        function selectCollection(collection: string) {
+          state.collection = collection;
+          render();
+        }
+
+        collectionSelect.addEventListener('change', () => selectCollection(collectionSelect.value));
+
         document.getElementById('explore-ocean')?.addEventListener('click', () => {
           clearFilters();
           state.category = 'all';
-          state.oceanCollection = true;
-          render();
+          selectCollection('ocean');
+          const toggle = document.getElementById('toggle-filters')!;
+          if (toggle.getAttribute('aria-expanded') === 'false') toggle.click();
         });
 
         document.getElementById('clear-filters')?.addEventListener('click', () => {
