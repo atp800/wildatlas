@@ -30,13 +30,13 @@ Choose from a range of sizes and colours, with lid options that include a classi
 
 ## 
 
-#### Details
+#### Details (Original Version)
 
 - **Capacity:** 500 ml, 750 ml or 1 L.
 - **Materials:** Stainless steel with 90% recycled content and BPA-free components.
 - **Insulation:** Keeps drinks cold for up to 18 hours or hot for up to 6 hours.
 - **Lid:** Leakproof, with a carry loop and two openings for sipping, filling, adding ice and cleaning.
-- **Size:** 500 ml measures 6.8 × 21.7 cm, 750 ml measures 8.7 × 21.8 cm, and 1 L measures 8.7 × 26.2 cm (for the Original version).
+- **Size:** 500 ml measures 6.8 × 21.7 cm, 750 ml measures 8.7 × 21.8 cm, and 1 L measures 8.7 × 26.2 cm.
 - **Weight:** 259 g for 500 ml, 397 g for 750 ml and 443 g for 1 L.
 - **Care:** Dishwasher safe.
 - **Warranty:** Ocean Bottle provides a 10-year warranty and free replacement parts for life, subject to its [warranty terms](https://oceanbottle.co/pages/the-ocean-bottle-warranty). Postage charges may apply.
