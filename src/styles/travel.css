@@ -331,9 +331,26 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   .map-modes button { padding-inline: 7px; }
 }
 
-.travel-panel .animal { padding-block: 20px; }
-.animal small { margin-left: auto; white-space: nowrap; }
+.travel-panel .animal { padding-block: 20px; cursor: pointer; list-style: none; }
+.animal::-webkit-details-marker { display: none; }
+.animal-locations small { margin-left: auto; white-space: nowrap; font-size: 12px; color: var(--secondary); }
 .animal svg { margin-left: 0; }
+.animal-locations[open] .animal svg { transform: rotate(180deg); }
+.animal-locations[open] { padding-bottom: 12px; }
+.travel-layout .animal-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0 8px 14px;
+  border-left: 1px solid var(--rule);
+  font-size: 14px;
+}
+.animal-location svg { width: 16px; }
+.animal-locations:has([aria-pressed=true]) .animal,
+.animal-location:is(:hover, [aria-pressed=true]) { color: var(--highlight); }
+.animal-location[aria-pressed=true] { border-left-color: var(--highlight); }
 .travel-layout .filter-trigger, .filter-actions button[type="submit"] {
   display: inline-flex;
   align-items: center;

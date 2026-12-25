@@ -9,7 +9,7 @@ const tabs = layout.querySelectorAll<HTMLButtonElement>('[data-tab]');
 const points = layout.querySelectorAll<HTMLButtonElement>('[data-point]');
 const cards = map.querySelectorAll<HTMLElement>('[data-card]');
 const sites = [...map.querySelectorAll<HTMLButtonElement>('[data-name]')];
-const animals = layout.querySelectorAll<HTMLButtonElement>('[data-animal]');
+const animals = layout.querySelectorAll<HTMLDetailsElement>('.animal-locations');
 const filters = layout.querySelector<HTMLDialogElement>('#wildlife-filters')!;
 const form = filters.querySelector('form')!;
 let applied = new FormData(form);
@@ -27,12 +27,8 @@ function showSection(section: string) {
 
 function selectPoint(point: string) {
   selected = point;
-  const animal = matches.find(pin => pin.dataset.point === point)?.dataset.name;
   for (const button of points) {
     button.setAttribute('aria-pressed', String(button.dataset.point === point));
-  }
-  for (const button of animals) {
-    button.setAttribute('aria-pressed', String(button.dataset.animal === animal));
   }
   for (const card of cards) card.hidden = card.dataset.card !== point;
 }
@@ -59,10 +55,15 @@ function applyFilters() {
   );
   nearby = matches.filter(pin => pin.hasAttribute('data-local'));
   updatePins(map.classList.contains('local'));
-  for (const row of animals) {
-    const count = matches.filter(site => site.dataset.name === row.dataset.animal).length;
-    row.hidden = !count;
-    row.querySelector('small')!.textContent = count === 1 ? '1 location' : count + ' locations';
+  const visiblePoints = new Set(matches.map(pin => pin.dataset.point));
+  for (const animal of animals) {
+    let count = 0;
+    for (const location of animal.querySelectorAll('button')) {
+      location.hidden = !visiblePoints.has(location.dataset.point);
+      if (!location.hidden) count++;
+    }
+    animal.hidden = !count;
+    animal.querySelector('summary small')!.textContent = count === 1 ? '1 location' : count + ' locations';
   }
   const count = names.length + types.length + months.length;
   for (const badge of layout.querySelectorAll('[data-count]')) badge.textContent = count ? '(' + count + ')' : '';
@@ -243,13 +244,6 @@ layout.addEventListener('click', event => {
   if (data.clear !== undefined) {
     applied = new FormData();
     applyFilters();
-  }
-  if (data.animal) {
-    const locations = matches.filter(pin => pin.dataset.name === data.animal);
-    const current = locations.findIndex(pin => pin.dataset.point === selected);
-    const next = camera.zoom === 1 ? 0 : (current + 1) % locations.length;
-    revealPoint(locations[next].dataset.point!);
-    revealMap();
   }
   if (data.point) {
     if (map.contains(button)) selectPoint(data.point);

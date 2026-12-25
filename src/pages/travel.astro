@@ -30,7 +30,7 @@ const sites = animals.flatMap(animal => animal.sites.map(site => ({
   ...site, name: animal.name, types: animal.types,
   season: site.months.map(n => months[n - 1].slice(0, 3)).filter((_, i, all) => i === 0 || i === all.length - 1)
     .join(site.months.length === 2 ? ' & ' : '–'),
-})));
+}))).map((site, index) => ({ ...site, point: 'wildlife' + index }));
 const groups = [
   { name: 'animal', title: 'Animal', options: animals.map(animal => animal.name) },
   { name: 'type', title: 'Type of animal', options: [...new Set(animals.flatMap(animal => animal.types))] },
@@ -89,10 +89,20 @@ const routePath = route.points.map(project).map(({ x, y }, index, points) => {
               <Icon name="filter" /> Filters <span data-count></span>
             </button>
             {animals.map(animal => (
-              <button class="travel-row animal" data-animal={animal.name} aria-pressed="false">
-                <span class="travel-name">{animal.name}</span>
-                <small></small><Icon name="arrow" />
-              </button>
+              <details class="animal-locations">
+                <summary class="travel-row animal">
+                  <span class="travel-name">{animal.name}</span>
+                  <small>{animal.sites.length} {animal.sites.length === 1 ? 'location' : 'locations'}</small>
+                  <Icon name="chevron" />
+                </summary>
+                {sites.filter(site => site.name === animal.name).map(site => (
+                  <button class="animal-location" data-point={site.point} aria-pressed="false">
+                    <span>{site.location}</span>
+                    <small>{site.season}</small>
+                    <Icon name="arrow" />
+                  </button>
+                ))}
+              </details>
             ))}
             <p data-empty hidden>No animals match these filters.</p>
             <button class="travel-action" data-clear hidden>Clear filters <Icon name="close" /></button>
@@ -142,8 +152,8 @@ const routePath = route.points.map(project).map(({ x, y }, index, points) => {
               </div>
               <div class="wildlife" data-layer="wildlife" hidden>
                 <button class="map-pin region" style={position({longitude:122, latitude:12})} data-region aria-label="Explore wildlife in the Philippines"></button>
-                {sites.map((site, index) => (
-                  <button class="map-pin" style={position(site)} data-point={'wildlife' + index}
+                {sites.map(site => (
+                  <button class="map-pin" style={position(site)} data-point={site.point}
                     data-name={site.name} data-types={site.types.join(',')} data-months={site.months.join(',')}
                     data-local={site.experience ? 'yes' : undefined}
                     aria-label={site.name + ', ' + site.location + ', ' + site.season} aria-pressed="false">
@@ -188,10 +198,10 @@ const routePath = route.points.map(project).map(({ x, y }, index, points) => {
                 <Icon name="up" />
               </button>
             ))}
-            {sites.map((site, index) => {
+            {sites.map(site => {
               const Tag = site.guide ? 'a' : 'button';
               return (
-                <Tag class="map-card" data-card={'wildlife' + index} href={site.guide} hidden
+                <Tag class="map-card" data-card={site.point} href={site.guide} hidden
                   data-open={site.experience ? 'experience-' + site.experience : undefined}>
                   {site.image && <Image src={site.image} width={180} height={180} alt="" />}
                   <span>
