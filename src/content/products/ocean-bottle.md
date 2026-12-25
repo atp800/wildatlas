@@ -24,11 +24,13 @@ live: true
 
 For every bottle sold, Ocean Bottle funds the collection of 11.4 kg of plastic waste before it reaches the ocean. The company reports that its programme has collected 29.5 million kg of plastic, as of 2026. [See Ocean Bottle’s impact figures](https://oceanbottle.co/pages/ocean-impact).
 
+<br/>
+
 The dual-opening design gives you a narrow opening for sipping and a wide opening for adding ice, refilling and cleaning. It's also well insulated, keeping water cold on a hike or coffee hot for your morning commute.
 
 Choose from a range of sizes and colours, with lid options that include a classic screw cap, a sports straw and a sip-anywhere Brew Lid.
 
-## 
+<br/>
 
 #### Details (Original Version)
 
