@@ -310,7 +310,7 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
               {site.likelihood != null && <div><dt>Likelihood in Best Months</dt><dd>{site.likelihood}</dd></div>}
             </dl>
             <p>{site.description}</p>
-            {(site.experience || site.links?.length) && (
+            {(site.experience || site.links?.length > 0) && (
               <div class="wildlife-links">
                 {site.experience && (
                   <button class="travel-action" data-open={'experience-' + site.experience.id} aria-haspopup="dialog">

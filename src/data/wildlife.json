@@ -21,10 +21,6 @@
           {
             "label": "Where to swim with whale sharks ethically",
             "url": "/travel/where-to-go-to-swim-with-whale-sharks-ethically/"
-          },
-          {
-            "label": "Donsol whale shark season and sightings",
-            "url": "https://www.donsol.gov.ph/whale-sharks.html"
           }
         ]
       },
@@ -90,10 +86,6 @@
           {
             "label": "Where to swim with whale sharks ethically",
             "url": "/travel/where-to-go-to-swim-with-whale-sharks-ethically/"
-          },
-          {
-            "label": "Ningaloo Marine Park",
-            "url": "https://exploreparks.dbca.wa.gov.au/park/ningaloo"
           }
         ]
       }
@@ -117,12 +109,7 @@
         "bestMonths": [3, 4, 5],
         "likelihood": null,
         "experience": "tubbataha",
-        "links": [
-          {
-            "label": "Diving in the Philippines",
-            "url": "https://philippines.travel/activities/diving/index"
-          }
-        ]
+        "links": []
       }
     ]
   },
@@ -142,12 +129,7 @@
         "possibleMonths": [11, 12, 1, 2, 3, 4],
         "bestMonths": [1, 2, 3],
         "likelihood": null,
-        "links": [
-          {
-            "label": "Hawaiian Islands Humpback Whale National Marine Sanctuary",
-            "url": "https://hawaiihumpbackwhale.noaa.gov/about/about.html"
-          }
-        ]
+        "links": []
       }
     ]
   },
@@ -166,16 +148,7 @@
         "possibleMonths": [5, 6, 7, 8],
         "bestMonths": [6, 7],
         "likelihood": null,
-        "links": [
-          {
-            "label": "Audubon Project Puffin",
-            "url": "https://www.audubon.org/project-puffin-center"
-          },
-          {
-            "label": "Puffin watching in Maine",
-            "url": "https://visitmaine.com/articles/puffin-watching/"
-          }
-        ]
+        "links": []
       }
     ]
   },
@@ -194,12 +167,7 @@
         "possibleMonths": [6, 7, 8, 9, 10],
         "bestMonths": [7, 9],
         "likelihood": null,
-        "links": [
-          {
-            "label": "National Park Service guide to bear viewing at Brooks Camp (PDF)",
-            "url": "https://www.nps.gov/katm/planyourvisit/upload/Bear-Viewing-at-Brooks-Camp.pdf"
-          }
-        ]
+        "links": []
       }
     ]
   }
