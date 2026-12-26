@@ -178,7 +178,8 @@ interface WildlifeSite {
   location: string;
   longitude: number;
   latitude: number;
-  months: number[];
+  possibleMonths: number[];
+  bestMonths: number[];
   image?: ImageMetadata;
   experience?: keyof typeof experiences;
   guide?: string;
@@ -193,36 +194,76 @@ export const animals: Animal[] = [
   {
     name: 'Whale sharks', types: ['Marine', 'Fish'],
     sites: [
-      { location: 'Donsol', longitude: 123.6, latitude: 12.9, months: [2, 3, 4], experience: 'donsol', image: shark },
-      { location: 'Southern Leyte', longitude: 125.02, latitude: 9.95, months: [11, 12, 1, 2, 3, 4, 5], experience: 'leyte', image: underwater },
-      { location: 'La Paz, Mexico', longitude: -110.4, latitude: 24.2, months: [10, 11, 12, 1, 2, 3, 4], guide: sharkGuide, image: shark },
-      { location: 'Mafia Island, Tanzania', longitude: 39.6, latitude: -7.9, months: [10, 11, 12, 1, 2], guide: sharkGuide, image: shark },
-      { location: 'Ningaloo Reef, Australia', longitude: 113.8, latitude: -22.4, months: [3, 4, 5, 6, 7], guide: sharkGuide, image: shark },
+      // The local tourism office lists November to early June. Use the Wild Atlas guide's peak window.
+      // https://www.donsol.gov.ph/whale-sharks.html
+      {
+        location: 'Donsol', longitude: 123.6, latitude: 12.9,
+        possibleMonths: [11, 12, 1, 2, 3, 4, 5, 6], bestMonths: [2, 3, 4],
+        experience: 'donsol', image: shark,
+      },
+      {
+        location: 'Southern Leyte', longitude: 125.02, latitude: 9.95,
+        possibleMonths: [11, 12, 1, 2, 3, 4, 5], bestMonths: [11, 12, 1, 2, 3, 4, 5],
+        experience: 'leyte', image: underwater,
+      },
+      {
+        location: 'La Paz, Mexico', longitude: -110.4, latitude: 24.2,
+        possibleMonths: [10, 11, 12, 1, 2, 3, 4], bestMonths: [10, 11, 12, 1, 2, 3, 4],
+        guide: sharkGuide, image: shark,
+      },
+      {
+        location: 'Mafia Island, Tanzania', longitude: 39.6, latitude: -7.9,
+        possibleMonths: months.map((_, index) => index + 1), bestMonths: [10, 11, 12, 1, 2],
+        guide: sharkGuide, image: shark,
+      },
+      // https://exploreparks.dbca.wa.gov.au/park/ningaloo
+      {
+        location: 'Ningaloo Reef, Australia', longitude: 113.8, latitude: -22.4,
+        possibleMonths: [3, 4, 5, 6, 7, 8], bestMonths: [3, 4, 5, 6, 7],
+        guide: sharkGuide, image: shark,
+      },
     ],
   },
   {
     name: 'Reef fish', types: ['Marine', 'Fish'],
     sites: [
       // https://philippines.travel/activities/diving/index
-      { location: 'Tubbataha Reefs', longitude: 119.86, latitude: 8.89, months: [3, 4, 5, 6], experience: 'tubbataha', image: reef },
+      {
+        location: 'Tubbataha Reefs', longitude: 119.86, latitude: 8.89,
+        possibleMonths: [3, 4, 5, 6], bestMonths: [3, 4, 5],
+        experience: 'tubbataha', image: reef,
+      },
     ],
   },
   {
     name: 'Humpback whales', types: ['Marine', 'Mammals'],
     sites: [
-      { location: 'Maui, Hawaiʻi', longitude: -156.7, latitude: 20.8, months: [12, 1, 2, 3], guide: 'https://www.nps.gov/havo/learn/nature/marine-life.htm' },
+      {
+        location: 'Maui, Hawaiʻi', longitude: -156.7, latitude: 20.8,
+        possibleMonths: [11, 12, 1, 2, 3, 4], bestMonths: [1, 2, 3],
+        guide: 'https://hawaiihumpbackwhale.noaa.gov/about/about.html',
+      },
     ],
   },
   {
     name: 'Atlantic puffins', types: ['Birds'],
     sites: [
-      { location: 'Eastern Egg Rock, Maine', longitude: -69.38, latitude: 43.86, months: [5, 6, 7, 8], guide: 'https://www.audubon.org/project-puffin-center' },
+      // https://visitmaine.com/articles/puffin-watching/
+      {
+        location: 'Eastern Egg Rock, Maine', longitude: -69.38, latitude: 43.86,
+        possibleMonths: [5, 6, 7, 8], bestMonths: [6, 7],
+        guide: 'https://www.audubon.org/project-puffin-center',
+      },
     ],
   },
   {
     name: 'Brown bears', types: ['Mammals'],
     sites: [
-      { location: 'Brooks River, Alaska', longitude: -155.78, latitude: 58.55, months: [7, 9], guide: 'https://www.nps.gov/katm/planyourvisit/hiking-in-brooks-camp.htm' },
+      {
+        location: 'Brooks River, Alaska', longitude: -155.78, latitude: 58.55,
+        possibleMonths: [6, 7, 8, 9, 10], bestMonths: [7, 9],
+        guide: 'https://www.nps.gov/katm/planyourvisit/upload/Bear-Viewing-at-Brooks-Camp.pdf',
+      },
     ],
   },
 ];

@@ -348,6 +348,10 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   font-size: 14px;
 }
 .animal-location svg { width: 16px; }
+.viewing-months > span { display: block; }
+.viewing-months strong { margin-left: 4px; font-weight: 600; }
+.map-card .viewing-months { margin-top: 5px; }
+.animal-location .viewing-months { white-space: normal; flex-shrink: 0; font-size: 11px; }
 .animal-locations:has([aria-pressed=true]) .animal,
 .animal-location:is(:hover, [aria-pressed=true]) { color: var(--highlight); }
 .animal-location[aria-pressed=true] { border-left-color: var(--highlight); }
@@ -383,6 +387,19 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 #wildlife-filters legend { margin-bottom: 10px; padding: 0; font: 22px var(--display-font); }
 #wildlife-filters label { display: flex; gap: 9px; align-items: center; min-height: 32px; cursor: pointer; font-size: 14px; }
 #wildlife-filters input { width: 17px; height: 17px; margin: 0; accent-color: var(--highlight); cursor: pointer; flex-shrink: 0; }
+.month-toggle {
+  grid-column: 1 / -1;
+  display: flex;
+  width: fit-content;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+#wildlife-filters .month-toggle label { display: grid; position: relative; }
+#wildlife-filters .month-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.month-toggle span { padding: 7px 11px; border-radius: 3px; }
+.month-toggle input:checked + span { background: var(--header-ink); color: var(--background); }
+.month-toggle input:focus-visible + span { outline: 2px solid var(--highlight); outline-offset: 2px; }
 .filter-actions { display: flex; justify-content: space-between; align-items: center; position: sticky; bottom: 0; padding: 15px 0; border-top: 1px solid var(--rule); background: var(--background); }
 .filter-actions button[type="submit"] { margin: 0; }
 .filter-actions button[type="reset"] { text-decoration: underline; text-underline-offset: 4px; }

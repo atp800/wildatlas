@@ -65,10 +65,11 @@ function applyFilters() {
   const names = applied.getAll('animal');
   const types = applied.getAll('type');
   const months = applied.getAll('month');
+  const monthRange = applied.get('month-range') === 'best' ? 'bestMonths' : 'possibleMonths';
   matches = sites.filter(({dataset: site}) =>
     (!names.length || names.includes(site.name!)) &&
     (!types.length || site.types!.split(',').some(type => types.includes(type))) &&
-    (!months.length || site.months!.split(',').some(month => months.includes(month)))
+    (!months.length || site[monthRange]!.split(',').some(month => months.includes(month)))
   );
   nearby = matches.filter(pin => pin.hasAttribute('data-local'));
   updatePins(map.classList.contains('local'));
@@ -325,7 +326,10 @@ layout.addEventListener('click', event => {
   if (data.open) {
     const panel = document.getElementById(data.open) as HTMLDialogElement;
     if (panel === filters) {
-      for (const input of form.querySelectorAll('input')) input.checked = applied.getAll(input.name).includes(input.value);
+      form.reset();
+      for (const input of form.querySelectorAll('input')) {
+        if (applied.has(input.name)) input.checked = applied.getAll(input.name).includes(input.value);
+      }
     }
     panel.showModal();
     panel.scrollTop = 0;

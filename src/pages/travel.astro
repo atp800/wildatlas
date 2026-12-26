@@ -27,10 +27,24 @@ const sections = [
   { id: 'experiences', title: 'Experiences', items: activities, action: 'Explore the experiences' },
   { id: 'articles', title: 'Articles', items: articles, action: 'See more' },
 ];
+function formatMonths(values: number[]) {
+  if (values.length === 12) return 'Year-round';
+  const ranges: number[][] = [];
+  for (const month of values) {
+    const range = ranges.at(-1);
+    if (range && month === range.at(-1)! % 12 + 1) range.push(month);
+    else ranges.push([month]);
+  }
+  const label = (month: number) => months[month - 1].slice(0, 3);
+  return ranges.map(range => range.length === 1
+    ? label(range[0])
+    : label(range[0]) + '–' + label(range.at(-1)!)
+  ).join(', ');
+}
 const sites = animals.flatMap(animal => animal.sites.map(site => ({
   ...site, name: animal.name, types: animal.types,
-  season: site.months.map(n => months[n - 1].slice(0, 3)).filter((_, i, all) => i === 0 || i === all.length - 1)
-    .join(site.months.length === 2 ? ' & ' : '–'),
+  possibleSeason: formatMonths(site.possibleMonths),
+  bestSeason: formatMonths(site.bestMonths),
 }))).map((site, index) => ({ ...site, point: 'wildlife' + index }));
 const groups = [
   { name: 'animal', title: 'Animal', options: animals.map(animal => animal.name) },
@@ -113,7 +127,10 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
                 {sites.filter(site => site.name === animal.name).map(site => (
                   <button class="animal-location" data-point={site.point} aria-pressed="false">
                     <span>{site.location}</span>
-                    <small>{site.season}</small>
+                    <small class="viewing-months">
+                      <span>Possible Months <strong>{site.possibleSeason}</strong></span>
+                      <span>Best Months <strong>{site.bestSeason}</strong></span>
+                    </small>
                     <Icon name="arrow" />
                   </button>
                 ))}
@@ -174,9 +191,10 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
                 <button class="map-pin region" style={position({longitude:122, latitude:12})} data-region aria-label="Explore wildlife in the Philippines"></button>
                 {sites.map(site => (
                   <button class="map-pin" style={position(site)} data-point={site.point}
-                    data-name={site.name} data-types={site.types.join(',')} data-months={site.months.join(',')}
+                    data-name={site.name} data-types={site.types.join(',')}
+                    data-possible-months={site.possibleMonths.join(',')} data-best-months={site.bestMonths.join(',')}
                     data-local={site.experience ? 'yes' : undefined}
-                    aria-label={site.name + ', ' + site.location + ', ' + site.season} aria-pressed="false">
+                    aria-label={site.name + ', ' + site.location} aria-pressed="false">
                     {site.image && <Image src={site.image} alt="" width={96} height={96} />}
                     <span>{site.name}</span>
                   </button>
@@ -236,7 +254,11 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
                   <span>
                     <span class="travel-label">Wildlife guide</span>
                     <span class="travel-name">{site.name}</span>
-                    <small>{site.location} · {site.season}</small>
+                    <small>{site.location}</small>
+                    <small class="viewing-months">
+                      <span>Possible Months <strong>{site.possibleSeason}</strong></span>
+                      <span>Best Months <strong>{site.bestSeason}</strong></span>
+                    </small>
                   </span>
                   <Icon name="up" />
                 </Tag>
@@ -267,6 +289,18 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
           {groups.map(group => (
             <fieldset>
               <legend>{group.title}</legend>
+              {group.name === 'month' && (
+                <div class="month-toggle" role="group" aria-label="Filter months by">
+                  <label>
+                    <input type="radio" name="month-range" value="possible" checked />
+                    <span>Possible Months</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="month-range" value="best" />
+                    <span>Best Months</span>
+                  </label>
+                </div>
+              )}
               {group.options.map((option, i) => (
                 <label>
                   <input type="checkbox" name={group.name} value={group.name === 'month' ? i + 1 : option} />
