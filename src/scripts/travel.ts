@@ -135,6 +135,10 @@ function frameRoute(width: number, height: number) {
   camera.lat = (south + north) / 2 + (top - bottom) / (2 * stretch * size);
 }
 
+function mapOriginY(height: number, pixelsPerDegree: number) {
+  return height * (trail ? .5 : pixelsPerDegree >= 24 ? .4 : .47);
+}
+
 function draw() {
   const width = surface.clientWidth;
   const height = surface.clientHeight;
@@ -142,7 +146,7 @@ function draw() {
   if (fitRoute) frameRoute(width, height);
   scale = worldScale() * camera.zoom;
   const local = scale >= 24;
-  const y = height * (trail ? .5 : local ? .4 : .47);
+  const y = mapOriginY(height, scale);
   plane.style.setProperty('--unit', String(100 / scale));
   camera.lon = clamp(camera.lon, Math.max(0, 180 - width * .45 / scale));
   camera.lat = clamp(camera.lat, Math.max(0, 90 - height * .4 / (scale * stretch)));
@@ -165,13 +169,17 @@ function resetView() {
   draw();
 }
 
-function zoomBy(factor: number, x = surface.clientWidth / 2, y = surface.clientHeight * .48) {
-  fitRoute = false;
+function zoomBy(factor: number, x = surface.clientWidth / 2, y = surface.clientHeight / 2) {
   const old = camera.zoom;
   camera.zoom = Math.max(1, Math.min(300, old * factor));
-  const delta = (1 - old / camera.zoom) / scale;
-  camera.lon += (x - surface.clientWidth / 2) * delta;
-  camera.lat -= (y - surface.clientHeight * (trail ? .5 : .48)) * delta / stretch;
+  if (camera.zoom === old) return;
+  fitRoute = false;
+  // Keep the point under the cursor fixed as the regional labels appear.
+  const nextScale = scale * camera.zoom / old;
+  const height = surface.clientHeight;
+  camera.lon += (x - surface.clientWidth / 2) * (1 / scale - 1 / nextScale);
+  camera.lat += ((y - mapOriginY(height, nextScale)) / nextScale
+    - (y - mapOriginY(height, scale)) / scale) / stretch;
   if (camera.zoom === 1) resetView();
   else draw();
 }
@@ -209,6 +217,24 @@ function revealMap() {
 }
 
 const pointers = new Map<number, PointerEvent>();
+let pendingZoom = 1;
+let zoomFrame = 0;
+
+// Browsers on Windows report touchpad pinches as Ctrl+wheel events.
+map.addEventListener('wheel', event => {
+  if (!event.ctrlKey || !event.cancelable) return;
+  event.preventDefault();
+  const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
+  pendingZoom *= Math.exp(-clamp(event.deltaY * unit, 60) / 100);
+  if (zoomFrame) return;
+  zoomFrame = requestAnimationFrame(() => {
+    const bounds = surface.getBoundingClientRect();
+    zoomBy(pendingZoom, event.clientX - bounds.left, event.clientY - bounds.top);
+    pendingZoom = 1;
+    zoomFrame = 0;
+  });
+}, { passive: false });
+
 function pinchDistance() {
   const [a, b] = pointers.values();
   return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
