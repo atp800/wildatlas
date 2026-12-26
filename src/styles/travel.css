@@ -218,7 +218,7 @@
 .travel-map .map-card {
   bottom: 32px;
   left: var(--edge);
-  width: min(365px, calc(100% - 3 * var(--edge) - var(--control)));
+  width: min(var(--card-width, 365px), calc(100% - 3 * var(--edge) - var(--control)));
   background: #faf8f0;
   color: #24382e;
   align-items: center;
@@ -226,6 +226,8 @@
   padding: 11px;
 }
 .map-card img { width: 86px; height: 85px; flex-shrink: 0; }
+.travel-map .wildlife-card { --card-width: 410px; padding: 15px; }
+.wildlife-card img { width: 100px; height: 100px; }
 .map-card .travel-name { margin: 5px 0; font-size: 23px; }
 .map-card .travel-label { color: #576157; }
 .map-card small { display: block; font-size: 12px; }
@@ -275,6 +277,34 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .travel-detail h2 { margin: 18px 0; font-size: clamp(32px, 3.4vw, 52px); }
 .travel-detail p { font-size: 16px; line-height: 1.7; }
 .travel-detail img { width: 100%; aspect-ratio: 1.1; }
+.wildlife-dialog { width: min(94vw, 640px); }
+.wildlife-dialog .dialog-heading { z-index: 1; padding-inline: 5%; }
+.wildlife-dialog .dialog-heading button { flex-shrink: 0; }
+.wildlife-detail { padding: 20px 5% 26px; }
+.wildlife-location-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(44%);
+  align-items: baseline;
+  column-gap: 12px;
+  margin-bottom: 16px;
+  font: 400 clamp(17px, 4.5vw, 24px)/1.15 var(--display-font);
+}
+.wildlife-location-heading h3 { margin: 0; font: inherit; text-wrap: balance; }
+.wildlife-coordinates { font-size: .8em; text-align: right; color: var(--secondary); }
+.wildlife-detail img { width: 100%; height: auto; aspect-ratio: 2.2; }
+.wildlife-detail dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 18px 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--rule);
+}
+.wildlife-detail dt { font-size: 12px; color: var(--secondary); }
+.wildlife-detail dd { margin: 2px 0 0; }
+.wildlife-links { display: grid; justify-items: start; }
+.wildlife-links .travel-action { gap: 8px; }
+.animal-location .animal-country { display: block; white-space: normal; }
 
 @media (max-width: 1000px) {
   .travel-layout { grid-template-columns: 330px minmax(0, 1fr); }
@@ -306,6 +336,8 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   .map-modes button { padding: 7px 9px; }
   .travel-map .map-card { gap: 9px; bottom: 23px; padding: 7px; }
   .map-card img { width: 52px; height: 52px; }
+  .travel-map .wildlife-card { padding: 11px 8px; }
+  .wildlife-card img { width: clamp(52px, 16vw, 68px); height: auto; aspect-ratio: 1; }
   .map-card .travel-name { font-size: 20px; margin: 0 0 3px; }
   .map-card small { font-size: 11px; }
   .map-card .travel-label { display: none; }

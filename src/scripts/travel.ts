@@ -176,10 +176,11 @@ function zoomBy(factor: number, x = surface.clientWidth / 2, y = surface.clientH
   else draw();
 }
 
-function showRegion() {
-  camera.lon = 122;
-  camera.lat = 12;
-  camera.zoom = Math.max(26, Math.min(surface.clientWidth / 10.6, surface.clientHeight / 12.5)) / worldScale();
+function showRegion(longitude = 122, latitude = 12) {
+  camera.lon = longitude;
+  camera.lat = latitude;
+  const regionScale = Math.max(26, Math.min(surface.clientWidth / 10.6, surface.clientHeight / 12.5));
+  camera.zoom = regionScale / worldScale();
   draw();
 }
 
@@ -193,12 +194,10 @@ function revealPoint(point: string) {
       camera.lat = Number(pin.dataset.lat);
     }
     draw();
-  } else if (pin.hasAttribute('data-local')) showRegion();
-  else {
-    camera.lon = parseFloat(pin.style.left) * 3.6 - 180;
-    camera.lat = 90 - parseFloat(pin.style.top) * 1.8;
-    camera.zoom = 5;
-    draw();
+  } else {
+    const longitude = parseFloat(pin.style.left) * 3.6 - 180;
+    const latitude = 90 - parseFloat(pin.style.top) * 1.8;
+    showRegion(longitude, latitude);
   }
   selectPoint(point);
 }
@@ -262,7 +261,7 @@ form.addEventListener('submit', event => {
 
 function locateExperience(id: string) {
   for (const panel of layout.querySelectorAll<HTMLDialogElement>('.travel-dialog[open]')) panel.close();
-  const targets = [...cards].filter(card => card.dataset.open === id);
+  const targets = [...cards].filter(card => card.dataset.open === id || card.dataset.experience === id);
   const target = targets.find(card => card.dataset.card!.startsWith(mode)) ?? targets[0];
   if (!target) return;
   const point = target.dataset.card!;

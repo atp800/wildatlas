@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Whale sharks",
+    "image": "swim-ethically-with-whale-sharks/3ba511f6-00a0-44c4-a6e6-8458d80bfdda_still (2).jpeg",
+    "types": [
+      "Marine",
+      "Shark"
+    ],
+    "sites": [
+      {
+        "location": "Donsol",
+        "country": "Philippines",
+        "latitude": 12.9,
+        "longitude": 123.6,
+        "description": "Whale sharks gather in Donsol Bay to feed on plankton. Local spotters look for sharks feeding naturally, and sightings depend on where the sharks are on the day.",
+        "possibleMonths": [11, 12, 1, 2, 3, 4, 5, 6],
+        "bestMonths": [2, 3, 4],
+        "likelihood": null,
+        "experience": "donsol",
+        "links": [
+          {
+            "label": "Where to swim with whale sharks ethically",
+            "url": "/travel/where-to-go-to-swim-with-whale-sharks-ethically/"
+          },
+          {
+            "label": "Donsol whale shark season and sightings",
+            "url": "https://www.donsol.gov.ph/whale-sharks.html"
+          }
+        ]
+      },
+      {
+        "location": "Southern Leyte",
+        "country": "Philippines",
+        "latitude": 9.95,
+        "longitude": 125.02,
+        "description": "In Sogod Bay near Pintuyan, local spotters look for whale sharks feeding naturally. It’s a quieter stop than Donsol and takes more planning to fit into a trip.",
+        "possibleMonths": [11, 12, 1, 2, 3, 4, 5],
+        "bestMonths": [11, 12, 1, 2, 3, 4, 5],
+        "likelihood": null,
+        "experience": "leyte",
+        "links": [
+          {
+            "label": "Where to swim with whale sharks ethically",
+            "url": "/travel/where-to-go-to-swim-with-whale-sharks-ethically/"
+          }
+        ]
+      },
+      {
+        "location": "La Paz",
+        "country": "Mexico",
+        "latitude": 24.2,
+        "longitude": -110.4,
+        "description": "Young whale sharks gather in the shallows of La Paz Bay. Boat access to the viewing area is regulated, and seasonal opening dates can vary.",
+        "possibleMonths": [10, 11, 12, 1, 2, 3, 4],
+        "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+        "likelihood": null,
+        "links": [
+          {
+            "label": "Where to swim with whale sharks ethically",
+            "url": "/travel/where-to-go-to-swim-with-whale-sharks-ethically/"
+          }
+        ]
+      },
+      {
+        "location": "Mafia Island",
+        "country": "Tanzania",
+        "latitude": -7.9,
+        "longitude": 39.6,
+        "description": "Whale sharks can stay near Mafia Island year-round, but they spend more time deeper and farther offshore outside the main viewing season.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [10, 11, 12, 1, 2],
+        "likelihood": null,
+        "links": [
+          {
+            "label": "Where to swim with whale sharks ethically",
+            "url": "/travel/where-to-go-to-swim-with-whale-sharks-ethically/"
+          }
+        ]
+      },
+      {
+        "location": "Ningaloo Reef",
+        "country": "Australia",
+        "latitude": -22.4,
+        "longitude": 113.8,
+        "description": "Whale sharks gather off Western Australia’s Ningaloo Reef as food becomes more abundant. Licensed operators use spotter planes to locate them offshore.",
+        "possibleMonths": [3, 4, 5, 6, 7, 8],
+        "bestMonths": [3, 4, 5, 6, 7],
+        "likelihood": null,
+        "links": [
+          {
+            "label": "Where to swim with whale sharks ethically",
+            "url": "/travel/where-to-go-to-swim-with-whale-sharks-ethically/"
+          },
+          {
+            "label": "Ningaloo Marine Park",
+            "url": "https://exploreparks.dbca.wa.gov.au/park/ningaloo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Reef fish",
+    "image": "reef-safe-sunscreens/reef-safe-sunscreens.jpg",
+    "types": [
+      "Marine",
+      "Fish"
+    ],
+    "sites": [
+      {
+        "location": "Tubbataha Reefs",
+        "country": "Philippines",
+        "latitude": 8.89,
+        "longitude": 119.86,
+        "description": "Liveaboard dive trips reach these remote reefs in the Sulu Sea. Look for schools of reef fish along the coral walls and drop-offs.",
+        "possibleMonths": [3, 4, 5, 6],
+        "bestMonths": [3, 4, 5],
+        "likelihood": null,
+        "experience": "tubbataha",
+        "links": [
+          {
+            "label": "Diving in the Philippines",
+            "url": "https://philippines.travel/activities/diving/index"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Humpback whales",
+    "types": [
+      "Marine",
+      "Mammals"
+    ],
+    "sites": [
+      {
+        "location": "Maui, Hawaiʻi",
+        "country": "United States",
+        "latitude": 20.8,
+        "longitude": -156.7,
+        "description": "Humpback whales migrate to Hawaiian waters to breed and calve. The waters around Maui are part of the Hawaiian Islands Humpback Whale National Marine Sanctuary.",
+        "possibleMonths": [11, 12, 1, 2, 3, 4],
+        "bestMonths": [1, 2, 3],
+        "likelihood": null,
+        "links": [
+          {
+            "label": "Hawaiian Islands Humpback Whale National Marine Sanctuary",
+            "url": "https://hawaiihumpbackwhale.noaa.gov/about/about.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Atlantic puffins",
+    "types": [
+      "Birds"
+    ],
+    "sites": [
+      {
+        "location": "Eastern Egg Rock, Maine",
+        "country": "United States",
+        "latitude": 43.86,
+        "longitude": -69.38,
+        "description": "Atlantic puffins return to this island off the Maine coast to nest. Boat trips offer a chance to spot puffins on the water or watch them flying back to the colony.",
+        "possibleMonths": [5, 6, 7, 8],
+        "bestMonths": [6, 7],
+        "likelihood": null,
+        "links": [
+          {
+            "label": "Audubon Project Puffin",
+            "url": "https://www.audubon.org/project-puffin-center"
+          },
+          {
+            "label": "Puffin watching in Maine",
+            "url": "https://visitmaine.com/articles/puffin-watching/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Brown bears",
+    "types": [
+      "Mammals"
+    ],
+    "sites": [
+      {
+        "location": "Brooks River, Alaska",
+        "country": "United States",
+        "latitude": 58.55,
+        "longitude": -155.78,
+        "description": "Brown bears gather along Brooks River in Katmai to feed on salmon. In July, Brooks Falls is a good place to watch them fish. In September, bears often spend more time in the lower river.",
+        "possibleMonths": [6, 7, 8, 9, 10],
+        "bestMonths": [7, 9],
+        "likelihood": null,
+        "links": [
+          {
+            "label": "National Park Service guide to bear viewing at Brooks Camp (PDF)",
+            "url": "https://www.nps.gov/katm/planyourvisit/upload/Bear-Viewing-at-Brooks-Camp.pdf"
+          }
+        ]
+      }
+    ]
+  }
+]
