@@ -170,7 +170,7 @@
   text-shadow: 0 1px 3px #051f24, 1px 0 3px #051f24, 0 0 4px #051f24;
 }
 .map-pin.left span { left: auto; right: calc(100% + 8px); }
-.map-pin:is([aria-pressed=true], :hover) { outline: 1px solid var(--gold); outline-offset: 5px; z-index: 1; }
+.map-pin:is([aria-pressed=true], .selected, :hover) { outline: 1px solid var(--gold); outline-offset: 5px; z-index: 1; }
 .map-pin:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 .travel-map:not(.local) .local-label,
 .travel-map.on-route .route .region,
@@ -278,6 +278,9 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .travel-detail p { font-size: 16px; line-height: 1.7; }
 .travel-detail img { width: 100%; aspect-ratio: 1.1; }
 .wildlife-dialog { width: min(94vw, 640px); }
+.nearby-list { padding: 0 5% 12px; }
+.nearby-list .travel-row:hover { color: var(--highlight); }
+.wildlife-dialog h3, .wildlife-card, .animal-location { overflow-wrap: anywhere; }
 .wildlife-dialog .dialog-heading { z-index: 1; padding-inline: 5%; }
 .wildlife-dialog .dialog-heading button { flex-shrink: 0; }
 .wildlife-detail { padding: 20px 5% 26px; }

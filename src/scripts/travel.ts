@@ -39,6 +39,7 @@ function selectPoint(point: string) {
     button.setAttribute('aria-pressed', String(button.dataset.point === point));
   }
   for (const card of cards) card.hidden = card.dataset.card !== point;
+  if (mode === 'wildlife') highlightGroup();
   currentStop = stops.findIndex(pin => pin.dataset.point === point);
   routeCard.hidden = currentStop < 0 || !!map.querySelector('[data-card]:not([hidden])');
   if (!routeCard.hidden) {
@@ -50,15 +51,64 @@ function selectPoint(point: string) {
   }
 }
 
-const cluster = map.querySelector<HTMLButtonElement>('.wildlife [data-region]')!;
-let nearby: HTMLButtonElement[] = [];
+const wildlifeLayer = map.querySelector<HTMLElement>('.wildlife')!;
+const nearbyDialog = layout.querySelector<HTMLDialogElement>('#nearby-sites')!;
+const nearbyList = nearbyDialog.querySelector<HTMLElement>('.nearby-list')!;
+const groupedPins = new Map<HTMLButtonElement, HTMLButtonElement[]>();
+let pinScale = 0;
 
-function updatePins(local: boolean) {
-  cluster.hidden = local || nearby.length < 2;
-  cluster.textContent = String(nearby.length);
-  for (const pin of sites) {
-    pin.hidden = !matches.includes(pin) || (!cluster.hidden && nearby.includes(pin));
+function highlightGroup() {
+  for (const [button, pins] of groupedPins) {
+    const selected = pins.find(pin => pin.getAttribute('aria-pressed') === 'true');
+    const anchor = selected ?? pins[0];
+    button.style.left = anchor.style.left;
+    button.style.top = anchor.style.top;
+    button.classList.toggle('selected', !!selected);
   }
+}
+
+// Group by screen distance so zooming separates pins, including across filters.
+function updatePins() {
+  pinScale = scale;
+  for (const button of groupedPins.keys()) button.remove();
+  groupedPins.clear();
+  for (const pin of sites) pin.hidden = true;
+  const groups: HTMLButtonElement[][] = [];
+  for (const pin of matches) {
+    const group = groups.find(([anchor]) => {
+      const dx = Number(pin.dataset.lon) - Number(anchor.dataset.lon);
+      const dy = Number(pin.dataset.lat) - Number(anchor.dataset.lat);
+      return Math.hypot(dx, dy * stretch) * scale < 34;
+    });
+    if (group) group.push(pin);
+    else groups.push([pin]);
+  }
+  for (const group of groups) {
+    const anchor = group[0];
+    if (group.length === 1) {
+      anchor.hidden = false;
+      continue;
+    }
+    const button = document.createElement('button');
+    button.className = 'map-pin region site-group';
+    groupedPins.set(button, group);
+    button.textContent = String(group.length);
+    button.setAttribute('aria-label', 'Explore ' + group.length + ' wildlife listings');
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.dataset.open = nearbyDialog.id;
+    button.addEventListener('click', () => {
+      nearbyList.replaceChildren(...group.map(pin => {
+        const item = document.createElement('button');
+        item.className = 'travel-row';
+        item.textContent = pin.getAttribute('aria-label');
+        item.dataset.point = pin.dataset.point;
+        item.dataset.open = pin.dataset.open;
+        return item;
+      }));
+    });
+    wildlifeLayer.append(button);
+  }
+  highlightGroup();
 }
 
 function applyFilters() {
@@ -71,8 +121,7 @@ function applyFilters() {
     (!types.length || site.types!.split(',').some(type => types.includes(type))) &&
     (!months.length || site[monthRange]!.split(',').some(month => months.includes(month)))
   );
-  nearby = matches.filter(pin => pin.hasAttribute('data-local'));
-  updatePins(map.classList.contains('local'));
+  pinScale = 0;
   const visiblePoints = new Set(matches.map(pin => pin.dataset.point));
   for (const animal of animals) {
     let count = 0;
@@ -156,7 +205,7 @@ function draw() {
   plane.style.top = y + camera.lat * scale * stretch + 'px';
   map.classList.toggle('local', local);
   map.classList.toggle('overview', camera.zoom < 2.5);
-  if (cluster.hidden !== (local || nearby.length < 2)) updatePins(local);
+  if (mode === 'wildlife' && pinScale !== scale) updatePins();
   if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height);
 }
 
@@ -184,7 +233,7 @@ function zoomBy(factor: number, x = surface.clientWidth / 2, y = surface.clientH
   else draw();
 }
 
-function showRegion(longitude = 122, latitude = 12) {
+function showRegion(longitude: number, latitude: number) {
   camera.lon = longitude;
   camera.lat = latitude;
   const regionScale = Math.max(26, Math.min(surface.clientWidth / 10.6, surface.clientHeight / 12.5));
@@ -203,9 +252,7 @@ function revealPoint(point: string) {
     }
     draw();
   } else {
-    const longitude = parseFloat(pin.style.left) * 3.6 - 180;
-    const latitude = 90 - parseFloat(pin.style.top) * 1.8;
-    showRegion(longitude, latitude);
+    showRegion(Number(pin.dataset.lon), Number(pin.dataset.lat));
   }
   selectPoint(point);
 }
@@ -326,15 +373,12 @@ layout.addEventListener('click', event => {
     const pin = stops[currentStop + Number(data.step)];
     if (pin) revealPoint(pin.dataset.point!);
   }
-  if (data.region !== undefined) {
-    showRegion();
-    if (mode === 'wildlife') selectPoint(matches.find(pin => pin.hasAttribute('data-local'))!.dataset.point!);
-  }
   if (data.clear !== undefined) {
     applied = new FormData();
     applyFilters();
   }
   if (data.point) {
+    if (nearbyDialog.contains(button)) nearbyDialog.close();
     if (map.contains(button)) selectPoint(data.point);
     else {
       revealPoint(data.point);

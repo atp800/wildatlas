@@ -30,6 +30,7 @@ const sections = [
   { id: 'articles', title: 'Articles', items: articles, action: 'See more' },
 ];
 function formatMonths(values: number[]) {
+  if (!values.length) return 'Unspecified';
   if (values.length === 12) return 'Year-round';
   const ranges: number[][] = [];
   for (const month of values) {
@@ -209,12 +210,11 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
                 ))}
               </div>
               <div class="wildlife" data-layer="wildlife" hidden>
-                <button class="map-pin region" style={position({longitude:122, latitude:12})} data-region aria-label="Explore wildlife in the Philippines"></button>
                 {wildlifeSites.map(site => (
                   <button class="map-pin" style={position(site)} data-point={site.point} data-open={site.dialogId} aria-haspopup="dialog"
                     data-name={site.name} data-types={site.types.join(',')}
                     data-possible-months={site.possibleMonths.join(',')} data-best-months={site.bestMonths.join(',')}
-                    data-local={site.country === 'Philippines' ? 'yes' : undefined}
+                    data-lat={site.latitude} data-lon={site.longitude}
                     aria-label={site.name + ', ' + site.locationLabel} aria-pressed="false">
                     {site.image && <Image src={site.image} alt="" width={96} height={96} />}
                     <span>{site.name}</span>
@@ -291,6 +291,13 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
         </section>
       </div>
       <dialog id="expanded-map" aria-label="Expanded Atlas map"></dialog>
+      <dialog class="travel-dialog wildlife-dialog" id="nearby-sites" aria-label="Wildlife locations">
+        <div class="dialog-heading">
+          <h2>Wildlife locations</h2>
+          <button data-close aria-label="Close"><Icon name="close" /></button>
+        </div>
+        <div class="nearby-list"></div>
+      </dialog>
       {wildlifeSites.map(site => (
         <dialog class="travel-dialog wildlife-dialog" id={site.dialogId} aria-labelledby={site.dialogId + '-title'}>
           <div class="dialog-heading">
@@ -307,7 +314,7 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
               <div><dt>Type</dt><dd>{site.types.join(', ')}</dd></div>
               <div><dt>Possible Months</dt><dd>{site.possibleSeason}</dd></div>
               <div><dt>Best Months</dt><dd>{site.bestSeason}</dd></div>
-              {site.likelihood != null && <div><dt>Likelihood in Best Months</dt><dd>{site.likelihood}</dd></div>}
+              {site.likelihood != null && <div><dt>{site.bestMonths.length ? 'Likelihood in Best Months' : 'Likelihood'}</dt><dd>{site.likelihood}</dd></div>}
             </dl>
             <p>{site.description}</p>
             {(site.experience || site.links?.length > 0) && (
