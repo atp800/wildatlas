@@ -1,5 +1,7 @@
 export type StopLabelSizes = Map<HTMLSpanElement, { width: number; height: number }>;
 
+interface Box { x: number; y: number; w: number; h: number; }
+
 // Keep the path at the actual coordinates. Separate nearby numbered pins in
 // screen space and draw leaders back to their stops, even for small islands.
 export function arrangeStops(
@@ -41,8 +43,9 @@ export function arrangeStops(
 
   // Give each label the first free space alongside its pin. The full name
   // stays available in the stop list and selection card at every zoom level.
-  const boxes = stops.map(({x, y}) => ({x, y, w: gap, h: gap}));
+  const boxes: Box[] = stops.map(({x, y}) => ({x, y, w: gap, h: gap}));
   const mid = (Math.min(...stops.map(s => s.x)) + Math.max(...stops.map(s => s.x))) / 2;
+  const bottom = width <= 610 ? 110 : 145;
   for (const { pin, x, y, ox, oy, label, w, h } of stops) {
     const dx = x - ox;
     const dy = y - oy;
@@ -55,7 +58,7 @@ export function arrangeStops(
       [offset, -vertical], [offset, vertical], [-offset, -vertical], [-offset, vertical]];
     const position = options.find(([u, v]) =>
       x + u - w / 2 > 4 && x + u + w / 2 < width - 4 &&
-      y + v - h / 2 > 4 && y + v + h / 2 < height - (width <= 610 ? 110 : 145) &&
+      y + v - h / 2 > 4 && y + v + h / 2 < height - bottom &&
       boxes.every(b => Math.abs(x + u - b.x) >= (b.w + w) / 2 || Math.abs(y + v - b.y) >= (b.h + h) / 2)
     );
     label.style.visibility = position ? 'visible' : 'hidden';

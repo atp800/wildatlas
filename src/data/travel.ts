@@ -3,6 +3,9 @@ import shark from '../assets/travel/swim-ethically-with-whale-sharks/3ba511f6-00
 import reef from '../assets/travel/reef-safe-sunscreens/reef-safe-sunscreens.jpg';
 import coast from '../assets/general/homepage-image.jpg';
 import flight from '../assets/travel/airline-baggage-limits/IMG_5004.jpeg';
+import type { TransferOption } from './transfers';
+
+export type { TransferMode, TransferOption } from './transfers';
 
 export const experiences = {
   donsol: {
@@ -61,9 +64,13 @@ interface RouteSource {
   // Stops of the route. Each lowest-level route needs its own stops.
   // An international route lists its country stops here instead of joining its parts.
   points?: Stop[];
+  // Transfer options for each leg between these stops: legs[i] goes from points[i] to points[i + 1].
+  legs?: TransferOption[][];
   // Lower-level route ids, in travel order.
   parts?: string[];
-  onward?: { route: string; label: string };
+  // Transfer options for the legs between one part and the next, when a route joins parts.
+  joins?: TransferOption[][];
+  onward?: { route: string; label: string; legs?: TransferOption[] };
 }
 
 export type RouteLevel = 'international' | 'national' | 'regional';
@@ -78,9 +85,18 @@ export interface RouteNode {
   parent?: string;
   // Every stop on the route. A route without its own stops joins the stops of its parts.
   points: Stop[];
+  // Transfer options for each leg: legs[i] is the leg from points[i] to points[i + 1].
+  legs: TransferOption[][];
   children: RouteNode[];
-  onward?: { route: string; label: string };
+  onward?: { route: string; label: string; legs?: TransferOption[] };
 }
+
+// Thailand to Laos: shared by the Southeast Asia route and the Thailand onward link.
+const thailandToLaos: TransferOption[] = [
+  { mode: 'boat', label: 'Slow boat', note: 'from Chiang Khong' },
+  { mode: 'bus', label: 'Night bus', note: 'direct' },
+  { mode: 'plane', label: 'Flight', note: 'direct' },
+];
 
 const routeSources: RouteSource[] = [
   {
@@ -91,22 +107,65 @@ const routeSources: RouteSource[] = [
     // One stop for each country on the Banana Pancake Trail.
     points: [
       { name: 'Thailand', detail: 'Start in Bangkok', longitude: 100.5, latitude: 13.75 },
-      { name: 'Laos', detail: 'Slow boat from Chiang Khong', longitude: 100.41, latitude: 20.28 },
+      { name: 'Laos', longitude: 100.41, latitude: 20.28 },
       { name: 'Vietnam', detail: 'Start in Hanoi', longitude: 105.85, latitude: 21.03 },
       { name: 'The Philippines', short: 'Philippines', detail: 'Start in Coron', longitude: 120.2, latitude: 12 },
       { name: 'Indonesia', detail: 'Start in Bali', longitude: 115.14, latitude: -8.65 },
+    ],
+    legs: [
+      thailandToLaos,
+      [{ mode: 'bus', label: 'Night bus' }, { mode: 'plane', label: 'Flight' }],
+      [{ mode: 'plane', label: 'Flight' }],
+      [{ mode: 'plane', label: 'Flight' }],
     ],
   },
   {
     id: 'thailand',
     title: 'Thailand',
-    description: 'Travel the length of Thailand: temples and mountains in the north, then islands and karst bays in the south.',
-    parts: ['thailand-north', 'thailand-south'],
+    description: 'Island-hop south from Bangkok to Koh Lipe, return to Bangkok, then head north through Ayutthaya, Sukhothai and the mountains to Chiang Rai.',
+    parts: ['thailand-south', 'thailand-north'],
+    // Koh Lipe is the last stop in the south and Bangkok is the first in the north.
+    joins: [
+      [{ mode: 'boat', label: 'Speedboat + minivan + flight', note: 'via Pak Bara and Hat Yai' }],
+    ],
+    onward: { route: 'laos', label: 'Continue to Laos', legs: thailandToLaos },
+  },
+  {
+    id: 'thailand-south',
+    title: 'South Thailand',
+    description: 'Take a night bus and ferry, or a night train and ferry, from Bangkok to Koh Tao. Island-hop south through Koh Samui, cross the mainland at Khao Sok and follow the Andaman coast to Koh Lipe.',
+    points: [
+      { name: 'Bangkok', detail: 'Start in Bangkok', longitude: 100.5, latitude: 13.75 },
+      { name: 'Koh Tao', longitude: 99.84, latitude: 10.1 },
+      { name: 'Koh Phangan', longitude: 100.03, latitude: 9.73 },
+      { name: 'Koh Samui', longitude: 100, latitude: 9.51 },
+      { name: 'Khao Sok National Park', short: 'Khao Sok', longitude: 98.52, latitude: 8.91, via: [[99.74, 9.33], [99.33, 9.14]] },
+      { name: 'Phuket', longitude: 98.39, latitude: 7.88 },
+      { name: 'Koh Phi Phi', longitude: 98.77, latitude: 7.74 },
+      { name: 'Krabi / Ao Nang / Railay', short: 'Krabi', longitude: 98.83, latitude: 8.03 },
+      { name: 'Koh Lanta', longitude: 99.04, latitude: 7.59 },
+      { name: 'Koh Lipe', longitude: 99.3, latitude: 6.49, detail: 'Direct island ferries are seasonal' },
+    ],
+    legs: [
+      [
+        { mode: 'bus', label: 'Night bus + ferry', note: 'via Chumphon or Surat Thani' },
+        { mode: 'train', label: 'Night train + ferry', note: 'via Chumphon or Surat Thani' },
+        { mode: 'plane', label: 'Flight', note: 'direct' },
+      ],
+      [{ mode: 'boat', label: 'Ferry' }],
+      [{ mode: 'boat', label: 'Ferry' }],
+      [{ mode: 'boat', label: 'Ferry + local bus + minivan', note: 'via Don Sak and Surat Thani' }],
+      [{ mode: 'van', label: 'Minivan' }, { mode: 'bus', label: 'Coach' }],
+      [{ mode: 'boat', label: 'Ferry' }],
+      [{ mode: 'boat', label: 'Ferry' }],
+      [{ mode: 'van', label: 'Minivan' }, { mode: 'boat', label: 'Ferry' }],
+      [{ mode: 'boat', label: 'Speedboat' }],
+    ],
   },
   {
     id: 'thailand-north',
     title: 'North Thailand',
-    description: 'Head north from Bangkok, loop through the mountains west of Chiang Mai, then continue to Chiang Rai.',
+    description: 'Head north from Bangkok through Ayutthaya and Sukhothai to Chiang Mai. Loop through Pai, Mae Hong Son and Mae Sariang, return to Chiang Mai and continue to Chiang Rai.',
     points: [
       { name: 'Bangkok', longitude: 100.5, latitude: 13.75 },
       { name: 'Ayutthaya', longitude: 100.57, latitude: 14.36 },
@@ -114,25 +173,21 @@ const routeSources: RouteSource[] = [
       { name: 'Chiang Mai', longitude: 98.99, latitude: 18.79 },
       { name: 'Pai', longitude: 98.44, latitude: 19.36 },
       { name: 'Mae Hong Son', longitude: 97.97, latitude: 19.3 },
-      { name: 'Chiang Rai', longitude: 99.83, latitude: 19.91, detail: 'Loop back via Mae Sariang and Chiang Mai', via: [[97.93, 18.16], [98.99, 18.79]] },
+      { name: 'Mae Sariang', longitude: 97.93, latitude: 18.16 },
+      { name: 'Chiang Mai', longitude: 98.99, latitude: 18.79 },
+      { name: 'Chiang Rai', longitude: 99.83, latitude: 19.91 },
     ],
-    onward: { route: 'laos', label: 'Continue to Laos via Chiang Khong' },
-  },
-  {
-    id: 'thailand-south',
-    title: 'South Thailand',
-    description: 'Island-hop south from Koh Tao, cross the mainland at Khao Sok and follow the Andaman coast to Koh Lipe.',
-    points: [
-      { name: 'Koh Tao', longitude: 99.84, latitude: 10.1, detail: 'Start with the ferry from Chumphon' },
-      { name: 'Koh Phangan', longitude: 100.03, latitude: 9.73 },
-      { name: 'Koh Samui', longitude: 100, latitude: 9.51 },
-      { name: 'Khao Sok National Park', short: 'Khao Sok', longitude: 98.52, latitude: 8.91, detail: 'Via Don Sak and Surat Thani', via: [[99.74, 9.33], [99.33, 9.14]] },
-      { name: 'Phuket', longitude: 98.39, latitude: 7.88 },
-      { name: 'Koh Phi Phi', longitude: 98.77, latitude: 7.74 },
-      { name: 'Krabi / Ao Nang / Railay', short: 'Krabi', longitude: 98.83, latitude: 8.03 },
-      { name: 'Koh Lanta', longitude: 99.04, latitude: 7.59 },
-      { name: 'Koh Lipe', longitude: 99.3, latitude: 6.49, detail: 'Direct island ferries are seasonal' },
+    legs: [
+      [{ mode: 'train', label: 'Train' }],
+      [{ mode: 'train', label: 'Train + local bus', note: 'via Phitsanulok' }],
+      [{ mode: 'bus', label: 'Coach' }],
+      [{ mode: 'scooter', label: 'One-way moped hire' }, { mode: 'van', label: 'Minivan' }],
+      [{ mode: 'van', label: 'Minivan' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }],
+      [{ mode: 'bus', label: 'Local bus' }],
+      [{ mode: 'bus', label: 'Coach' }],
     ],
+    onward: { route: 'laos', label: 'Continue to Laos', legs: thailandToLaos },
   },
   {
     id: 'laos',
@@ -140,14 +195,24 @@ const routeSources: RouteSource[] = [
     description: 'Take the Mekong slow boat to Luang Prabang. Explore the Nam Ou valley before travelling south to the 4,000 Islands.',
     points: [
       { name: 'Huay Xai', longitude: 100.41, latitude: 20.28 },
-      { name: 'Luang Prabang', longitude: 102.14, latitude: 19.89, detail: 'Slow boat via Pakbeng', via: [[101.09, 19.89]] },
+      { name: 'Luang Prabang', longitude: 102.14, latitude: 19.89, via: [[101.09, 19.89]] },
       { name: 'Nong Khiaw', longitude: 102.61, latitude: 20.57 },
       { name: 'Muang Ngoi', longitude: 102.67, latitude: 20.71, detail: 'Up the Nam Ou from Nong Khiaw' },
-      { name: 'Vang Vieng', longitude: 102.45, latitude: 18.92, detail: 'Return via Nong Khiaw and Luang Prabang', via: [[102.61, 20.57], [102.14, 19.89]] },
+      { name: 'Vang Vieng', longitude: 102.45, latitude: 18.92, via: [[102.61, 20.57], [102.14, 19.89]] },
       { name: 'Vientiane', longitude: 102.61, latitude: 17.97 },
       { name: 'Thakhek', longitude: 104.81, latitude: 17.41 },
       { name: 'Pakse / Bolaven Plateau', short: 'Pakse', longitude: 105.8, latitude: 15.12, detail: 'Explore the plateau from Pakse' },
       { name: 'Si Phan Don (4000 Islands)', short: 'Si Phan Don', longitude: 105.92, latitude: 13.98 },
+    ],
+    legs: [
+      [{ mode: 'boat', label: 'Slow boat', note: 'via Pakbeng' }, { mode: 'boat', label: 'Speedboat', note: 'direct' }, { mode: 'bus', label: 'Local bus', note: 'direct' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Private boat' }],
+      [{ mode: 'boat', label: 'Boat + local bus', note: 'via Nong Khiaw and Luang Prabang' }, { mode: 'van', label: 'Minivan', note: 'via Nong Khiaw and Luang Prabang' }, { mode: 'car', label: 'Private transfer', note: 'via Nong Khiaw and Luang Prabang' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'train', label: 'Train' }, { mode: 'van', label: 'Minivan' }],
+      [{ mode: 'bus', label: 'Night bus' }, { mode: 'van', label: 'Minivan' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'bus', label: 'Night bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }, { mode: 'car', label: 'Private transfer' }],
     ],
   },
   {
@@ -170,7 +235,24 @@ const routeSources: RouteSource[] = [
       { name: 'Mui Ne', longitude: 108.29, latitude: 10.93 },
       { name: 'Ho Chi Minh City', longitude: 106.7, latitude: 10.78 },
       { name: 'Mekong Delta', longitude: 105.78, latitude: 10.04, detail: 'Explore the delta from Can Tho' },
-      { name: 'Phu Quoc', longitude: 103.97, latitude: 10.22, detail: 'Via Ha Tien and the ferry to Phu Quoc', via: [[104.48, 10.38]] },
+      { name: 'Phu Quoc', longitude: 103.97, latitude: 10.22, via: [[104.48, 10.38]] },
+    ],
+    legs: [
+      [{ mode: 'bus', label: 'Night bus' }, { mode: 'train', label: 'Night train' }, { mode: 'van', label: 'Minivan' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus + ferry' }, { mode: 'van', label: 'Minivan' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Night bus' }, { mode: 'train', label: 'Train + local bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'train', label: 'Train + local bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'train', label: 'Train' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Night bus' }, { mode: 'train', label: 'Train' }, { mode: 'plane', label: 'Flight' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Coach + ferry', note: 'via Ha Tien' }, { mode: 'van', label: 'Group transfer', note: 'via Ha Tien' }, { mode: 'car', label: 'Private transfer', note: 'via Ha Tien' }],
     ],
   },
   {
@@ -183,6 +265,12 @@ const routeSources: RouteSource[] = [
       { name: 'Cebu', detail: 'Day 5', longitude: 123.91, latitude: 10.32, experience: 'cebu' },
       { name: 'Southern Leyte', detail: 'Days 6–7', longitude: 125.02, latitude: 9.95, experience: 'leyte' },
       { name: 'Donsol', detail: 'Days 8–9', longitude: 123.59, latitude: 12.91, experience: 'donsol' },
+    ],
+    legs: [
+      [{ mode: 'boat', label: 'Ferry' }, { mode: 'boat', label: 'Speedboat' }, { mode: 'boat', label: 'Group boat tour' }],
+      [{ mode: 'bus', label: 'Coach + flight' }, { mode: 'plane', label: 'Flight' }],
+      [{ mode: 'boat', label: 'Ferry' }, { mode: 'plane', label: 'Flight + van' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Coach + van' }, { mode: 'plane', label: 'Flight' }, { mode: 'car', label: 'Private transfer' }],
     ],
   },
   {
@@ -200,15 +288,29 @@ const routeSources: RouteSource[] = [
       { name: 'Uluwatu', longitude: 115.09, latitude: -8.83 },
       { name: 'Ubud', longitude: 115.26, latitude: -8.51 },
       { name: 'Sidemen', longitude: 115.45, latitude: -8.47 },
-      { name: 'Nusa Lembongan', longitude: 115.45, latitude: -8.68, detail: 'Boat from Sanur', via: [[115.26, -8.67]] },
+      { name: 'Nusa Lembongan', longitude: 115.45, latitude: -8.68, via: [[115.26, -8.67]] },
       { name: 'Nusa Penida', longitude: 115.55, latitude: -8.73 },
       { name: 'Gili Trawangan', longitude: 116.04, latitude: -8.35 },
       { name: 'Gili Meno', longitude: 116.057, latitude: -8.35 },
       { name: 'Gili Air', longitude: 116.082, latitude: -8.36 },
-      { name: 'Mount Rinjani', longitude: 116.46, latitude: -8.41, detail: 'Via Bangsal in northern Lombok' },
+      { name: 'Mount Rinjani', longitude: 116.46, latitude: -8.41 },
       { name: 'Kuta Lombok', longitude: 116.28, latitude: -8.89 },
-      { name: 'Komodo National Park', short: 'Komodo', longitude: 119.49, latitude: -8.58, detail: 'Boat trip from eastern Lombok past Sumbawa', via: [[116.65, -8.5], [117.45, -8.1], [118.8, -8.09]] },
+      { name: 'Komodo National Park', short: 'Komodo', longitude: 119.49, latitude: -8.58, via: [[116.65, -8.5], [117.45, -8.1], [118.8, -8.09]] },
       { name: 'Flores', longitude: 119.88, latitude: -8.49, detail: 'Arrive in Labuan Bajo' },
+    ],
+    legs: [
+      [{ mode: 'scooter', label: 'Scooter taxi' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'van', label: 'Group transfer' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'scooter', label: 'Scooter taxi' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus + fast boat', note: 'via Sanur' }, { mode: 'van', label: 'Group transfer', note: 'via Sanur' }, { mode: 'car', label: 'Private transfer', note: 'via Sanur' }],
+      [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Speedboat' }],
+      [{ mode: 'boat', label: 'Fast boat' }, { mode: 'van', label: 'Group transfer' }],
+      [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Private boat' }],
+      [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Private boat' }],
+      [{ mode: 'boat', label: 'Local boat + van', note: 'via Bangsal' }, { mode: 'van', label: 'Group transfer', note: 'via Bangsal' }, { mode: 'car', label: 'Private transfer', note: 'via Bangsal' }],
+      [{ mode: 'van', label: 'Group transfer' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'boat', label: 'Group boat tour', note: 'via Sumbawa' }, { mode: 'plane', label: 'Flight', note: 'direct' }, { mode: 'boat', label: 'Private boat', note: 'via Sumbawa' }],
+      [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Speedboat' }],
     ],
   },
 ];
@@ -225,6 +327,7 @@ function buildRoute(source: RouteSource, depth: number, parent?: RouteNode, coun
     country: depth === 0 ? undefined : depth === 1 ? source.title : country,
     parent: parent?.id,
     points: [],
+    legs: [],
     children: [],
     onward: source.onward,
   };
@@ -234,6 +337,16 @@ function buildRoute(source: RouteSource, depth: number, parent?: RouteNode, coun
     return buildRoute(child, depth + 1, route, route.country);
   });
   route.points = source.points ?? route.children.flatMap(child => child.points);
+  // A route with its own stops lists its own legs. A route that joins parts
+  // keeps each part's legs and adds the legs between one part and the next.
+  route.legs = source.legs ?? route.children.flatMap((child, index) => {
+    if (!index) return child.legs;
+    const join = source.joins?.[index - 1];
+    return join ? [join, ...child.legs] : child.legs;
+  });
+  if (route.legs.length !== Math.max(0, route.points.length - 1) || route.legs.some(leg => !leg.length)) {
+    throw new Error('Transfer legs do not match the stops of route: ' + source.id);
+  }
   return route;
 }
 

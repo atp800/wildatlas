@@ -588,6 +588,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .route-stops-list { padding: 0 5%; }
 .route-stops-list .travel-row:first-child { border-top: 0; }
 .route-itinerary > .travel-action { margin: 16px 5% 22px; }
+.route-itinerary > .route-transfer { margin: -8px 5% 22px; padding: 0; }
 .route-card .route-caption { display: inline-flex; align-items: center; gap: 8px; color: var(--secondary); font-size: 13px; }
 .route-caption:hover { text-decoration: underline; }
 .travel-layout .stop-index {
@@ -616,6 +617,21 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   background: var(--gold);
   pointer-events: none;
 }
+.transfer-chip { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 6px; line-height: 1.2; }
+.transfer-chip .transfer-icon { width: 15px; height: 15px; }
+.transfer-label { white-space: nowrap; }
+.transfer-note { font-size: 11px; font-weight: 400; opacity: .72; }
+.transfer-note::before { content: '· '; }
+.route-transfer { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 10px 14px; }
+.route-transfer .transfer-chip {
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.route-transfer .transfer-chip:first-child { color: var(--highlight); border-color: currentColor; }
 .map-card[data-card="overview"] > svg:first-child { width: 32px; height: 32px; margin: 0 8px; }
 .travel-map .route-card { gap: 4px; padding-left: 16px; }
 .route-card > div { margin-right: auto; }

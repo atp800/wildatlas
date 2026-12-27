@@ -4,6 +4,7 @@ import { wildlifeLabels, type LabelSite } from './wildlifeLabels';
 import { renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
 import { countLabel, createAnimalSection, fillAnimalSection, groupAnimalsByType, icon, type SidebarAnimals } from './wildlifeSidebar';
 import { createRouteNode } from './routeSidebar';
+import { createTransferChip } from './transferView';
 import { routes, stopId, percentPosition, routePath, type RouteNode } from '../data/travel';
 import type { WildlifeSite } from '../data/wildlifeSites';
 
@@ -587,6 +588,15 @@ function renderRouteStops(route: RouteNode) {
     button.append(text, icon('arrow'));
     registerPoint(button);
     rows.append(button);
+    const options = route.legs[index];
+    if (options?.length) {
+      const transfer = document.createElement('div');
+      transfer.className = 'route-transfer';
+      transfer.setAttribute('role', 'group');
+      transfer.setAttribute('aria-label', 'Transfer from ' + point.name + ' to ' + route.points[index + 1].name);
+      for (const option of options) transfer.append(createTransferChip(option));
+      rows.append(transfer);
+    }
   });
   list.append(rows);
   for (const old of content.querySelectorAll<HTMLButtonElement>('button[data-point]')) unregisterPoint(old);
@@ -597,6 +607,14 @@ function renderRouteStops(route: RouteNode) {
     onward.dataset.route = route.onward.route;
     onward.append(route.onward.label, icon('arrow'));
     content.append(onward);
+    if (route.onward.legs?.length) {
+      const transfer = document.createElement('div');
+      transfer.className = 'route-transfer';
+      transfer.setAttribute('role', 'group');
+      transfer.setAttribute('aria-label', 'Onward transfer options');
+      for (const option of route.onward.legs) transfer.append(createTransferChip(option));
+      content.append(transfer);
+    }
   }
 }
 
