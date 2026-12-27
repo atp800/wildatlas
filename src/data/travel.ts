@@ -109,23 +109,46 @@ const floresToBali: TransferOption[] = [
   { mode: 'plane', label: 'Flight + private transfer', note: 'via Denpasar' },
 ];
 
+// Laos to Cambodia: shared by the Southeast Asia route and the Laos onward link.
+const laosToCambodia: TransferOption[] = [
+  { mode: 'bus', label: 'Night bus', note: 'via Stung Treng and Kampong Thom' },
+  { mode: 'plane', label: 'Flight', note: 'from Pakse' },
+];
+
+// Cambodia to Vietnam: shared by the Southeast Asia route and the Cambodia onward link.
+const cambodiaToVietnam: TransferOption[] = [
+  { mode: 'bus', label: 'Night bus', note: 'via Bavet' },
+  { mode: 'bus', label: 'Coach', note: 'via Bavet' },
+  { mode: 'plane', label: 'Flight', note: 'direct' },
+];
+
+// Singapore to Thailand: shared by the Southeast Asia route and the Singapore onward link.
+const singaporeToThailand: TransferOption[] = [
+  { mode: 'plane', label: 'Flight', note: 'direct' },
+  { mode: 'bus', label: 'Coach', note: 'via Kuala Lumpur' },
+];
+
 const routeSources: RouteSource[] = [
   {
     id: 'southeast-asia',
     title: 'Southeast Asia',
-    description: 'Follow the Banana Pancake Trail between Thailand, Laos, Vietnam, the Philippines and Indonesia. Start in Bangkok, loop north through Thailand, take the Mekong slow boat into Laos, travel the length of Vietnam, then island-hop in the Philippines and Indonesia.',
-    parts: ['thailand', 'laos', 'vietnam', 'philippines', 'indonesia'],
+    description: 'Follow the Banana Pancake Trail between Singapore, Thailand, Laos, Cambodia, Vietnam, the Philippines and Indonesia. Start in Singapore, travel north through Thailand, take the Mekong slow boat into Laos, travel south through Cambodia, travel the length of Vietnam, then island-hop in the Philippines and Indonesia.',
+    parts: ['singapore', 'thailand', 'laos', 'cambodia', 'vietnam', 'philippines', 'indonesia'],
     // One stop for each country on the Banana Pancake Trail.
     points: [
-      { name: 'Thailand', detail: 'Start in Bangkok', longitude: 100.5, latitude: 13.75 },
+      { name: 'Singapore', detail: 'Start in Singapore', longitude: 103.85, latitude: 1.35 },
+      { name: 'Thailand', longitude: 100.5, latitude: 13.75 },
       { name: 'Laos', longitude: 100.41, latitude: 20.28 },
+      { name: 'Cambodia', detail: 'Start in Siem Reap', longitude: 103.86, latitude: 13.36 },
       { name: 'Vietnam', detail: 'Start in Ho Chi Minh City', longitude: 105.85, latitude: 21.03 },
       { name: 'The Philippines', short: 'Philippines', detail: 'Start in Coron', longitude: 120.2, latitude: 12 },
       { name: 'Indonesia', detail: 'Start in Bali', longitude: 115.14, latitude: -8.65 },
     ],
     legs: [
+      singaporeToThailand,
       thailandToLaos,
-      [{ mode: 'bus', label: 'Night bus' }, { mode: 'plane', label: 'Flight' }],
+      laosToCambodia,
+      cambodiaToVietnam,
       [{ mode: 'plane', label: 'Flight' }],
       [{ mode: 'plane', label: 'Flight' }],
     ],
@@ -137,6 +160,15 @@ const routeSources: RouteSource[] = [
         { mode: 'plane', label: 'Flight', note: 'via Kuala Lumpur' },
       ],
     },
+  },
+  {
+    id: 'singapore',
+    title: 'Singapore',
+    description: 'Start the Banana Pancake Trail in Singapore, then fly or travel overland into Thailand.',
+    points: [
+      { name: 'Singapore', detail: 'Start in Singapore', longitude: 103.85, latitude: 1.35 },
+    ],
+    onward: { route: 'thailand', label: 'Continue to Thailand', legs: singaporeToThailand },
   },
   {
     id: 'thailand',
@@ -232,14 +264,32 @@ const routeSources: RouteSource[] = [
       [{ mode: 'bus', label: 'Local bus' }, { mode: 'bus', label: 'Night bus' }, { mode: 'car', label: 'Private transfer' }],
       [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }, { mode: 'car', label: 'Private transfer' }],
     ],
-    onward: {
-      route: 'vietnam',
-      label: 'Continue to Vietnam',
-      legs: [
-        { mode: 'bus', label: 'Night bus', note: 'via Cambodia' },
-        { mode: 'plane', label: 'Flight', note: 'from Pakse' },
-      ],
-    },
+    onward: { route: 'cambodia', label: 'Continue to Cambodia', legs: laosToCambodia },
+  },
+  {
+    id: 'cambodia',
+    title: 'Cambodia',
+    description: 'Explore Angkor in Siem Reap, then travel to Battambang, Phnom Penh, the beaches of Sihanoukville, Koh Rong and Koh Rong Sanloem, and the riverside town of Kampot before returning to Phnom Penh.',
+    points: [
+      { name: 'Siem Reap', longitude: 103.86, latitude: 13.36 },
+      { name: 'Battambang', longitude: 103.2, latitude: 13.1 },
+      { name: 'Phnom Penh', longitude: 104.93, latitude: 11.56 },
+      { name: 'Sihanoukville', longitude: 103.53, latitude: 10.63 },
+      { name: 'Koh Rong', longitude: 103.25, latitude: 10.68 },
+      { name: 'Koh Rong Sanloem', longitude: 103.24, latitude: 10.59 },
+      { name: 'Kampot', longitude: 104.18, latitude: 10.61 },
+      { name: 'Phnom Penh', longitude: 104.93, latitude: 11.56 },
+    ],
+    legs: [
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Night bus' }, { mode: 'bus', label: 'Coach' }, { mode: 'train', label: 'Train' }],
+      [{ mode: 'bus', label: 'Night bus' }, { mode: 'bus', label: 'Coach' }, { mode: 'train', label: 'Train' }],
+      [{ mode: 'boat', label: 'Local ferry' }, { mode: 'boat', label: 'Speedboat' }],
+      [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Speedboat' }],
+      [{ mode: 'boat', label: 'Local ferry + local bus', note: 'via Sihanoukville' }, { mode: 'boat', label: 'Speedboat + minivan', note: 'via Sihanoukville' }, { mode: 'car', label: 'Private transfer', note: 'via Sihanoukville' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'bus', label: 'Coach' }, { mode: 'van', label: 'Minivan' }],
+    ],
+    onward: { route: 'vietnam', label: 'Continue to Vietnam', legs: cambodiaToVietnam },
   },
   {
     id: 'vietnam',

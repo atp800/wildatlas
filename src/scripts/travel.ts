@@ -680,6 +680,14 @@ function selectRoute(id: string) {
 function frameRoute(width: number, height: number) {
   const lon = stops.map(pin => Number(pin.dataset.lon));
   const lat = stops.map(pin => Number(pin.dataset.lat));
+  // A route with one stop frames the area around that stop.
+  if (stops.length === 1) {
+    const regionScale = Math.max(26, Math.min(width / 10.6, height / 12.5));
+    camera.zoom = regionScale / worldScale(width, height);
+    camera.lon = lon[0];
+    camera.lat = lat[0];
+    return;
+  }
   const west = Math.min(...lon), east = Math.max(...lon);
   const south = Math.min(...lat), north = Math.max(...lat);
   const top = expanded.open ? 162 : 102;
