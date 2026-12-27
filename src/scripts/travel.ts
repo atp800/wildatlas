@@ -230,7 +230,8 @@ function resetView() {
   for (const empty of layout.querySelectorAll<HTMLElement>('[data-empty]')) empty.hidden = mode !== 'wildlife' || matches.length > 0;
   camera.lon = camera.lat = 0;
   camera.zoom = 1;
-  selectPoint(mode === 'route' ? 'overview' : matches[0]?.dataset.point ?? '');
+  const selected = [...points].find(button => button.getAttribute('aria-pressed') === 'true')?.dataset.point;
+  selectPoint(mode === 'route' ? 'overview' : matches.some(pin => pin.dataset.point === selected) ? selected! : '');
   draw();
 }
 
