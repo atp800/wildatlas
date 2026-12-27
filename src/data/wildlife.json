@@ -2,10 +2,10 @@
   {
     "name": "Whale sharks",
     "image": "swim-ethically-with-whale-sharks/3ba511f6-00a0-44c4-a6e6-8458d80bfdda_still (2).jpeg",
-    "types": [
-      "Marine",
-      "Shark"
-    ],
+    "group": "Fish",
+    "habitat": "Marine",
+    "type": "Shark",
+    "subtype": null,
     "sites": [
       {
         "location": "Donsol",
@@ -13,8 +13,21 @@
         "latitude": 12.9,
         "longitude": 123.6,
         "description": "Whale sharks gather in Donsol Bay to feed on plankton. Local spotters look for sharks feeding naturally, and sightings depend on where the sharks are on the day.",
-        "possibleMonths": [11, 12, 1, 2, 3, 4, 5, 6],
-        "bestMonths": [2, 3, 4],
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "bestMonths": [
+          2,
+          3,
+          4
+        ],
         "likelihood": null,
         "experience": "donsol",
         "links": [
@@ -30,8 +43,24 @@
         "latitude": 9.95,
         "longitude": 125.02,
         "description": "In Sogod Bay near Pintuyan, local spotters look for whale sharks feeding naturally. It’s a quieter stop than Donsol and takes more planning to fit into a trip.",
-        "possibleMonths": [11, 12, 1, 2, 3, 4, 5],
-        "bestMonths": [11, 12, 1, 2, 3, 4, 5],
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bestMonths": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
         "likelihood": null,
         "experience": "leyte",
         "links": [
@@ -47,8 +76,24 @@
         "latitude": 24.2,
         "longitude": -110.4,
         "description": "Young whale sharks gather in the shallows of La Paz Bay. Boat access to the viewing area is regulated, and seasonal opening dates can vary.",
-        "possibleMonths": [10, 11, 12, 1, 2, 3, 4],
-        "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+        "possibleMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bestMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3,
+          4
+        ],
         "likelihood": null,
         "links": [
           {
@@ -63,8 +108,27 @@
         "latitude": -7.9,
         "longitude": 39.6,
         "description": "Whale sharks can stay near Mafia Island year-round, but they spend more time deeper and farther offshore outside the main viewing season.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [10, 11, 12, 1, 2],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          10,
+          11,
+          12,
+          1,
+          2
+        ],
         "likelihood": null,
         "links": [
           {
@@ -79,8 +143,21 @@
         "latitude": -22.4,
         "longitude": 113.8,
         "description": "Whale sharks gather off Western Australia’s Ningaloo Reef as food becomes more abundant. Licensed operators use spotter planes to locate them offshore.",
-        "possibleMonths": [3, 4, 5, 6, 7, 8],
-        "bestMonths": [3, 4, 5, 6, 7],
+        "possibleMonths": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bestMonths": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
         "likelihood": null,
         "links": [
           {
@@ -94,10 +171,10 @@
   {
     "name": "Reef fish",
     "image": "reef-safe-sunscreens/reef-safe-sunscreens.jpg",
-    "types": [
-      "Marine",
-      "Fish"
-    ],
+    "group": "Fish",
+    "habitat": "Marine",
+    "type": "Reef fish",
+    "subtype": null,
     "sites": [
       {
         "location": "Tubbataha Reefs",
@@ -105,8 +182,17 @@
         "latitude": 8.89,
         "longitude": 119.86,
         "description": "Liveaboard dive trips reach these remote reefs in the Sulu Sea. Look for schools of reef fish along the coral walls and drop-offs.",
-        "possibleMonths": [3, 4, 5, 6],
-        "bestMonths": [3, 4, 5],
+        "possibleMonths": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "bestMonths": [
+          3,
+          4,
+          5
+        ],
         "likelihood": null,
         "experience": "tubbataha",
         "links": []
@@ -115,10 +201,10 @@
   },
   {
     "name": "Humpback whales",
-    "types": [
-      "Marine",
-      "Mammals"
-    ],
+    "group": "Mammal",
+    "habitat": "Marine",
+    "type": "Whale",
+    "subtype": null,
     "sites": [
       {
         "location": "Maui, Hawaiʻi",
@@ -126,8 +212,19 @@
         "latitude": 20.8,
         "longitude": -156.7,
         "description": "Humpback whales migrate to Hawaiian waters to breed and calve. The waters around Maui are part of the Hawaiian Islands Humpback Whale National Marine Sanctuary.",
-        "possibleMonths": [11, 12, 1, 2, 3, 4],
-        "bestMonths": [1, 2, 3],
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bestMonths": [
+          1,
+          2,
+          3
+        ],
         "likelihood": null,
         "links": []
       }
@@ -135,9 +232,10 @@
   },
   {
     "name": "Atlantic puffins",
-    "types": [
-      "Birds"
-    ],
+    "group": "Bird",
+    "habitat": "Semi-aquatic",
+    "type": "Seabird",
+    "subtype": null,
     "sites": [
       {
         "location": "Eastern Egg Rock, Maine",
@@ -145,8 +243,16 @@
         "latitude": 43.86,
         "longitude": -69.38,
         "description": "Atlantic puffins return to this island off the Maine coast to nest. Boat trips offer a chance to spot puffins on the water or watch them flying back to the colony.",
-        "possibleMonths": [5, 6, 7, 8],
-        "bestMonths": [6, 7],
+        "possibleMonths": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "bestMonths": [
+          6,
+          7
+        ],
         "likelihood": null,
         "links": []
       }
@@ -154,9 +260,10 @@
   },
   {
     "name": "Brown bears",
-    "types": [
-      "Mammals"
-    ],
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bear",
+    "subtype": null,
     "sites": [
       {
         "location": "Brooks River, Alaska",
@@ -164,8 +271,17 @@
         "latitude": 58.55,
         "longitude": -155.78,
         "description": "Brown bears gather along Brooks River in Katmai to feed on salmon. In July, Brooks Falls is a good place to watch them fish. In September, bears often spend more time in the lower river.",
-        "possibleMonths": [6, 7, 8, 9, 10],
-        "bestMonths": [7, 9],
+        "possibleMonths": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [
+          7,
+          9
+        ],
         "likelihood": null,
         "links": []
       }
@@ -173,11 +289,11 @@
   },
   {
     "name": "African lions",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Lion",
     "sites": [
       {
         "location": "Seronera Valley, Serengeti National Park",
@@ -185,8 +301,27 @@
         "latitude": -2.446,
         "longitude": 34.818,
         "description": "Resident lion prides stay in the Seronera Valley year-round. Look for them on granite outcrops during early morning drives, particularly from June to October when the grass is shorter.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [6, 7, 8, 9, 10],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Very Likely",
         "experience": null,
         "links": []
@@ -197,8 +332,26 @@
         "latitude": -1.401,
         "longitude": 35.308,
         "description": "Several lion prides live in Naboisho, where the conservancy limits the number of vehicles at each sighting. July to October offers good viewing, though the prides remain after the migration.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [7, 8, 9, 10],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -209,8 +362,27 @@
         "latitude": -24.394,
         "longitude": 31.778,
         "description": "Drive the grassland roads around Satara as soon as the gates open. Lions often rest on or beside the roads. Thinner vegetation improves visibility from May to September.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [5, 6, 7, 8, 9],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -221,8 +393,27 @@
         "latitude": -19.181,
         "longitude": 15.918,
         "description": "Watch the floodlit waterhole from Okaukuejo rest camp after sunset. Lions visit as other water sources dry up, particularly between June and October.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [6, 7, 8, 9, 10],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -233,8 +424,29 @@
         "latitude": -0.586,
         "longitude": 29.718,
         "description": "Check the broad branches of fig trees for resting lions, especially in the southern part of the park. Access is generally easier from December to February and June to September.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [12, 1, 2, 6, 7, 8, 9],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          12,
+          1,
+          2,
+          6,
+          7,
+          8,
+          9
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -245,8 +457,19 @@
         "latitude": -14.188,
         "longitude": 25.81,
         "description": "Look for lions on raised ground overlooking herds of lechwe and puku. The plains are most accessible from July to October. Flood levels determine whether visits are possible in November.",
-        "possibleMonths": [7, 8, 9, 10, 11],
-        "bestMonths": [7, 8, 9, 10],
+        "possibleMonths": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "bestMonths": [
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -255,11 +478,11 @@
   },
   {
     "name": "Asiatic lions",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Lion",
     "sites": [
       {
         "location": "Gir Wildlife Sanctuary, Sasan Gir, Gujarat",
@@ -267,8 +490,22 @@
         "latitude": 21.169,
         "longitude": 70.596,
         "description": "Book the Gir Jungle Safari from Sasan Gir to see free-ranging lions. Nearby Devalia is enclosed. Sightings around water improve from March to May. The jungle safari closes from 16 June to 15 October.",
-        "possibleMonths": [10, 11, 12, 1, 2, 3, 4, 5, 6],
-        "bestMonths": [3, 4, 5],
+        "possibleMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "bestMonths": [
+          3,
+          4,
+          5
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -279,7 +516,17 @@
         "latitude": 21.851,
         "longitude": 69.699,
         "description": "A small population of Asiatic lions lives in the Barda Hills. Sightings on forest department jeep safaris are uncommon. November to February is cooler, and opening dates vary around the monsoon.",
-        "possibleMonths": [10, 11, 12, 1, 2, 3, 4, 5, 6],
+        "possibleMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
         "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
@@ -289,11 +536,11 @@
   },
   {
     "name": "Bengal tigers",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Tiger",
     "sites": [
       {
         "location": "Ranthambore National Park, lake routes",
@@ -301,8 +548,22 @@
         "latitude": 26.017,
         "longitude": 76.503,
         "description": "Scan the lake margins for tigers, particularly from March to May as water levels fall. Avoid joining groups of vehicles around a sighting. During the monsoon, access may be limited to other zones.",
-        "possibleMonths": [10, 11, 12, 1, 2, 3, 4, 5, 6],
-        "bestMonths": [3, 4, 5],
+        "possibleMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "bestMonths": [
+          3,
+          4,
+          5
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -313,8 +574,22 @@
         "latitude": 23.731,
         "longitude": 81.01,
         "description": "Take several drives from Tala between March and May. Check the edges of meadows and listen for deer alarm calls in the surrounding forest. The main safari zones close during the monsoon.",
-        "possibleMonths": [10, 11, 12, 1, 2, 3, 4, 5, 6],
-        "bestMonths": [3, 4, 5],
+        "possibleMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "bestMonths": [
+          3,
+          4,
+          5
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -325,8 +600,22 @@
         "latitude": 20.192,
         "longitude": 79.335,
         "description": "Tigers often cool off in waterholes from March to May. Visibility improves as the bamboo sheds its leaves. Some buffer routes may remain open during the monsoon closure of the core area.",
-        "possibleMonths": [10, 11, 12, 1, 2, 3, 4, 5, 6],
-        "bestMonths": [3, 4, 5],
+        "possibleMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "bestMonths": [
+          3,
+          4,
+          5
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -337,8 +626,21 @@
         "latitude": 22.154,
         "longitude": 80.666,
         "description": "Watch the edges of meadows where deer feed close to the forest. April and May are particularly good for sightings around Mukki’s waterholes, before the core zones close for the monsoon.",
-        "possibleMonths": [10, 11, 12, 1, 2, 3, 4, 5, 6],
-        "bestMonths": [4, 5],
+        "possibleMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "bestMonths": [
+          4,
+          5
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -349,8 +651,24 @@
         "latitude": 21.739,
         "longitude": 79.337,
         "description": "November and December are good for game drives. From March to May, tigers concentrate around the remaining pools as the forest dries out. Check closing dates for June visits.",
-        "possibleMonths": [10, 11, 12, 1, 2, 3, 4, 5, 6],
-        "bestMonths": [11, 12, 3, 4, 5],
+        "possibleMonths": [
+          10,
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "bestMonths": [
+          11,
+          12,
+          3,
+          4,
+          5
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -361,8 +679,25 @@
         "latitude": 28.452,
         "longitude": 81.251,
         "description": "Join a guided walking safari or jeep drive from Thakurdwara. Between March and May, tigers visit the river to drink and cool off. Allow several hours at a riverside viewpoint.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [3, 4, 5],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          3,
+          4,
+          5
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -373,7 +708,17 @@
         "latitude": 21.858,
         "longitude": 89.806,
         "description": "Scan exposed mudbanks from a boat at low tide for tiger tracks. Direct sightings are exceptionally rare. November to February is cooler for boat trips, and the forest normally closes to visitors from June to August.",
-        "possibleMonths": [9, 10, 11, 12, 1, 2, 3, 4, 5],
+        "possibleMonths": [
+          9,
+          10,
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -383,11 +728,11 @@
   },
   {
     "name": "Siberian tigers",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Tiger",
     "sites": [
       {
         "location": "Sikhote-Alin Biosphere Reserve, Terney",
@@ -395,7 +740,20 @@
         "latitude": 45.049,
         "longitude": 136.614,
         "description": "Winter snow makes Amur tiger tracks easier to find from December to March. Direct sightings are exceptionally rare. Terney marks the region on the map. The UK Foreign Office advises against all travel to Russia.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -407,7 +765,20 @@
         "latitude": 42.863,
         "longitude": 130.366,
         "description": "Siberian tigers live in the forests around Hunchun. Sightings from public areas are exceptionally rare throughout the year. The local natural history museum displays footage from the park’s camera traps.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -417,11 +788,11 @@
   },
   {
     "name": "Sumatran tigers",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Tiger",
     "sites": [
       {
         "location": "Kerinci Seblat National Park, Lempur, Sumatra",
@@ -429,7 +800,20 @@
         "latitude": -2.253,
         "longitude": 101.536,
         "description": "Guided walks from Lempur pass through community-managed woodland into tiger habitat. Look for paw prints near stream crossings. Trails are generally drier from May to September, but sightings are exceptionally rare year-round.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -441,7 +825,20 @@
         "latitude": 3.548,
         "longitude": 98.127,
         "description": "Sumatran tiger sightings are exceptionally rare around Bukit Lawang, even on extended treks. May to September generally offers easier walking conditions. Choose a guide who avoids feeding or approaching wildlife.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -451,11 +848,11 @@
   },
   {
     "name": "African leopards",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Leopard",
     "sites": [
       {
         "location": "Sabi Sand Nature Reserve, Greater Kruger",
@@ -463,8 +860,27 @@
         "latitude": -24.801,
         "longitude": 31.541,
         "description": "Local guides and trackers know the territories of individual leopards. Several drives give a very good chance of a sighting, particularly from May to September when the vegetation thins.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [5, 6, 7, 8, 9],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
         "likelihood": "Very Likely",
         "experience": null,
         "links": []
@@ -475,8 +891,27 @@
         "latitude": -25.12,
         "longitude": 31.915,
         "description": "Follow the H4-1 between Skukuza and Lower Sabie. Check large branches and shaded ground along the river, particularly from May to September. Stop only where other vehicles can pass safely.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [5, 6, 7, 8, 9],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -487,8 +922,26 @@
         "latitude": -13.099,
         "longitude": 31.786,
         "description": "Book a game drive that continues after sunset. July to October is particularly good as prey gathers along the river. Guides should turn spotlights away from leopards stalking prey.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [7, 8, 9, 10],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -499,8 +952,26 @@
         "latitude": -19.166,
         "longitude": 23.75,
         "description": "Search the woodland along the Khwai floodplain from July to October. Impala staring towards the same patch of cover can indicate a nearby predator.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [7, 8, 9, 10],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -511,8 +982,28 @@
         "latitude": 0.594,
         "longitude": 37.56,
         "description": "Look for leopards in the woodland along the Ewaso Ng’iro River early in the morning. January and February and the longer dry spell from June to September offer good visibility.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [1, 2, 6, 7, 8, 9],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          1,
+          2,
+          6,
+          7,
+          8,
+          9
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -523,8 +1014,27 @@
         "latitude": -2.267,
         "longitude": 34.783,
         "description": "Scan the forks of large riverside trees for resting leopards or prey cached in the branches. June to October is particularly good for viewing along the Seronera River.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [6, 7, 8, 9, 10],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -533,11 +1043,11 @@
   },
   {
     "name": "Amur leopards",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Leopard",
     "sites": [
       {
         "location": "Land of the Leopard National Park, Barabash",
@@ -545,7 +1055,20 @@
         "latitude": 43.192,
         "longitude": 131.489,
         "description": "Researchers identify individual Amur leopards from their coat patterns in camera-trap images. Snow can reveal tracks from December to March, but direct sightings are exceptionally rare. The UK Foreign Office advises against all travel to Russia.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -557,7 +1080,20 @@
         "latitude": 42.863,
         "longitude": 130.366,
         "description": "Amur leopards share the forests around Hunchun with Siberian tigers. Both species appear on monitoring cameras, but visitors rarely see either from public areas at any time of year.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -567,11 +1103,11 @@
   },
   {
     "name": "Snow leopards",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Leopard",
     "sites": [
       {
         "location": "Rumbak Valley, Hemis National Park, Ladakh",
@@ -579,8 +1115,18 @@
         "latitude": 34.054,
         "longitude": 77.43,
         "description": "Stay in Rumbak and allow several days to scan ridges with local spotters. February and March are particularly good for watching the lower slopes. A spotting scope is essential for distant views.",
-        "possibleMonths": [11, 12, 1, 2, 3, 4],
-        "bestMonths": [2, 3],
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bestMonths": [
+          2,
+          3
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -591,8 +1137,20 @@
         "latitude": 34.334,
         "longitude": 77.132,
         "description": "Local trackers use viewpoints around Ulley to search several valleys. December to March offers the best prospects. Bring a spotting scope or arrange to share one with your guide.",
-        "possibleMonths": [11, 12, 1, 2, 3, 4],
-        "bestMonths": [12, 1, 2, 3],
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bestMonths": [
+          12,
+          1,
+          2,
+          3
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -603,8 +1161,16 @@
         "latitude": 32.332,
         "longitude": 78.009,
         "description": "Scan cliffs above groups of ibex and blue sheep, particularly in February and March. Join a small local group and watch from a fixed viewpoint to avoid crowding the leopard.",
-        "possibleMonths": [12, 1, 2, 3],
-        "bestMonths": [2, 3],
+        "possibleMonths": [
+          12,
+          1,
+          2,
+          3
+        ],
+        "bestMonths": [
+          2,
+          3
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -615,8 +1181,27 @@
         "latitude": 47.688,
         "longitude": 92.564,
         "description": "From November to March, snow helps local trackers locate trails on the slopes of Jargalant Khairkhan. Allow several days for distant views through a scope. Avoid operators that use bait or guarantee sightings.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [11, 12, 1, 2, 3],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -625,11 +1210,11 @@
   },
   {
     "name": "Mainland clouded leopards",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Leopard",
     "sites": [
       {
         "location": "Kaeng Krachan National Park, Phetchaburi",
@@ -637,7 +1222,20 @@
         "latitude": 12.799,
         "longitude": 99.454,
         "description": "Camera traps have recorded clouded leopards near Ban Krang, including a female with a cub. Direct sightings are exceptionally rare. December to March is generally drier for guided walks. Check seasonal closures before travelling.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -649,7 +1247,20 @@
         "latitude": 14.439,
         "longitude": 101.372,
         "description": "Clouded leopards have been recorded in Khao Yai and the forest corridor to Thap Lan. Sightings on guided walks are exceptionally rare. November to February offers cooler walking conditions.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -659,11 +1270,11 @@
   },
   {
     "name": "Sunda clouded leopards",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Leopard",
     "sites": [
       {
         "location": "Deramakot Forest Reserve, Sabah, Borneo",
@@ -671,7 +1282,20 @@
         "latitude": 5.353,
         "longitude": 117.434,
         "description": "Join guided night drives along the reserve’s old logging roads. Sightings remain uncommon even over several nights. May to September generally offers easier driving conditions. Avoid shining lights directly into the cat’s eyes.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
@@ -683,7 +1307,20 @@
         "latitude": 4.961,
         "longitude": 117.801,
         "description": "Clouded leopards occasionally use forest roads in Danum Valley. Check the road ahead as well as the trees on guided night drives. March to September is generally drier, but sightings remain exceptionally rare.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -693,11 +1330,11 @@
   },
   {
     "name": "Jaguars",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Jaguar",
     "sites": [
       {
         "location": "Porto Jofre, Encontro das Águas State Park, Pantanal",
@@ -705,8 +1342,20 @@
         "latitude": -17.333,
         "longitude": -56.8,
         "description": "Take a boat from Porto Jofre along the Cuiabá River and its tributaries. Sightings are frequent from July to October, with fewer visitors in June and November. Choose a skipper who leaves swimming jaguars a clear route to shore.",
-        "possibleMonths": [6, 7, 8, 9, 10, 11],
-        "bestMonths": [7, 8, 9, 10],
+        "possibleMonths": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "bestMonths": [
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Very Likely",
         "experience": null,
         "links": []
@@ -717,8 +1366,27 @@
         "latitude": -19.966,
         "longitude": -56.308,
         "description": "Join Onçafari trackers on a guided drive. The team has gradually accustomed wild jaguars to vehicles. From June to October, receding floodwater opens up more of the area to vehicles.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [6, 7, 8, 9, 10],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -729,8 +1397,20 @@
         "latitude": -16.853,
         "longitude": -57.505,
         "description": "Take a guided boat trip from Cáceres between July and October. Scan exposed roots and shaded banks for resting jaguars. Stay on permitted waterways outside the ecological station and keep river crossings clear.",
-        "possibleMonths": [6, 7, 8, 9, 10, 11],
-        "bestMonths": [7, 8, 9, 10],
+        "possibleMonths": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "bestMonths": [
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -741,7 +1421,20 @@
         "latitude": 4.672,
         "longitude": -58.685,
         "description": "Jaguars occasionally cross the forest road through Iwokrama. Ask local guides about recent sightings. February to April and September to November are generally drier for travel, with no clear peak in sightings.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
@@ -753,7 +1446,20 @@
         "latitude": 8.481,
         "longitude": -83.589,
         "description": "Check damp sand along the trails around Sirena for jaguar tracks with a local guide. Direct sightings are exceptionally rare year-round. December to April generally offers easier walking conditions.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -765,7 +1471,20 @@
         "latitude": 16.716,
         "longitude": -88.661,
         "description": "Camera traps regularly record jaguars in Cockscomb, but visitors rarely see them. Look for fresh tracks after light rain. February to April is generally drier for walking.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -775,11 +1494,11 @@
   },
   {
     "name": "Cheetahs",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Cheetah",
     "sites": [
       {
         "location": "Ndutu, southern Serengeti ecosystem",
@@ -787,8 +1506,25 @@
         "latitude": -3,
         "longitude": 35,
         "description": "Wildebeest calving draws cheetahs to the Ndutu plains from January to March. Check low mounds overlooking the herds and leave space for hunting. Resident cheetahs remain after the migration.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [1, 2, 3],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          1,
+          2,
+          3
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -799,8 +1535,26 @@
         "latitude": -1.46,
         "longitude": 35.172,
         "description": "July to October offers good visibility across the plains. Research in the Mara links higher tourist numbers to fewer cubs reaching independence. Watch through binoculars and move on if vehicles are already gathering.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [7, 8, 9, 10],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -811,8 +1565,26 @@
         "latitude": -2.548,
         "longitude": 35.1,
         "description": "Scan the open plains, scattered trees and bases of rocky outcrops for cheetahs. July to October offers good visibility. Resident cats remain after the migrating herds move north.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [7, 8, 9, 10],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -823,8 +1595,24 @@
         "latitude": -26.472,
         "longitude": 20.61,
         "description": "After the summer rains, springbok gather in the Auob and Nossob riverbeds. In March and April, scan the lower dune slopes overlooking the herds from the public roads.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [3, 4],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          3,
+          4
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -835,8 +1623,27 @@
         "latitude": -18.806,
         "longitude": 16.941,
         "description": "Check the open grassland between Namutoni and Halali, including the stretches between waterholes. Sparse vegetation makes resting cheetahs easier to spot from June to October.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [6, 7, 8, 9, 10],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -847,8 +1654,25 @@
         "latitude": -21.406,
         "longitude": 23.775,
         "description": "Summer rains attract springbok and gemsbok to new grass in Deception Valley. January to March is generally best for cheetahs, though grazing herds shift with local rainfall.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [1, 2, 3],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          1,
+          2,
+          3
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -857,11 +1681,11 @@
   },
   {
     "name": "Pumas",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Puma",
     "sites": [
       {
         "location": "Torres del Paine, Laguna Azul area",
@@ -869,8 +1693,27 @@
         "latitude": -50.882,
         "longitude": -72.775,
         "description": "Search the eastern grasslands around Laguna Azul with a local tracker. Focus on slopes where guanacos feed, particularly early in the morning from May to September.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [5, 6, 7, 8, 9],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -881,8 +1724,26 @@
         "latitude": -50.98,
         "longitude": -72.801,
         "description": "Authorised guides lead walks on the estancia adjoining Torres del Paine. The main viewing periods are March to April and October to November. Watch resting pumas from a distance and avoid blocking their path.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [3, 4, 10, 11],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          3,
+          4,
+          10,
+          11
+        ],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -893,7 +1754,20 @@
         "latitude": -47.117,
         "longitude": -72.486,
         "description": "Pumas use trails near the Chacabuco Valley campsites, though encounters are uncommon. Scan the surrounding slopes from marked paths. November to March offers longer daylight hours for walking.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
@@ -905,8 +1779,27 @@
         "latitude": -47.158,
         "longitude": -70.667,
         "description": "Join a local tracker from La Posta de los Toldos to search the slopes and canyons around Río Pinturas. March to May and October to November offer the best prospects. Check winter availability.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [3, 4, 5, 10, 11],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -917,7 +1810,20 @@
         "latitude": 8.481,
         "longitude": -83.589,
         "description": "Pumas occasionally use forest trails around Sirena. Walk quietly with a guide and avoid following a cat into the undergrowth. December to April is generally drier, but sightings remain uncommon.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
@@ -929,7 +1835,20 @@
         "latitude": 44.868,
         "longitude": -110.175,
         "description": "Scan rocky slopes above the valleys where elk spend the winter. Snow makes mountain lion tracks easier to find from December to March. Direct sightings are exceptionally rare year-round.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -939,11 +1858,11 @@
   },
   {
     "name": "Eurasian lynx",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Lynx",
     "sites": [
       {
         "location": "Lahemaa National Park",
@@ -951,8 +1870,24 @@
         "latitude": 59.571,
         "longitude": 25.8,
         "description": "Lynx range more widely during the mating season in February and March. Join a local guide around dusk to search forest roads and clearings. Allow several evenings for a possible sighting.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [2, 3],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          2,
+          3
+        ],
         "likelihood": "Unlikely",
         "experience": null,
         "links": []
@@ -963,8 +1898,24 @@
         "latitude": 58.943,
         "longitude": 23.542,
         "description": "Watch the edges of fields near woodland at dusk, particularly in late March and early April. Lynx calls during the mating season are easier to detect than the cats themselves.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [3, 4],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          3,
+          4
+        ],
         "likelihood": "Unlikely",
         "experience": null,
         "links": []
@@ -975,7 +1926,20 @@
         "latitude": 52.7,
         "longitude": 23.867,
         "description": "Look for lynx tracks with a local naturalist after fresh snowfall, particularly in January and February. Direct sightings are exceptionally rare. Check current trail restrictions near the Belarusian border.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -985,11 +1949,11 @@
   },
   {
     "name": "Iberian lynx",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Lynx",
     "sites": [
       {
         "location": "Sierra de Andújar, Jaén, Andalucía",
@@ -997,8 +1961,24 @@
         "latitude": 38.183,
         "longitude": -4.04,
         "description": "Use binoculars or a spotting scope from public viewpoints along the road to La Lancha. Lynx are more active during the mating season in December and January. Allow several mornings.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [12, 1],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          12,
+          1
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -1009,8 +1989,25 @@
         "latitude": 37.132,
         "longitude": -6.483,
         "description": "Search the sandy scrub around El Rocío at first light, focusing on clearings where rabbits feed. Lynx are more active from December to February, though sightings remain uncommon.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [12, 1, 2],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          12,
+          1,
+          2
+        ],
         "likelihood": "Unlikely",
         "experience": null,
         "links": []
@@ -1019,11 +2016,11 @@
   },
   {
     "name": "Bobcats",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Bobcat",
     "sites": [
       {
         "location": "Point Reyes National Seashore, California",
@@ -1031,7 +2028,20 @@
         "latitude": 38.042,
         "longitude": -122.801,
         "description": "Watch the boundary between short grass and coastal scrub for bobcats hunting gophers. A stationary cat can be difficult to see until it pounces. Stay on public paths and give hunting cats space.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Reasonable",
         "experience": null,
@@ -1043,8 +2053,25 @@
         "latitude": 37.729,
         "longitude": -119.61,
         "description": "Check meadow edges on quiet winter mornings, particularly after snowfall. Bobcats live in the valley year-round but are easier to spot from December to February.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [12, 1, 2],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          12,
+          1,
+          2
+        ],
         "likelihood": "Unlikely",
         "experience": null,
         "links": []
@@ -1055,7 +2082,20 @@
         "latitude": 32.254,
         "longitude": -111.197,
         "description": "Bobcats hunt in desert scrub along the outskirts of Tucson. Try a quiet trail near sunrise or sunset, particularly where rabbits are feeding. Sightings are possible throughout the year.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
@@ -1065,11 +2105,11 @@
   },
   {
     "name": "Caracals",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Caracal",
     "sites": [
       {
         "location": "Cape Peninsula, Table Mountain National Park",
@@ -1077,7 +2117,20 @@
         "latitude": -34.352,
         "longitude": 18.489,
         "description": "Caracals live along the edges of Cape Town and throughout the peninsula’s fynbos. Look along open stretches of trail early in the morning. Avoid sharing precise sighting locations.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
@@ -1089,7 +2142,20 @@
         "latitude": -25.767,
         "longitude": 20,
         "description": "Check shaded ground beneath trees and around waterholes in the Auob Valley. March to May is good for wildlife in the riverbed, though caracal sightings remain uncommon throughout the year.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
@@ -1101,7 +2167,20 @@
         "latitude": -3.004,
         "longitude": 35.002,
         "description": "Search the woodland fringes around Ndutu for caracals. Black ear tufts may be visible above the grass. January to March coincides with wildebeest calving, but caracal sightings are uncommon in every season.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
@@ -1111,11 +2190,11 @@
   },
   {
     "name": "Servals",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Serval",
     "sites": [
       {
         "location": "Ngorongoro Crater",
@@ -1123,8 +2202,25 @@
         "latitude": -3.17,
         "longitude": 35.57,
         "description": "Check the edges of marshes from August to October, when shorter grass improves visibility. Watch for servals standing still to locate rodents before leaping onto their prey.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [8, 9, 10],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          8,
+          9,
+          10
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -1135,7 +2231,20 @@
         "latitude": -1.272,
         "longitude": 35.066,
         "description": "Look for servals around Musiara Marsh early in the morning. Recently grazed patches offer the clearest views, so local grass height is a better guide than the calendar.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Reasonable",
         "experience": null,
@@ -1147,7 +2256,20 @@
         "latitude": -2.548,
         "longitude": 35.1,
         "description": "Scan taller grass for the large ears of a hunting serval. July to October offers good visibility across the plains, though serval sightings are occasional throughout the year.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
@@ -1157,11 +2279,11 @@
   },
   {
     "name": "Ocelots",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Ocelot",
     "sites": [
       {
         "location": "Fazenda San Francisco, Miranda, southern Pantanal",
@@ -1169,7 +2291,20 @@
         "latitude": -20.14,
         "longitude": -56.622,
         "description": "Join an evening drive along the farm tracks. Ocelots hunt small rodents in the surrounding fields. June to September generally offers easier access. Check that the operator uses no bait.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Reasonable",
         "experience": null,
@@ -1181,7 +2316,20 @@
         "latitude": -16.257,
         "longitude": -56.623,
         "description": "Stop at a lodge offering guided night drives along the Transpantaneira. Check roadside vegetation and low branches for ocelots. Road conditions are generally better from July to October.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
@@ -1193,7 +2341,20 @@
         "latitude": 16.716,
         "longitude": -88.661,
         "description": "Camera traps have identified individual ocelots along the sanctuary’s forest trails. Direct sightings are exceptionally rare. February to April is generally drier for walking.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -1203,11 +2364,11 @@
   },
   {
     "name": "Pallas’s cats",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Pallas’s cat",
     "sites": [
       {
         "location": "Sükhbaatar Province, eastern steppe",
@@ -1215,8 +2376,30 @@
         "latitude": 46.681,
         "longitude": 113.279,
         "description": "Local trackers scan rocky slopes early and late in the day. Try July and August or October to March. Pallas’s cats often flatten themselves against rocks when disturbed. Avoid active dens, especially in spring.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [7, 8, 10, 11, 12, 1, 2, 3],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          7,
+          8,
+          10,
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
         "likelihood": "Reasonable",
         "experience": null,
         "links": []
@@ -1227,8 +2410,26 @@
         "latitude": 32.789,
         "longitude": 78.996,
         "description": "Scan rocky ground around Hanle through a spotting scope, particularly near pikas. December to March offers good visibility. Avoid off-road pursuits and check permit requirements for the route.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [12, 1, 2, 3],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          12,
+          1,
+          2,
+          3
+        ],
         "likelihood": "Unlikely",
         "experience": null,
         "links": []
@@ -1237,11 +2438,11 @@
   },
   {
     "name": "Sand cats",
-    "types": [
-      "Mammals",
-      "Wild cats"
-    ],
     "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cat",
+    "subtype": "Sand cat",
     "sites": [
       {
         "location": "Dakhla–Aousserd road, Oued Ed-Dahab",
@@ -1249,8 +2450,26 @@
         "latitude": 23.649,
         "longitude": -15.906,
         "description": "From November to February, sand cats sometimes start hunting before sunset. Allow several evenings with a local spotter. Stay on the road, avoid chasing or spotlighting cats, and check current travel advice and landmine risks.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        "bestMonths": [11, 12, 1, 2],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          11,
+          12,
+          1,
+          2
+        ],
         "likelihood": "Unlikely",
         "experience": null,
         "links": []
@@ -1261,7 +2480,20 @@
         "latitude": 31.099,
         "longitude": -4.012,
         "description": "A sand cat photographed near Merzouga in February 2019 was the first reported local sighting in almost three decades. Encounters are exceptionally rare, with no established peak season.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,
@@ -1273,7 +2505,20 @@
         "latitude": 31.572,
         "longitude": 37.122,
         "description": "A camera trap recorded a sand cat in Al-Dahek in February 2024. Direct sightings are exceptionally rare throughout the year. The map pin marks the wider desert area.",
-        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
         "experience": null,

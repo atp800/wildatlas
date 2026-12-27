@@ -402,6 +402,18 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   margin-bottom: 20px;
 }
 .filter-trigger:hover, .filter-actions button:hover { opacity: .8; }
+.travel-layout .wildlife-search {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
 .filter-trigger span:empty { display: none; }
 .travel-map .filter-trigger {
   position: absolute;

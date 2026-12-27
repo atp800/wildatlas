@@ -12,6 +12,8 @@ const points = layout.querySelectorAll<HTMLButtonElement>('[data-point]');
 const cards = map.querySelectorAll<HTMLElement>('[data-card]');
 const sites = [...map.querySelectorAll<HTMLButtonElement>('[data-name]')];
 const animals = layout.querySelectorAll<HTMLDetailsElement>('.animal-locations');
+const searchInput = layout.querySelector<HTMLInputElement>('.wildlife-search')!;
+let searchQuery = '';
 const filters = layout.querySelector<HTMLDialogElement>('#wildlife-filters')!;
 const form = filters.querySelector('form')!;
 let applied = new FormData(form);
@@ -111,14 +113,21 @@ function updatePins() {
   highlightGroup();
 }
 
-function applyFilters() {
-  const names = applied.getAll('animal');
+function applyFilters(reset = true) {
+  const groups = applied.getAll('group');
+  const habitats = applied.getAll('habitat');
   const types = applied.getAll('type');
+  const subtypes = applied.getAll('subtype');
   const months = applied.getAll('month');
+  const words = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean)
+    .map(word => new RegExp('(^|[^a-z0-9])' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   const monthRange = applied.get('month-range') === 'best' ? 'bestMonths' : 'possibleMonths';
   matches = sites.filter(({dataset: site}) =>
-    (!names.length || names.includes(site.name!)) &&
-    (!types.length || site.types!.split(',').some(type => types.includes(type))) &&
+    (!groups.length || groups.includes(site.group!)) &&
+    (!habitats.length || habitats.includes(site.habitat!)) &&
+    (!types.length || types.includes(site.type!)) &&
+    (!subtypes.length || subtypes.includes(site.subtype!)) &&
+    words.every(word => word.test(site.search!)) &&
     (!months.length || site[monthRange]!.split(',').some(month => months.includes(month)))
   );
   pinScale = 0;
@@ -132,10 +141,10 @@ function applyFilters() {
     animal.hidden = !count;
     animal.querySelector('summary small')!.textContent = count === 1 ? '1 location' : count + ' locations';
   }
-  const count = names.length + types.length + months.length;
+  const count = groups.length + habitats.length + types.length + subtypes.length + months.length + (words.length ? 1 : 0);
   for (const badge of layout.querySelectorAll('[data-count]')) badge.textContent = count ? '(' + count + ')' : '';
   layout.querySelector<HTMLElement>('[data-clear]')!.hidden = !count;
-  if (mode === 'wildlife') resetView();
+  if (mode === 'wildlife') reset ? resetView() : draw();
 }
 
 function showMode(next: typeof mode) {
@@ -332,6 +341,11 @@ form.addEventListener('submit', event => {
   filters.close();
 });
 
+searchInput.addEventListener('input', () => {
+  searchQuery = searchInput.value;
+  applyFilters(false);
+});
+
 function locateExperience(id: string) {
   for (const panel of layout.querySelectorAll<HTMLDialogElement>('.travel-dialog[open]')) panel.close();
   const targets = [...cards].filter(card => card.dataset.open === id || card.dataset.experience === id);
@@ -342,6 +356,8 @@ function locateExperience(id: string) {
   showMode(point.startsWith('route') ? 'route' : 'wildlife');
   if (mode === 'wildlife' && !matches.some(pin => pin.dataset.point === point)) {
     applied = new FormData();
+    searchQuery = '';
+    searchInput.value = '';
     applyFilters();
   }
   revealPoint(point);
@@ -375,6 +391,8 @@ layout.addEventListener('click', event => {
   }
   if (data.clear !== undefined) {
     applied = new FormData();
+    searchQuery = '';
+    searchInput.value = '';
     applyFilters();
   }
   if (data.point) {
