@@ -1,0 +1,14 @@
+{
+  "title": "Phnom Penh",
+  "description": "Cambodia’s capital offers riverside walks, markets and important memorial sites.",
+  "vibe": "Busy and urban",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Visit Tuol Sleng",
+    "Explore the Royal Palace area",
+    "Browse the Central Market"
+  ]
+}

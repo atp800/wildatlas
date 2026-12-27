@@ -16,6 +16,7 @@ if (route.level === 'regional' && !regional) throw new Error('Missing regional i
 
 const facts = destination ?? internationalInfo;
 const phraseLabels = ['Yes', 'No', 'Please', 'Thank you', 'Just looking, thanks', 'Can I have …?'];
+const phraseKeys = ['yes', 'no', 'please', 'thanks', 'looking', 'ordering'] as const;
 const projects = route.points.map(point => project(point.longitude, point.latitude));
 const x = projects.map(point => point.x);
 const y = projects.map(point => point.y);
@@ -33,7 +34,11 @@ const expense = '£'.repeat(facts.expense[0]) + '–' + '£'.repeat(facts.expens
 <template data-route-profile={route.id}>
   <article class="route-profile">
     {destination && (
-      destination.photo ? (
+      destination.image ? (
+        <figure class="route-profile-visual">
+          <img src={destination.image} alt={destination.imageAlt ?? route.title} loading="lazy" decoding="async" />
+        </figure>
+      ) : destination.photo && !regional ? (
         <figure class="route-profile-visual">
           <Image src={experiences[destination.photo.experience].image} alt={destination.photo.alt} width={840} height={400} />
           <figcaption>{destination.photo.caption}</figcaption>
@@ -65,6 +70,12 @@ const expense = '£'.repeat(facts.expense[0]) + '–' + '£'.repeat(facts.expens
         <div><dt>General</dt><dd>{facts.safety.general}</dd></div>
         <div><dt>Women travellers</dt><dd>{facts.safety.women}</dd></div>
         <div><dt>LGBTQ+ travellers</dt><dd>{facts.safety.lgbtq}</dd></div>
+        {(national?.safety.drugs || facts.safety.drugs) && (
+          <div><dt>Drug laws and enforcement</dt>
+            {national?.safety.drugs && <dd>{national.safety.drugs}</dd>}
+            {facts.safety.drugs && facts.safety.drugs !== national?.safety.drugs && <dd>{facts.safety.drugs}</dd>}
+          </div>
+        )}
       </dl>
     </section>
     {destination && <>
@@ -75,7 +86,7 @@ const expense = '£'.repeat(facts.expense[0]) + '–' + '£'.repeat(facts.expens
         <summary>Useful phrases</summary>
         <p>{destination.phraseLanguage}</p>
         <dl>
-          {phraseLabels.map((phrase, index) => <div><dt>{phrase}</dt><dd>{destination.phrases[index]}</dd></div>)}
+          {phraseLabels.map((phrase, index) => <div><dt>{phrase}</dt><dd>{destination.phrases[phraseKeys[index]]}</dd></div>)}
         </dl>
       </details>
       {destination.guide && <section><h3>Travel guide</h3><a href={destination.guide.href}>{destination.guide.title}</a></section>}

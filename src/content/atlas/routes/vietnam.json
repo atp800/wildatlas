@@ -1,0 +1,379 @@
+{
+  "id": "vietnam",
+  "title": "Vietnam",
+  "description": "Start in Ho Chi Minh City and explore the Mekong Delta and Phu Quoc. Head up the coast from Mui Ne to Hoi An and Da Nang, continue north through Hue, Phong Nha and Ninh Binh, then finish in Hanoi and the northern mountains of Ha Giang, Cao Bang and Sapa.",
+  "onward": {
+    "route": "philippines",
+    "label": "Continue to The Philippines",
+    "legs": [
+      {
+        "mode": "plane",
+        "label": "Road transfer + flights",
+        "note": "Sapa → Hanoi, then fly via Manila to Busuanga Airport for Coron"
+      }
+    ]
+  },
+  "legs": [
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "van",
+          "label": "Group transfer"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Coach + ferry",
+          "note": "via Ha Tien"
+        },
+        {
+          "mode": "van",
+          "label": "Group transfer",
+          "note": "via Ha Tien"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer",
+          "note": "via Ha Tien"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Ferry + coach",
+          "note": "via Ha Tien"
+        },
+        {
+          "mode": "plane",
+          "label": "Flight",
+          "note": "direct"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "van",
+          "label": "Group transfer"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "van",
+          "label": "Group transfer"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Night bus"
+        },
+        {
+          "mode": "train",
+          "label": "Train + road transfer",
+          "note": "Nha Trang station → Da Nang station, then onward to Hoi An",
+          "source": {
+            "label": "Vietnam tourism transport guide",
+            "url": "https://vietnam.travel/place-to-go/south-central-coast-central-highlands/da-nang/",
+            "checked": "2026-12-27"
+          }
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "scooter",
+          "label": "One-way moped hire",
+          "note": "via Hai Van Pass"
+        },
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "train",
+          "label": "Train"
+        },
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "train",
+          "label": "Train + local bus"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Night bus"
+        },
+        {
+          "mode": "train",
+          "label": "Train + local bus"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus + ferry"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus + ferry"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan + ferry"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Night bus"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan"
+        },
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "van",
+          "label": "Group transfer"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Night bus",
+          "note": "via Hanoi"
+        },
+        {
+          "mode": "train",
+          "label": "Night bus + night train",
+          "note": "via Hanoi"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan",
+          "note": "via Hanoi"
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "name": "Ho Chi Minh City",
+      "longitude": 106.7,
+      "latitude": 10.78
+    },
+    {
+      "name": "Mekong Delta",
+      "longitude": 105.78,
+      "latitude": 10.04,
+      "detail": "Explore the delta from Can Tho"
+    },
+    {
+      "name": "Phu Quoc",
+      "longitude": 103.97,
+      "latitude": 10.22,
+      "via": [
+        {
+          "longitude": 104.48,
+          "latitude": 10.38
+        }
+      ]
+    },
+    {
+      "name": "Ho Chi Minh City",
+      "longitude": 106.7,
+      "latitude": 10.78
+    },
+    {
+      "name": "Mui Ne",
+      "longitude": 108.29,
+      "latitude": 10.93
+    },
+    {
+      "name": "Da Lat",
+      "longitude": 108.44,
+      "latitude": 11.94
+    },
+    {
+      "name": "Nha Trang",
+      "longitude": 109.2,
+      "latitude": 12.24
+    },
+    {
+      "name": "Hoi An",
+      "longitude": 108.33,
+      "latitude": 15.88,
+      "via": [
+        {
+          "longitude": 109.22,
+          "latitude": 13.77
+        }
+      ]
+    },
+    {
+      "name": "Da Nang",
+      "longitude": 108.2,
+      "latitude": 16.05
+    },
+    {
+      "name": "Hue",
+      "longitude": 107.59,
+      "latitude": 16.46
+    },
+    {
+      "name": "Phong Nha",
+      "longitude": 106.31,
+      "latitude": 17.61
+    },
+    {
+      "name": "Ninh Binh / Tam Coc",
+      "short": "Ninh Binh",
+      "longitude": 105.94,
+      "latitude": 20.22
+    },
+    {
+      "name": "Ha Long Bay / Cat Ba",
+      "short": "Cat Ba",
+      "longitude": 107.05,
+      "latitude": 20.73
+    },
+    {
+      "name": "Hanoi",
+      "longitude": 105.85,
+      "latitude": 21.03
+    },
+    {
+      "name": "Ha Giang",
+      "longitude": 104.98,
+      "latitude": 22.82
+    },
+    {
+      "name": "Cao Bang",
+      "longitude": 106.25,
+      "latitude": 22.67
+    },
+    {
+      "name": "Sapa",
+      "longitude": 103.84,
+      "latitude": 22.34
+    }
+  ]
+}

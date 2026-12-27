@@ -1,0 +1,14 @@
+{
+  "title": "Mae Hong Son",
+  "description": "A mountain town arranged around a small lake and Shan-style temples.",
+  "vibe": "Quiet mountain base",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Walk around Jong Kham Lake",
+    "Visit Wat Phra That Doi Kong Mu",
+    "Explore the morning market"
+  ]
+}

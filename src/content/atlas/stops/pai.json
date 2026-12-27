@@ -1,0 +1,14 @@
+{
+  "title": "Pai",
+  "description": "A small valley town surrounded by hills, with cafés and a compact walking street.",
+  "vibe": "Social and slow-paced",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Walk the evening market",
+    "Visit hot springs",
+    "Explore Pai Canyon in daylight"
+  ]
+}

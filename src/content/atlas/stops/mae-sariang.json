@@ -1,0 +1,14 @@
+{
+  "title": "Mae Sariang",
+  "description": "A riverside staging point on the quieter southern stretch of the Mae Hong Son loop.",
+  "vibe": "Low-key and local",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Walk along the Yuam River",
+    "Visit local temples",
+    "Explore the morning market"
+  ]
+}

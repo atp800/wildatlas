@@ -1,0 +1,14 @@
+{
+  "title": "Koh Rong",
+  "description": "A large island with different beach settlements connected by paths and boats.",
+  "vibe": "Social or secluded depending on the beach",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Swim at a sheltered beach",
+    "Walk between beaches where conditions allow",
+    "Join a snorkelling trip"
+  ]
+}

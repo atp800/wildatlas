@@ -1,0 +1,14 @@
+{
+  "title": "Muang Ngoi",
+  "description": "A small Nam Ou village often reached by boat from Nong Khiaw.",
+  "vibe": "Slow riverside village",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Walk village trails with local advice",
+    "Enjoy the riverfront",
+    "Explore the surrounding rice fields"
+  ]
+}

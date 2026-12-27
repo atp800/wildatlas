@@ -1,0 +1,14 @@
+{
+  "title": "El Nido",
+  "description": "A coastal town that opens onto the limestone islands of Bacuit Bay.",
+  "vibe": "Busy, social and sea-focused",
+  "expense": {
+    "minimum": 2,
+    "maximum": 3
+  },
+  "activities": [
+    "Take a licensed island tour",
+    "Paddle in a lagoon where permitted",
+    "Visit a beach on the mainland"
+  ]
+}

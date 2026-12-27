@@ -1,0 +1,14 @@
+{
+  "title": "Koh Phangan",
+  "description": "A hilly island with distinct party and quieter beach areas.",
+  "vibe": "Social in the south, slower on quieter coasts",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Explore a quieter beach",
+    "Browse Thong Sala’s market",
+    "Choose a night out or a yoga class"
+  ]
+}

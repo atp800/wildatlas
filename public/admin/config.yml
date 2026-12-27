@@ -251,3 +251,214 @@ collections:
       - { name: updated_at, label: Updated, widget: datetime, type: date, required: false }
       - { name: deleted_at, label: Deleted at, widget: string, required: false, default: 'null', hint: 'Leave as the word null unless the article is being retired.' }
       - { name: body, label: Body, widget: markdown }
+
+  - name: atlas_routes
+    label: Atlas Routes
+    folder: src/content/atlas/routes
+    extension: json
+    format: json
+    create: true
+    summary: '{{title}}'
+    fields:
+      - { name: title, label: Route name, widget: string }
+      - { name: id, label: Route ID, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, digits and hyphens.'], hint: Keep this stable once another entry refers to it. }
+      - { name: description, label: Description, widget: text }
+      - name: parts
+        label: Child routes in travel order
+        widget: relation
+        collection: atlas_routes
+        value_field: id
+        display_fields: [title]
+        search_fields: [title, id]
+        multiple: true
+        required: false
+        hint: International routes use these countries and their onward transfers. National routes can use these to combine regional routes.
+      - name: points
+        label: Stops in travel order
+        widget: list
+        required: false
+        hint: Leave empty to use child routes. For countries and regions, each stop name must exactly match an Atlas Stops entry.
+        summary: '{{fields.name}}'
+        fields:
+          - { name: name, label: Stop name, widget: string }
+          - { name: short, label: Short map label, widget: string, required: false }
+          - { name: detail, label: Itinerary note, widget: string, required: false }
+          - &atlas_longitude { name: longitude, label: Longitude, widget: number, value_type: float, min: -180, max: 180, step: 0.0001 }
+          - &atlas_latitude { name: latitude, label: Latitude, widget: number, value_type: float, min: -90, max: 90, step: 0.0001 }
+          - { name: experience, label: Linked experience, widget: select, options: [coron, elNido, cebu, leyte, donsol, tubbataha], required: false }
+          - name: via
+            label: Map waypoints before this stop
+            widget: list
+            required: false
+            fields: [*atlas_longitude, *atlas_latitude]
+      - name: legs
+        label: Transfers between stops
+        widget: list
+        required: false
+        hint: Add one group per gap between consecutive stops. Each group can have multiple transport options.
+        fields:
+          - name: options
+            label: Transport options
+            widget: list
+            min: 1
+            summary: '{{fields.label}}'
+            fields: &atlas_transfer_fields
+              - { name: label, label: Option name, widget: string }
+              - { name: mode, label: Transport mode, widget: select, options: [bus, van, train, boat, plane, car, scooter] }
+              - { name: note, label: Connection details, widget: text, required: false }
+              - { name: duration, label: Approximate duration, widget: string, required: false }
+              - name: source
+                label: Source record
+                widget: object
+                required: false
+                fields:
+                  - { name: label, label: Source name, widget: string }
+                  - { name: url, label: Source URL for editors, widget: string }
+                  - { name: checked, label: Date checked, widget: datetime, type: date }
+      - name: joins
+        label: Transfers between child routes
+        widget: list
+        required: false
+        hint: For a national route assembled from regions, use one group for each connection between regions.
+        fields:
+          - name: options
+            label: Transport options
+            widget: list
+            min: 1
+            fields: *atlas_transfer_fields
+      - name: onward
+        label: Onward travel
+        widget: object
+        required: false
+        fields:
+          - { name: label, label: Onward label, widget: string }
+          - name: route
+            label: Destination route
+            widget: relation
+            collection: atlas_routes
+            value_field: id
+            display_fields: [title]
+            search_fields: [title, id]
+            required: false
+          - name: legs
+            label: Transport options
+            widget: list
+            required: false
+            fields: *atlas_transfer_fields
+
+  - name: atlas_countries
+    label: Atlas Country Guides
+    folder: src/content/atlas/countries
+    extension: json
+    format: json
+    create: true
+    media_folder: /public/atlas-images
+    public_folder: /atlas-images
+    fields:
+      - { name: title, label: CMS entry title, widget: string }
+      - { name: route, label: Country route, widget: relation, collection: atlas_routes, value_field: id, display_fields: [title], search_fields: [title, id] }
+      - &atlas_image { name: image, label: Panel picture, widget: image, required: false }
+      - &atlas_image_alt { name: imageAlt, label: Picture alt text, widget: string, required: false }
+      - { name: timezone, label: Time zone, widget: string }
+      - { name: languages, label: Languages, widget: string }
+      - { name: currency, label: Currency, widget: string }
+      - &atlas_expense
+        name: expense
+        label: Travel expense range
+        widget: object
+        fields:
+          - { name: minimum, label: Shoestring expense, widget: number, value_type: int, min: 1, max: 4 }
+          - { name: maximum, label: Typical backpacker expense, widget: number, value_type: int, min: 1, max: 4 }
+      - &atlas_safety
+        name: safety
+        label: Safety
+        widget: object
+        fields:
+          - { name: general, label: General, widget: text }
+          - { name: women, label: Women travellers, widget: text }
+          - { name: lgbtq, label: LGBTQ+ travellers, widget: text }
+          - { name: drugs, label: Drug laws and enforcement, widget: text, required: false }
+      - { name: phraseLanguage, label: Language for useful phrases, widget: string }
+      - name: phrases
+        label: Useful phrases
+        widget: object
+        fields:
+          - { name: yes, label: 'Yes', widget: string }
+          - { name: no, label: 'No', widget: string }
+          - { name: please, label: Please, widget: string }
+          - { name: thanks, label: Thank you, widget: string }
+          - { name: looking, label: 'Just looking, thanks', widget: string }
+          - { name: ordering, label: Can I have …?, widget: string }
+      - &atlas_transport { name: transport, label: Getting around, widget: text }
+      - &atlas_rides { name: rides, label: Ride services, widget: text }
+      - { name: water, label: Tap water, widget: text }
+      - &atlas_notes { name: notes, label: Travel notes, widget: text }
+      - { name: advice, label: GOV.UK country slug, widget: string, hint: 'The last part of the GOV.UK travel advice URL, for example malaysia.' }
+      - &atlas_guide
+        name: guide
+        label: Travel guide link
+        widget: object
+        required: false
+        fields:
+          - { name: title, label: Link text, widget: string }
+          - { name: href, label: Link path, widget: string }
+      - name: photo
+        label: Existing experience photo
+        widget: object
+        required: false
+        hint: An uploaded panel picture takes precedence over this option.
+        fields:
+          - { name: experience, label: Experience ID, widget: select, options: [coron, elNido, cebu, leyte, donsol, tubbataha] }
+          - { name: alt, label: Picture alt text, widget: string }
+          - { name: caption, label: Caption, widget: string }
+
+  - name: atlas_regions
+    label: Atlas Regional Guides
+    folder: src/content/atlas/regions
+    extension: json
+    format: json
+    create: true
+    media_folder: /public/atlas-images
+    public_folder: /atlas-images
+    fields:
+      - { name: title, label: CMS entry title, widget: string }
+      - { name: route, label: Regional route, widget: relation, collection: atlas_routes, value_field: id, display_fields: [title], search_fields: [title, id] }
+      - *atlas_image
+      - *atlas_image_alt
+      - { name: timezone, label: Time zone override, widget: string, required: false }
+      - { name: languages, label: Languages override, widget: string, required: false }
+      - *atlas_expense
+      - *atlas_safety
+      - *atlas_transport
+      - *atlas_rides
+      - *atlas_notes
+      - *atlas_guide
+
+  - name: atlas_stops
+    label: Atlas Stops
+    folder: src/content/atlas/stops
+    extension: json
+    format: json
+    create: true
+    fields:
+      - { name: title, label: Stop name, widget: string, hint: Match the stop name on each route exactly. }
+      - { name: description, label: Short description, widget: text }
+      - { name: vibe, label: Vibe, widget: string }
+      - { name: drugSafety, label: Local drug law and enforcement note, widget: text, required: false }
+      - *atlas_expense
+      - { name: activities, label: Key activities, widget: list, field: { name: activity, label: Activity, widget: string } }
+
+  - name: atlas_international
+    label: Atlas International Guide
+    files:
+      - name: southeast_asia
+        label: Southeast Asia
+        file: src/content/atlas/international.json
+        format: json
+        fields:
+          - { name: explanation, label: Route explanation, widget: text }
+          - *atlas_expense
+          - { name: budgetNote, label: Travel expense notes, widget: text }
+          - *atlas_safety
+          - { name: vaccinations, label: Vaccinations, widget: text }
+          - { name: tips, label: Useful tips, widget: list, field: { name: tip, label: Tip, widget: text } }

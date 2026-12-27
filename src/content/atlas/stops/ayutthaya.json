@@ -1,0 +1,14 @@
+{
+  "title": "Ayutthaya",
+  "description": "The former Siamese capital is best known for its brick temple ruins.",
+  "vibe": "Historic day trip or laid-back overnight",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Explore the historical park",
+    "Hire a bicycle",
+    "Visit Wat Mahathat"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Huay Xai",
+  "description": "A Mekong border town and the departure point for downstream slow boats.",
+  "vibe": "Practical overnight and river gateway",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Walk the riverfront",
+    "Arrange the slow boat",
+    "Check the market"
+  ]
+}

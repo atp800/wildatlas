@@ -1,0 +1,31 @@
+{
+  "title": "Vietnam",
+  "route": "vietnam",
+  "timezone": "UTC+7",
+  "languages": "Vietnamese, alongside regional languages. English is more common in tourist hubs.",
+  "currency": "Vietnamese dong (VND)",
+  "safety": {
+    "general": "Busy traffic, bag snatching and theft on overnight transport are common concerns. Check mountain road conditions and use reputable operators.",
+    "women": "Vietnam’s main backpacker stops have well-used transport and accommodation options for solo women. Women have reported harassment and indecent assault, and UK travellers have reported sexual assaults linked to unlicensed taxis.",
+    "lgbtq": "Same-sex relationships are legal. Pride events and queer venues exist in big cities. Family and community attitudes vary, especially away from those hubs.",
+    "drugs": "Cannabis and other illegal drugs can incur heavy fines and long prison sentences. The most serious offences can carry the death penalty. Police raid some nightlife venues and can require drug tests. Nitrous oxide balloons are widely available in some nightlife venues, but can cause serious harm."
+  },
+  "phraseLanguage": "Vietnamese",
+  "transport": "City buses, trains and sleeper coaches. Walk central neighbourhoods and hire bikes in places such as Tam Coc or Hoi An.",
+  "rides": "Grab and Xanh SM where available, plus licensed local taxis.",
+  "water": "Avoid drinking untreated tap water. Use a trusted drinking-water refill station or a sealed bottle. Ask your accommodation about its water supply.",
+  "notes": "Hoi An uses Da Nang’s railway station. Allow recovery time after sleeper buses and check where a ticket drops you off before booking an onward ride.",
+  "advice": "vietnam",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "phrases": {
+    "yes": "Vâng / Dạ",
+    "no": "Không",
+    "please": "Làm ơn",
+    "thanks": "Cảm ơn",
+    "looking": "Tôi chỉ xem thôi, cảm ơn",
+    "ordering": "Cho tôi … được không?"
+  }
+}

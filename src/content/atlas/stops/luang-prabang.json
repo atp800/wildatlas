@@ -1,0 +1,14 @@
+{
+  "title": "Luang Prabang",
+  "description": "A historic town between rivers, with temples and nearby waterfalls.",
+  "vibe": "Walkable and calm",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Visit Kuang Si Falls",
+    "Explore old-town temples",
+    "Browse the night market"
+  ]
+}

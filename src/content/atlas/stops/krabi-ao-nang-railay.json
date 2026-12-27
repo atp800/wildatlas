@@ -1,0 +1,14 @@
+{
+  "title": "Krabi / Ao Nang / Railay",
+  "description": "Ao Nang is a practical base, and boat-only Railay sits beneath steep limestone cliffs.",
+  "vibe": "Active beach base",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Climb with a guide at Railay",
+    "Take a long-tail boat",
+    "Explore Krabi’s night market"
+  ]
+}

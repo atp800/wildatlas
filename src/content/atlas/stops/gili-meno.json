@@ -1,0 +1,14 @@
+{
+  "title": "Gili Meno",
+  "description": "A small, quiet island between Gili Trawangan and Gili Air.",
+  "vibe": "Slow and quiet",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Walk the island",
+    "Snorkel responsibly",
+    "Spend time on the beach"
+  ]
+}

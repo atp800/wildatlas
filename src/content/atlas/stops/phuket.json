@@ -1,0 +1,14 @@
+{
+  "title": "Phuket",
+  "description": "A large island with a historic old town and a wide choice of resort beaches.",
+  "vibe": "Busy with quieter corners",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Explore Phuket Old Town",
+    "Visit a beach",
+    "Try a local market"
+  ]
+}

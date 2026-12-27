@@ -1,0 +1,31 @@
+{
+  "title": "Laos",
+  "route": "laos",
+  "timezone": "UTC+7",
+  "languages": "Lao, alongside regional languages. English is more common in tourist hubs.",
+  "currency": "Lao kip (LAK)",
+  "safety": {
+    "general": "Road conditions and access to medical care vary. Stay on established paths in areas affected by unexploded ordnance. Check current methanol and regional warnings.",
+    "women": "Laos has an established solo backpacker circuit, especially around Luang Prabang and Vang Vieng. UK travel advice flags a risk of harassment for people travelling alone. Outside the main hubs, transport and access to help are more limited.",
+    "lgbtq": "Same-sex relationships are not criminalised. Queer venues are limited outside larger centres, and public affection can draw attention in more conservative settings.",
+    "drugs": "Cannabis possession is illegal, and even small amounts can lead to arrest and a long prison sentence. Trafficking can carry the death penalty. Police raid some venues frequented by visitors and may require drug tests."
+  },
+  "phraseLanguage": "Lao, approximate romanisation",
+  "transport": "Shared minivans and buses, the Laos–China Railway and riverboats. Hire bicycles in Luang Prabang or on the 4000 Islands.",
+  "rides": "LOCA in covered cities, local tuk-tuks and guesthouse-arranged drivers.",
+  "water": "Avoid drinking untreated tap water. Use a trusted drinking-water refill station or a sealed bottle. Ask your accommodation about its water supply.",
+  "notes": "The usual Huay Xai slow boat runs over two days via Pakbeng. Check whether your ticket includes the overnight stay and transfers. Carry kip for rural stretches.",
+  "advice": "laos",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "phrases": {
+    "yes": "Maen",
+    "no": "Bo maen",
+    "please": "Kaluna",
+    "thanks": "Khop chai",
+    "looking": "Kho boeng kon, khop chai",
+    "ordering": "Kho … dai bo?"
+  }
+}

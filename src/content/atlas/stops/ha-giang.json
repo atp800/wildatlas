@@ -1,0 +1,14 @@
+{
+  "title": "Ha Giang",
+  "description": "A mountain city and common starting point for the loop through Dong Van.",
+  "vibe": "Scenic and road-trip focused",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Take a licensed guided loop",
+    "Visit Dong Van",
+    "Stop at Ma Pi Leng viewpoints"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Nusa Lembongan",
+  "description": "A small island with sheltered bays and access to nearby reefs.",
+  "vibe": "Laid-back and snorkel-focused",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Visit the mangroves",
+    "Book a snorkel trip",
+    "Walk to a coastal viewpoint"
+  ]
+}

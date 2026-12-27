@@ -1,0 +1,14 @@
+{
+  "title": "Mekong Delta",
+  "description": "A river and farming region that can be explored from Can Tho.",
+  "vibe": "Riverside, early mornings and local markets",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Visit Cai Rang floating market",
+    "Take a small canal boat",
+    "Cycle on quieter local lanes"
+  ]
+}

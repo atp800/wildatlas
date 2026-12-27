@@ -1,0 +1,14 @@
+{
+  "title": "Donsol",
+  "description": "A Bicol coastal town with seasonal, regulated whale shark encounters.",
+  "vibe": "Quiet and wildlife-focused",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Check the season before booking",
+    "Use a registered whale shark operator",
+    "Take a river trip"
+  ]
+}

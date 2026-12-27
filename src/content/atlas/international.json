@@ -1,0 +1,20 @@
+{
+  "explanation": "Begin in Singapore for straightforward public transport and an easy first landing. Travel overland through Malaysia’s west-coast cities before crossing into Thailand via Hat Yai. Bangkok and South Thailand’s established hostel and ferry networks help first-time visitors find their feet. Then head north and into Laos, continue through Cambodia and Vietnam, and finish with island-hopping in the Philippines and Indonesia.",
+  "expense": {
+    "minimum": 1,
+    "maximum": 4
+  },
+  "budgetNote": "Hostels, street food and mainland buses stretch the budget. Singapore accommodation, flights between countries, fast boats and diving can raise the daily average sharply.",
+  "safety": {
+    "general": "Roads, boats and weather are bigger day-to-day concerns on much of this itinerary than violent crime. Check advice for each country and border, especially before remote road travel or sea crossings.",
+    "women": "The established backpacker circuit is widely used by solo women, but the experience varies between destinations and settings. Singapore has comparatively low violent crime. In other stops, reported risks include harassment, drink spiking and sexual assault, with transport and access to help varying most after dark and outside tourist hubs.",
+    "lgbtq": "Legal rights and social attitudes change across borders and between cities and rural areas. Thailand recognises same-sex marriage. Bali and major cities can have visible queer venues, while some destinations are more conservative. Check country-specific guidance.",
+    "drugs": "Drug laws and penalties vary by country. A product sold visibly in one destination may still be illegal there or at the next border. Depending on the country and offence, penalties can include long prison sentences or death. Check official rules for each destination and transit country, especially for cannabis, CBD and controlled medicines."
+  },
+  "vaccinations": "Ask a travel health clinic at least eight weeks before departure. Review routine vaccines and ask about hepatitis A and typhoid for your itinerary. Depending on destinations and activities, discuss hepatitis B, rabies and Japanese encephalitis. Ask about malaria prevention separately. Recommendations vary by country, time of year and time spent in rural areas.",
+  "tips": [
+    "Use 12Go Asia to compare some routes. Check the operator directly for baggage terms, pickup points and final sailings.",
+    "Download offline maps and keep digital copies of bookings. Local SIMs and eSIMs are useful in cities, but coverage can drop on islands, mountain roads and boats.",
+    "Keep cash for remote stops and check which border crossings accept your visa. Give ferry-to-flight connections a generous buffer."
+  ]
+}

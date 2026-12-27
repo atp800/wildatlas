@@ -1,0 +1,14 @@
+{
+  "title": "Coron",
+  "description": "A Palawan-area base for limestone lakes, boat trips and wreck diving.",
+  "vibe": "Active, boat-trip focused",
+  "expense": {
+    "minimum": 2,
+    "maximum": 3
+  },
+  "activities": [
+    "Visit the lakes with a licensed boat",
+    "Book a wreck dive suited to your level",
+    "Walk up Mount Tapyas"
+  ]
+}

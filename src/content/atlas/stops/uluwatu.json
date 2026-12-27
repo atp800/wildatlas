@@ -1,0 +1,14 @@
+{
+  "title": "Uluwatu",
+  "description": "A cliff-lined peninsula with surf breaks, temples and small beaches.",
+  "vibe": "Spread-out surf and sunset base",
+  "expense": {
+    "minimum": 2,
+    "maximum": 3
+  },
+  "activities": [
+    "Visit Uluwatu Temple",
+    "Watch a Kecak performance",
+    "Choose a beach for the tide and swell"
+  ]
+}

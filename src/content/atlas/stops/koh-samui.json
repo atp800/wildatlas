@@ -1,0 +1,14 @@
+{
+  "title": "Koh Samui",
+  "description": "A larger Gulf island with an airport, ferry piers and developed beach towns.",
+  "vibe": "Convenient and resort-oriented",
+  "expense": {
+    "minimum": 2,
+    "maximum": 3
+  },
+  "activities": [
+    "Explore Fisherman’s Village",
+    "Swim at a patrolled beach",
+    "Visit Ang Thong on a licensed boat"
+  ]
+}

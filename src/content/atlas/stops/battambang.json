@@ -1,0 +1,14 @@
+{
+  "title": "Battambang",
+  "description": "A riverside arts city with nearby villages and Phnom Sampov.",
+  "vibe": "Quieter and creative",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Visit local galleries",
+    "See the bat emergence at Phnom Sampov",
+    "Tour nearby villages"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "George Town, Penang",
+  "description": "Penang’s historic port city is known for its layered architecture, hawker stalls and street art.",
+  "vibe": "Walkable, creative and especially good for food",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Walk the UNESCO-listed old town",
+    "Try Penang hawker dishes",
+    "Visit Penang Hill"
+  ]
+}

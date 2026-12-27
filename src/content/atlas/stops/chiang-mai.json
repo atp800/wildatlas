@@ -1,0 +1,14 @@
+{
+  "title": "Chiang Mai",
+  "description": "An old walled city with excellent food and easy access to northern mountains.",
+  "vibe": "Relaxed city with a strong hostel scene",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Explore old-city temples",
+    "Take a cooking class",
+    "Visit Doi Suthep"
+  ]
+}

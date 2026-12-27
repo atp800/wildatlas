@@ -1,0 +1,83 @@
+{
+  "id": "malaysia",
+  "title": "Malaysia",
+  "description": "Travel up Peninsular Malaysia from historic Melaka through Kuala Lumpur and Ipoh to George Town in Penang. Continue north via Hat Yai to Bangkok.",
+  "onward": {
+    "route": "thailand",
+    "label": "Continue to Thailand",
+    "legs": [
+      {
+        "mode": "train",
+        "label": "Ferry + trains via Hat Yai",
+        "note": "George Town → Butterworth → Padang Besar → Hat Yai → Bangkok. Book the Thai legs separately and leave time for the border and connections.",
+        "source": {
+          "label": "KTMB Komuter Utara",
+          "url": "https://www.ktmb.com.my/komuter-utara/",
+          "checked": "2026-12-27"
+        }
+      }
+    ]
+  },
+  "legs": [
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Coach",
+          "note": "Melaka Sentral → Terminal Bersepadu Selatan, then local transport into Kuala Lumpur"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "train",
+          "label": "KTM ETS train",
+          "note": "KL Sentral → Ipoh",
+          "source": {
+            "label": "KTMB ETS routes",
+            "url": "https://www.ktmb.com.my/ets-platinum/",
+            "checked": "2026-12-27"
+          }
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "train",
+          "label": "Train + ferry",
+          "note": "Ipoh → Butterworth, then the Penang ferry to George Town",
+          "source": {
+            "label": "KTMB Komuter Utara",
+            "url": "https://www.ktmb.com.my/komuter-utara/",
+            "checked": "2026-12-27"
+          }
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "name": "Melaka",
+      "longitude": 102.25,
+      "latitude": 2.19
+    },
+    {
+      "name": "Kuala Lumpur",
+      "longitude": 101.69,
+      "latitude": 3.14
+    },
+    {
+      "name": "Ipoh",
+      "longitude": 101.08,
+      "latitude": 4.6
+    },
+    {
+      "name": "George Town, Penang",
+      "short": "George Town",
+      "longitude": 100.34,
+      "latitude": 5.42
+    }
+  ]
+}

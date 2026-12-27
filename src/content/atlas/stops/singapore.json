@@ -1,0 +1,14 @@
+{
+  "title": "Singapore",
+  "description": "A compact city-state with easy public transport and neighbourhoods that are rewarding on foot.",
+  "vibe": "Orderly, lively and easy to navigate",
+  "expense": {
+    "minimum": 2,
+    "maximum": 4
+  },
+  "activities": [
+    "Eat at a hawker centre",
+    "Walk Marina Bay",
+    "Explore Kampong Glam"
+  ]
+}

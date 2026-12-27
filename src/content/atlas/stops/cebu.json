@@ -1,0 +1,14 @@
+{
+  "title": "Cebu",
+  "description": "A city and island transport hub with heritage sights and access to beaches and reefs.",
+  "vibe": "Busy city base with island day trips",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Explore Cebu City’s heritage sights",
+    "Visit a public market",
+    "Snorkel off Moalboal if heading south"
+  ]
+}

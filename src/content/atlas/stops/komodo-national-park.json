@@ -1,0 +1,14 @@
+{
+  "title": "Komodo National Park",
+  "description": "A protected group of islands where ranger-led walks and regulated boat trips are the main access.",
+  "vibe": "Wildlife and boat-trip focused",
+  "expense": {
+    "minimum": 2,
+    "maximum": 4
+  },
+  "activities": [
+    "Walk with a ranger",
+    "Snorkel with a licensed boat",
+    "Check park access and fees"
+  ]
+}

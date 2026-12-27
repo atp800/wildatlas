@@ -1,0 +1,14 @@
+{
+  "title": "Bangkok",
+  "description": "Thailand’s capital pairs busy markets and temples with easy rail and river connections.",
+  "vibe": "Fast-paced and social",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "See Wat Pho",
+    "Ride a Chao Phraya ferry",
+    "Eat in Chinatown"
+  ]
+}

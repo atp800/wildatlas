@@ -1,0 +1,14 @@
+{
+  "title": "Canggu",
+  "description": "A southwest Bali surf hub between beach roads, cafés and co-working spaces.",
+  "vibe": "Social, busy and spread out",
+  "expense": {
+    "minimum": 2,
+    "maximum": 3
+  },
+  "activities": [
+    "Take a surf lesson",
+    "Visit a market",
+    "Watch sunset at the beach"
+  ]
+}

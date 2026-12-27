@@ -1,0 +1,14 @@
+{
+  "title": "Sapa",
+  "description": "A mountain town used as a base for terraced-valley walks.",
+  "vibe": "Lively town with quieter valley stays",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Book a village walk with a local guide",
+    "See rice terraces in season",
+    "Visit Fansipan if conditions suit"
+  ]
+}

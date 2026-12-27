@@ -1,0 +1,14 @@
+{
+  "title": "Sihanoukville",
+  "description": "A coastal city and transport hub for the nearby islands.",
+  "vibe": "Busy ferry gateway",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Check in at the correct ferry terminal",
+    "Explore a city market",
+    "Visit Otres if you have time"
+  ]
+}

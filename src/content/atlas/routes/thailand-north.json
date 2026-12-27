@@ -1,0 +1,144 @@
+{
+  "id": "thailand-north",
+  "title": "North Thailand",
+  "description": "Head north from Bangkok through Ayutthaya and Sukhothai to Chiang Mai. Loop through Pai, Mae Hong Son and Mae Sariang, return to Chiang Mai and continue to Chiang Rai.",
+  "onward": {
+    "route": "laos",
+    "label": "Continue to Laos",
+    "legs": [
+      {
+        "mode": "bus",
+        "label": "Road transfers",
+        "note": "Chiang Rai → Chiang Khong → Huay Xai, via the Fourth Thai–Lao Friendship Bridge",
+        "source": {
+          "label": "Laos tourism guide",
+          "url": "https://www.tourismlaos.org/northern-provinces/bokeo/",
+          "checked": "2026-12-27"
+        }
+      }
+    ]
+  },
+  "legs": [
+    {
+      "options": [
+        {
+          "mode": "train",
+          "label": "Train"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "train",
+          "label": "Train + local bus",
+          "note": "via Phitsanulok"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Coach"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "van",
+          "label": "Minivan"
+        },
+        {
+          "mode": "scooter",
+          "label": "One-way moped hire",
+          "note": "check licence and insurance requirements"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "van",
+          "label": "Minivan"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Coach"
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "name": "Bangkok",
+      "longitude": 100.5,
+      "latitude": 13.75
+    },
+    {
+      "name": "Ayutthaya",
+      "longitude": 100.57,
+      "latitude": 14.36
+    },
+    {
+      "name": "Sukhothai",
+      "longitude": 99.7,
+      "latitude": 17.02
+    },
+    {
+      "name": "Chiang Mai",
+      "longitude": 98.99,
+      "latitude": 18.79
+    },
+    {
+      "name": "Pai",
+      "longitude": 98.44,
+      "latitude": 19.36
+    },
+    {
+      "name": "Mae Hong Son",
+      "longitude": 97.97,
+      "latitude": 19.3
+    },
+    {
+      "name": "Mae Sariang",
+      "longitude": 97.93,
+      "latitude": 18.16
+    },
+    {
+      "name": "Chiang Mai",
+      "longitude": 98.99,
+      "latitude": 18.79
+    },
+    {
+      "name": "Chiang Rai",
+      "longitude": 99.83,
+      "latitude": 19.91
+    }
+  ]
+}

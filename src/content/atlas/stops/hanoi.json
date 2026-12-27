@@ -1,0 +1,14 @@
+{
+  "title": "Hanoi",
+  "description": "The capital’s dense old city sits among lakes, markets and museums.",
+  "vibe": "Busy, walkable in parts and excellent for food",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Walk around Hoan Kiem Lake",
+    "Explore the Old Quarter",
+    "Visit the Temple of Literature"
+  ]
+}

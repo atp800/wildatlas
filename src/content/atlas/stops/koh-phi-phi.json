@@ -1,0 +1,14 @@
+{
+  "title": "Koh Phi Phi",
+  "description": "Limestone cliffs and boat trips surround a compact, walkable island hub.",
+  "vibe": "Busy, scenic and social",
+  "expense": {
+    "minimum": 2,
+    "maximum": 3
+  },
+  "activities": [
+    "Hike to the viewpoint",
+    "Book a snorkelling trip",
+    "Check current Maya Bay access rules"
+  ]
+}

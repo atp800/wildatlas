@@ -1,0 +1,24 @@
+{
+  "id": "indonesia",
+  "title": "Indonesia",
+  "description": "Island-hop east from Bali through Lombok, Komodo and Flores.",
+  "parts": [
+    "bali"
+  ],
+  "onward": {
+    "label": "Return to Bali",
+    "legs": [
+      {
+        "mode": "plane",
+        "label": "Flight + road transfer",
+        "note": "Komodo Airport (Labuan Bajo) → Ngurah Rai Airport (Bali), then onward by road",
+        "duration": "About 1 hr 10 min in the air",
+        "source": {
+          "label": "Indonesia tourism guide",
+          "url": "https://www.indonesia.travel/gb/en/travel-ideas/adventure/rute-backpacker-an-dari-bali-ke-labuan-bajo",
+          "checked": "2026-12-27"
+        }
+      }
+    ]
+  }
+}

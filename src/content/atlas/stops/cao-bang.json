@@ -1,0 +1,14 @@
+{
+  "title": "Cao Bang",
+  "description": "A quieter mountain province with waterfalls and karst countryside.",
+  "vibe": "Remote and unhurried",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "See Ban Gioc Falls",
+    "Visit Nguom Ngao Cave",
+    "Stay in a local homestay"
+  ]
+}

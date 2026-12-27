@@ -1,0 +1,14 @@
+{
+  "title": "Nha Trang",
+  "description": "A developed coastal city with a long beach and boat trips into the bay.",
+  "vibe": "Beach city with nightlife",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Walk the seafront",
+    "Visit Po Nagar Cham Towers",
+    "Snorkel with a licensed operator"
+  ]
+}

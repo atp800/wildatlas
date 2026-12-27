@@ -1,0 +1,14 @@
+{
+  "title": "Hoi An",
+  "description": "A former trading port with a pedestrian old town, riverside lanes and nearby beaches.",
+  "vibe": "Atmospheric and busy in the evening",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Walk the old town",
+    "Cycle to An Bang",
+    "Take a cooking class"
+  ]
+}

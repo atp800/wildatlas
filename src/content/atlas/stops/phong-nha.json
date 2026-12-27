@@ -1,0 +1,14 @@
+{
+  "title": "Phong Nha",
+  "description": "A village base for caves and karst scenery near Phong Nha–Ke Bang National Park.",
+  "vibe": "Outdoorsy and laid-back",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Visit Phong Nha Cave",
+    "See Paradise Cave",
+    "Book a guided cave trek"
+  ]
+}

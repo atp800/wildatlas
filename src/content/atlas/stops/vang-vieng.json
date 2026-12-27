@@ -1,0 +1,14 @@
+{
+  "title": "Vang Vieng",
+  "description": "A Nam Song River town between karst hills, caves and lagoons.",
+  "vibe": "Outdoor days and social evenings",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Kayak with a reputable operator",
+    "Visit a lagoon",
+    "Hike to a viewpoint"
+  ]
+}

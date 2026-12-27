@@ -1,0 +1,14 @@
+{
+  "title": "Thakhek",
+  "description": "A small Mekong city and gateway to the Thakhek Loop’s caves and villages.",
+  "vibe": "Practical base for a multi-day loop",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Explore the riverside",
+    "Visit caves with a driver or guide",
+    "Plan an overnight loop"
+  ]
+}

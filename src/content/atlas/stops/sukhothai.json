@@ -1,0 +1,14 @@
+{
+  "title": "Sukhothai",
+  "description": "Ancient monuments and ponds sit inside a spacious historical park.",
+  "vibe": "Quiet and bike-friendly",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Cycle between temples",
+    "See Wat Mahathat",
+    "Explore the old city at sunrise"
+  ]
+}

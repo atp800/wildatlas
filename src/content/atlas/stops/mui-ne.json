@@ -1,0 +1,14 @@
+{
+  "title": "Mui Ne",
+  "description": "A coastal stop known for wind sports, fishing boats and sand dunes.",
+  "vibe": "Sleepy outside the wind-sport scene",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Visit the dunes",
+    "Take a kitesurf lesson",
+    "See the fishing harbour"
+  ]
+}

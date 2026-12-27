@@ -1,0 +1,14 @@
+{
+  "title": "Pakse / Bolaven Plateau",
+  "description": "An urban base for coffee country and waterfall trips on the Bolaven Plateau.",
+  "vibe": "Easy base for day trips",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Visit coffee farms",
+    "See Tad Fane",
+    "Explore Pakse’s market"
+  ]
+}

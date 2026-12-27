@@ -1,0 +1,14 @@
+{
+  "title": "Ipoh",
+  "description": "A former tin-mining city with old-town cafés and nearby limestone hills.",
+  "vibe": "Low-key and food-focused",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Try Ipoh white coffee",
+    "Explore the old town",
+    "Visit a limestone cave temple"
+  ]
+}

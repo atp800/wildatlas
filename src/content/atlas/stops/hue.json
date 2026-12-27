@@ -1,0 +1,14 @@
+{
+  "title": "Hue",
+  "description": "Vietnam’s former imperial capital sits along the Perfume River.",
+  "vibe": "Historic and unhurried",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Explore the Imperial City",
+    "Visit royal tombs",
+    "Try bún bò Huế"
+  ]
+}

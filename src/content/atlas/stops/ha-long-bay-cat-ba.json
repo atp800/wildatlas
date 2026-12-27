@@ -1,0 +1,14 @@
+{
+  "title": "Ha Long Bay / Cat Ba",
+  "description": "A karst seascape with boat itineraries and hiking on Cat Ba Island.",
+  "vibe": "Scenic with variable crowds",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Kayak with a licensed operator",
+    "Explore Lan Ha Bay",
+    "Walk in Cat Ba National Park"
+  ]
+}

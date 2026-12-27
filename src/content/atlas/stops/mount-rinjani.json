@@ -1,0 +1,14 @@
+{
+  "title": "Mount Rinjani",
+  "description": "A high volcano on Lombok reached on permitted trekking routes.",
+  "vibe": "Demanding multi-day mountain trip",
+  "expense": {
+    "minimum": 2,
+    "maximum": 3
+  },
+  "activities": [
+    "Check trail openings and permits",
+    "Trek with a licensed guide",
+    "Visit Senaru waterfalls as a lower-altitude option"
+  ]
+}

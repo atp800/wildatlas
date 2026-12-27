@@ -1,0 +1,19 @@
+{
+  "title": "Bali and surrounding islands",
+  "route": "bali",
+  "timezone": "UTC+8 across Bali, the Nusas, the Gilis, Lombok and Flores",
+  "languages": "Indonesian. Balinese, Sasak and languages of Flores are also spoken along this route.",
+  "safety": {
+    "general": "Watch for surf currents, cliff edges and rough fast-boat crossings. Check Rinjani access, volcanic activity and park rules before booking.",
+    "women": "Solo travel is common in Bali’s main tourism centres. Conditions vary between the busy nightlife areas, quieter island towns and isolated stays in Lombok or Flores, where transport and access to help can be more limited.",
+    "lgbtq": "Southern Bali’s tourist centres have visible queer venues. Social norms can be more conservative on Lombok and in small communities along this route. Check national legal advice too.",
+    "drugs": "Psilocybin mushrooms have been sold to tourists on Gili Trawangan. Indonesian narcotics law applies there, and North Lombok police have documented raids and arrests on the island. Visible sales are no indication of legality."
+  },
+  "transport": "Fast boats connect the islands. Walk or hire a bike on Gili Trawangan.",
+  "rides": "Grab or Gojek in covered parts of Bali, plus licensed taxis and hired drivers for rural legs. Local drivers are an option on Nusa Penida.",
+  "notes": "Check the exact fast-boat pier and leave a buffer before flights. Labuan Bajo is the main gateway to Komodo. Verify park fees and permits before committing to a boat or Rinjani trek.",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  }
+}

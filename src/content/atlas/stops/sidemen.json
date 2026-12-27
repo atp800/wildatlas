@@ -1,0 +1,14 @@
+{
+  "title": "Sidemen",
+  "description": "A rural Bali valley with rice terraces and views towards Mount Agung.",
+  "vibe": "Quiet with early mornings",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Walk the rice terraces with a guide",
+    "Visit a weaving workshop",
+    "Stay in a family-run guesthouse"
+  ]
+}

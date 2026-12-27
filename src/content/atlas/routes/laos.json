@@ -1,0 +1,216 @@
+{
+  "id": "laos",
+  "title": "Laos",
+  "description": "Take the Mekong slow boat to Luang Prabang. Explore the Nam Ou valley before travelling south to the 4,000 Islands.",
+  "onward": {
+    "route": "cambodia",
+    "label": "Continue to Cambodia",
+    "legs": [
+      {
+        "mode": "bus",
+        "label": "Overland connections",
+        "note": "Si Phan Don via the Laos–Cambodia border and Stung Treng to Siem Reap. Check the connection from your island."
+      }
+    ]
+  },
+  "legs": [
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Mekong slow boat",
+          "note": "Huay Xai → Luang Prabang, with an overnight stop in Pakbeng",
+          "duration": "About 2 days",
+          "source": {
+            "label": "Laos tourism guide",
+            "url": "https://www.tourismlaos.org/northern-provinces/bokeo/",
+            "checked": "2026-12-27"
+          }
+        },
+        {
+          "mode": "bus",
+          "label": "Overland bus",
+          "note": "check current connections"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "van",
+          "label": "Group transfer"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Local boat"
+        },
+        {
+          "mode": "boat",
+          "label": "Private boat"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Boat + local bus",
+          "note": "via Nong Khiaw and Luang Prabang"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan",
+          "note": "via Nong Khiaw and Luang Prabang"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer",
+          "note": "via Nong Khiaw and Luang Prabang"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "train",
+          "label": "Train"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Night bus"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "bus",
+          "label": "Night bus"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "name": "Huay Xai",
+      "longitude": 100.41,
+      "latitude": 20.28
+    },
+    {
+      "name": "Luang Prabang",
+      "longitude": 102.14,
+      "latitude": 19.89,
+      "via": [
+        {
+          "longitude": 101.09,
+          "latitude": 19.89
+        }
+      ]
+    },
+    {
+      "name": "Nong Khiaw",
+      "longitude": 102.61,
+      "latitude": 20.57
+    },
+    {
+      "name": "Muang Ngoi",
+      "longitude": 102.67,
+      "latitude": 20.71,
+      "detail": "Up the Nam Ou from Nong Khiaw"
+    },
+    {
+      "name": "Vang Vieng",
+      "longitude": 102.45,
+      "latitude": 18.92,
+      "via": [
+        {
+          "longitude": 102.61,
+          "latitude": 20.57
+        },
+        {
+          "longitude": 102.14,
+          "latitude": 19.89
+        }
+      ]
+    },
+    {
+      "name": "Vientiane",
+      "longitude": 102.61,
+      "latitude": 17.97
+    },
+    {
+      "name": "Thakhek",
+      "longitude": 104.81,
+      "latitude": 17.41
+    },
+    {
+      "name": "Pakse / Bolaven Plateau",
+      "short": "Pakse",
+      "longitude": 105.8,
+      "latitude": 15.12,
+      "detail": "Explore the plateau from Pakse"
+    },
+    {
+      "name": "Si Phan Don (4000 Islands)",
+      "short": "Si Phan Don",
+      "longitude": 105.92,
+      "latitude": 13.98
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Vientiane",
+  "description": "Laos’s capital sits along the Mekong with markets, monuments and cafés.",
+  "vibe": "Quiet for a capital",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Visit Pha That Luang",
+    "Walk the Mekong at dusk",
+    "See the COPE Visitor Centre"
+  ]
+}

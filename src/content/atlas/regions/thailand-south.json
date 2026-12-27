@@ -1,0 +1,16 @@
+{
+  "title": "South Thailand",
+  "route": "thailand-south",
+  "safety": {
+    "general": "Allow for rough seas, strong beach currents and changes between seasonal ferry routes. Follow beach flags and check advisory boundaries if going farther south.",
+    "women": "The main southern islands have established solo backpacker networks. The risk varies with the setting. Late-night party areas, including Koh Phangan, have reported incidents of drink spiking and sexual assault.",
+    "lgbtq": "Phuket and Koh Samui have visible queer nightlife. Resort centres and smaller fishing communities can feel different, especially around public affection."
+  },
+  "transport": "Island ferries and songthaews. Many Phi Phi paths are on foot, and Railay is reached by boat.",
+  "rides": "Grab where covered, local taxis, and hotel or resort vans.",
+  "notes": "Bangkok to Koh Tao can be booked as a combined bus or train transfer and ferry. By air, fly to Koh Samui and transfer to the ferry. Some Surat Thani tickets bundle the bus, pier and boat.",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  }
+}

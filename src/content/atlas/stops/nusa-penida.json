@@ -1,0 +1,14 @@
+{
+  "title": "Nusa Penida",
+  "description": "A larger island with high cliffs, steep roads and exposed viewpoints.",
+  "vibe": "Scenic and busy at famous viewpoints",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Visit Kelingking viewpoint",
+    "Hire a local driver",
+    "Snorkel with a reputable operator when seas allow"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Nong Khiaw",
+  "description": "Limestone mountains rise above this former river crossing on the Nam Ou.",
+  "vibe": "Quiet, outdoorsy and scenic",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Walk to a viewpoint",
+    "Take a local boat trip",
+    "Explore both sides of the bridge"
+  ]
+}

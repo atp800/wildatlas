@@ -1,0 +1,14 @@
+{
+  "title": "Kuta Lombok",
+  "description": "A southern Lombok base for surf beaches and headland views.",
+  "vibe": "Surf-oriented and spread out",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Visit Tanjung Aan",
+    "Take a surf lesson at a suitable break",
+    "Explore the coast with a local driver"
+  ]
+}

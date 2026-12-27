@@ -1,0 +1,14 @@
+{
+  "title": "Southern Leyte",
+  "description": "A quieter stretch of coast with access to reefs around Sogod Bay.",
+  "vibe": "Low-key and dive-focused",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Dive or snorkel the reef",
+    "Check the Wildlife Atlas for seasonal sightings",
+    "Explore Sogod Bay with a local operator"
+  ]
+}

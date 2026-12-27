@@ -1,0 +1,14 @@
+{
+  "title": "Siem Reap",
+  "description": "The main base for visiting Angkor, with lively markets in the centre.",
+  "vibe": "Social with early temple starts",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Visit Angkor with a guide",
+    "Explore the old market",
+    "See a performance at Phare"
+  ]
+}

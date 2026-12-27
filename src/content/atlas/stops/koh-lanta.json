@@ -1,0 +1,14 @@
+{
+  "title": "Koh Lanta",
+  "description": "A long island with quieter beaches and small coastal settlements.",
+  "vibe": "Slow and spread out",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Visit the old town",
+    "Watch sunset on Long Beach",
+    "Kayak with a local guide"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Ho Chi Minh City",
+  "description": "Southern Vietnam’s biggest city mixes street food, history museums and nonstop traffic.",
+  "vibe": "Fast-paced and food-focused",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Visit the War Remnants Museum",
+    "Try a street-food tour",
+    "Explore Cholon"
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "id": "bali",
+  "title": "Bali and surrounding islands",
+  "description": "From Bali’s surf towns and rice terraces, head east through the Nusa and Gili islands to Lombok, Komodo and Flores.",
+  "onward": {
+    "label": "Return to Bali",
+    "legs": [
+      {
+        "mode": "plane",
+        "label": "Flight + road transfer",
+        "note": "Komodo Airport (Labuan Bajo) → Ngurah Rai Airport (Bali), then onward by road",
+        "duration": "About 1 hr 10 min in the air",
+        "source": {
+          "label": "Indonesia tourism guide",
+          "url": "https://www.indonesia.travel/gb/en/travel-ideas/adventure/rute-backpacker-an-dari-bali-ke-labuan-bajo",
+          "checked": "2026-12-27"
+        }
+      }
+    ]
+  },
+  "legs": [
+    {
+      "options": [
+        {
+          "mode": "scooter",
+          "label": "Scooter taxi"
+        },
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "van",
+          "label": "Group transfer"
+        },
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "scooter",
+          "label": "Scooter taxi"
+        },
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Road transfer + fast boat",
+          "note": "from Sanur Harbour to Nusa Lembongan",
+          "duration": "About 30 min on the boat",
+          "source": {
+            "label": "Setia Fast Ferry timetable",
+            "url": "https://setiafastferry.com/timetable/",
+            "checked": "2026-12-27"
+          }
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Local boat"
+        },
+        {
+          "mode": "boat",
+          "label": "Speedboat"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Fast boat"
+        },
+        {
+          "mode": "van",
+          "label": "Group transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Local boat"
+        },
+        {
+          "mode": "boat",
+          "label": "Private boat"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Local boat"
+        },
+        {
+          "mode": "boat",
+          "label": "Private boat"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Local boat + van",
+          "note": "via Bangsal"
+        },
+        {
+          "mode": "van",
+          "label": "Group transfer",
+          "note": "via Bangsal"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer",
+          "note": "via Bangsal"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "van",
+          "label": "Group transfer"
+        },
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Group sailing trip",
+          "note": "via Sumbawa; check the itinerary and wildlife stops before booking"
+        },
+        {
+          "mode": "plane",
+          "label": "Flights + park boat",
+          "note": "connect via Bali to Komodo Airport in Labuan Bajo, then take a boat to the park",
+          "source": {
+            "label": "Indonesia tourism guide",
+            "url": "https://www.indonesia.travel/gb/en/travel-ideas/adventure/rute-backpacker-an-dari-bali-ke-labuan-bajo",
+            "checked": "2026-12-27"
+          }
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Local boat"
+        },
+        {
+          "mode": "boat",
+          "label": "Speedboat"
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "name": "Canggu",
+      "longitude": 115.14,
+      "latitude": -8.65
+    },
+    {
+      "name": "Uluwatu",
+      "longitude": 115.09,
+      "latitude": -8.83
+    },
+    {
+      "name": "Ubud",
+      "longitude": 115.26,
+      "latitude": -8.51
+    },
+    {
+      "name": "Sidemen",
+      "longitude": 115.45,
+      "latitude": -8.47
+    },
+    {
+      "name": "Nusa Lembongan",
+      "longitude": 115.45,
+      "latitude": -8.68,
+      "via": [
+        {
+          "longitude": 115.26,
+          "latitude": -8.67
+        }
+      ]
+    },
+    {
+      "name": "Nusa Penida",
+      "longitude": 115.55,
+      "latitude": -8.73
+    },
+    {
+      "name": "Gili Trawangan",
+      "longitude": 116.04,
+      "latitude": -8.35
+    },
+    {
+      "name": "Gili Meno",
+      "longitude": 116.057,
+      "latitude": -8.35
+    },
+    {
+      "name": "Gili Air",
+      "longitude": 116.082,
+      "latitude": -8.36
+    },
+    {
+      "name": "Mount Rinjani",
+      "longitude": 116.46,
+      "latitude": -8.41
+    },
+    {
+      "name": "Kuta Lombok",
+      "longitude": 116.28,
+      "latitude": -8.89
+    },
+    {
+      "name": "Komodo National Park",
+      "short": "Komodo",
+      "longitude": 119.49,
+      "latitude": -8.58,
+      "via": [
+        {
+          "longitude": 116.65,
+          "latitude": -8.5
+        },
+        {
+          "longitude": 117.45,
+          "latitude": -8.1
+        },
+        {
+          "longitude": 118.8,
+          "latitude": -8.09
+        }
+      ]
+    },
+    {
+      "name": "Flores",
+      "longitude": 119.88,
+      "latitude": -8.49,
+      "detail": "Arrive in Labuan Bajo"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "philippines",
+  "title": "The Philippines",
+  "description": "Nine days from Coron to Donsol Bay.",
+  "onward": {
+    "route": "indonesia",
+    "label": "Continue to Indonesia",
+    "legs": [
+      {
+        "mode": "plane",
+        "label": "Road transfer + flights",
+        "note": "Donsol → Bicol International Airport (Daraga), then fly via Manila to Bali",
+        "source": {
+          "label": "Philippine Airlines Manila–Bali route",
+          "url": "https://flights.philippineairlines.com/en-ph/flights-from-manila-to-bali-denpasar",
+          "checked": "2026-12-27"
+        }
+      }
+    ]
+  },
+  "legs": [
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Ferry"
+        },
+        {
+          "mode": "boat",
+          "label": "Speedboat"
+        },
+        {
+          "mode": "boat",
+          "label": "Group boat tour"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Coach + flight"
+        },
+        {
+          "mode": "plane",
+          "label": "Flight"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Ferry + road transfer",
+          "note": "Cebu to Leyte, then onward to Southern Leyte"
+        },
+        {
+          "mode": "plane",
+          "label": "Flight + van",
+          "note": "fly from Cebu to Tacloban, then continue by road",
+          "source": {
+            "label": "Philippine Airlines Cebu–Tacloban route",
+            "url": "https://flights.philippineairlines.com/en/flights-from-cebu-to-tacloban-city",
+            "checked": "2026-12-27"
+          }
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Overland transfer + ferry",
+          "note": "via the Samar–Bicol crossing, then onward by road to Donsol"
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "name": "Coron",
+      "detail": "Days 1–2",
+      "longitude": 120.2,
+      "latitude": 12,
+      "experience": "coron"
+    },
+    {
+      "name": "El Nido",
+      "detail": "Days 3–4",
+      "longitude": 119.39,
+      "latitude": 11.18,
+      "experience": "elNido"
+    },
+    {
+      "name": "Cebu",
+      "detail": "Day 5",
+      "longitude": 123.91,
+      "latitude": 10.32,
+      "experience": "cebu"
+    },
+    {
+      "name": "Southern Leyte",
+      "detail": "Days 6–7",
+      "longitude": 125.02,
+      "latitude": 9.95,
+      "experience": "leyte"
+    },
+    {
+      "name": "Donsol",
+      "detail": "Days 8–9",
+      "longitude": 123.59,
+      "latitude": 12.91,
+      "experience": "donsol"
+    }
+  ]
+}

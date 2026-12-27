@@ -1,0 +1,14 @@
+{
+  "title": "Phu Quoc",
+  "description": "A large island with beaches, boat trips and increasingly developed resort areas.",
+  "vibe": "Easy beach break",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Explore a beach",
+    "Try the night market",
+    "Book a snorkelling trip"
+  ]
+}

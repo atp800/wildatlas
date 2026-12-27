@@ -1,0 +1,205 @@
+{
+  "id": "thailand-south",
+  "title": "South Thailand",
+  "description": "Travel from Bangkok to Koh Tao by bus and ferry, train and ferry, or by flying to Koh Samui and taking the ferry. Island-hop south through Koh Samui, cross the mainland at Khao Sok and follow the Andaman coast to Koh Lipe.",
+  "onward": {
+    "route": "thailand-north",
+    "label": "Continue to North Thailand",
+    "legs": [
+      {
+        "mode": "boat",
+        "label": "Speedboat + minivan + flight",
+        "note": "Koh Lipe → Pak Bara Pier → Hat Yai Airport → Bangkok",
+        "source": {
+          "label": "Bundhaya Speedboat routes",
+          "url": "https://www.bundhayaspeedboat.com/routes",
+          "checked": "2026-12-27"
+        }
+      }
+    ]
+  },
+  "legs": [
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Night bus + ferry",
+          "note": "via Thung Makham Noi Pier, Chumphon, to Mae Haad, Koh Tao",
+          "source": {
+            "label": "Bangkok Airways guide",
+            "url": "https://blog.bangkokair.com/en/how-to-go-koh-samui-phangan-tao-from-bangkok/",
+            "checked": "2026-12-27"
+          }
+        },
+        {
+          "mode": "train",
+          "label": "Night train + pier transfer + ferry",
+          "note": "Krung Thep Aphiwat → Surat Thani station → Don Sak Pier",
+          "duration": "About 13–14 hr including connections",
+          "source": {
+            "label": "Bangkok Airways guide",
+            "url": "https://blog.bangkokair.com/en/how-to-go-koh-samui-phangan-tao-from-bangkok/",
+            "checked": "2026-12-27"
+          }
+        },
+        {
+          "mode": "plane",
+          "label": "Flight + ferry via Koh Samui",
+          "note": "Bangkok Suvarnabhumi → Samui Airport, then transfer to the ferry pier for Koh Tao",
+          "duration": "About 1½ hr flight + 1½–3 hr ferry, plus transfer and waiting time",
+          "source": {
+            "label": "Bangkok Airways guide",
+            "url": "https://blog.bangkokair.com/en/how-to-go-koh-samui-phangan-tao-from-bangkok/",
+            "checked": "2026-12-27"
+          }
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Ferry"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Ferry"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Ferry + local bus + minivan",
+          "note": "via Don Sak and Surat Thani"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "van",
+          "label": "Minivan"
+        },
+        {
+          "mode": "bus",
+          "label": "Coach"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Ferry"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Ferry"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "van",
+          "label": "Minivan"
+        },
+        {
+          "mode": "boat",
+          "label": "Ferry"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Seasonal speedboat",
+          "note": "from Saladan Pier, Koh Lanta",
+          "duration": "About 3 hr",
+          "source": {
+            "label": "Bundhaya Speedboat routes",
+            "url": "https://www.bundhayaspeedboat.com/routes",
+            "checked": "2026-12-27"
+          }
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "name": "Bangkok",
+      "detail": "Start in Bangkok",
+      "longitude": 100.5,
+      "latitude": 13.75
+    },
+    {
+      "name": "Koh Tao",
+      "longitude": 99.84,
+      "latitude": 10.1
+    },
+    {
+      "name": "Koh Phangan",
+      "longitude": 100.03,
+      "latitude": 9.73
+    },
+    {
+      "name": "Koh Samui",
+      "longitude": 100,
+      "latitude": 9.51
+    },
+    {
+      "name": "Khao Sok National Park",
+      "short": "Khao Sok",
+      "longitude": 98.52,
+      "latitude": 8.91,
+      "via": [
+        {
+          "longitude": 99.74,
+          "latitude": 9.33
+        },
+        {
+          "longitude": 99.33,
+          "latitude": 9.14
+        }
+      ]
+    },
+    {
+      "name": "Phuket",
+      "longitude": 98.39,
+      "latitude": 7.88
+    },
+    {
+      "name": "Koh Phi Phi",
+      "longitude": 98.77,
+      "latitude": 7.74
+    },
+    {
+      "name": "Krabi / Ao Nang / Railay",
+      "short": "Krabi",
+      "longitude": 98.83,
+      "latitude": 8.03
+    },
+    {
+      "name": "Koh Lanta",
+      "longitude": 99.04,
+      "latitude": 7.59
+    },
+    {
+      "name": "Koh Lipe",
+      "longitude": 99.3,
+      "latitude": 6.49,
+      "detail": "Direct island ferries are seasonal"
+    }
+  ]
+}

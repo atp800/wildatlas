@@ -1,0 +1,173 @@
+{
+  "id": "cambodia",
+  "title": "Cambodia",
+  "description": "Explore Angkor in Siem Reap, then travel to Battambang, Phnom Penh, the beaches of Sihanoukville, Koh Rong and Koh Rong Sanloem, and the riverside town of Kampot before returning to Phnom Penh.",
+  "onward": {
+    "route": "vietnam",
+    "label": "Continue to Vietnam",
+    "legs": [
+      {
+        "mode": "bus",
+        "label": "Coach",
+        "note": "Phnom Penh → Ho Chi Minh City via Bavet–Moc Bai",
+        "duration": "About 6 hr, subject to border delays",
+        "source": {
+          "label": "Giant Ibis timetable",
+          "url": "https://giantibis.com/routes/phnom-penh-to-ho-chi-minh",
+          "checked": "2026-12-27"
+        }
+      }
+    ]
+  },
+  "legs": [
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Night bus"
+        },
+        {
+          "mode": "bus",
+          "label": "Coach"
+        },
+        {
+          "mode": "train",
+          "label": "Train"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Night bus"
+        },
+        {
+          "mode": "bus",
+          "label": "Coach"
+        },
+        {
+          "mode": "train",
+          "label": "Train"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Local ferry"
+        },
+        {
+          "mode": "boat",
+          "label": "Speedboat"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Local boat"
+        },
+        {
+          "mode": "boat",
+          "label": "Speedboat"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Local ferry + local bus",
+          "note": "via Sihanoukville"
+        },
+        {
+          "mode": "boat",
+          "label": "Speedboat + minivan",
+          "note": "via Sihanoukville"
+        },
+        {
+          "mode": "car",
+          "label": "Private transfer",
+          "note": "via Sihanoukville"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "mode": "bus",
+          "label": "Local bus"
+        },
+        {
+          "mode": "bus",
+          "label": "Coach"
+        },
+        {
+          "mode": "van",
+          "label": "Minivan"
+        }
+      ]
+    }
+  ],
+  "points": [
+    {
+      "name": "Siem Reap",
+      "longitude": 103.86,
+      "latitude": 13.36
+    },
+    {
+      "name": "Battambang",
+      "longitude": 103.2,
+      "latitude": 13.1
+    },
+    {
+      "name": "Phnom Penh",
+      "longitude": 104.93,
+      "latitude": 11.56
+    },
+    {
+      "name": "Sihanoukville",
+      "longitude": 103.53,
+      "latitude": 10.63
+    },
+    {
+      "name": "Koh Rong",
+      "longitude": 103.25,
+      "latitude": 10.68
+    },
+    {
+      "name": "Koh Rong Sanloem",
+      "longitude": 103.24,
+      "latitude": 10.59
+    },
+    {
+      "name": "Kampot",
+      "longitude": 104.18,
+      "latitude": 10.61
+    },
+    {
+      "name": "Phnom Penh",
+      "longitude": 104.93,
+      "latitude": 11.56
+    }
+  ]
+}

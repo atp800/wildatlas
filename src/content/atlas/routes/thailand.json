@@ -1,0 +1,41 @@
+{
+  "id": "thailand",
+  "title": "Thailand",
+  "description": "Island-hop south from Bangkok to Koh Lipe, return to Bangkok, then head north through Ayutthaya, Sukhothai and the mountains to Chiang Rai.",
+  "parts": [
+    "thailand-south",
+    "thailand-north"
+  ],
+  "onward": {
+    "route": "laos",
+    "label": "Continue to Laos",
+    "legs": [
+      {
+        "mode": "bus",
+        "label": "Road transfers",
+        "note": "Chiang Rai → Chiang Khong → Huay Xai, via the Fourth Thai–Lao Friendship Bridge",
+        "source": {
+          "label": "Laos tourism guide",
+          "url": "https://www.tourismlaos.org/northern-provinces/bokeo/",
+          "checked": "2026-12-27"
+        }
+      }
+    ]
+  },
+  "joins": [
+    {
+      "options": [
+        {
+          "mode": "boat",
+          "label": "Speedboat + minivan + flight",
+          "note": "Koh Lipe → Pak Bara Pier → Hat Yai Airport → Bangkok",
+          "source": {
+            "label": "Bundhaya Speedboat routes",
+            "url": "https://www.bundhayaspeedboat.com/routes",
+            "checked": "2026-12-27"
+          }
+        }
+      ]
+    }
+  ]
+}

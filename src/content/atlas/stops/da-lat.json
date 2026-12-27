@@ -1,0 +1,14 @@
+{
+  "title": "Da Lat",
+  "description": "A cooler highland city surrounded by coffee country and waterfalls.",
+  "vibe": "Cooler air and cafés",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Explore the night market",
+    "Visit a coffee farm",
+    "Book an outdoor activity with a reputable guide"
+  ]
+}

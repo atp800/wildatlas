@@ -1,0 +1,16 @@
+{
+  "title": "North Thailand",
+  "route": "thailand-north",
+  "safety": {
+    "general": "Mountain roads around Pai and Mae Hong Son are winding. Take a van if you are new to riding. Check air quality during burning season and current border advice.",
+    "women": "Chiang Mai and Pai are established stops for solo women, with busy centres and active hostel networks. Smaller mountain towns and isolated stays have fewer late-night transport options and less immediate access to help.",
+    "lgbtq": "Chiang Mai has queer venues. Experiences differ in smaller towns. Follow temple etiquette and take local cues around displays of affection."
+  },
+  "transport": "Red songthaews in Chiang Mai and minivans to Pai and Mae Hong Son. Cycle around Sukhothai Historical Park.",
+  "rides": "Grab and tuk-tuks in Chiang Mai. Local drivers and guesthouse pickups are common outside the city.",
+  "notes": "Some Pai–Luang Prabang packages include a short Chiang Rai stop before the border. Ask whether it is a sightseeing stop or an overnight stay, and whether Pakbeng accommodation is included.",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  }
+}

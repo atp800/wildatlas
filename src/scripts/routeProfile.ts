@@ -5,6 +5,7 @@ interface StopData {
   radiusKm: number;
   stops: Record<string, {
     profile: readonly [string, string, Expense, readonly string[]];
+    drugSafety?: string;
     nearby: { animal: string; location: string; bestSeason: string; ethics?: string; km: number }[];
   }>;
 }
@@ -101,6 +102,11 @@ export async function openStopProfile(dialog: HTMLDialogElement, name: string) {
       wildlife.append(list);
     }
     article.replaceChildren(intro, facts, element('h3', 'Key activities'), activityList, wildlife);
+    if (stop.drugSafety) {
+      const safety = document.createElement('section');
+      safety.append(element('h3', 'Drug laws and enforcement'), element('p', stop.drugSafety));
+      activityList.after(safety);
+    }
   } catch {
     status.textContent = 'Stop information could not be loaded.';
     const retry = element('button', 'Try again');

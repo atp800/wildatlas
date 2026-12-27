@@ -1,0 +1,14 @@
+{
+  "title": "Gili Air",
+  "description": "A small island with a walkable shore, simple guesthouses and dive schools.",
+  "vibe": "Relaxed with a small social scene",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Walk the shoreline",
+    "Take a dive or snorkel trip",
+    "Watch the sunset"
+  ]
+}

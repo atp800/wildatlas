@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
     if (route.level === 'international') continue;
     for (const point of route.points) {
       if (profiles.has(point.name)) continue;
-      const profile = stopProfiles[point.name];
+      const profile = stopProfiles.get(point.name);
       if (!profile) throw new Error('Missing stop profile for ' + point.name);
 
       const country = route.country === 'The Philippines' ? 'Philippines' : route.country;
@@ -36,7 +36,7 @@ export const GET: APIRoute = () => {
           ethics: site.ethicsStatus?.label,
           km: Math.round(km),
         }));
-      profiles.set(point.name, { profile, nearby });
+      profiles.set(point.name, { ...profile, nearby });
     }
   }
   return new Response(JSON.stringify({ radiusKm, stops: Object.fromEntries(profiles) }), {

@@ -1,0 +1,14 @@
+{
+  "title": "Khao Sok National Park",
+  "description": "Rainforest, limestone cliffs and the reservoir at Cheow Lan Lake make this a major nature stop.",
+  "vibe": "Quiet forest and early starts",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Book a guided rainforest walk",
+    "Visit Cheow Lan Lake",
+    "Stay near the park entrance or on the lake"
+  ]
+}

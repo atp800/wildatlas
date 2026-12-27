@@ -1,0 +1,14 @@
+{
+  "title": "Koh Rong Sanloem",
+  "description": "A smaller island with sandy bays and fewer road connections.",
+  "vibe": "Quiet, beach-focused and slow",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Swim at Saracen Bay",
+    "Walk an open cross-island trail",
+    "Watch sunset from the west coast"
+  ]
+}

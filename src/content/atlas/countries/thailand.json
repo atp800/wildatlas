@@ -1,0 +1,31 @@
+{
+  "title": "Thailand",
+  "route": "thailand",
+  "timezone": "UTC+7",
+  "languages": "Thai. English is common in tourist areas. Northern Thai and other regional languages are also spoken.",
+  "currency": "Thai baht (THB)",
+  "safety": {
+    "general": "Road crashes, poor ferry conditions, scams and drink spiking are practical risks. Check regional advisories before border trips and use licensed operators.",
+    "women": "Thailand’s main backpacker routes are well established for solo women. The experience can vary between daytime sightseeing and nightlife, where drink spiking and sexual assault have been reported in tourist areas.",
+    "lgbtq": "Same-sex marriage is legal. Visible queer scenes are easier to find in large cities and some resorts. Comfort with public affection varies in rural areas and at religious sites.",
+    "drugs": "Possession of illegal drugs can lead to heavy fines or prison, and some serious drug offences can carry the death penalty. UK travel advice says cannabis is restricted to medical use with a Thai prescription. Visible cannabis shops do not make recreational use legal. Taking cannabis out of Thailand requires export permission."
+  },
+  "phraseLanguage": "Thai, approximate romanisation. Add khrap or kha for politeness.",
+  "transport": "Bangkok has BTS and MRT. Songthaews and ferries serve other parts of the route. Rent a scooter only with the correct licence, insurance and a helmet.",
+  "rides": "Grab in covered towns, metered taxis and tuk-tuks.",
+  "water": "Avoid drinking untreated tap water. Use a trusted drinking-water refill station or a sealed bottle. Ask your accommodation about its water supply.",
+  "notes": "Compare combined bus–ferry and train–ferry tickets. Ask about hotel pickup, shared pier transfers and what happens if a boat is cancelled.",
+  "advice": "thailand",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "phrases": {
+    "yes": "Chai",
+    "no": "Mai chai",
+    "please": "Karuna",
+    "thanks": "Khop khun",
+    "looking": "Kho du kon, khop khun",
+    "ordering": "Kho … dai mai?"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Ninh Binh / Tam Coc",
+  "description": "Rice fields and waterways wind around limestone hills.",
+  "vibe": "Scenic and cycle-friendly",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Take a Trang An boat trip",
+    "Cycle around Tam Coc",
+    "Walk to the Hang Mua viewpoint"
+  ]
+}

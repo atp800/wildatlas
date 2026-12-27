@@ -1,0 +1,14 @@
+{
+  "title": "Koh Tao",
+  "description": "A small Gulf island with dive schools and rocky bays.",
+  "vibe": "Dive-focused and sociable",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Take a dive course",
+    "Snorkel in sheltered bays",
+    "Walk to a viewpoint"
+  ]
+}

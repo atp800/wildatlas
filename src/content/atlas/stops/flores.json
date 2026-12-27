@@ -1,0 +1,14 @@
+{
+  "title": "Flores",
+  "description": "This route reaches western Flores at Labuan Bajo, the main gateway to Komodo.",
+  "vibe": "Harbour town with day trips and overland options",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Walk the Labuan Bajo waterfront",
+    "Visit Batu Cermin Cave",
+    "Plan a trip farther inland"
+  ]
+}

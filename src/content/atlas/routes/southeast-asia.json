@@ -1,0 +1,31 @@
+{
+  "id": "southeast-asia",
+  "title": "Southeast Asia",
+  "description": "Follow one version of the Banana Pancake Trail from Singapore through Malaysia, Thailand, Laos, Cambodia, Vietnam, the Philippines and Indonesia. Cross into Laos at Huay Xai, then take the Mekong slow boat to Luang Prabang. The map marks where each country itinerary starts.",
+  "parts": [
+    "singapore",
+    "malaysia",
+    "thailand",
+    "laos",
+    "cambodia",
+    "vietnam",
+    "philippines",
+    "indonesia"
+  ],
+  "onward": {
+    "route": "thailand",
+    "label": "Return to Thailand",
+    "legs": [
+      {
+        "mode": "plane",
+        "label": "Flight",
+        "note": "direct"
+      },
+      {
+        "mode": "plane",
+        "label": "Flight",
+        "note": "via Kuala Lumpur"
+      }
+    ]
+  }
+}

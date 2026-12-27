@@ -1,0 +1,14 @@
+{
+  "title": "Melaka",
+  "description": "A historic port city with a compact old town on the Melaka River.",
+  "vibe": "Walkable, historic and lively on weekends",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Explore the old town",
+    "Walk beside the river",
+    "Browse Jonker Street"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Koh Lipe",
+  "description": "A compact southern island with clear water and a seasonal boat network.",
+  "vibe": "Beach-focused and compact",
+  "expense": {
+    "minimum": 2,
+    "maximum": 3
+  },
+  "activities": [
+    "Snorkel with a reputable operator",
+    "Walk between beaches",
+    "Visit the marine park with a guide"
+  ]
+}

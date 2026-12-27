@@ -1,0 +1,31 @@
+{
+  "title": "Malaysia",
+  "route": "malaysia",
+  "timezone": "UTC+8",
+  "languages": "Malay. English is widely used in major cities and tourist areas. Mandarin, other Chinese languages and Tamil are also spoken.",
+  "currency": "Malaysian ringgit (MYR)",
+  "safety": {
+    "general": "Main west-coast stops have established rail and coach links. Bag snatching and scams can occur in busy areas. Check separate regional advice if extending your trip to eastern Sabah.",
+    "women": "Melaka, Kuala Lumpur, Ipoh and George Town have established tourism services for solo travellers. The main centres have busy streets and app-based rides. Quieter streets and isolated locations can feel different after dark, when fewer people are around and transport options narrow.",
+    "lgbtq": "Same-sex sexual activity is illegal, and some states enforce additional laws that can affect LGBTQ+ people. Larger cities have queer communities, but public visibility and comfort vary considerably by setting.",
+    "drugs": "Cannabis and other illegal drugs can lead to arrest and a long prison sentence even in small amounts. Some offences can carry whipping, and trafficking can carry the death penalty. Police raid some venues and can require drug tests. Airport screening applies to transit baggage."
+  },
+  "phraseLanguage": "Malay",
+  "transport": "Intercity coaches and KTM trains connect much of the west coast. Kuala Lumpur has MRT and LRT services. Melaka and George Town are walkable in their historic cores.",
+  "rides": "Grab is available in all four route stops. Licensed taxis and local drivers are also options.",
+  "water": "Avoid drinking untreated tap water. Use a trusted drinking-water refill station or a sealed bottle. Ask your accommodation about its water supply.",
+  "notes": "George Town is on Penang Island. Trains use Butterworth on the mainland, with a ferry connection. At Padang Besar, check immigration and Thai onward train times separately. Thailand is an hour behind Malaysia.",
+  "advice": "malaysia",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "phrases": {
+    "yes": "Ya",
+    "no": "Tidak",
+    "please": "Tolong",
+    "thanks": "Terima kasih",
+    "looking": "Tengok-tengok saja, terima kasih",
+    "ordering": "Boleh saya pesan …?"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Ubud",
+  "description": "An inland town surrounded by rice fields with art, temples and busy central streets.",
+  "vibe": "Cultural, social and busy around the centre",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Visit an art museum",
+    "Walk the Campuhan Ridge if conditions permit",
+    "Join a cooking class"
+  ]
+}

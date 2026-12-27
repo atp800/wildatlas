@@ -1,0 +1,14 @@
+{
+  "title": "Chiang Rai",
+  "description": "A northern city with striking contemporary temples and onward connections to Laos.",
+  "vibe": "Unhurried with popular day trips",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Visit the White Temple",
+    "See the Blue Temple",
+    "Explore the night bazaar"
+  ]
+}

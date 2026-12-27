@@ -1,0 +1,31 @@
+{
+  "title": "Indonesia",
+  "route": "indonesia",
+  "timezone": "UTC+7 western, UTC+8 central, UTC+9 eastern Indonesia",
+  "languages": "Indonesian, alongside local languages such as Balinese and Sasak.",
+  "currency": "Indonesian rupiah (IDR)",
+  "safety": {
+    "general": "Scooter crashes, unsafe sea crossings and volcanic disruption can affect trips. Check park and ferry notices. Avoid unsealed or suspicious spirits.",
+    "women": "The main Bali tourist towns have established solo-travel networks. Women’s experiences vary between busy resort areas and isolated stays. Sexual harassment and assault have been reported in tourist areas, including Bali.",
+    "lgbtq": "Bali has visible queer venues. Conditions vary by province. Aceh criminalises same-sex sexual activity, and arrests at queer events have been reported elsewhere. National rules on sex outside marriage and cohabitation can apply if certain immediate family members file a complaint.",
+    "drugs": "Indonesia criminalises possession, use and trafficking of illegal drugs. Cannabis products, including medicinal cannabis and CBD, are illegal. Drug offences can lead to long prison sentences, and some serious offences can carry the death penalty. Police raid venues, including in Bali, and can require drug testing."
+  },
+  "phraseLanguage": "Indonesian",
+  "transport": "Inter-island fast boats and ferries. Scooter hire is common. Check your licence, insurance and helmet first.",
+  "rides": "Grab and Gojek in covered areas, registered taxi companies such as Bluebird, and hired cars.",
+  "water": "Avoid drinking untreated tap water. Use a trusted drinking-water refill station or a sealed bottle. Ask your accommodation about its water supply.",
+  "notes": "Check time zones and port names when combining tickets. Keep a buffer for weather around ferry-to-flight connections.",
+  "advice": "indonesia",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "phrases": {
+    "yes": "Ya",
+    "no": "Tidak",
+    "please": "Tolong",
+    "thanks": "Terima kasih",
+    "looking": "Lihat-lihat saja, terima kasih",
+    "ordering": "Boleh pesan …?"
+  }
+}

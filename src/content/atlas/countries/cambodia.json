@@ -1,0 +1,31 @@
+{
+  "title": "Cambodia",
+  "route": "cambodia",
+  "timezone": "UTC+7",
+  "languages": "Khmer. English is common around major tourist sites.",
+  "currency": "Cambodian riel (KHR). US dollars also circulate.",
+  "safety": {
+    "general": "Watch for phone and bag snatching, especially from open tuk-tuks. Follow marked paths at remote sites and check current border advice before planning an overland crossing.",
+    "women": "Siem Reap and Phnom Penh have established backpacker networks, though the experience varies by neighbourhood and time of day. Bag snatching is a day-to-day concern, and sexual assault has been reported in tourist areas.",
+    "lgbtq": "Same-sex relationships are legal. Phnom Penh and Siem Reap have more visible queer venues and events than many smaller towns.",
+    "drugs": "Cannabis is illegal, and possession of even small quantities can result in detention or a long prison sentence. Serious offences can carry life imprisonment. Police conduct venue raids and may require drug tests."
+  },
+  "phraseLanguage": "Khmer, approximate romanisation",
+  "transport": "Coaches and island ferries. Hire a bicycle around Siem Reap if comfortable with the heat and traffic.",
+  "rides": "Grab tuk-tuks in covered cities, local tuk-tuks and guesthouse pickups.",
+  "water": "Avoid drinking untreated tap water. Use a trusted drinking-water refill station or a sealed bottle. Ask your accommodation about its water supply.",
+  "notes": "Check which pier and beach your ferry serves. Carry small riel notes, and expect damaged US dollar bills to be refused.",
+  "advice": "cambodia",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "phrases": {
+    "yes": "Baat / cha (polite yes)",
+    "no": "Te",
+    "please": "Som",
+    "thanks": "Aw kun",
+    "looking": "Merl te, aw kun",
+    "ordering": "Som …"
+  }
+}

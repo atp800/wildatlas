@@ -1,0 +1,29 @@
+{
+  "id": "singapore",
+  "title": "Singapore",
+  "description": "Start the Banana Pancake Trail in Singapore, then cross into Malaysia and continue to Melaka by coach.",
+  "onward": {
+    "route": "malaysia",
+    "label": "Continue to Malaysia",
+    "legs": [
+      {
+        "mode": "bus",
+        "label": "Cross-border coach",
+        "note": "Singapore → Melaka. Check the exact boarding point and allow for immigration delays.",
+        "source": {
+          "label": "Easybook Singapore–Melaka listings",
+          "url": "https://www.easybook.com/en-sg/bus/booking/singapore-to-malacca",
+          "checked": "2026-12-27"
+        }
+      }
+    ]
+  },
+  "points": [
+    {
+      "name": "Singapore",
+      "detail": "Start in Singapore",
+      "longitude": 103.85,
+      "latitude": 1.35
+    }
+  ]
+}

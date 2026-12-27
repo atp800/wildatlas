@@ -1,0 +1,31 @@
+{
+  "title": "Singapore",
+  "route": "singapore",
+  "timezone": "UTC+8",
+  "languages": "English, Malay, Mandarin Chinese and Tamil",
+  "currency": "Singapore dollar (SGD)",
+  "safety": {
+    "general": "Violent crime and theft are rare. Watch for scams and check local rules on vaping and controlled substances before packing.",
+    "women": "Singapore is generally a lower-risk stop for women travelling alone. Violent crime is rare, and busy central neighbourhoods and reliable public transport make getting around alone straightforward.",
+    "lgbtq": "Sex between men was decriminalised. Same-sex marriage is not recognised. Queer venues exist, and how comfortable people feel being visibly affectionate can vary by setting.",
+    "drugs": "Singapore strictly enforces drug laws, including for cannabis. Airport screening applies to transit baggage as well. Penalties are severe, and some trafficking offences carry the death penalty."
+  },
+  "phraseLanguage": "English",
+  "transport": "MRT and public buses. Walk between central sights or hire a bike around East Coast Park.",
+  "rides": "Grab and licensed taxis.",
+  "water": "Public tap water is safe to drink, according to Singapore’s water agency, PUB.",
+  "notes": "Hawker centres help keep food costs down. Accommodation is usually the biggest expense. Leave time for airport transfers and check the last MRT before a late arrival.",
+  "advice": "singapore",
+  "expense": {
+    "minimum": 2,
+    "maximum": 4
+  },
+  "phrases": {
+    "yes": "Yes",
+    "no": "No",
+    "please": "Please",
+    "thanks": "Thank you",
+    "looking": "Just looking, thanks",
+    "ordering": "Can I have …, please?"
+  }
+}

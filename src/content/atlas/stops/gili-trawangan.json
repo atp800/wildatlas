@@ -1,0 +1,15 @@
+{
+  "title": "Gili Trawangan",
+  "description": "The largest Gili island has a social harbour and an easy bike circuit.",
+  "vibe": "Lively on the east side, quieter away from the harbour",
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "activities": [
+    "Hire a bike",
+    "Snorkel from a suitable beach",
+    "Watch sunset on the west side"
+  ],
+  "drugSafety": "Travellers may encounter offers of psilocybin mushrooms or mushroom drinks. They are illegal under Indonesian narcotics law, and North Lombok police have carried out raids and made arrests on Gili Trawangan. Indonesian penalties can include prison."
+}

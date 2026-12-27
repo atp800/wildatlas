@@ -1,0 +1,14 @@
+{
+  "title": "Da Nang",
+  "description": "A modern coastal city with a broad beach and easy rail connections.",
+  "vibe": "Spacious city and beach combination",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Walk My Khe Beach",
+    "Visit the Marble Mountains",
+    "Explore the Han River"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "The Philippines",
+  "route": "philippines",
+  "timezone": "UTC+8",
+  "languages": "Filipino and English are official. Cebuano, Waray, Bikol and other languages vary by island.",
+  "currency": "Philippine peso (PHP)",
+  "safety": {
+    "general": "Typhoons and rough seas can disrupt ferries. Check the FCDO map for areas with specific advice and use licensed boats with life jackets.",
+    "women": "Main backpacker hubs such as Coron and El Nido have established tourism services. Conditions are more variable in big-city nightlife districts and at quieter ports after dark, where onward transport and access to help may be limited.",
+    "lgbtq": "Same-sex relationships are legal. Visibility and acceptance vary by island and community. FCDO notes that overt public affection can raise legal as well as social issues.",
+    "drugs": "Importing or using illegal drugs carries severe penalties. UK travel advice says a possession conviction can carry mandatory imprisonment even for a small quantity. Police enforcement can be aggressive."
+  },
+  "phraseLanguage": "Filipino / Tagalog",
+  "transport": "Jeepneys, ferries and domestic flights connect many of the stops.",
+  "rides": "Grab in covered cities, licensed taxis, local tricycles and guesthouse-arranged pier pickups.",
+  "water": "Avoid drinking untreated tap water. Use a trusted drinking-water refill station or a sealed bottle. Ask your accommodation about its water supply.",
+  "notes": "Build in time for cancelled boats and domestic flight changes. Check which island or port the ticket actually reaches and carry cash outside cities.",
+  "advice": "philippines",
+  "guide": {
+    "title": "Where to swim with whale sharks ethically",
+    "href": "/travel/where-to-go-to-swim-with-whale-sharks-ethically/"
+  },
+  "photo": {
+    "experience": "coron",
+    "alt": "Limestone islands around Coron, Philippines",
+    "caption": "Coron, Palawan"
+  },
+  "expense": {
+    "minimum": 1,
+    "maximum": 3
+  },
+  "phrases": {
+    "yes": "Oo / Opo",
+    "no": "Hindi",
+    "please": "Paki…",
+    "thanks": "Salamat",
+    "looking": "Titingin lang po, salamat",
+    "ordering": "Puwede pong umorder ng …?"
+  }
+}

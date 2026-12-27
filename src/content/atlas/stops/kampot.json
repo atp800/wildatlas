@@ -1,0 +1,14 @@
+{
+  "title": "Kampot",
+  "description": "A small riverside town near pepper farms and the Bokor hills.",
+  "vibe": "Slow and outdoorsy",
+  "expense": {
+    "minimum": 1,
+    "maximum": 2
+  },
+  "activities": [
+    "Visit a pepper farm",
+    "Walk along the river",
+    "Explore Bokor with a driver"
+  ]
+}
