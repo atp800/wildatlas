@@ -12,7 +12,7 @@
         "country": "Philippines",
         "latitude": 12.9,
         "longitude": 123.6,
-        "description": "Whale sharks gather in Donsol Bay to feed on plankton. Local spotters look for sharks feeding naturally, and sightings depend on where the sharks are on the day.",
+        "description": "Whale sharks gather in Donsol Bay to feed on plankton. The sharks are unbaited, but researchers have documented swimmers getting too close, which can interrupt feeding and cause sharks to change course. Choose a guide who enforces the limits on swimmers and distance, and stay aboard if other groups are already crowding the shark.",
         "possibleMonths": [
           11,
           12,
@@ -42,7 +42,7 @@
         "country": "Philippines",
         "latitude": 9.95,
         "longitude": 125.02,
-        "description": "In Sogod Bay near Pintuyan, local spotters look for whale sharks feeding naturally. It’s a quieter stop than Donsol and takes more planning to fit into a trip.",
+        "description": "In Sogod Bay near Pintuyan, community spotters look for whale sharks feeding on naturally occurring plankton. Choose a small group with a registered local spotter and give the shark room to pass. Repeated close approaches can interrupt feeding, even at an unbaited site.",
         "possibleMonths": [
           11,
           12,
@@ -75,7 +75,7 @@
         "country": "Mexico",
         "latitude": 24.2,
         "longitude": -110.4,
-        "description": "Young whale sharks gather in the shallows of La Paz Bay. Boat access to the viewing area is regulated, and seasonal opening dates can vary.",
+        "description": "Young whale sharks feed in the shallows of La Paz Bay, where boat traffic can put them at risk of propeller strikes. Use a permitted operator who respects speed and vessel limits, and give the shark a clear path. The authorised viewing season depends on local conditions.",
         "possibleMonths": [
           10,
           11,
@@ -107,7 +107,7 @@
         "country": "Tanzania",
         "latitude": -7.9,
         "longitude": 39.6,
-        "description": "Whale sharks can stay near Mafia Island year-round, but they spend more time deeper and farther offshore outside the main viewing season.",
+        "description": "Whale sharks feed naturally in the waters around Mafia Island. Local researchers have documented more boats and swimmers sharing encounters as tourism has grown. Choose a guide who follows the local code and stay aboard if a shark is already surrounded.",
         "possibleMonths": [
           1,
           2,
@@ -142,7 +142,7 @@
         "country": "Australia",
         "latitude": -22.4,
         "longitude": 113.8,
-        "description": "Whale sharks gather off Western Australia’s Ningaloo Reef as food becomes more abundant. Licensed operators use spotter planes to locate them offshore.",
+        "description": "Licensed operators use spotter planes to find whale sharks feeding naturally offshore. Ningaloo regulates boat approaches and swimmer numbers. Close approaches can still make sharks alter course, so follow the guide’s distance rules and let the shark set the pace.",
         "possibleMonths": [
           3,
           4,
@@ -180,7 +180,7 @@
         "country": "United States",
         "latitude": 20.8,
         "longitude": -156.7,
-        "description": "Humpback whales migrate to Hawaiian waters to breed and calve. The waters around Maui are part of the Hawaiian Islands Humpback Whale National Marine Sanctuary.",
+        "description": "Humpback whales use the waters around Maui to breed and calve. Vessel traffic and close approaches can interrupt rest, especially for mothers and calves. Watch from shore when possible. On a boat, keep at least 100 yards (91 m) away, as required by federal rules, and give resting groups extra room.",
         "possibleMonths": [
           11,
           12,
@@ -211,7 +211,7 @@
         "country": "United States",
         "latitude": 43.86,
         "longitude": -69.38,
-        "description": "Atlantic puffins return to this island off the Maine coast to nest. Boat trips offer a chance to spot puffins on the water or watch them flying back to the colony.",
+        "description": "Atlantic puffins return to Eastern Egg Rock to nest. Watch from an Audubon-partnered boat trip and give the colony and birds on the water space. Bring binoculars for views from the boat.",
         "possibleMonths": [
           5,
           6,
@@ -239,7 +239,7 @@
         "country": "United States",
         "latitude": 58.55,
         "longitude": -155.78,
-        "description": "Brown bears gather along Brooks River in Katmai to feed on salmon. In July, Brooks Falls is a good place to watch them fish. In September, bears often spend more time in the lower river.",
+        "description": "Brown bears gather along Brooks River in Katmai to fish for salmon. Watch from the designated platforms, particularly at Brooks Falls in July and the lower river in September. On paths and bridges, give bears the right of way so they can reach the river undisturbed.",
         "possibleMonths": [
           6,
           7,
@@ -361,7 +361,7 @@
         "country": "Namibia",
         "latitude": -19.181,
         "longitude": 15.918,
-        "description": "Watch the floodlit waterhole from Okaukuejo rest camp after sunset. Lions visit as other water sources dry up, particularly between June and October.",
+        "description": "Lions visit the floodlit waterhole at Okaukuejo as other water sources dry up, particularly between June and October. This is an artificial water point, so the concentration of wildlife is partly shaped by park management. Watch quietly from the camp’s viewing area.",
         "possibleMonths": [
           1,
           2,
@@ -458,7 +458,7 @@
         "country": "India",
         "latitude": 21.169,
         "longitude": 70.596,
-        "description": "Book the Gir Jungle Safari from Sasan Gir to see free-ranging lions. Nearby Devalia is enclosed. Sightings around water improve from March to May. The jungle safari closes from 16 June to 15 October.",
+        "description": "The official Gir Jungle Safari visits free-ranging lions. Researchers have documented past carcass provisioning in parts of Gir, and unofficial lion shows may use bait. Book through the forest department, ask how sightings are found and skip staged encounters. The jungle safari closes from 16 June to 15 October.",
         "possibleMonths": [
           10,
           11,
@@ -516,7 +516,7 @@
         "country": "India",
         "latitude": 26.017,
         "longitude": 76.503,
-        "description": "Scan the lake margins for tigers, particularly from March to May as water levels fall. Avoid joining groups of vehicles around a sighting. During the monsoon, access may be limited to other zones.",
+        "description": "Scan the lake margins for tigers from March to May as water levels fall. Safari vehicles can bunch up and block a tiger’s path. Choose a guide who waits back and leaves if a sighting is crowded. During the monsoon, access may be limited to other zones.",
         "possibleMonths": [
           10,
           11,
@@ -542,7 +542,7 @@
         "country": "India",
         "latitude": 23.731,
         "longitude": 81.01,
-        "description": "Take several drives from Tala between March and May. Check the edges of meadows and listen for deer alarm calls in the surrounding forest. The main safari zones close during the monsoon.",
+        "description": "Tigers use the meadows and forest edges around Tala. Research linked tourism and other human disturbance to higher tiger stress indicators at Bandhavgarh. Use a permitted drive with a guide who keeps clear of resting tigers and leaves crowded sightings. Main safari zones close during the monsoon.",
         "possibleMonths": [
           10,
           11,
@@ -568,7 +568,7 @@
         "country": "India",
         "latitude": 20.192,
         "longitude": 79.335,
-        "description": "Tigers often cool off in waterholes from March to May. Visibility improves as the bamboo sheds its leaves. Some buffer routes may remain open during the monsoon closure of the core area.",
+        "description": "Tigers often cool off in waterholes from March to May. Multiple jeeps waiting near a pool can block access to water, so ask your guide to keep back and move on if vehicles gather. Some buffer routes may stay open during the monsoon closure of the core area.",
         "possibleMonths": [
           10,
           11,
@@ -594,7 +594,7 @@
         "country": "India",
         "latitude": 22.154,
         "longitude": 80.666,
-        "description": "Watch the edges of meadows where deer feed close to the forest. April and May are particularly good for sightings around Mukki’s waterholes, before the core zones close for the monsoon.",
+        "description": "Watch the edges of meadows and stay well back from waterholes, especially in April and May. Research linked tourism and other human disturbance to higher tiger stress indicators at Kanha. Choose a guide who gives tigers a clear route and leaves crowded sightings.",
         "possibleMonths": [
           10,
           11,
@@ -793,7 +793,7 @@
         "country": "Indonesia",
         "latitude": 3.548,
         "longitude": 98.127,
-        "description": "Sumatran tiger sightings are exceptionally rare around Bukit Lawang, even on extended treks. May to September generally offers easier walking conditions. Choose a guide who avoids feeding or approaching wildlife.",
+        "description": "Sumatran tigers are exceptionally rare around Bukit Lawang. Some rehabilitated orangutans here have learned to approach people for food, which creates risks for both apes and visitors. Choose a guide who keeps the group at a distance and refuses feeding or close-contact photos. May to September generally offers easier walking conditions.",
         "possibleMonths": [
           1,
           2,
@@ -823,36 +823,6 @@
     "type": "Wild cats",
     "subtype": "Leopard",
     "sites": [
-      {
-        "location": "Yala National Park (Block 1)",
-        "country": "Sri Lanka",
-        "latitude": 6.55,
-        "longitude": 81.5,
-        "description": "Block 1 has the highest leopard density in Sri Lanka and the best chance of a sighting. It is also the busiest park: hundreds of jeeps a day in peak season, and a leopard sighting quickly draws a pack of jeeps. Blocks 1 and 2 usually close for part of September and October. February to July gives the best odds.",
-        "possibleMonths": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          11,
-          12
-        ],
-        "bestMonths": [
-          2,
-          3,
-          4,
-          5,
-          6,
-          7
-        ],
-        "likelihood": "Very Likely",
-        "experience": null,
-        "links": []
-      },
       {
         "location": "Wilpattu National Park",
         "country": "Sri Lanka",
@@ -1047,7 +1017,7 @@
         "country": "Sri Lanka",
         "latitude": 6.438,
         "longitude": 80.888,
-        "description": "Leopards live in the park, but sightings are very rare; this is elephant country. Come for the elephants, which are seen year-round, and treat a leopard as a bonus. The driest months are about May to September.",
+        "description": "Leopards live in Udawalawe, but sightings are very rare. Elephants are seen year-round. Give them a clear route across tracks and skip any viewing stop where visitors feed elephants, since food can draw them towards people and traffic. The driest months are about May to September.",
         "possibleMonths": [
           1,
           2,
@@ -1078,7 +1048,7 @@
         "country": "Sri Lanka",
         "latitude": 7.979,
         "longitude": 80.849,
-        "description": "Leopards live in the park but are very rarely spotted. The main draw is the elephant gathering at the reservoir from about July to October, so treat a leopard as a long shot. Best in the dry months, roughly July to October.",
+        "description": "Leopards live here but are rarely seen. Elephants gather at the reservoir roughly July to October, when safari traffic can build up. Researchers have recorded elephants changing their behaviour around jeeps here. Watch from a distance and leave if vehicles start to surround a herd.",
         "possibleMonths": [
           1,
           2,
@@ -1108,7 +1078,7 @@
         "country": "Sri Lanka",
         "latitude": 8.161,
         "longitude": 80.905,
-        "description": "Leopards are present but very rarely seen. Visit from about August to November for the elephant herds around the reservoir, not for leopards. Best in the dry months, roughly August to November.",
+        "description": "Leopards are rarely spotted. The main draw is elephants near the reservoir from about August to November. Herds can attract many vehicles at once. Ask your guide to wait back and keep the route between the elephants and the water open.",
         "possibleMonths": [
           1,
           2,
@@ -1148,7 +1118,7 @@
         "country": "South Africa",
         "latitude": -24.801,
         "longitude": 31.541,
-        "description": "Local guides and trackers know the territories of individual leopards. Several drives give a very good chance of a sighting, particularly from May to September when the vegetation thins.",
+        "description": "Local guides and trackers know the territories of individual leopards. Some operators drive off-road to get closer, which can disturb wildlife and damage vegetation even where vehicle numbers are capped. Ask for a drive that stays on tracks and gives resting or hunting cats space. May to September usually offers better visibility.",
         "possibleMonths": [
           1,
           2,
@@ -1210,7 +1180,7 @@
         "country": "Zambia",
         "latitude": -13.099,
         "longitude": 31.786,
-        "description": "Book a game drive that continues after sunset. July to October is particularly good as prey gathers along the river. Guides should turn spotlights away from leopards stalking prey.",
+        "description": "Leopards are often active at dusk, particularly from July to October as prey gathers along the river. Night drives can disrupt a hunt if the guide follows a stalking cat or lights up the prey. Choose a guide who switches lights off promptly and lets the cat move away.",
         "possibleMonths": [
           1,
           2,
@@ -1403,7 +1373,7 @@
         "country": "India",
         "latitude": 34.054,
         "longitude": 77.43,
-        "description": "Stay in Rumbak and allow several days to scan ridges with local spotters. February and March are particularly good for watching the lower slopes. A spotting scope is essential for distant views.",
+        "description": "Stay in Rumbak and scan ridges through a spotting scope with local spotters. February and March are especially good for watching the lower slopes. Close pursuit, drones and bait can disturb snow leopards. Choose a guide who watches from fixed, distant viewpoints.",
         "possibleMonths": [
           11,
           12,
@@ -1425,7 +1395,7 @@
         "country": "India",
         "latitude": 34.334,
         "longitude": 77.132,
-        "description": "Local trackers use viewpoints around Ulley to search several valleys. December to March offers the best prospects. Bring a spotting scope or arrange to share one with your guide.",
+        "description": "Local trackers use viewpoints around Ulley to search several valleys, especially December to March. Watch through a spotting scope from a fixed point. Choose a guide who keeps the group back and avoids bait, drones and pursuits.",
         "possibleMonths": [
           11,
           12,
@@ -1449,7 +1419,7 @@
         "country": "India",
         "latitude": 32.332,
         "longitude": 78.009,
-        "description": "Scan cliffs above groups of ibex and blue sheep, particularly in February and March. Join a small local group and watch from a fixed viewpoint to avoid crowding the leopard.",
+        "description": "Scan cliffs above groups of ibex and blue sheep, particularly in February and March. A sighting can draw several groups, and moving in can displace a resting cat. Join a small local group, share a scope from a fixed viewpoint and move on if the sighting is crowded.",
         "possibleMonths": [
           12,
           1,
@@ -1570,7 +1540,7 @@
         "country": "Malaysia",
         "latitude": 5.353,
         "longitude": 117.434,
-        "description": "Join guided night drives along the reserve’s old logging roads. Sightings remain uncommon even over several nights. May to September generally offers easier driving conditions. Avoid shining lights directly into the cat’s eyes.",
+        "description": "Guided night drives follow old logging roads. May to September generally offers easier driving conditions, though sightings are uncommon. Night viewing can disturb a cat if it is tracked with a bright beam. Choose a guide who keeps lighting brief and switches it off if the animal stops what it was doing or moves away.",
         "possibleMonths": [
           1,
           2,
@@ -1595,7 +1565,7 @@
         "country": "Malaysia",
         "latitude": 4.961,
         "longitude": 117.801,
-        "description": "Clouded leopards occasionally use forest roads in Danum Valley. Check the road ahead as well as the trees on guided night drives. March to September is generally drier, but sightings remain exceptionally rare.",
+        "description": "Clouded leopards occasionally use forest roads in Danum Valley. Sightings are exceptionally rare even in the drier months from March to September. If a cat appears on a guided night drive, keep the road clear and avoid prolonged spotlighting or following it.",
         "possibleMonths": [
           1,
           2,
@@ -1630,7 +1600,7 @@
         "country": "Brazil",
         "latitude": -17.333,
         "longitude": -56.8,
-        "description": "Take a boat from Porto Jofre along the Cuiabá River and its tributaries. Sightings are frequent from July to October, with fewer visitors in June and November. Choose a skipper who leaves swimming jaguars a clear route to shore.",
+        "description": "Take a boat from Porto Jofre along the Cuiabá River and its tributaries. Sightings are frequent from July to October, when several boats can converge on a single jaguar and block it from reaching shore. Choose a skipper who waits back, keeps crossings clear and leaves crowded sightings.",
         "possibleMonths": [
           6,
           7,
@@ -1654,7 +1624,7 @@
         "country": "Brazil",
         "latitude": -19.966,
         "longitude": -56.308,
-        "description": "Join Onçafari trackers on a guided drive. The team has gradually accustomed wild jaguars to vehicles. From June to October, receding floodwater opens up more of the area to vehicles.",
+        "description": "Onçafari trackers lead guided drives, with easier access from June to October. The project deliberately habituates wild jaguars to vehicles so they tolerate them at closer range. If you visit, choose a drive that keeps its distance, gives the cats a clear route and leaves when their behaviour changes.",
         "possibleMonths": [
           1,
           2,
@@ -1685,7 +1655,7 @@
         "country": "Brazil",
         "latitude": -16.853,
         "longitude": -57.505,
-        "description": "Take a guided boat trip from Cáceres between July and October. Scan exposed roots and shaded banks for resting jaguars. Stay on permitted waterways outside the ecological station and keep river crossings clear.",
+        "description": "Jaguars use the banks of the Paraguay River around Taiamã. The ecological station has restricted access and its boundary has expanded, so verify current permitted routes with ICMBio before booking. Stay on permitted waterways, skip crowded sightings and give swimming jaguars a clear route to shore.",
         "possibleMonths": [
           6,
           7,
@@ -1823,7 +1793,7 @@
         "country": "Kenya",
         "latitude": -1.46,
         "longitude": 35.172,
-        "description": "July to October offers good visibility across the plains. Research in the Mara links higher tourist numbers to fewer cubs reaching independence. Watch through binoculars and move on if vehicles are already gathering.",
+        "description": "The open plains offer good visibility from July to October. Research in the Mara links high tourist numbers to fewer cheetah cubs reaching independence. Choose a guide who keeps well back from mothers and cubs, avoids following hunting cheetahs and leaves if vehicles are gathering.",
         "possibleMonths": [
           1,
           2,
@@ -1981,7 +1951,7 @@
         "country": "Chile",
         "latitude": -50.882,
         "longitude": -72.775,
-        "description": "Search the eastern grasslands around Laguna Azul with a local tracker. Focus on slopes where guanacos feed, particularly early in the morning from May to September.",
+        "description": "Pumas sometimes cross the grasslands around Laguna Azul. Close approaches and pursuits can disturb wild pumas. Stay on authorised trails or roads and treat a sighting inside the national park as a chance encounter. Keep your distance and follow ranger instructions if one appears.",
         "possibleMonths": [
           1,
           2,
@@ -2012,7 +1982,7 @@
         "country": "Chile",
         "latitude": -50.98,
         "longitude": -72.801,
-        "description": "Authorised guides lead walks on the estancia adjoining Torres del Paine. The main viewing periods are March to April and October to November. Watch resting pumas from a distance and avoid blocking their path.",
+        "description": "Authorised guides lead puma walks on this private estancia near Torres del Paine. Repeated close approaches can put pressure on cats accustomed to people. Choose a small group that keeps its distance, leaves resting cats alone and avoids following a cat that moves away. March to April and October to November are the main viewing periods.",
         "possibleMonths": [
           1,
           2,
@@ -2575,36 +2545,11 @@
     "subtype": "Other wild cats",
     "sites": [
       {
-        "location": "Fazenda San Francisco, Miranda, southern Pantanal",
-        "country": "Brazil",
-        "latitude": -20.14,
-        "longitude": -56.622,
-        "description": "Join an evening drive along the farm tracks. Ocelots hunt small rodents in the surrounding fields. June to September generally offers easier access. Check that the operator uses no bait.",
-        "possibleMonths": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12
-        ],
-        "bestMonths": [],
-        "likelihood": "Reasonable",
-        "experience": null,
-        "links": []
-      },
-      {
         "location": "Transpantaneira, south of Poconé, northern Pantanal",
         "country": "Brazil",
         "latitude": -16.257,
         "longitude": -56.623,
-        "description": "Stop at a lodge offering guided night drives along the Transpantaneira. Check roadside vegetation and low branches for ocelots. Road conditions are generally better from July to October.",
+        "description": "Ocelots can appear along the roadside during guided night drives, with better road conditions from July to October. Viewing practices vary between operators. Choose a drive that looks for naturally foraging cats and avoids bait, prolonged spotlighting and pursuits.",
         "possibleMonths": [
           1,
           2,
@@ -2738,7 +2683,7 @@
         "country": "Western Sahara",
         "latitude": 23.649,
         "longitude": -15.906,
-        "description": "From November to February, sand cats sometimes start hunting before sunset. Allow several evenings with a local spotter. Stay on the road, avoid chasing or spotlighting cats, and check current travel advice and landmine risks.",
+        "description": "Sand cats are present along this desert road. Night searches can disturb them if vehicles pursue them over open ground or hold a bright light on them. Stay on the road and give any cat room to leave. Check current travel advice and landmine risks before planning a visit.",
         "possibleMonths": [
           1,
           2,
@@ -2810,6 +2755,710 @@
         ],
         "bestMonths": [],
         "likelihood": "Very Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Grey wolves",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild dogs",
+    "subtype": "Wolf",
+    "sites": [
+      {
+        "location": "Lamar Valley, Yellowstone National Park",
+        "country": "United States",
+        "latitude": 44.868,
+        "longitude": -110.175,
+        "description": "Scan the open slopes above the Lamar River at dawn from a pullout. Winter snow can make wolves easier to spot, and elk gather on Yellowstone’s northern range. Bring a spotting scope and stay at least 100 yards (91 m) from wolves.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [1, 2, 3, 12],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Sierra de la Culebra, Zamora",
+        "country": "Spain",
+        "latitude": 41.952,
+        "longitude": -6.299,
+        "description": "Iberian wolves live in the hills and forests of the Sierra de la Culebra. Watch distant clearings from established viewpoints at dawn or dusk. Choose a guide who uses a spotting scope and avoids food lures, den visits and following packs.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Arctic wolves",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild dogs",
+    "subtype": "Wolf",
+    "sites": [
+      {
+        "location": "Tanquary Fiord, Quttinirpaaq National Park",
+        "country": "Canada",
+        "latitude": 81.409,
+        "longitude": -76.882,
+        "description": "A small number of Arctic wolves live on Ellesmere Island. Tanquary Fiord is a Parks Canada base camp reached by charter aircraft. Late May to mid-August is the usual visiting window, and wolves are rarely encountered.",
+        "possibleMonths": [5, 6, 7, 8],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Ethiopian wolves",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild dogs",
+    "subtype": "Wolf",
+    "sites": [
+      {
+        "location": "Sanetti Plateau, Bale Mountains National Park",
+        "country": "Ethiopia",
+        "latitude": 6.867,
+        "longitude": 39.917,
+        "description": "Look across the Afroalpine grassland for Ethiopian wolves hunting rodents during the day. Ethiopia’s wildlife authority recommends November to April for dry-season wildlife viewing.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [1, 2, 3, 4, 11, 12],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Web Valley via Dinsho, Bale Mountains National Park",
+        "country": "Ethiopia",
+        "latitude": 7.083,
+        "longitude": 39.75,
+        "description": "Dinsho is the starting point for guided trips into the Web Valley, where Ethiopian wolves hunt rodents in open grassland. Ethiopia’s wildlife authority recommends November to April for dry-season wildlife viewing.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [1, 2, 3, 4, 11, 12],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "African wild dogs",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild dogs",
+    "subtype": "African wild dog",
+    "sites": [
+      {
+        "location": "Khwai Community Concession via Khwai village",
+        "country": "Botswana",
+        "latitude": -19.166,
+        "longitude": 23.75,
+        "description": "African wild dogs hunt in the woodlands and floodplains along the Khwai River. Look from a guided drive and give any resting pack plenty of space, especially during denning.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Mana Pools National Park, Zambezi floodplain",
+        "country": "Zimbabwe",
+        "latitude": -15.72,
+        "longitude": 29.367,
+        "description": "Look for African wild dogs in the woodland and open floodplain along the Zambezi. The park’s management plan describes wildlife concentrating on the valley floor in the dry season. Heavy rain can make access roads impassable.",
+        "possibleMonths": [4, 5, 6, 7, 8, 9, 10, 11],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Skukuza, Kruger National Park",
+        "country": "South Africa",
+        "latitude": -24.995,
+        "longitude": 31.592,
+        "description": "African wild dogs occur in Kruger. Around Skukuza, scan the road and the edges of the bush during a game drive soon after the gates open. Packs range widely and can cover a lot of ground in a day.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Mfuwe sector, South Luangwa National Park",
+        "country": "Zambia",
+        "latitude": -13.099,
+        "longitude": 31.786,
+        "description": "Look for African wild dogs on game drives in the Mfuwe area, including the open ground towards Chichele Hill. Early morning and late afternoon are good times to look for active packs. Rain can limit road access.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Red foxes",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild dogs",
+    "subtype": "Fox",
+    "sites": [
+      {
+        "location": "Utoro, Shiretoko Peninsula",
+        "country": "Japan",
+        "latitude": 44.07,
+        "longitude": 145.002,
+        "description": "Red foxes live on the Shiretoko Peninsula and can be seen around Utoro. Scan open ground from a safe viewpoint. Feeding draws foxes onto roads, where they risk being hit.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Lamar Valley, Yellowstone National Park",
+        "country": "United States",
+        "latitude": 44.868,
+        "longitude": -110.175,
+        "description": "Red foxes are occasionally reported in Lamar Valley. Watch the meadows for a fox pausing to listen before pouncing on a rodent. A reddish coat and black lower legs help distinguish it from a coyote.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Arctic foxes",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild dogs",
+    "subtype": "Fox",
+    "sites": [
+      {
+        "location": "Hornstrandir Nature Reserve",
+        "country": "Iceland",
+        "latitude": 66.3937,
+        "longitude": -22.5749,
+        "description": "Boats from Ísafjörður give summer access to the reserve, where Arctic foxes forage on the coast. Some foxes are accustomed to visitors, so a close approach by a fox is a cue to stay still and leave it room. Never offer food and keep well away from dens.",
+        "possibleMonths": [6, 7, 8],
+        "bestMonths": [6, 7, 8],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Longyearbyen, Svalbard",
+        "country": "Norway",
+        "latitude": 78.223,
+        "longitude": 15.647,
+        "description": "Arctic foxes live across Svalbard and are sometimes seen near Longyearbyen. Watch from a distance. For excursions outside the settlement, travel with a local guide familiar with polar bear precautions.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Churchill, Manitoba",
+        "country": "Canada",
+        "latitude": 58.781,
+        "longitude": -94.187,
+        "description": "Arctic foxes occur on the tundra near Churchill and in Wapusk National Park. Scan open ground from an authorised wildlife tour. A white winter coat can make a fox difficult to pick out against snow.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Fennec foxes",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild dogs",
+    "subtype": "Fox",
+    "sites": [
+      {
+        "location": "Jbil National Park, Grand Erg Oriental",
+        "country": "Tunisia",
+        "latitude": 32.901,
+        "longitude": 9.157,
+        "description": "Conservation teams have photographed fennec foxes with camera traps in Jbil National Park. The species is mainly nocturnal. Ask locally about access to this remote park and give burrows a wide berth.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Maned wolves",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild dogs",
+    "subtype": "Maned wolf",
+    "sites": [
+      {
+        "location": "Serra da Canastra National Park via São Roque de Minas",
+        "country": "Brazil",
+        "latitude": -20.248,
+        "longitude": -46.365,
+        "description": "ICMBio records maned wolves in the open grassland of Serra da Canastra. Scan the upper plateau during park opening hours. The long black legs and reddish coat can be hard to pick out in tall grass.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Emas National Park, Goiás",
+        "country": "Brazil",
+        "latitude": -18.167,
+        "longitude": -52.9,
+        "description": "Emas National Park protects maned wolves and their Cerrado grassland habitat. Look across open country during a guided visit. Choose outings that let the animals forage naturally.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Spotted hyenas",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Other carnivores",
+    "subtype": "Hyena",
+    "sites": [
+      {
+        "location": "Seronera, Serengeti National Park",
+        "country": "Tanzania",
+        "latitude": -2.446,
+        "longitude": 34.818,
+        "description": "Clans of spotted hyenas live in the Seronera area of the central Serengeti. Scan the open plains on a morning drive for individuals travelling across the grassland.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Satara, Kruger National Park",
+        "country": "South Africa",
+        "latitude": -24.394,
+        "longitude": 31.778,
+        "description": "Spotted hyenas occur in the open country around Satara. Listen for their calls from camp after dark and scan the roadside grassland from the vehicle on an early drive.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Striped hyenas",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Other carnivores",
+    "subtype": "Hyena",
+    "sites": [
+      {
+        "location": "Velavadar Blackbuck National Park",
+        "country": "India",
+        "latitude": 22.033,
+        "longitude": 72.05,
+        "description": "Velavadar is home to striped hyenas, which are mainly nocturnal. Scan the grassland edges on an early safari. The booking season normally runs from mid-October to mid-June, with partial access in those two months.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Ranthambore Tiger Reserve via Sawai Madhopur",
+        "country": "India",
+        "latitude": 25.983,
+        "longitude": 76.367,
+        "description": "Striped hyenas occur in Ranthambore. Scan rocky slopes and scrub on the earliest permitted safari. Core routes normally close from July through September. Check which zones are open before booking.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Wolverines",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Other carnivores",
+    "subtype": "Wolverine",
+    "sites": [
+      {
+        "location": "Logan Pass, Glacier National Park",
+        "country": "United States",
+        "latitude": 48.696,
+        "longitude": -113.718,
+        "description": "Wolverines live in Glacier National Park and are seldom seen. Watch the scree and snowfields from open trails. The road over Logan Pass usually opens by early July and stays open into October, with dates dependent on snow and weather.",
+        "possibleMonths": [6, 7, 8, 9, 10],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Sarek National Park",
+        "country": "Sweden",
+        "latitude": 67.283,
+        "longitude": 17.7,
+        "description": "Wolverines range through the mountains and valleys of Sarek. Tracks in snow are easier to find than the animals themselves. The park has few visitor facilities and winter travel requires specialist backcountry skills.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Honey badgers",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Other carnivores",
+    "subtype": "Honey badger",
+    "sites": [
+      {
+        "location": "Nossob riverbed from Twee Rivieren, Kgalagadi Transfrontier Park",
+        "country": "South Africa",
+        "latitude": -26.472,
+        "longitude": 20.61,
+        "description": "SANParks lists the honey badger among Kgalagadi’s distinctive mammals. From Twee Rivieren, look along the dry riverbeds on designated roads for a low, silver-backed animal digging for prey.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Satara area, Kruger National Park",
+        "country": "South Africa",
+        "latitude": -24.394,
+        "longitude": 31.778,
+        "description": "Honey badgers occur in Kruger and can be hard to see in long grass. Look for one from a park-run drive around Satara and keep food and rubbish secured at camp.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Meerkats",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Other carnivores",
+    "subtype": "Meerkat",
+    "sites": [
+      {
+        "location": "Twee Rivieren, Kgalagadi Transfrontier Park",
+        "country": "South Africa",
+        "latitude": -26.472,
+        "longitude": 20.61,
+        "description": "Meerkats are among Kgalagadi’s more prominent mammals. Scan open sandy ground from the southern park roads for a group foraging or a sentinel standing upright.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Ntwetwe Pan via Gweta, Makgadikgadi",
+        "country": "Botswana",
+        "latitude": -20.183,
+        "longitude": 25.233,
+        "description": "Wild meerkats on the edge of Ntwetwe Pan are accustomed to people, and some tours promote close-contact photos. A distanced watch lets them forage and keep lookout without using visitors as perches. Choose a guide who keeps the group back and avoids handling, feeding and crowding burrows.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Giant otters",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Freshwater",
+    "type": "Otters",
+    "subtype": "Giant otter",
+    "sites": [
+      {
+        "location": "Lake Sandoval, Tambopata National Reserve",
+        "country": "Peru",
+        "latitude": -12.602,
+        "longitude": -69.04,
+        "description": "Giant otters fish in Lake Sandoval. Tourism pressure on this small lake has prompted calls for viewing controls. Choose a permitted boat that watches from a distance and gives otter families room to feed and return to shore. Stay back if several boats are already present.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Porto Jofre, northern Pantanal",
+        "country": "Brazil",
+        "latitude": -17.364,
+        "longitude": -56.773,
+        "description": "Conservation teams monitor giant otter groups around Porto Jofre. Watch from a boat that keeps its distance and leaves them routes to shore. Skip crowded encounters and give resting animals and den entrances a wide berth.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Eurasian otters",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Semi-aquatic",
+    "type": "Otters",
+    "subtype": "Eurasian otter",
+    "sites": [
+      {
+        "location": "Loch na Keal, Isle of Mull",
+        "country": "United Kingdom",
+        "latitude": 56.449,
+        "longitude": -6.069,
+        "description": "Look for Eurasian otters along the rocky shoreline of Loch na Keal. Scan quietly from shore for a low head or a trail of bubbles, and give any otter that comes ashore plenty of space.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Ulsta, Yell, Shetland",
+        "country": "United Kingdom",
+        "latitude": 60.496,
+        "longitude": -1.157,
+        "description": "The Yell Sound coast supports a breeding population of Eurasian otters. At Ulsta, scan the kelp beds and the water near the terminal from a spot clear of ferry traffic.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Sea otters",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Marine",
+    "type": "Otters",
+    "subtype": "Sea otter",
+    "sites": [
+      {
+        "location": "Elkhorn Slough, Moss Landing",
+        "country": "United States",
+        "latitude": 36.804,
+        "longitude": -121.789,
+        "description": "Southern sea otters feed and rest in Elkhorn Slough year-round. Close kayak approaches have disturbed resting otters here. Watch from shore where possible. On the water, give floating groups a wide berth, especially mothers with pups, and back away if they stop resting or start watching you.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Morro Bay, California",
+        "country": "United States",
+        "latitude": 35.37,
+        "longitude": -120.856,
+        "description": "Morro Bay’s South T-Pier overlooks sheltered water where southern sea otters often rest. Watch for them grooming or eating shellfish while floating on their backs.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Seward Small Boat Harbor, Alaska",
+        "country": "United States",
+        "latitude": 60.118,
+        "longitude": -149.437,
+        "description": "Look for northern sea otters from the Seward waterfront. Alaska’s wildlife agency identifies the small boat harbour as a viewing spot, where otters may be seen feeding or resting on their backs.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Raccoons",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Other carnivores",
+    "subtype": "Raccoon",
+    "sites": [
+      {
+        "location": "Stanley Park, Vancouver",
+        "country": "Canada",
+        "latitude": 49.296,
+        "longitude": -123.141,
+        "description": "Raccoons live in Stanley Park and are often active around dusk. Look along wooded edges. Keep food packed away and give any raccoon that approaches plenty of room.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Flamingo, Everglades National Park",
+        "country": "United States",
+        "latitude": 25.141,
+        "longitude": -80.924,
+        "description": "Raccoons are widespread in the Everglades and forage along shorelines and through campgrounds. Around Flamingo, look for their hand-shaped tracks in soft mud and store food securely.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Red pandas",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Other carnivores",
+    "subtype": "Red panda",
+    "sites": [
+      {
+        "location": "Singalila National Park via Manebhanjan",
+        "country": "India",
+        "latitude": 26.987,
+        "longitude": 88.12,
+        "description": "Red pandas live in the bamboo-rich forests of Singalila. The local tourism authority recommends spring and post-monsoon visits and lists a closure from 16 June to 15 September. Arrange forest permits before visiting.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Community forests via Ilam",
+        "country": "Nepal",
+        "latitude": 26.909,
+        "longitude": 87.928,
+        "description": "Forest guardians and community guides lead red panda visits in the forests around Ilam. Scan the canopy for an animal resting on a branch above the bamboo. Ask locally which forest walks are available for your dates.",
+        "possibleMonths": [3, 4, 5, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Fossas",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Other carnivores",
+    "subtype": "Fossa",
+    "sites": [
+      {
+        "location": "Kirindy Forest, Menabe",
+        "country": "Madagascar",
+        "latitude": -20.067,
+        "longitude": 44.66,
+        "description": "Researchers have documented November mating activity in Kirindy Forest. They have also observed fossas becoming accustomed to people and scavenging around camp. Look for them on guided forest walks, avoid sightings drawn to food or rubbish, and give occupied mating trees plenty of space.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [11],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Ankarafantsika National Park, Lake Ravelobe",
+        "country": "Madagascar",
+        "latitude": -16.302,
+        "longitude": 46.821,
+        "description": "Researchers have recorded fossas in Ankarafantsika’s dry forest. Look along the forest paths around Lake Ravelobe on a guided walk. The animals range widely and can be difficult to see.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Coatis",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Other carnivores",
+    "subtype": "Coati",
+    "sites": [
+      {
+        "location": "Sirena sector, Corcovado National Park",
+        "country": "Costa Rica",
+        "latitude": 8.481,
+        "longitude": -83.589,
+        "description": "Look for white-nosed coatis foraging in leaf litter on a guided walk around Sirena. The sector can close in October, so confirm opening and reserve ahead with the park.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Iguazú National Park, falls circuits",
+        "country": "Argentina",
+        "latitude": -25.683,
+        "longitude": -54.433,
+        "description": "South American coatis forage along forest paths near the falls. Feeding can teach them to approach visitors and grab bags, increasing the risk of bites and further conflict. Keep food packed away, watch from a distance and let the coatis move freely.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
         "experience": null,
         "links": []
       }

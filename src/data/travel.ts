@@ -1,5 +1,5 @@
 import coron from '../assets/travel/swim-ethically-with-whale-sharks/IMG_7242.jpeg';
-import shark from '../assets/travel/swim-ethically-with-whale-sharks/31c7d144-4b17-4be4-ad7a-582b31cbfd0c_still (2).jpeg';
+import shark from '../assets/travel/swim-ethically-with-whale-sharks/3ba511f6-00a0-44c4-a6e6-8458d80bfdda_still (2).jpeg';
 import reef from '../assets/travel/reef-safe-sunscreens/reef-safe-sunscreens.jpg';
 import coast from '../assets/general/homepage-image.jpg';
 import flight from '../assets/travel/airline-baggage-limits/IMG_5004.jpeg';
@@ -9,7 +9,7 @@ export const experiences = {
     title: 'Swim with whale sharks',
     location: 'Donsol, Philippines',
     image: shark,
-    description: 'Head into Donsol Bay with local spotters to look for whale sharks feeding on plankton. February to April is a good time to try. Choose an operator that lets the sharks approach naturally and leaves them room to swim away.',
+    description: 'Head into Donsol Bay with local spotters to look for whale sharks feeding on plankton. February to April is a good time to try. Choose a guide who keeps swimmers at a distance and stay aboard if other groups are already crowding the shark.',
   },
   coron: {
     title: 'Island hopping in Palawan',
