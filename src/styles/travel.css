@@ -4,6 +4,7 @@
   --secondary: var(--muted, #53655f);
   --highlight: #874626;
   --gold: #f8c372;
+  --map-panel: #faf8f0;
   max-width: none;
   margin: 0;
   padding: 0;
@@ -14,6 +15,7 @@
   font: 400 15px/1.52 var(--body-font);
 }
 :root:not([data-theme='light']) .travel-layout { --highlight: #e5c48e; }
+:root[data-theme='light'] .travel-layout { --map-panel: #fafcf9; }
 .travel-layout * { box-sizing: border-box; }
 .travel-layout [hidden] { display: none !important; }
 .travel-layout :is(h1, h2, p) { margin: 0; color: inherit; }
@@ -249,7 +251,7 @@
   bottom: 32px;
   left: var(--edge);
   width: min(var(--card-width, 365px), calc(100% - 3 * var(--edge) - var(--control)));
-  background: #faf8f0;
+  background: var(--map-panel);
   color: #24382e;
   align-items: center;
   gap: 16px;
@@ -536,7 +538,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   position: absolute;
   top: calc(var(--edge) + 62px);
   left: var(--edge);
-  background: #faf8f0;
+  background: var(--map-panel);
   color: #24382e;
   font-size: 13px;
   padding: 6px 11px;
