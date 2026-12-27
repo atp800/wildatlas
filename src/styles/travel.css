@@ -823,12 +823,22 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   font-weight: 600;
 }
 .route-info-action:is(:hover, :focus-visible),
-.route-stop-info:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.route-stop-info:is(:hover, :focus-visible) { color: var(--highlight); border-color: currentColor; }
 .route-profile .route-info-action { justify-self: start; }
 .route-workspace h2 { font-size: clamp(30px, 3vw, 43px); margin: 5px 0 13px; }
 .route-workspace-heading { display: flex; align-items: center; gap: 9px; margin: 5px 0 13px; }
 .route-workspace-heading h2 { margin: 0; }
-.travel-layout .route-heading-info { display: grid; place-items: center; flex: none; width: 36px; height: 36px; color: var(--highlight); }
+.travel-layout .route-heading-info {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--highlight);
+  transform: translateY(-3px);
+}
+.route-heading-info:is(:hover, :focus-visible) { background: var(--highlight); color: var(--background); }
 .route-heading-info svg { width: 22px; height: 22px; }
 .travel-layout .route-select :is(.travel-name, .route-region-name),
 .travel-layout .route-itinerary-stop .travel-name,
