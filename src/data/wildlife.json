@@ -12,6 +12,7 @@
         "country": "Philippines",
         "latitude": 12.9,
         "longitude": 123.6,
+        "ethics": "ethical-concerns",
         "description": "Whale sharks gather in Donsol Bay to feed on plankton. The sharks are unbaited, but researchers have documented swimmers getting too close, which can interrupt feeding and cause sharks to change course. Choose a guide who enforces the limits on swimmers and distance, and stay aboard if other groups are already crowding the shark.",
         "possibleMonths": [
           11,
@@ -71,10 +72,42 @@
         ]
       },
       {
+        "location": "Oslob, Cebu",
+        "country": "Philippines",
+        "latitude": 9.4632,
+        "longitude": 123.3799,
+        "ethics": "unethical",
+        "description": "At Tan-Awan, operators feed whale sharks year-round to attract them for close encounters. Researchers found that repeated provisioning changes how the sharks feed and how long they stay in the area. Choose an unbaited encounter elsewhere, such as the community-run trips near Pintuyan.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [
+          {
+            "label": "Where to swim with whale sharks ethically",
+            "url": "/travel/where-to-go-to-swim-with-whale-sharks-ethically/"
+          }
+        ]
+      },
+      {
         "location": "La Paz",
         "country": "Mexico",
         "latitude": 24.2,
         "longitude": -110.4,
+        "ethics": "ethical-concerns",
         "description": "Young whale sharks feed in the shallows of La Paz Bay, where boat traffic can put them at risk of propeller strikes. Use a permitted operator who respects speed and vessel limits, and give the shark a clear path. The authorised viewing season depends on local conditions.",
         "possibleMonths": [
           10,
@@ -107,6 +140,7 @@
         "country": "Tanzania",
         "latitude": -7.9,
         "longitude": 39.6,
+        "ethics": "ethical-concerns",
         "description": "Whale sharks feed naturally in the waters around Mafia Island. Local researchers have documented more boats and swimmers sharing encounters as tourism has grown. Choose a guide who follows the local code and stay aboard if a shark is already surrounded.",
         "possibleMonths": [
           1,
@@ -180,6 +214,7 @@
         "country": "United States",
         "latitude": 20.8,
         "longitude": -156.7,
+        "ethics": "ethical-concerns",
         "description": "Humpback whales use the waters around Maui to breed and calve. Vessel traffic and close approaches can interrupt rest, especially for mothers and calves. Watch from shore when possible. On a boat, keep at least 100 yards (91 m) away, as required by federal rules, and give resting groups extra room.",
         "possibleMonths": [
           11,
@@ -361,6 +396,7 @@
         "country": "Namibia",
         "latitude": -19.181,
         "longitude": 15.918,
+        "ethics": "ethical-concerns",
         "description": "Lions visit the floodlit waterhole at Okaukuejo as other water sources dry up, particularly between June and October. This is an artificial water point, so the concentration of wildlife is partly shaped by park management. Watch quietly from the camp’s viewing area.",
         "possibleMonths": [
           1,
@@ -458,6 +494,7 @@
         "country": "India",
         "latitude": 21.169,
         "longitude": 70.596,
+        "ethics": "ethical-concerns",
         "description": "The official Gir Jungle Safari visits free-ranging lions. Researchers have documented past carcass provisioning in parts of Gir, and unofficial lion shows may use bait. Book through the forest department, ask how sightings are found and skip staged encounters. The jungle safari closes from 16 June to 15 October.",
         "possibleMonths": [
           10,
@@ -516,6 +553,7 @@
         "country": "India",
         "latitude": 26.017,
         "longitude": 76.503,
+        "ethics": "ethical-concerns",
         "description": "Scan the lake margins for tigers from March to May as water levels fall. Safari vehicles can bunch up and block a tiger’s path. Choose a guide who waits back and leaves if a sighting is crowded. During the monsoon, access may be limited to other zones.",
         "possibleMonths": [
           10,
@@ -542,6 +580,7 @@
         "country": "India",
         "latitude": 23.731,
         "longitude": 81.01,
+        "ethics": "ethical-concerns",
         "description": "Tigers use the meadows and forest edges around Tala. Research linked tourism and other human disturbance to higher tiger stress indicators at Bandhavgarh. Use a permitted drive with a guide who keeps clear of resting tigers and leaves crowded sightings. Main safari zones close during the monsoon.",
         "possibleMonths": [
           10,
@@ -568,6 +607,7 @@
         "country": "India",
         "latitude": 20.192,
         "longitude": 79.335,
+        "ethics": "ethical-concerns",
         "description": "Tigers often cool off in waterholes from March to May. Multiple jeeps waiting near a pool can block access to water, so ask your guide to keep back and move on if vehicles gather. Some buffer routes may stay open during the monsoon closure of the core area.",
         "possibleMonths": [
           10,
@@ -594,6 +634,7 @@
         "country": "India",
         "latitude": 22.154,
         "longitude": 80.666,
+        "ethics": "ethical-concerns",
         "description": "Watch the edges of meadows and stay well back from waterholes, especially in April and May. Research linked tourism and other human disturbance to higher tiger stress indicators at Kanha. Choose a guide who gives tigers a clear route and leaves crowded sightings.",
         "possibleMonths": [
           10,
@@ -793,6 +834,7 @@
         "country": "Indonesia",
         "latitude": 3.548,
         "longitude": 98.127,
+        "ethics": "ethical-concerns",
         "description": "Sumatran tigers are exceptionally rare around Bukit Lawang. Some rehabilitated orangutans here have learned to approach people for food, which creates risks for both apes and visitors. Choose a guide who keeps the group at a distance and refuses feeding or close-contact photos. May to September generally offers easier walking conditions.",
         "possibleMonths": [
           1,
@@ -823,6 +865,37 @@
     "type": "Wild cats",
     "subtype": "Leopard",
     "sites": [
+      {
+        "location": "Yala National Park (Block 1)",
+        "country": "Sri Lanka",
+        "latitude": 6.55,
+        "longitude": 81.5,
+        "ethics": "unethical",
+        "description": "Researchers documented recurring jeep crowding and drivers chasing leopard sightings in Block 1. The resulting pressure can make it harder for leopards to rest or move freely. Consider a less crowded park such as Wilpattu or Kumana.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11,
+          12
+        ],
+        "bestMonths": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
       {
         "location": "Wilpattu National Park",
         "country": "Sri Lanka",
@@ -1017,6 +1090,7 @@
         "country": "Sri Lanka",
         "latitude": 6.438,
         "longitude": 80.888,
+        "ethics": "ethical-concerns",
         "description": "Leopards live in Udawalawe, but sightings are very rare. Elephants are seen year-round. Give them a clear route across tracks and skip any viewing stop where visitors feed elephants, since food can draw them towards people and traffic. The driest months are about May to September.",
         "possibleMonths": [
           1,
@@ -1048,6 +1122,7 @@
         "country": "Sri Lanka",
         "latitude": 7.979,
         "longitude": 80.849,
+        "ethics": "ethical-concerns",
         "description": "Leopards live here but are rarely seen. Elephants gather at the reservoir roughly July to October, when safari traffic can build up. Researchers have recorded elephants changing their behaviour around jeeps here. Watch from a distance and leave if vehicles start to surround a herd.",
         "possibleMonths": [
           1,
@@ -1078,6 +1153,7 @@
         "country": "Sri Lanka",
         "latitude": 8.161,
         "longitude": 80.905,
+        "ethics": "ethical-concerns",
         "description": "Leopards are rarely spotted. The main draw is elephants near the reservoir from about August to November. Herds can attract many vehicles at once. Ask your guide to wait back and keep the route between the elephants and the water open.",
         "possibleMonths": [
           1,
@@ -1118,6 +1194,7 @@
         "country": "South Africa",
         "latitude": -24.801,
         "longitude": 31.541,
+        "ethics": "ethical-concerns",
         "description": "Local guides and trackers know the territories of individual leopards. Some operators drive off-road to get closer, which can disturb wildlife and damage vegetation even where vehicle numbers are capped. Ask for a drive that stays on tracks and gives resting or hunting cats space. May to September usually offers better visibility.",
         "possibleMonths": [
           1,
@@ -1180,6 +1257,7 @@
         "country": "Zambia",
         "latitude": -13.099,
         "longitude": 31.786,
+        "ethics": "ethical-concerns",
         "description": "Leopards are often active at dusk, particularly from July to October as prey gathers along the river. Night drives can disrupt a hunt if the guide follows a stalking cat or lights up the prey. Choose a guide who switches lights off promptly and lets the cat move away.",
         "possibleMonths": [
           1,
@@ -1419,6 +1497,7 @@
         "country": "India",
         "latitude": 32.332,
         "longitude": 78.009,
+        "ethics": "ethical-concerns",
         "description": "Scan cliffs above groups of ibex and blue sheep, particularly in February and March. A sighting can draw several groups, and moving in can displace a resting cat. Join a small local group, share a scope from a fixed viewpoint and move on if the sighting is crowded.",
         "possibleMonths": [
           12,
@@ -1540,6 +1619,7 @@
         "country": "Malaysia",
         "latitude": 5.353,
         "longitude": 117.434,
+        "ethics": "ethical-concerns",
         "description": "Guided night drives follow old logging roads. May to September generally offers easier driving conditions, though sightings are uncommon. Night viewing can disturb a cat if it is tracked with a bright beam. Choose a guide who keeps lighting brief and switches it off if the animal stops what it was doing or moves away.",
         "possibleMonths": [
           1,
@@ -1565,6 +1645,7 @@
         "country": "Malaysia",
         "latitude": 4.961,
         "longitude": 117.801,
+        "ethics": "ethical-concerns",
         "description": "Clouded leopards occasionally use forest roads in Danum Valley. Sightings are exceptionally rare even in the drier months from March to September. If a cat appears on a guided night drive, keep the road clear and avoid prolonged spotlighting or following it.",
         "possibleMonths": [
           1,
@@ -1600,6 +1681,7 @@
         "country": "Brazil",
         "latitude": -17.333,
         "longitude": -56.8,
+        "ethics": "ethical-concerns",
         "description": "Take a boat from Porto Jofre along the Cuiabá River and its tributaries. Sightings are frequent from July to October, when several boats can converge on a single jaguar and block it from reaching shore. Choose a skipper who waits back, keeps crossings clear and leaves crowded sightings.",
         "possibleMonths": [
           6,
@@ -1624,6 +1706,7 @@
         "country": "Brazil",
         "latitude": -19.966,
         "longitude": -56.308,
+        "ethics": "ethical-concerns",
         "description": "Onçafari trackers lead guided drives, with easier access from June to October. The project deliberately habituates wild jaguars to vehicles so they tolerate them at closer range. If you visit, choose a drive that keeps its distance, gives the cats a clear route and leaves when their behaviour changes.",
         "possibleMonths": [
           1,
@@ -1793,6 +1876,7 @@
         "country": "Kenya",
         "latitude": -1.46,
         "longitude": 35.172,
+        "ethics": "ethical-concerns",
         "description": "The open plains offer good visibility from July to October. Research in the Mara links high tourist numbers to fewer cheetah cubs reaching independence. Choose a guide who keeps well back from mothers and cubs, avoids following hunting cheetahs and leaves if vehicles are gathering.",
         "possibleMonths": [
           1,
@@ -1951,6 +2035,7 @@
         "country": "Chile",
         "latitude": -50.882,
         "longitude": -72.775,
+        "ethics": "ethical-concerns",
         "description": "Pumas sometimes cross the grasslands around Laguna Azul. Close approaches and pursuits can disturb wild pumas. Stay on authorised trails or roads and treat a sighting inside the national park as a chance encounter. Keep your distance and follow ranger instructions if one appears.",
         "possibleMonths": [
           1,
@@ -1982,6 +2067,7 @@
         "country": "Chile",
         "latitude": -50.98,
         "longitude": -72.801,
+        "ethics": "ethical-concerns",
         "description": "Authorised guides lead puma walks on this private estancia near Torres del Paine. Repeated close approaches can put pressure on cats accustomed to people. Choose a small group that keeps its distance, leaves resting cats alone and avoids following a cat that moves away. March to April and October to November are the main viewing periods.",
         "possibleMonths": [
           1,
@@ -2545,10 +2631,37 @@
     "subtype": "Other wild cats",
     "sites": [
       {
+        "location": "Fazenda San Francisco, Miranda, southern Pantanal",
+        "country": "Brazil",
+        "latitude": -20.14,
+        "longitude": -56.622,
+        "ethics": "unethical",
+        "description": "The farm’s advertised night safari uses a powerful spotlight aimed at nocturnal animals to locate ocelots and other wildlife by their eyeshine. Bright, direct exposure can disturb animals as they forage or move. Choose an outing that avoids prolonged direct lighting.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
         "location": "Transpantaneira, south of Poconé, northern Pantanal",
         "country": "Brazil",
         "latitude": -16.257,
         "longitude": -56.623,
+        "ethics": "ethical-concerns",
         "description": "Ocelots can appear along the roadside during guided night drives, with better road conditions from July to October. Viewing practices vary between operators. Choose a drive that looks for naturally foraging cats and avoids bait, prolonged spotlighting and pursuits.",
         "possibleMonths": [
           1,
@@ -2683,6 +2796,7 @@
         "country": "Western Sahara",
         "latitude": 23.649,
         "longitude": -15.906,
+        "ethics": "ethical-concerns",
         "description": "Sand cats are present along this desert road. Night searches can disturb them if vehicles pursue them over open ground or hold a bright light on them. Stay on the road and give any cat room to leave. Check current travel advice and landmine risks before planning a visit.",
         "possibleMonths": [
           1,
@@ -3205,6 +3319,7 @@
         "country": "Botswana",
         "latitude": -20.183,
         "longitude": 25.233,
+        "ethics": "ethical-concerns",
         "description": "Wild meerkats on the edge of Ntwetwe Pan are accustomed to people, and some tours promote close-contact photos. A distanced watch lets them forage and keep lookout without using visitors as perches. Choose a guide who keeps the group back and avoids handling, feeding and crowding burrows.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -3227,6 +3342,7 @@
         "country": "Peru",
         "latitude": -12.602,
         "longitude": -69.04,
+        "ethics": "ethical-concerns",
         "description": "Giant otters fish in Lake Sandoval. Tourism pressure on this small lake has prompted calls for viewing controls. Choose a permitted boat that watches from a distance and gives otter families room to feed and return to shore. Stay back if several boats are already present.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -3239,6 +3355,7 @@
         "country": "Brazil",
         "latitude": -17.364,
         "longitude": -56.773,
+        "ethics": "ethical-concerns",
         "description": "Conservation teams monitor giant otter groups around Porto Jofre. Watch from a boat that keeps its distance and leaves them routes to shore. Skip crowded encounters and give resting animals and den entrances a wide berth.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -3295,6 +3412,7 @@
         "country": "United States",
         "latitude": 36.804,
         "longitude": -121.789,
+        "ethics": "ethical-concerns",
         "description": "Southern sea otters feed and rest in Elkhorn Slough year-round. Close kayak approaches have disturbed resting otters here. Watch from shore where possible. On the water, give floating groups a wide berth, especially mothers with pups, and back away if they stop resting or start watching you.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -3409,6 +3527,7 @@
         "country": "Madagascar",
         "latitude": -20.067,
         "longitude": 44.66,
+        "ethics": "ethical-concerns",
         "description": "Researchers have documented November mating activity in Kirindy Forest. They have also observed fossas becoming accustomed to people and scavenging around camp. Look for them on guided forest walks, avoid sightings drawn to food or rubbish, and give occupied mating trees plenty of space.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [11],
@@ -3456,6 +3575,1037 @@
         "latitude": -25.683,
         "longitude": -54.433,
         "description": "South American coatis forage along forest paths near the falls. Feeding can teach them to approach visitors and grab bags, increasing the risk of bites and further conflict. Keep food packed away, watch from a distance and let the coatis move freely.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Mountain gorilla",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Gorilla",
+    "sites": [
+      {
+        "location": "Bwindi Impenetrable National Park, Buhoma",
+        "country": "Uganda",
+        "latitude": -0.986,
+        "longitude": 29.616,
+        "description": "Buhoma is one of several starting points for ranger-led mountain gorilla treks. Researchers documented visitors getting too close during some treks in Bwindi, increasing the risk of passing infections to gorillas. Follow the ranger’s distancing and mask rules, and stay away if unwell.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Volcanoes National Park, Kinigi",
+        "country": "Rwanda",
+        "latitude": -1.43,
+        "longitude": 29.595,
+        "description": "Ranger-led mountain gorilla treks begin with a briefing at Kinigi. The route varies as gorillas move through the montane forest. Follow park health and distancing rules and postpone the trek if unwell.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Mgahinga Gorilla National Park, Ntebeko",
+        "country": "Uganda",
+        "latitude": -1.35,
+        "longitude": 29.62,
+        "description": "Ranger-led treks track the habituated Nyakagezi family on the volcanic slopes near the Rwandan and Congolese borders. Check permit availability before visiting. Follow the ranger’s health instructions and stay away if unwell.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Western lowland gorilla",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Gorilla",
+    "sites": [
+      {
+        "location": "Dzanga-Sangha, Bayanga",
+        "country": "Central African Republic",
+        "latitude": 2.912,
+        "longitude": 16.261,
+        "description": "Arrange a ranger-led trek through the protected area from Bayanga. Ba’Aka trackers guide visits to habituated western lowland gorillas at sites such as Bai Hokou. Confirm access in advance and follow the park’s health and distancing rules.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Chimpanzee",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Kibale National Park, Kanyanchu",
+        "country": "Uganda",
+        "latitude": 0.437,
+        "longitude": 30.393,
+        "description": "Guides listen for calls and follow feeding signs through the forest. Look up as well as along the trail. Chimpanzees can spend much of the visit feeding high in the canopy.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Gombe National Park",
+        "country": "Tanzania",
+        "latitude": -4.67,
+        "longitude": 29.63,
+        "description": "Boats from Kigoma reach this narrow strip of forest on Lake Tanganyika. A guided search can lead from the lakeshore into steep valleys as the chimpanzees move between fruiting trees.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Nyungwe National Park, Cyamudongo Forest",
+        "country": "Rwanda",
+        "latitude": -2.5611,
+        "longitude": 28.9654,
+        "description": "This small forest lies apart from Nyungwe’s main forest and is a starting area for ranger-led chimpanzee tracking. Confirm the meeting point with the park. Keep your distance, follow the ranger’s health rules and let the animals move freely.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Bonobo",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Malebo area, Mai-Ndombe",
+        "country": "Democratic Republic of the Congo",
+        "latitude": -2.4544,
+        "longitude": 16.4833,
+        "description": "M’bou Mon Tour and local communities protect wild bonobos in the wider Malebo landscape. The pin marks Malebo. Arrange any visit directly with the local project ahead of time and follow the trackers’ health precautions.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Bornean orangutan",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Orangutan",
+    "sites": [
+      {
+        "location": "Danum Valley Conservation Area",
+        "country": "Malaysia",
+        "latitude": 5.02,
+        "longitude": 117.746,
+        "description": "Look for movement in the crowns of fruiting trees from the forest trails and canopy walkway. A nest is often the first clue, though the orangutan may have moved on. Allow several walks.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Kinabatangan River, Sukau",
+        "country": "Malaysia",
+        "latitude": 5.51,
+        "longitude": 118.287,
+        "description": "A boat gives a clear view into the riverside canopy. Wild orangutans sometimes feed in full view over the water, then disappear inland for days. Several cruises improve your chances.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Sepilok Orangutan Rehabilitation Centre",
+        "country": "Malaysia",
+        "latitude": 5.8636,
+        "longitude": 117.948,
+        "description": "Visitors watch from a designated platform where some rehabilitated, free-ranging orangutans come for supplementary food. The centre has a genuine conservation and rehabilitation purpose, but these are partly provisioned sightings. Crowds and habituation can increase the risks of human contact and disease transmission. Some individuals may be in rehabilitation enclosures. Follow distance rules and do not attend when ill.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Semenggoh Wildlife Centre, Sarawak",
+        "country": "Malaysia",
+        "latitude": 1.401,
+        "longitude": 110.32,
+        "description": "Formerly captive orangutans and their wild-born descendants roam the reserve. Some visit feeding platforms, especially when forest fruit is scarce. The centre has a conservation role, but viewing revolves around supplemental feeding and close human presence can introduce disease risks. Sightings are less reliable during natural fruiting periods.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Tanjung Puting National Park, Camp Leakey",
+        "country": "Indonesia",
+        "latitude": -2.762,
+        "longitude": 111.941,
+        "description": "Boat trips to Camp Leakey include visits to a feeding platform used by free-ranging orangutans, including rehabilitated individuals and their descendants. The historical research and conservation work is valuable, but provisioning and habituation can increase disease and contact risks. Some encounters involve semi-wild animals. Keep well back and never offer food.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      }
+    ]
+  },
+  {
+    "name": "Sumatran orangutan",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Orangutan",
+    "sites": [
+      {
+        "location": "Gunung Leuser National Park, Ketambe",
+        "country": "Indonesia",
+        "latitude": 3.68,
+        "longitude": 97.656,
+        "description": "Local guides search for wild orangutans in the forest across the river from Ketambe. Allow a few days to follow the changing fruit supply. Choose a guide who keeps their distance and never offers food.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Gunung Leuser National Park, Bukit Lawang",
+        "country": "Indonesia",
+        "latitude": 3.548,
+        "longitude": 98.127,
+        "description": "This popular trekking base is home to wild and formerly rehabilitated orangutans. Some guides have used food to lure highly habituated animals, despite rules prohibiting feeding. Close encounters risk transmitting disease and changing natural behaviour. The quality of the experience varies by guide. Choose a trek that maintains distance and never baits, feeds or touches wildlife.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      }
+    ]
+  },
+  {
+    "name": "Lar gibbon",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Gibbon",
+    "sites": [
+      {
+        "location": "Khao Yai National Park",
+        "country": "Thailand",
+        "latitude": 14.44,
+        "longitude": 101.37,
+        "description": "Listen for the morning duets of white-handed gibbons around the forest trails. Watch for long arms swinging across gaps between crowns. Their calls carry a long way, so hearing a pair is easier than seeing one.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Northern grey gibbon",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Gibbon",
+    "sites": [
+      {
+        "location": "Danum Valley Conservation Area",
+        "country": "Malaysia",
+        "latitude": 5.02,
+        "longitude": 117.746,
+        "description": "Start early and scan the high canopy from the walkway or an open stretch of trail. A family can cross a gap in seconds, often with several animals following the same route.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Southern yellow-cheeked crested gibbon",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Gibbon",
+    "sites": [
+      {
+        "location": "Keo Seima Wildlife Sanctuary, Jahoo",
+        "country": "Cambodia",
+        "latitude": 12.32,
+        "longitude": 107.04,
+        "description": "Bunong guides lead early walks from Jahoo in Keo Seima Wildlife Sanctuary. Listen for southern yellow-cheeked crested gibbons calling around dawn, then scan the canopy from the trail. Guides monitor the habituated groups and can advise on spacing.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Proboscis monkey",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Kinabatangan River, Sukau",
+        "country": "Malaysia",
+        "latitude": 5.51,
+        "longitude": 118.287,
+        "description": "Groups often settle into riverside trees in the late afternoon. Research on the Kinabatangan found that approaching motorboats can cause stress-related behaviour. Ask your guide to slow down, watch from mid-channel and keep crossings clear.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Bako National Park, Telok Assam",
+        "country": "Malaysia",
+        "latitude": 1.717,
+        "longitude": 110.445,
+        "description": "Check the mangroves and forest edges near the park headquarters early or late in the day. Groups often sit quietly eating leaves, so look for branches bending under their weight.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Labuk Bay Proboscis Monkey Sanctuary",
+        "country": "Malaysia",
+        "latitude": 5.93524,
+        "longitude": 117.79825,
+        "description": "This private sanctuary attracts free-ranging monkeys to scheduled feeding platforms. Sabah’s proboscis monkey action plan flags the unnatural diet and the risk of disease transmission where monkeys mingle with visitors. Watch naturally foraging groups along the Kinabatangan or in Bako for an alternative.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "unethical"
+      }
+    ]
+  },
+  {
+    "name": "Japanese macaque",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Macaque",
+    "sites": [
+      {
+        "location": "Yakushima, Western Forest Road",
+        "country": "Japan",
+        "latitude": 30.34,
+        "longitude": 130.4,
+        "description": "Yakushima macaques forage and groom along this forest road, sometimes alongside small sika deer. Give troops room to cross and keep food out of sight. The road is narrow, with few safe places to stop.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Jigokudani Snow Monkey Park, Nagano",
+        "country": "Japan",
+        "latitude": 36.7331,
+        "longitude": 138.4633,
+        "description": "The free-ranging macaques use hot springs, particularly in cold weather. Park staff supply food, which draws the troop to the viewing area. The monkeys can spend more time away from the park in autumn when wild food is plentiful.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Arashiyama Monkey Park Iwatayama, Kyoto",
+        "country": "Japan",
+        "latitude": 35.0089,
+        "longitude": 135.6747,
+        "description": "A free-ranging troop congregates near the visitor centre. Visitors can buy food and hand it to the monkeys through a wire fence. Although the feeding is controlled, it encourages animals to associate people with food and alters natural foraging behaviour. Avoid feeding or approaching them.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      }
+    ]
+  },
+  {
+    "name": "Barbary macaque",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Macaque",
+    "sites": [
+      {
+        "location": "Bouhachem Forest, Rif Mountains",
+        "country": "Morocco",
+        "latitude": 35.27,
+        "longitude": -5.51,
+        "description": "Look for wild troops on a locally guided walk through the oak forest. These macaques are less accustomed to visitors than those at roadside feeding stops. Let them move away without following.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Upper Rock Nature Reserve",
+        "country": "Gibraltar",
+        "latitude": 36.14,
+        "longitude": -5.345,
+        "description": "The macaques roam freely, but reserve staff provide food daily and some animals associate visitors with snacks. Watch away from feeding points, keep bags closed and avoid close-up selfies or any physical contact.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Cèdre Gouraud roadside monkey-viewing area, Azrou",
+        "country": "Morocco",
+        "latitude": 33.42648,
+        "longitude": -5.15537,
+        "description": "Macaques at this tourist stop approach visitors for food. Research near Azrou links tourist provisioning with poorer health and signs of stress in fed groups. Avoid the feeding stop and explore the surrounding forest away from roadside handouts.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "unethical"
+      }
+    ]
+  },
+  {
+    "name": "Golden snub-nosed monkey",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Snub-nosed monkey",
+    "sites": [
+      {
+        "location": "Tangjiahe National Nature Reserve, Sichuan",
+        "country": "China",
+        "latitude": 32.58,
+        "longitude": 104.75,
+        "description": "Scan the wooded slopes from the valley road with binoculars. Wild troops can appear well above the river and vanish into the trees. Ask about permitted routes and avoid excursions that use food to draw monkeys closer.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Yunnan snub-nosed monkey",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Snub-nosed monkey",
+    "sites": [
+      {
+        "location": "Yunnan Snub-nosed Monkey National Park, Tacheng",
+        "country": "China",
+        "latitude": 27.617,
+        "longitude": 99.367,
+        "description": "The reserve’s viewing programme attracts a habituated wild group to feeding sites using locally collected lichens. This makes sightings more predictable, but scientific research has identified increased potential for parasite transmission at feeding sites. Avoid close contact and feeding the animals yourself. The pin marks the general Tacheng-Xiangguqing viewing area.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      }
+    ]
+  },
+  {
+    "name": "Olive baboon",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Baboon",
+    "sites": [
+      {
+        "location": "Lake Manyara National Park",
+        "country": "Tanzania",
+        "latitude": -3.37,
+        "longitude": 35.85,
+        "description": "Large troops forage in the groundwater forest just beyond the northern entrance. Watch for youngsters playing along the verge while adults groom in the shade.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Chacma baboon",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Baboon",
+    "sites": [
+      {
+        "location": "Kruger National Park, Sabie River",
+        "country": "South Africa",
+        "latitude": -24.995,
+        "longitude": 31.593,
+        "description": "Drive the river road between Skukuza and Lower Sabie. Troops often travel along the roadside or rest in riverside trees. Keep food inside the vehicle and give the whole troop time to cross.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Gelada",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Simien Mountains National Park, Sankaber",
+        "country": "Ethiopia",
+        "latitude": 13.231,
+        "longitude": 38.039,
+        "description": "Geladas are close relatives of baboons. Look for large groups plucking grass on the plateau above the cliffs. Sit back and let them graze past, keeping their route to the escarpment clear. Check local access before setting out.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Debre Libanos Gorge",
+        "country": "Ethiopia",
+        "latitude": 9.712,
+        "longitude": 38.848,
+        "description": "Scan grassy ledges and open ground along the gorge rim. The geladas here can be wary of people, so binoculars are useful for watching them feed and groom from a distance.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Mandrill",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Lopé National Park",
+        "country": "Gabon",
+        "latitude": -0.2,
+        "longitude": 11.6,
+        "description": "Wild mandrill groups sometimes cross savanna between patches of forest in northern Lopé. July and August fall in the main dry season and are a useful window for looking. Ask the park whether specialist tracking is available.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [7, 8],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Guatemalan black howler monkey",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Howler monkey",
+    "sites": [
+      {
+        "location": "Tikal National Park",
+        "country": "Guatemala",
+        "latitude": 17.222,
+        "longitude": -89.624,
+        "description": "Listen for deep calls around the ruins early in the morning. Check the forks of large trees bordering the plazas. A whole family can be resting overhead with barely a leaf moving.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Mantled howler monkey",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Howler monkey",
+    "sites": [
+      {
+        "location": "Tortuguero National Park",
+        "country": "Costa Rica",
+        "latitude": 10.536,
+        "longitude": -83.503,
+        "description": "A quiet canoe trip gives a good view of the trees lining the canals. Follow the sound of a troop calling, then look for dark shapes stretched along the larger branches.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Corcovado National Park, Sirena",
+        "country": "Costa Rica",
+        "latitude": 8.481,
+        "longitude": -83.589,
+        "description": "Listen from the ranger station at dawn and scan the canopy on a guided walk. Howlers often rest for long periods after feeding. Sirena can close in October. Confirm the current schedule with the park.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Geoffroy’s spider monkey",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Spider monkey",
+    "sites": [
+      {
+        "location": "Tikal National Park",
+        "country": "Guatemala",
+        "latitude": 17.222,
+        "longitude": -89.624,
+        "description": "Watch the treetops around the temple clearings for small groups travelling between fruiting trees. A monkey hanging by its tail can reach fruit on branches too thin to support its weight.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Tortuguero National Park",
+        "country": "Costa Rica",
+        "latitude": 10.536,
+        "longitude": -83.503,
+        "description": "Look along the canal edges for monkeys swinging through the upper canopy. The open water makes it easier to follow a group as it moves from tree to tree.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Corcovado National Park, Sirena",
+        "country": "Costa Rica",
+        "latitude": 8.481,
+        "longitude": -83.589,
+        "description": "Guides often find spider monkeys feeding in tall trees on the forest trails around Sirena. Listen for falling fruit and look straight up. Sirena can close in October. Confirm the current schedule with the park.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Panamanian white-faced capuchin",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Capuchin monkey",
+    "sites": [
+      {
+        "location": "Corcovado National Park, Sirena",
+        "country": "Costa Rica",
+        "latitude": 8.481,
+        "longitude": -83.589,
+        "description": "Watch for small groups turning over leaves and probing crevices for insects on guided walks from the ranger station. Sirena can close in October. Confirm the current schedule with the park.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Tortuguero National Park",
+        "country": "Costa Rica",
+        "latitude": 10.536,
+        "longitude": -83.503,
+        "description": "Check low branches overhanging the quieter waterways. Capuchins often work their way along the bank in a loose group, searching tangled vegetation for food.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Manuel Antonio National Park",
+        "country": "Costa Rica",
+        "latitude": 9.392,
+        "longitude": -84.137,
+        "description": "White-faced capuchins are easy to spot near the beach trails. Past feeding and food theft have made some bold around people. Watch for natural foraging along the forest trails and keep your distance if a group approaches.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      }
+    ]
+  },
+  {
+    "name": "Golden lion tamarin",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Tamarin",
+    "sites": [
+      {
+        "location": "Silva Jardim, Rio de Janeiro",
+        "country": "Brazil",
+        "latitude": -22.65,
+        "longitude": -42.4,
+        "description": "The pin marks the town. Book the Golden Lion Tamarin Association’s Na Trilha do Mico visit at the Golden Lion Tamarin Ecological Park on the BR-101 at km 219. Guides use monitoring equipment to locate a wild family. A standard visit to the park alone does not include tracking.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Pygmy marmoset",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Marmoset",
+    "sites": [
+      {
+        "location": "Sacha Lodge Reserve, Napo River",
+        "country": "Ecuador",
+        "latitude": -0.487,
+        "longitude": -76.411,
+        "description": "Ask the naturalist guides whether a family is currently using the trailside trees. Look for tiny holes gouged into bark to release gum. Watch from the trail and leave the feeding tree clear.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Ring-tailed lemur",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Lemur",
+    "sites": [
+      {
+        "location": "Anja Community Reserve",
+        "country": "Madagascar",
+        "latitude": -21.857,
+        "longitude": 46.851,
+        "description": "Community guides lead walks through a small forest among granite boulders. Early in the day, look for lemurs sitting upright in the sunshine before they head off to forage.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Isalo National Park, Ranohira",
+        "country": "Madagascar",
+        "latitude": -22.49,
+        "longitude": 45.315,
+        "description": "Look along the wooded approaches to Namaza Canyon and on nearby rocks. Some groups visit picnic areas, where scraps encourage them to approach people. Keep food packed away and watch along the trail.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      }
+    ]
+  },
+  {
+    "name": "Indri",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Lemur",
+    "sites": [
+      {
+        "location": "Analamazaotra Special Reserve, Andasibe",
+        "country": "Madagascar",
+        "latitude": -18.94,
+        "longitude": 48.42,
+        "description": "Join a local guide early in the morning to listen for the loud, rising calls of neighbouring families. Look for black-and-white shapes clinging upright to tree trunks. Avoid guides who play recordings to provoke a response.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Diademed sifaka",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Lemur",
+    "sites": [
+      {
+        "location": "Mantadia National Park",
+        "country": "Madagascar",
+        "latitude": -18.83,
+        "longitude": 48.43,
+        "description": "Search the canopy with a guide along the forest trails north of Andasibe. Rust-coloured limbs and a long pale tail stand out as a sifaka leaps between trunks. Heavy rain can make the approach road difficult.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Verreaux’s sifaka",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Lemur",
+    "sites": [
+      {
+        "location": "Isalo National Park, Ranohira",
+        "country": "Madagascar",
+        "latitude": -22.49,
+        "longitude": 45.315,
+        "description": "Search the forest inside the canyons, where sifakas feed and rest above the trails. They can sit still for long periods before launching sideways across a gap.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Aye-aye",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Lemur",
+    "sites": [
+      {
+        "location": "Farankaraina Forest, Maroantsetra",
+        "country": "Madagascar",
+        "latitude": -15.43636,
+        "longitude": 49.83196,
+        "description": "Aye-ayes use the forest around Farankaraina and feed on Canarium seeds. Ask local guides about recent sightings before planning a night walk. Choose a small group using subdued light and avoid bait, flash and prolonged spotlighting.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Palmarium Reserve, Ankanin’ny Nofy",
+        "country": "Madagascar",
+        "latitude": -18.605,
+        "longitude": 49.213,
+        "description": "Evening visits go to a small island where semi-wild aye-ayes are drawn into view with coconuts placed out for them. The encounter depends on provisioning and brings repeated exposure to visitors and artificial light. The pin marks the reserve lodge.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "unethical"
+      }
+    ]
+  },
+  {
+    "name": "Horsfield’s tarsier",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Tarsier",
+    "sites": [
+      {
+        "location": "Danum Valley Conservation Area",
+        "country": "Malaysia",
+        "latitude": 5.02,
+        "longitude": 117.746,
+        "description": "On a guided night walk, check thin vertical stems in the understorey. This small hunter often waits motionless before leaping at prey. Avoid flash and guides who offer live insects to stage a sighting.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Gursky’s spectral tarsier",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Tarsier",
+    "sites": [
+      {
+        "location": "Tangkoko Nature Reserve, North Sulawesi",
+        "country": "Indonesia",
+        "latitude": 1.56,
+        "longitude": 125.17,
+        "description": "Guided walks often visit trees where wild tarsiers sleep or emerge. Research at Tangkoko has documented disturbance during tourist visits. Choose a guide who gives roosts space, keeps lighting brief and avoids flash, feeding and handling.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      }
+    ]
+  },
+  {
+    "name": "Philippine tarsier",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Tarsier",
+    "sites": [
+      {
+        "location": "Philippine Tarsier Sanctuary, Corella, Bohol",
+        "country": "Philippines",
+        "latitude": 9.6912,
+        "longitude": 123.953,
+        "description": "The Philippine Tarsier Foundation manages protected forest where free-ranging tarsiers live. Trained guides point out resting animals on short, supervised daytime walks. Stay quiet, give them space and never use flash or wake a sleeping tarsier.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Bohol Tarsier Conservation Area, Bilar",
+        "country": "Philippines",
+        "latitude": 9.67604,
+        "longitude": 124.09087,
+        "description": "This visitor attraction in Bilar is separate from the Philippine Tarsier Foundation’s Corella sanctuary. Visitors view tarsiers in an enclosure during their daytime rest. Repeated approaches can disturb resting nocturnal animals. Corella offers supervised viewing in protected forest.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns"
+      }
+    ]
+  },
+  {
+    "name": "Philippine slow loris",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Slow loris",
+    "sites": [
+      {
+        "location": "Danum Valley Conservation Area",
+        "country": "Malaysia",
+        "latitude": 5.02,
+        "longitude": 117.746,
+        "description": "The Philippine slow loris (Nycticebus menagensis) also occurs in Sabah. On a guided night walk, look for a slow climb through the branches. Use subdued lighting and keep the encounter brief.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": null,

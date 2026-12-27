@@ -292,6 +292,29 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   font: 400 clamp(17px, 4.5vw, 24px)/1.15 var(--display-font);
 }
 .wildlife-location-heading h3 { margin: 0; font: inherit; text-wrap: balance; }
+.travel-layout [data-ethics="unethical"] {
+  --ethics-ink: #a32336;
+  --ethics-badge-ink: #8b2634;
+  --ethics-badge-bg: #ffe3e3;
+}
+.travel-layout [data-ethics="ethical-concerns"] {
+  --ethics-ink: #886100;
+  --ethics-badge-ink: #624500;
+  --ethics-badge-bg: #fae8b2;
+}
+:root:not([data-theme="light"]) .travel-layout [data-ethics="unethical"] { --ethics-ink: #ff9da5; }
+:root:not([data-theme="light"]) .travel-layout [data-ethics="ethical-concerns"] { --ethics-ink: #ffd36e; }
+.wildlife-ethics-badge {
+  display: inline-block;
+  margin-inline-start: .4em;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--ethics-badge-bg);
+  color: var(--ethics-badge-ink);
+  font: 600 11px/1.2 var(--body-font);
+  white-space: nowrap;
+  vertical-align: .15em;
+}
 .wildlife-coordinates { font-size: .8em; text-align: right; color: var(--secondary); }
 .wildlife-detail img { width: 100%; height: auto; aspect-ratio: 2.2; }
 .wildlife-detail dl {
@@ -401,6 +424,13 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   font-size: 14px;
 }
 .animal-location svg { width: 16px; }
+.wildlife-ethics-icon {
+  display: inline-flex;
+  margin-inline-start: .35em;
+  color: var(--ethics-ink);
+  vertical-align: -.23em;
+}
+.wildlife-ethics-icon svg { width: 15px; height: 15px; }
 .animal-location > span:first-child { min-width: 0; }
 .viewing-months > span { display: block; }
 .viewing-months strong { margin-left: 4px; font-weight: 600; }

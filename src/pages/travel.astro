@@ -56,18 +56,34 @@ const sitesByAnimal = await Promise.all(animals.map(async animal => {
   }));
 }));
 const likelihoodRatings = ['Very Unlikely', 'Unlikely', 'Reasonable', 'Likely', 'Very Likely'];
+const ethicsStatuses = {
+  unethical: {
+    label: 'Unethical',
+    description: 'This location is known for unethical wildlife viewing practices.',
+    icon: 'stop',
+  },
+  'ethical-concerns': {
+    label: 'Ethical concerns',
+    description: 'Wildlife viewing here can raise ethical concerns. Practices may vary by operator or encounter.',
+    icon: 'warning',
+  },
+} as const;
 const wildlifeSites = sitesByAnimal.flat().map((site, index) => {
   const experience = activities.find(item => item.id === site.experience);
   if (site.experience && !experience) throw new Error('Unknown wildlife experience: ' + site.experience);
   if (site.likelihood != null && !likelihoodRatings.includes(site.likelihood)) {
     throw new Error('Unknown wildlife likelihood rating for ' + site.location + ': ' + site.likelihood);
   }
+  const ethics = 'ethics' in site ? site.ethics : undefined;
+  if (ethics !== undefined && ethics !== 'unethical' && ethics !== 'ethical-concerns') {
+    throw new Error('Unknown wildlife ethics status for ' + site.location + ': ' + ethics);
+  }
   const point = 'wildlife' + index;
   const search = [site.name, site.group, site.habitat, site.type, site.subtype, site.location, site.country]
     .filter(Boolean).join(' ').toLowerCase();
   return {
     ...site, point, search, dialogId: point + '-details', locationLabel: site.location + ', ' + site.country,
-    experience,
+    experience, ethics, ethicsStatus: ethics ? ethicsStatuses[ethics] : undefined,
   };
 });
 const typeIcons: Record<string, 'shark' | 'whale' | 'bird' | 'bear' | 'cat' | 'wildlife'> = {
@@ -171,8 +187,17 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
                       <Icon name="chevron" />
                     </summary>
                     {wildlifeSites.filter(site => site.name === animal.name).map(site => (
-                      <button class="animal-location" data-point={site.point} aria-pressed="false">
-                        <span>{site.location}<small class="animal-country">{site.country}</small></span>
+                      <button class="animal-location" data-point={site.point} aria-pressed="false"
+                        aria-description={site.ethicsStatus?.description}>
+                        <span>
+                          {site.location}
+                          {site.ethicsStatus && (
+                            <span class="wildlife-ethics-icon" data-ethics={site.ethics} title={site.ethicsStatus.description}>
+                              <Icon name={site.ethicsStatus.icon} />
+                            </span>
+                          )}
+                          <small class="animal-country">{site.country}</small>
+                        </span>
                         <small class="viewing-months">
                           <span>Possible Months <strong>{site.possibleSeason}</strong></span>
                           <span>Best Months <strong>{site.bestSeason}</strong></span>
@@ -332,7 +357,10 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
           </div>
           <div class="wildlife-detail">
             <div class="wildlife-location-heading">
-              <h3>{site.locationLabel}</h3>
+              <h3>
+                {site.locationLabel}
+                {site.ethicsStatus && <span class="wildlife-ethics-badge" data-ethics={site.ethics}>{site.ethicsStatus.label}</span>}
+              </h3>
               <span class="wildlife-coordinates">{site.latitude}°, {site.longitude}°</span>
             </div>
             {site.image && <Image src={site.image} width={640} height={290} alt="" loading="lazy" />}
