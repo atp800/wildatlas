@@ -83,6 +83,8 @@ export async function openStopProfile(dialog: HTMLDialogElement, name: string) {
     }
     const activityList = document.createElement('ul');
     activityList.append(...activities.map(activity => element('li', activity)));
+    const activitySection = document.createElement('section');
+    activitySection.append(element('h3', 'Key activities'), activityList);
     const wildlife = document.createElement('section');
     wildlife.append(element('h3', 'Nearby wildlife'));
     if (!stop.nearby.length) {
@@ -101,11 +103,11 @@ export async function openStopProfile(dialog: HTMLDialogElement, name: string) {
       }
       wildlife.append(list);
     }
-    article.replaceChildren(intro, facts, element('h3', 'Key activities'), activityList, wildlife);
+    article.replaceChildren(intro, facts, activitySection, wildlife);
     if (stop.drugSafety) {
       const safety = document.createElement('section');
       safety.append(element('h3', 'Drug laws and enforcement'), element('p', stop.drugSafety));
-      activityList.after(safety);
+      activitySection.after(safety);
     }
   } catch {
     status.textContent = 'Stop information could not be loaded.';
