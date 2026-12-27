@@ -54,18 +54,58 @@ export interface Stop {
   via?: [number, number][];
 }
 
-interface Route {
+interface RouteSource {
   id: string;
   title: string;
   description: string;
-  points: Stop[];
+  // Stops of the route. Each lowest-level route needs its own stops.
+  // An international route lists its country stops here instead of joining its parts.
+  points?: Stop[];
+  // Lower-level route ids, in travel order.
+  parts?: string[];
   onward?: { route: string; label: string };
 }
 
-export const routes: Route[] = [
+export type RouteLevel = 'international' | 'national' | 'regional';
+
+export interface RouteNode {
+  id: string;
+  title: string;
+  description: string;
+  level: RouteLevel;
+  // Country name for national routes and their regional routes.
+  country?: string;
+  parent?: string;
+  // Every stop on the route. A route without its own stops joins the stops of its parts.
+  points: Stop[];
+  children: RouteNode[];
+  onward?: { route: string; label: string };
+}
+
+const routeSources: RouteSource[] = [
+  {
+    id: 'southeast-asia',
+    title: 'Southeast Asia',
+    description: 'Follow the Banana Pancake Trail between Thailand, Laos, Vietnam, the Philippines and Indonesia. Start in Bangkok, loop north through Thailand, take the Mekong slow boat into Laos, travel the length of Vietnam, then island-hop in the Philippines and Indonesia.',
+    parts: ['thailand', 'laos', 'vietnam', 'philippines', 'indonesia'],
+    // One stop for each country on the Banana Pancake Trail.
+    points: [
+      { name: 'Thailand', detail: 'Start in Bangkok', longitude: 100.5, latitude: 13.75 },
+      { name: 'Laos', detail: 'Slow boat from Chiang Khong', longitude: 100.41, latitude: 20.28 },
+      { name: 'Vietnam', detail: 'Start in Hanoi', longitude: 105.85, latitude: 21.03 },
+      { name: 'The Philippines', short: 'Philippines', detail: 'Start in Coron', longitude: 120.2, latitude: 12 },
+      { name: 'Indonesia', detail: 'Start in Bali', longitude: 115.14, latitude: -8.65 },
+    ],
+  },
+  {
+    id: 'thailand',
+    title: 'Thailand',
+    description: 'Travel the length of Thailand: temples and mountains in the north, then islands and karst bays in the south.',
+    parts: ['thailand-north', 'thailand-south'],
+  },
   {
     id: 'thailand-north',
-    title: 'Thailand (North)',
+    title: 'North Thailand',
     description: 'Head north from Bangkok, loop through the mountains west of Chiang Mai, then continue to Chiang Rai.',
     points: [
       { name: 'Bangkok', longitude: 100.5, latitude: 13.75 },
@@ -80,7 +120,7 @@ export const routes: Route[] = [
   },
   {
     id: 'thailand-south',
-    title: 'Thailand (South)',
+    title: 'South Thailand',
     description: 'Island-hop south from Koh Tao, cross the mainland at Khao Sok and follow the Andaman coast to Koh Lipe.',
     points: [
       { name: 'Koh Tao', longitude: 99.84, latitude: 10.1, detail: 'Start with the ferry from Chumphon' },
@@ -134,8 +174,26 @@ export const routes: Route[] = [
     ],
   },
   {
+    id: 'philippines',
+    title: 'The Philippines',
+    description: 'Nine days from Coron to Donsol Bay.',
+    points: [
+      { name: 'Coron', detail: 'Days 1–2', longitude: 120.20, latitude: 12, experience: 'coron' },
+      { name: 'El Nido', detail: 'Days 3–4', longitude: 119.39, latitude: 11.18, experience: 'elNido' },
+      { name: 'Cebu', detail: 'Day 5', longitude: 123.91, latitude: 10.32, experience: 'cebu' },
+      { name: 'Southern Leyte', detail: 'Days 6–7', longitude: 125.02, latitude: 9.95, experience: 'leyte' },
+      { name: 'Donsol', detail: 'Days 8–9', longitude: 123.59, latitude: 12.91, experience: 'donsol' },
+    ],
+  },
+  {
+    id: 'indonesia',
+    title: 'Indonesia',
+    description: 'Island-hop east from Bali through Lombok, Komodo and Flores.',
+    parts: ['bali'],
+  },
+  {
     id: 'bali',
-    title: 'Bali',
+    title: 'Bali and surrounding islands',
     description: 'From Bali’s surf towns and rice terraces, head east through the Nusa and Gili islands to Lombok, Komodo and Flores.',
     points: [
       { name: 'Canggu', longitude: 115.14, latitude: -8.65 },
@@ -153,19 +211,65 @@ export const routes: Route[] = [
       { name: 'Flores', longitude: 119.88, latitude: -8.49, detail: 'Arrive in Labuan Bajo' },
     ],
   },
-  {
-    id: 'philippines',
-    title: 'The Philippines',
-    description: 'Nine days from Coron to Donsol Bay.',
-    points: [
-      { name: 'Coron', detail: 'Days 1–2', longitude: 120.20, latitude: 12, experience: 'coron' },
-      { name: 'El Nido', detail: 'Days 3–4', longitude: 119.39, latitude: 11.18, experience: 'elNido' },
-      { name: 'Cebu', detail: 'Day 5', longitude: 123.91, latitude: 10.32, experience: 'cebu' },
-      { name: 'Southern Leyte', detail: 'Days 6–7', longitude: 125.02, latitude: 9.95, experience: 'leyte' },
-      { name: 'Donsol', detail: 'Days 8–9', longitude: 123.59, latitude: 12.91, experience: 'donsol' },
-    ],
-  },
 ];
+
+const sourcesById = new Map(routeSources.map(source => [source.id, source]));
+
+function buildRoute(source: RouteSource, depth: number, parent?: RouteNode, country?: string): RouteNode {
+  const level: RouteLevel = depth === 0 ? 'international' : depth === 1 ? 'national' : 'regional';
+  const route: RouteNode = {
+    id: source.id,
+    title: source.title,
+    description: source.description,
+    level,
+    country: depth === 0 ? undefined : depth === 1 ? source.title : country,
+    parent: parent?.id,
+    points: [],
+    children: [],
+    onward: source.onward,
+  };
+  route.children = (source.parts ?? []).map(id => {
+    const child = sourcesById.get(id);
+    if (!child) throw new Error('Unknown route part: ' + id);
+    return buildRoute(child, depth + 1, route, route.country);
+  });
+  route.points = source.points ?? route.children.flatMap(child => child.points);
+  return route;
+}
+
+const listedParts = new Set(routeSources.flatMap(source => source.parts ?? []));
+export const routeTree: RouteNode[] = routeSources
+  .filter(source => !listedParts.has(source.id))
+  .map(source => buildRoute(source, 0));
+
+function flattenRoutes(nodes: RouteNode[]): RouteNode[] {
+  return nodes.flatMap(node => [node, ...flattenRoutes(node.children)]);
+}
+
+// Every route in display order, each parent before its lower-level routes.
+export const routes: RouteNode[] = flattenRoutes(routeTree);
+
+export const stopId = (routeId: string, index: number) => 'route-' + routeId + '-' + index;
+
+// Equirectangular Natural Earth coastline, in hundredths of a degree.
+export function project(longitude: number, latitude: number) {
+  return { x: (180 + longitude) * 100, y: (90 - latitude) * 100 };
+}
+
+export function percentPosition(longitude: number, latitude: number) {
+  const { x, y } = project(longitude, latitude);
+  return { left: x / 360 + '%', top: y / 180 + '%' };
+}
+
+export function routePath(stops: Stop[]) {
+  return stops.flatMap(stop => [
+    ...(stop.via ?? []).map(([longitude, latitude]) => ({ longitude, latitude })),
+    stop,
+  ]).map(({ longitude, latitude }, index) => {
+    const { x, y } = project(longitude, latitude);
+    return (index ? 'L' : 'M') + x + ' ' + y;
+  }).join(' ');
+}
 
 export const months = ['January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December'];

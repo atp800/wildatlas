@@ -8,7 +8,7 @@ import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
 import RouteList from '../components/RouteList.astro';
 import Icon from '../components/TravelIcon.astro';
 import { SITE_TITLE } from '../consts';
-import { experiences, months, routes, places, type Stop, worldLabels } from '../data/travel';
+import { experiences, months, routes, stopId, places, percentPosition, routePath, worldLabels } from '../data/travel';
 import { animals } from '../data/wildlifeSites';
 import overviewCoastline from '../assets/travel/world-overview.svg?url';
 import detailedCoastline from '../assets/travel/world.svg?url';
@@ -54,21 +54,17 @@ const groups = [
   { name: 'month', title: 'Month', options: months },
 ];
 
-// Equirectangular Natural Earth coastline, in hundredths of a degree.
-function project(point: { longitude: number; latitude: number }) {
-  return { x: (180 + point.longitude) * 100, y: (90 - point.latitude) * 100 };
-}
-function position(point: Parameters<typeof project>[0]) {
-  const { x, y } = project(point);
-  return { left: x / 360 + '%', top: y / 180 + '%' };
-}
-function routePath(stops: Stop[]) {
-  return stops.flatMap(stop => [
-    ...(stop.via ?? []).map(([longitude, latitude]) => project({ longitude, latitude })),
-    project(stop),
-  ]).map(({ x, y }, index) => (index ? 'L' : 'M') + x + ' ' + y).join(' ');
-}
-const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
+const position = (point: { longitude: number; latitude: number }) =>
+  percentPosition(point.longitude, point.latitude);
+const routeLevels = [
+  { value: 'international', label: 'International' },
+  { value: 'national', label: 'National' },
+  { value: 'regional', label: 'Regional' },
+];
+const routeCountries = routes.filter(route => route.level === 'national').map(route => route.title);
+const leafRoutes = routes.filter(route => !route.children.length);
+const stopImages = [...new Set(leafRoutes.flatMap(route =>
+  route.points.flatMap(point => point.experience ? [point.experience] : [])))];
 ---
 <!doctype html>
 <html lang="en">
@@ -89,30 +85,17 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
         </div>
         <div class="travel-panel" id="atlas-panel">
           <div data-layer="route">
-            <div data-route-list>
-              <div class="travel-label"><Icon name="route" /> Southeast Asia</div>
-              <RouteList />
+            <button class="filter-trigger" data-open="route-filters" aria-haspopup="dialog">
+              <Icon name="filter" /> Filters <span data-route-count></span>
+            </button>
+            <input class="route-search" type="search" placeholder="Search routes, countries or stops" aria-label="Search routes" autocomplete="off" />
+            <div class="wildlife-toggles">
+              <button class="list-toggle" data-expand-routes>Expand all</button>
+              <button class="list-toggle" data-collapse-routes>Collapse all</button>
             </div>
-            {routes.map(route => (
-              <div data-itinerary={route.id} hidden>
-                <button class="all-routes" data-zoom="reset"><Icon name="back" />All routes</button>
-                <h2>{route.title}</h2>
-                <p>{route.description}</p>
-                {route.points.map((point, index) => (
-                  <button class="travel-row stop" data-point={stopId(route.id, index)} aria-pressed="false">
-                    {point.experience
-                      ? <Image src={experiences[point.experience].image} alt="" width={144} height={130} />
-                      : <span class="stop-index">{index + 1}</span>}
-                    <span>
-                      <span class="travel-name">{point.name}</span>
-                      {point.detail && <small>{point.detail}</small>}
-                    </span>
-                    <Icon name="arrow" />
-                  </button>
-                ))}
-                {route.onward && <button class="travel-action" data-route={route.onward.route}>{route.onward.label}<Icon name="arrow" /></button>}
-              </div>
-            ))}
+            <RouteList tree="sidebar" />
+            <p data-route-empty hidden>No routes match these filters.</p>
+            <button class="travel-action" data-clear-routes hidden>Clear filters <Icon name="close" /></button>
             <button class="travel-action" data-expand aria-haspopup="dialog">Expand the map <Icon name="arrow" /></button>
           </div>
           <div data-layer="wildlife" hidden>
@@ -167,10 +150,10 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
               {worldLabels.map(place => <span aria-hidden="true" class:list={['place', 'world-label', place.style || 'island']} style={position(place)}>{place.name}</span>)}
               {places.map(place => <span aria-hidden="true" class:list={['place', 'local-label', place.style]} style={position(place)}>{place.name}</span>)}
               <div class="route" data-layer="route">
-                <button class="map-pin region" style={position({longitude:107, latitude:10})} data-open="routes" aria-haspopup="dialog">
+                <button class="map-pin region" style={position({longitude:107, latitude:10})} data-route="southeast-asia">
                   <Icon name="route" /><span>Southeast Asia</span>
                 </button>
-                {routes.map(route => (
+                {leafRoutes.map(route => (
                   <div data-trail={route.id} data-title={route.title} hidden>
                     <svg class="route-line" viewBox="0 0 36000 18000" preserveAspectRatio="none" aria-hidden="true">
                       <path d={routePath(route.points)} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" />
@@ -194,6 +177,9 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
             <button data-mode="route" aria-pressed="true"><Icon name="route" />Routes</button>
             <button data-mode="wildlife" aria-pressed="false"><Icon name="wildlife" />Wildlife</button>
           </div>
+          <button class="filter-trigger" data-layer="route" data-open="route-filters" aria-haspopup="dialog">
+            <Icon name="filter" /> Filters <span data-route-count></span>
+          </button>
           <button class="filter-trigger" data-layer="wildlife" data-open="wildlife-filters" hidden aria-haspopup="dialog">
             <Icon name="filter" /> Filters <span data-count></span>
           </button>
@@ -214,14 +200,14 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
             </button>
             <div class="map-card route-card" hidden>
               <div>
-                <button class="route-caption" data-open="routes" aria-haspopup="dialog"><span class="travel-label"></span><Icon name="chevron" /></button>
+                <button class="route-caption" data-open="route-stops" aria-haspopup="dialog"><span class="travel-label"></span><Icon name="chevron" /></button>
                 <span class="travel-name"></span>
                 <small></small>
               </div>
               <button data-step="-1" aria-label="Previous stop"><Icon name="back" /></button>
               <button data-step="1" aria-label="Next stop"><Icon name="arrow" /></button>
             </div>
-            {routes.map(route => route.points.map((point, index) => point.experience && (
+            {leafRoutes.map(route => route.points.map((point, index) => point.experience && (
               <button class="map-card" data-card={stopId(route.id, index)} data-open={'experience-' + point.experience} hidden>
                 <Image src={experiences[point.experience].image} width={180} height={180} alt="" />
                 <span>
@@ -289,12 +275,54 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
           </template>
         </div>
       </dialog>
-      <dialog class="travel-dialog" id="routes" aria-label="Southeast Asia routes">
+      <dialog class="travel-dialog" id="routes" aria-label="Routes">
         <div class="dialog-heading">
-          <h2>Southeast Asia</h2>
+          <h2>Routes</h2>
           <button data-close aria-label="Close"><Icon name="close" /></button>
         </div>
-        <RouteList />
+        <RouteList tree="dialog" />
+      </dialog>
+      <dialog class="travel-dialog" id="route-stops" aria-label="Route stops">
+        <div class="dialog-heading">
+          <h2></h2>
+          <button data-close aria-label="Close"><Icon name="close" /></button>
+        </div>
+        <div class="route-itinerary" data-route-itinerary></div>
+        {stopImages.map(name => (
+          <template data-stop-image={name}>
+            <Image src={experiences[name].image} alt="" width={144} height={130} />
+          </template>
+        ))}
+      </dialog>
+      <dialog class="travel-dialog" id="route-filters" aria-label="Route filters">
+        <div class="dialog-heading">
+          <h2>Route filters</h2>
+          <button data-close aria-label="Close"><Icon name="close" /></button>
+        </div>
+        <form>
+          <fieldset>
+            <legend>Level</legend>
+            {routeLevels.map(level => (
+              <label>
+                <input type="checkbox" name="level" value={level.value} />
+                {level.label}
+              </label>
+            ))}
+          </fieldset>
+          <fieldset>
+            <legend>Country</legend>
+            {routeCountries.map(country => (
+              <label>
+                <input type="checkbox" name="country" value={country} />
+                {country}
+              </label>
+            ))}
+          </fieldset>
+          <div class="filter-actions">
+            <button type="reset">Clear all</button>
+            <button type="submit">Apply filters <Icon name="arrow" /></button>
+          </div>
+        </form>
       </dialog>
       <dialog class="travel-dialog" id="wildlife-filters" aria-label="Wildlife filters">
         <div class="dialog-heading">

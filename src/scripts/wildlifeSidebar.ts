@@ -12,7 +12,7 @@ const iconPaths = {
   warning: 'M12 3 2 21h20ZM12 9v5m0 3h.01',
 } as const;
 
-function icon(name: keyof typeof iconPaths) {
+export function icon(name: keyof typeof iconPaths) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   const attributes = {
     width: '20', height: '20', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',

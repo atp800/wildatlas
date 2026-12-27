@@ -1,16 +1,40 @@
 ---
-import { routes } from '../data/travel';
+import { routeTree, type RouteNode } from '../data/travel';
 import Icon from './TravelIcon.astro';
+
+interface Props {
+  tree?: 'sidebar' | 'dialog';
+}
+const { tree = 'sidebar' } = Astro.props;
+const nameClass = (route: RouteNode) => route.level === 'international' ? 'travel-label'
+  : route.level === 'national' ? 'travel-name' : 'route-region-name';
+const stopCount = (route: RouteNode) => route.level === 'international'
+  ? route.points.length + (route.points.length === 1 ? ' country' : ' countries')
+  : route.points.length + (route.points.length === 1 ? ' stop' : ' stops');
+const stopsLabel = (route: RouteNode) => route.level === 'international'
+  ? 'Show countries in ' + route.title
+  : 'Show stops in ' + route.title;
 ---
-<div class="route-list">
-  {routes.map(({ id, title, points }) => (
-    <button class="travel-row" data-route={id}>
-      <span>
-        <span class="travel-name">{title}</span>
-        <small>{points[0].name} to {points.at(-1)?.short ?? points.at(-1)?.name}</small>
-      </span>
-      <small>{points.length} stops</small>
-      <Icon name="arrow" />
-    </button>
+<div class="route-tree" data-route-tree={tree}>
+  {routeTree.map(route => (
+    <div class="route-node" data-route-node={route.id}>
+      <div class:list={['route-row', 'level-' + route.level]}>
+        <button class="route-select" data-route={route.id} aria-pressed="false">
+          <span class={nameClass(route)}>
+            {route.level === 'international' && <Icon name="route" />}
+            {route.title}
+          </span>
+        </button>
+        <button class="route-stops" data-route-stops={route.id} aria-label={stopsLabel(route)}>
+          {stopCount(route)}
+        </button>
+        {route.children.length > 0 && (
+          <button class="route-toggle" data-route-toggle aria-expanded="false" aria-label={'Routes in ' + route.title}>
+            <Icon name="chevron" />
+          </button>
+        )}
+      </div>
+      {route.children.length > 0 && <div class="route-children" role="group" hidden></div>}
+    </div>
   ))}
 </div>
