@@ -31,7 +31,7 @@ const adviceRoutes = (international ? route.children : route.level === 'national
 const parentRoute = route.parent ? routes.find(item => item.id === route.parent) : undefined;
 const expense = '£'.repeat(facts.expense[0]) + '–' + '£'.repeat(facts.expense[1]);
 ---
-<template data-route-profile={route.id}>
+<template data-route-profile={route.id} data-summary={facts.safety.general} data-timezone={destination?.timezone} data-currency={route.level === 'national' ? destination?.currency : undefined} data-languages={destination?.languages} data-expense={expense}>
   <article class="route-profile">
     {destination && (
       destination.image ? (

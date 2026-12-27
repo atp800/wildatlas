@@ -25,32 +25,50 @@ function loadStops() {
   return stopRequest;
 }
 
+export async function stopSummary(name: string) {
+  const stop = (await loadStops()).stops[name];
+  if (!stop) return;
+  const [description, vibe, expense] = stop.profile;
+  return { description, vibe, expense: '£'.repeat(expense[0]) + '–' + '£'.repeat(expense[1]) };
+}
+
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text: string) {
   const node = document.createElement(tag);
   node.textContent = text;
   return node;
 }
 
-function showProfile(dialog: HTMLDialogElement, title: string, profile: Node) {
+export interface ProfilePosition {
+  index: number;
+  count: number;
+}
+
+function showProfile(dialog: HTMLDialogElement, title: string, profile: Node, position?: ProfilePosition) {
+  const navigation = dialog.querySelector<HTMLElement>('.route-profile-steps')!;
+  navigation.hidden = !position || position.count < 2;
+  navigation.querySelector<HTMLButtonElement>('[data-profile-step="-1"]')!.disabled = !position || position.index === 0;
+  navigation.querySelector<HTMLButtonElement>('[data-profile-step="1"]')!.disabled = !position || position.index === position.count - 1;
   dialog.querySelector('h2')!.textContent = title;
   dialog.querySelector('[data-route-profile-content]')!.replaceChildren(profile);
   if (!dialog.open) dialog.showModal();
-  else dialog.querySelector<HTMLButtonElement>('[data-close]')?.focus({ preventScroll: true });
+  else if (!navigation.contains(document.activeElement) || (document.activeElement as HTMLButtonElement).disabled) {
+    dialog.querySelector<HTMLButtonElement>('[data-close]')?.focus({ preventScroll: true });
+  }
   dialog.scrollTop = 0;
 }
 
-export function openRouteProfile(dialog: HTMLDialogElement, route: RouteNode) {
+export function openRouteProfile(dialog: HTMLDialogElement, route: RouteNode, position?: ProfilePosition) {
   const template = dialog.querySelector<HTMLTemplateElement>('[data-route-profile="' + route.id + '"]');
-  if (template) showProfile(dialog, route.title, template.content.cloneNode(true));
+  if (template) showProfile(dialog, route.title, template.content.cloneNode(true), position);
 }
 
-export async function openStopProfile(dialog: HTMLDialogElement, name: string) {
+export async function openStopProfile(dialog: HTMLDialogElement, name: string, position?: ProfilePosition) {
   const article = document.createElement('article');
   article.className = 'route-profile';
   const status = element('p', 'Loading stop information…');
   status.setAttribute('role', 'status');
   article.append(status);
-  showProfile(dialog, name, article);
+  showProfile(dialog, name, article, position);
   try {
     const data = await loadStops();
     const stop = data.stops[name];
@@ -113,7 +131,7 @@ export async function openStopProfile(dialog: HTMLDialogElement, name: string) {
     status.textContent = 'Stop information could not be loaded.';
     const retry = element('button', 'Try again');
     retry.className = 'route-info-action';
-    retry.dataset.stopProfile = name;
+    retry.addEventListener('click', () => void openStopProfile(dialog, name, position));
     article.append(retry);
   }
 }

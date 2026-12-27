@@ -4,12 +4,12 @@ import { wildlifeEthics } from '../data/wildlifeEthics';
 export type AnimalGroup = { name: string; sites: WildlifeSite[] };
 export type SidebarAnimals = Map<string, AnimalGroup[]>;
 
-// Paths match the arrow, chevron, stop and warning icons in TravelIcon.astro.
 const iconPaths = {
   arrow: 'M3 12h18m-7-7 7 7-7 7',
   chevron: 'M5 9l7 7 7-7',
   stop: 'M8 3h8l5 5v8l-5 5H8l-5-5V8Zm4 5v5m0 3h.01',
   warning: 'M12 3 2 21h20ZM12 9v5m0 3h.01',
+  target: 'M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM12 2v6m0 8v6M2 12h6m8 0h6M12 12h.01',
 } as const;
 
 export function icon(name: keyof typeof iconPaths) {

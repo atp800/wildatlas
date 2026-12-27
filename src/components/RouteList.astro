@@ -11,9 +11,6 @@ const nameClass = (route: RouteNode) => route.level === 'international' ? 'trave
 const stopCount = (route: RouteNode) => route.level === 'international'
   ? route.points.length + (route.points.length === 1 ? ' country' : ' countries')
   : route.points.length + (route.points.length === 1 ? ' stop' : ' stops');
-const stopsLabel = (route: RouteNode) => route.level === 'international'
-  ? 'Show countries in ' + route.title
-  : 'Show stops in ' + route.title;
 ---
 <div class="route-tree" data-route-tree={tree}>
   {routeTree.map(route => (
@@ -25,9 +22,9 @@ const stopsLabel = (route: RouteNode) => route.level === 'international'
             {route.title}
           </span>
         </button>
-        <button class="route-stops" data-route-stops={route.id} aria-label={stopsLabel(route)} aria-haspopup="dialog">
+        <span class="route-stops">
           {stopCount(route)}
-        </button>
+        </span>
         {route.children.length > 0 && (
           <button class="route-toggle" data-route-toggle aria-expanded="false" aria-label={'Routes in ' + route.title}>
             <Icon name="chevron" />

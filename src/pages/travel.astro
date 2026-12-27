@@ -86,6 +86,7 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
         </div>
         <div class="travel-panel" id="atlas-panel">
           <div data-layer="route">
+            <div data-route-browser>
             <button class="filter-trigger" data-open="route-filters" aria-haspopup="dialog">
               <Icon name="filter" /> Filters <span data-route-count></span>
             </button>
@@ -97,6 +98,15 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
             <RouteList tree="sidebar" />
             <p data-route-empty hidden>No routes match these filters.</p>
             <button class="travel-action" data-clear-routes hidden>Clear filters <Icon name="close" /></button>
+            </div>
+            <section id="route-stops" class="route-workspace" aria-labelledby="route-sidebar-title" hidden>
+              <button class="route-browser-back" data-route-browser-back><Icon name="back" /> All routes</button>
+              <div class="route-workspace-heading">
+                <h2 id="route-sidebar-title" tabindex="-1"></h2>
+                <button class="route-heading-info" data-route-heading-info aria-haspopup="dialog"><Icon name="info" /></button>
+              </div>
+              <div class="route-itinerary" data-route-itinerary></div>
+            </section>
             <button class="travel-action" data-expand aria-haspopup="dialog">Expand the map <Icon name="arrow" /></button>
           </div>
           <div data-layer="wildlife" hidden>
@@ -217,22 +227,24 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
               <Icon name="arrow" />
             </button>
             <div class="map-card route-card" hidden>
-              <div class="route-card-summary">
+              <button class="route-card-summary" data-card-profile aria-haspopup="dialog">
                 <span data-route-photo hidden></span>
-                <div>
+                <span class="route-card-copy">
                   <span class="travel-label"></span>
                   <span class="travel-name"></span>
-                  <small></small>
-                </div>
-              </div>
-              <div class="route-card-steps">
-                <button data-step="-1" aria-label="Previous stop"><Icon name="back" /></button>
-                <button data-step="1" aria-label="Next stop"><Icon name="arrow" /></button>
-              </div>
+                  <span class="route-card-preview"></span>
+                  <span class="route-card-facts"></span>
+                  <span class="route-card-safety" hidden><strong>General safety</strong> <span></span></span>
+                </span>
+                <span class="route-card-expand"><Icon name="expand" /></span>
+              </button>
               <div class="route-card-actions">
-                <button data-open="route-stops" aria-haspopup="dialog">View itinerary <Icon name="arrow" /></button>
-                <button data-stop-profile aria-haspopup="dialog">Stop details</button>
+                <button data-route-onward hidden></button>
                 <button data-route-experience aria-haspopup="dialog" hidden>View experience <Icon name="up" /></button>
+                <div class="route-card-steps">
+                  <button data-step="-1" aria-label="Previous stop"><Icon name="back" /></button>
+                  <button data-step="1" aria-label="Next stop"><Icon name="arrow" /></button>
+                </div>
               </div>
             </div>
             <button class="map-card wildlife-card" hidden data-open="wildlife-details" aria-haspopup="dialog">
@@ -310,18 +322,11 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
         </div>
         <div class="route-visits-list" data-route-visits></div>
       </dialog>
-      <dialog class="travel-dialog" id="route-stops" aria-label="Route stops">
-        <div class="dialog-heading">
-          <h2></h2>
-          <button data-close aria-label="Close"><Icon name="close" /></button>
-        </div>
-        <div class="route-itinerary" data-route-itinerary></div>
         {stopImages.map(name => (
           <template data-stop-image={name}>
             <Image src={experiences[name].image} alt="" width={144} height={130} />
           </template>
         ))}
-      </dialog>
       <dialog class="travel-dialog route-profile-dialog" id="route-profile" aria-labelledby="route-profile-title">
         <svg width="0" height="0" aria-hidden="true" style="position: absolute">
           <symbol id="route-expense-symbol" viewBox="0 0 24 24">
@@ -330,6 +335,10 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
         </svg>
         <div class="dialog-heading">
           <h2 id="route-profile-title"></h2>
+          <div class="route-profile-steps" aria-label="Browse stops" role="group" hidden>
+            <button data-profile-step="-1" aria-label="Previous stop"><Icon name="back" /></button>
+            <button data-profile-step="1" aria-label="Next stop"><Icon name="arrow" /></button>
+          </div>
           <button data-close aria-label="Close"><Icon name="close" /></button>
         </div>
         <div data-route-profile-content></div>
