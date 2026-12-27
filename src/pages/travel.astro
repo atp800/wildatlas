@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Nav from '../components/Nav.astro';
@@ -10,7 +9,7 @@ import RouteList from '../components/RouteList.astro';
 import Icon from '../components/TravelIcon.astro';
 import { SITE_TITLE } from '../consts';
 import { experiences, months, routes, places, type Stop, worldLabels } from '../data/travel';
-import animals from '../data/wildlife.json';
+import { animals, wildlifeSites } from '../data/wildlifeSites';
 import coastline from '../assets/travel/world.svg?raw';
 import '../styles/travel.css';
 
@@ -29,63 +28,6 @@ const sections = [
   { id: 'experiences', title: 'Experiences', items: activities, action: 'Explore the experiences' },
   { id: 'articles', title: 'Articles', items: articles, action: 'See more' },
 ];
-function formatMonths(values: number[]) {
-  if (!values.length) return 'Unspecified';
-  if (values.length === 12) return 'Year-round';
-  const ranges: number[][] = [];
-  for (const month of values) {
-    const range = ranges.at(-1);
-    if (range && month === range.at(-1)! % 12 + 1) range.push(month);
-    else ranges.push([month]);
-  }
-  const label = (month: number) => months[month - 1].slice(0, 3);
-  return ranges.map(range => range.length === 1
-    ? label(range[0])
-    : label(range[0]) + '–' + label(range.at(-1)!)
-  ).join(', ');
-}
-const wildlifeImages = import.meta.glob<ImageMetadata>('../assets/travel/**/*.{jpeg,jpg,png,webp,avif}', { import: 'default' });
-const sitesByAnimal = await Promise.all(animals.map(async animal => {
-  const loadImage = animal.image ? wildlifeImages['../assets/travel/' + animal.image] : undefined;
-  if (animal.image && !loadImage) throw new Error('Unknown wildlife image: ' + animal.image);
-  const image = await loadImage?.();
-  return animal.sites.map(site => ({
-    ...site, name: animal.name, group: animal.group, habitat: animal.habitat, type: animal.type, subtype: animal.subtype, image,
-    possibleSeason: formatMonths(site.possibleMonths),
-    bestSeason: formatMonths(site.bestMonths),
-  }));
-}));
-const likelihoodRatings = ['Very Unlikely', 'Unlikely', 'Reasonable', 'Likely', 'Very Likely'];
-const ethicsStatuses = {
-  unethical: {
-    label: 'Unethical',
-    description: 'This location is known for unethical wildlife viewing practices.',
-    icon: 'stop',
-  },
-  'ethical-concerns': {
-    label: 'Ethical concerns',
-    description: 'Wildlife viewing here can raise ethical concerns. Practices may vary by operator or encounter.',
-    icon: 'warning',
-  },
-} as const;
-const wildlifeSites = sitesByAnimal.flat().map((site, index) => {
-  const experience = activities.find(item => item.id === site.experience);
-  if (site.experience && !experience) throw new Error('Unknown wildlife experience: ' + site.experience);
-  if (site.likelihood != null && !likelihoodRatings.includes(site.likelihood)) {
-    throw new Error('Unknown wildlife likelihood rating for ' + site.location + ': ' + site.likelihood);
-  }
-  const ethics = 'ethics' in site ? site.ethics : undefined;
-  if (ethics !== undefined && ethics !== 'unethical' && ethics !== 'ethical-concerns') {
-    throw new Error('Unknown wildlife ethics status for ' + site.location + ': ' + ethics);
-  }
-  const point = 'wildlife' + index;
-  const search = [site.name, site.group, site.habitat, site.type, site.subtype, site.location, site.country]
-    .filter(Boolean).join(' ').toLowerCase();
-  return {
-    ...site, point, search, dialogId: point + '-details', locationLabel: site.location + ', ' + site.country,
-    experience, ethics, ethicsStatus: ethics ? ethicsStatuses[ethics] : undefined,
-  };
-});
 const typeIcons: Record<string, 'shark' | 'whale' | 'bird' | 'cat' | 'wildlife' | 'bear' | 'wolf' | 'raccoon' | 'otter' | 'monkey' | 'elephant' | 'rhino' | 'hippo' | 'giraffe' | 'zebra' | 'goat' | 'buffalo' | 'bison' | 'bull' | 'deer' | 'sheep' | 'antelope' | 'reindeer' | 'camel' | 'boar' | 'cow' | 'horse'> = {
   Sharks: 'shark', Whales: 'whale', Seabirds: 'bird', Bears: 'bear', 'Wild cats': 'cat',
   'Wild dogs': 'wolf', 'Other carnivores': 'raccoon', Otters: 'otter', Primates: 'monkey',
@@ -197,7 +139,8 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
                     </summary>
                     {wildlifeSites.filter(site => site.name === animal.name).map(site => (
                       <button class="animal-location" data-point={site.point} aria-pressed="false"
-                        aria-description={site.ethicsStatus?.description}>
+                        aria-description={site.ethicsStatus?.description}
+                        data-experience={site.experience ? 'experience-' + site.experience.id : undefined}>
                         <span>
                           {site.location}
                           {site.ethicsStatus && (
@@ -269,18 +212,7 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
                   </div>
                 ))}
               </div>
-              <div class="wildlife" data-layer="wildlife" hidden>
-                {wildlifeSites.map(site => (
-                  <button class="map-pin" style={position(site)} data-point={site.point} data-open={site.dialogId} aria-haspopup="dialog"
-                    data-name={site.name} data-search={site.search} data-group={site.group} data-habitat={site.habitat} data-type={site.type ?? ''} data-subtype={site.subtype ?? ''}
-                    data-possible-months={site.possibleMonths.join(',')} data-best-months={site.bestMonths.join(',')}
-                    data-lat={site.latitude} data-lon={site.longitude}
-                    aria-label={site.name + ', ' + site.locationLabel} aria-pressed="false">
-                    {site.image && <Image src={site.image} alt="" width={96} height={96} />}
-                    <span>{site.name}</span>
-                  </button>
-                ))}
-              </div>
+              <div class="wildlife" data-layer="wildlife" hidden></div>
             </div>
           </div>
           <button class="map-back" data-close><Icon name="back" />Back</button>
@@ -326,24 +258,22 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
                 <Icon name="up" />
               </button>
             )))}
-            {wildlifeSites.map(site => (
-                <button class="map-card wildlife-card" data-card={site.point} hidden data-open={site.dialogId} aria-haspopup="dialog"
-                  data-experience={site.experience ? 'experience-' + site.experience.id : undefined}>
-                  {site.image && <Image src={site.image} width={180} height={180} alt="" />}
-                  <span>
-                    <span class="travel-label">Wildlife guide</span>
-                    <span class="travel-name">{site.name}</span>
-                    <small>{site.locationLabel}</small>
-                    <small class="viewing-months">
-                      <span>Possible Months <strong>{site.possibleSeason}</strong></span>
-                      <span>Best Months <strong>{site.bestSeason}</strong></span>
-                    </small>
-                  </span>
-                  <Icon name="up" />
-                </button>
-            ))}
+            <button class="map-card wildlife-card" hidden data-open="wildlife-details" aria-haspopup="dialog">
+              <img width="180" height="180" alt="" hidden />
+              <span>
+                <span class="travel-label">Wildlife guide</span>
+                <span class="travel-name"></span>
+                <small data-location></small>
+                <small class="viewing-months">
+                  <span>Possible Months <strong data-possible></strong></span>
+                  <span>Best Months <strong data-best></strong></span>
+                </small>
+              </span>
+              <Icon name="up" />
+            </button>
             <div class="map-card" data-empty hidden>No matching locations</div>
           </div>
+          <p class="map-load-status" role="status"></p>
           <button class="map-size" data-expand aria-label="Expand map" aria-haspopup="dialog">
             <Icon name="expand" /><Icon name="shrink" />
           </button>
@@ -358,50 +288,33 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
         </div>
         <div class="nearby-list"></div>
       </dialog>
-      {wildlifeSites.map(site => (
-        <dialog class="travel-dialog wildlife-dialog" id={site.dialogId} aria-labelledby={site.dialogId + '-title'}>
-          <div class="dialog-heading">
-            <h2 id={site.dialogId + '-title'}>{site.name}</h2>
-            <button data-close aria-label="Close"><Icon name="close" /></button>
+      <dialog class="travel-dialog wildlife-dialog" id="wildlife-details" aria-labelledby="wildlife-details-title">
+        <div class="dialog-heading">
+          <h2 id="wildlife-details-title"></h2>
+          <button data-close aria-label="Close"><Icon name="close" /></button>
+        </div>
+        <div class="wildlife-detail">
+          <div class="wildlife-location-heading">
+            <h3><span data-location></span> <span class="wildlife-ethics-badge" hidden></span></h3>
+            <span class="wildlife-coordinates"></span>
           </div>
-          <div class="wildlife-detail">
-            <div class="wildlife-location-heading">
-              <h3>
-                {site.locationLabel}
-                {site.ethicsStatus && <span class="wildlife-ethics-badge" data-ethics={site.ethics}>{site.ethicsStatus.label}</span>}
-              </h3>
-              <span class="wildlife-coordinates">{site.latitude}°, {site.longitude}°</span>
-            </div>
-            {site.image && <Image src={site.image} width={640} height={290} alt="" loading="lazy" />}
-            <dl>
-              <div><dt>Group</dt><dd>{site.group}</dd></div>
-              <div><dt>Habitat</dt><dd>{site.habitat}</dd></div>
-              {site.type && <div><dt>Type</dt><dd>{site.type}</dd></div>}
-              {site.subtype && <div><dt>Subtype</dt><dd>{site.subtype}</dd></div>}
-              <div><dt>Possible Months</dt><dd>{site.possibleSeason}</dd></div>
-              <div><dt>Best Months</dt><dd>{site.bestSeason}</dd></div>
-              {site.likelihood != null && <div><dt>{site.bestMonths.length ? 'Likelihood in Best Months' : 'Likelihood'}</dt><dd>{site.likelihood}</dd></div>}
-            </dl>
-            <p>{site.description}</p>
-            {'ethicsNote' in site && site.ethicsNote && (
-              <div class="wildlife-ethics-note">
-                <h4>Ethics</h4>
-                <p>{site.ethicsNote}</p>
-              </div>
-            )}
-            {(site.experience || site.links?.length > 0) && (
-              <div class="wildlife-links">
-                {site.experience && (
-                  <button class="travel-action" data-open={'experience-' + site.experience.id} aria-haspopup="dialog">
-                    {site.experience.title} <Icon name="arrow" />
-                  </button>
-                )}
-                {site.links?.map(link => <a class="travel-action" href={link.url}>{link.label} <Icon name="up" /></a>)}
-              </div>
-            )}
+          <img width="640" height="290" alt="" hidden />
+          <dl></dl>
+          <p data-description></p>
+          <div class="wildlife-ethics-note" hidden>
+            <h4>Ethics</h4>
+            <p></p>
           </div>
-        </dialog>
-      ))}
+          <div class="wildlife-links">
+            <button class="travel-action" data-wildlife-experience hidden aria-haspopup="dialog">
+              <span></span> <Icon name="arrow" />
+            </button>
+          </div>
+          <template data-wildlife-link>
+            <a class="travel-action"><span></span> <Icon name="up" /></a>
+          </template>
+        </div>
+      </dialog>
       <dialog class="travel-dialog" id="routes" aria-label="Southeast Asia routes">
         <div class="dialog-heading">
           <h2>Southeast Asia</h2>

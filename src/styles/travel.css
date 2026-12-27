@@ -212,6 +212,20 @@
 .map-tools { right: var(--edge); top: var(--edge); flex-direction: column; gap: 1px; }
 .map-tools button, .travel-map .map-size { display: grid; place-items: center; width: var(--control); height: var(--control); }
 .map-tools button:hover, .travel-map :is(.map-size, .map-back):hover { background: #d5e2d5; }
+.travel-map .map-load-status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #13221f;
+  color: #fcf7e8;
+  font-size: 13px;
+  pointer-events: none;
+}
+.map-load-status:empty { display: none; }
 .travel-map .map-size { right: var(--edge); bottom: 25px; }
 .map-slot .map-back, .map-slot .map-size svg:last-child, #expanded-map .map-size svg:first-child { display: none; }
 .travel-map .map-card {

@@ -1,4 +1,6 @@
 import { arrangeStops, type StopLabelSizes } from './arrangeStops';
+import { renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
+import type { WildlifeSite } from '../data/wildlifeSites';
 
 const layout = document.querySelector<HTMLElement>('.travel-layout')!;
 const map = layout.querySelector<HTMLElement>('.travel-map')!;
@@ -8,17 +10,31 @@ const surface = map.querySelector<HTMLElement>('.map-surface')!;
 const expanded = layout.querySelector<HTMLDialogElement>('#expanded-map')!;
 const resizeButton = map.querySelector<HTMLButtonElement>('.map-size')!;
 const tabs = layout.querySelectorAll<HTMLButtonElement>('[data-tab]');
-const points = layout.querySelectorAll<HTMLButtonElement>('[data-point]');
-const cards = map.querySelectorAll<HTMLElement>('[data-card]');
-const sites = [...map.querySelectorAll<HTMLButtonElement>('[data-name]')];
+const pointButtons = new Map<string, HTMLButtonElement[]>();
+function registerPoint(button: HTMLButtonElement) {
+  const point = button.dataset.point!;
+  const buttons = pointButtons.get(point) ?? [];
+  buttons.push(button);
+  pointButtons.set(point, buttons);
+}
+for (const button of layout.querySelectorAll<HTMLButtonElement>('button[data-point]')) registerPoint(button);
+let selectedPoint = '';
+const cards = [...map.querySelectorAll<HTMLButtonElement>('[data-card]')];
+const wildlifeCard = map.querySelector<HTMLButtonElement>('.wildlife-card')!;
+const wildlifeDialog = layout.querySelector<HTMLDialogElement>('#wildlife-details')!;
+const mapStatus = map.querySelector<HTMLElement>('.map-load-status')!;
+const sites = new Map<string, { site: WildlifeSite; pin: HTMLButtonElement; search: string }>();
+let wildlifeRequest: Promise<WildlifeSite[]> | undefined;
+let modeRequest = 0;
 const animals = layout.querySelectorAll<HTMLDetailsElement>('.animal-locations');
 const animalTypes = layout.querySelectorAll<HTMLDetailsElement>('.animal-type');
 const searchInput = layout.querySelector<HTMLInputElement>('.wildlife-search')!;
-let searchQuery = '';
+let searchTimer: number | undefined;
 const filters = layout.querySelector<HTMLDialogElement>('#wildlife-filters')!;
 const form = filters.querySelector('form')!;
 let applied = new FormData(form);
-let matches = sites;
+let matches: HTMLButtonElement[] = [];
+let matchedPoints = new Set<string>();
 let mode: 'route' | 'wildlife' = 'route';
 const routeList = layout.querySelector<HTMLElement>('[data-route-list]')!;
 const routePicker = layout.querySelector<HTMLDialogElement>('#routes')!;
@@ -39,10 +55,13 @@ function showSection(section: string) {
 }
 
 function selectPoint(point: string) {
-  for (const button of points) {
-    button.setAttribute('aria-pressed', String(button.dataset.point === point));
+  if (selectedPoint !== point) {
+    for (const button of pointButtons.get(selectedPoint) ?? []) button.setAttribute('aria-pressed', 'false');
+    for (const button of pointButtons.get(point) ?? []) button.setAttribute('aria-pressed', 'true');
+    selectedPoint = point;
   }
   for (const card of cards) card.hidden = card.dataset.card !== point;
+  renderWildlifeCard(wildlifeCard, mode === 'wildlife' ? sites.get(point)?.site : undefined);
   if (mode === 'wildlife') highlightGroup();
   currentStop = stops.findIndex(pin => pin.dataset.point === point);
   routeCard.hidden = currentStop < 0 || !!map.querySelector('[data-card]:not([hidden])');
@@ -62,6 +81,33 @@ const groupedPins = new Map<HTMLButtonElement, HTMLButtonElement[]>();
 let pinScale = 0;
 let settleTimer: number | undefined;
 let settleFrame = 0;
+
+function loadWildlife() {
+  wildlifeRequest ??= fetch(import.meta.env.BASE_URL + 'travel/wildlife.json')
+    .then(async response => {
+      if (!response.ok) throw new Error('Could not load wildlife locations');
+      const data: unknown = await response.json();
+      if (!Array.isArray(data)) throw new Error('Invalid wildlife data');
+      return data as WildlifeSite[];
+    }).catch(error => {
+      wildlifeRequest = undefined;
+      throw error;
+    });
+  return wildlifeRequest;
+}
+
+function mountWildlife(data: WildlifeSite[]) {
+  const pins = document.createDocumentFragment();
+  for (const site of data) {
+    const search = [site.name, site.group, site.habitat, site.type, site.subtype, site.location, site.country]
+      .filter(Boolean).join(' ').toLowerCase();
+    const pin = wildlifePin(site, wildlifeDialog.id);
+    sites.set(site.point, { site, pin, search });
+    registerPoint(pin);
+    pins.append(pin);
+  }
+  wildlifeLayer.append(pins);
+}
 
 function highlightGroup() {
   for (const [button, pins] of groupedPins) {
@@ -102,7 +148,7 @@ function updatePins() {
     button.setAttribute('aria-label', 'Explore ' + group.length + ' wildlife listings');
   }
   for (const button of previous.values()) button.remove();
-  for (const pin of sites) {
+  for (const { pin } of sites.values()) {
     const hidden = !singles.has(pin);
     if (pin.hidden !== hidden) pin.hidden = hidden;
   }
@@ -129,29 +175,34 @@ function createGroupButton() {
 }
 
 function applyFilters(reset = true) {
+  window.clearTimeout(searchTimer);
   const groups = applied.getAll('group');
   const habitats = applied.getAll('habitat');
   const types = applied.getAll('type');
   const subtypes = applied.getAll('subtype');
-  const months = applied.getAll('month');
-  const words = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const months = applied.getAll('month').map(Number);
+  const words = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
     .map(word => new RegExp('(^|[^a-z0-9])' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   const monthRange = applied.get('month-range') === 'best' ? 'bestMonths' : 'possibleMonths';
-  matches = sites.filter(({dataset: site}) =>
-    (!groups.length || groups.includes(site.group!)) &&
-    (!habitats.length || habitats.includes(site.habitat!)) &&
-    (!types.length || types.includes(site.type!)) &&
-    (!subtypes.length || subtypes.includes(site.subtype!)) &&
-    words.every(word => word.test(site.search!)) &&
-    (!months.length || site[monthRange]!.split(',').some(month => months.includes(month)))
-  );
+  matches = [];
+  matchedPoints = new Set();
+  for (const { site, pin, search } of sites.values()) {
+    if (groups.length && !groups.includes(site.group) ||
+        habitats.length && !habitats.includes(site.habitat) ||
+        types.length && !types.includes(site.type ?? '') ||
+        subtypes.length && !subtypes.includes(site.subtype ?? '') ||
+        !words.every(word => word.test(search)) ||
+        months.length && !site[monthRange].some(month => months.includes(month))) continue;
+    matches.push(pin);
+    matchedPoints.add(site.point);
+  }
   pinScale = 0;
-  const visiblePoints = new Set(matches.map(pin => pin.dataset.point));
   for (const animal of animals) {
     let count = 0;
-    for (const location of animal.querySelectorAll('button')) {
-      location.hidden = !visiblePoints.has(location.dataset.point);
-      if (!location.hidden) count++;
+    for (const location of animal.querySelectorAll<HTMLButtonElement>('button[data-point]')) {
+      const hidden = !matchedPoints.has(location.dataset.point!);
+      if (location.hidden !== hidden) location.hidden = hidden;
+      if (!hidden) count++;
     }
     animal.hidden = !count;
     animal.querySelector('summary small')!.textContent = count === 1 ? '1 location' : count + ' locations';
@@ -165,10 +216,31 @@ function applyFilters(reset = true) {
   const count = groups.length + habitats.length + types.length + subtypes.length + months.length + (words.length ? 1 : 0);
   for (const badge of layout.querySelectorAll('[data-count]')) badge.textContent = count ? '(' + count + ')' : '';
   layout.querySelector<HTMLElement>('[data-clear]')!.hidden = !count;
-  if (mode === 'wildlife') reset ? resetView() : draw();
+  if (reset) resetView();
+  else {
+    if (selectedPoint && !matchedPoints.has(selectedPoint)) selectPoint('');
+    refreshEmptyState();
+    draw();
+  }
 }
 
-function showMode(next: typeof mode) {
+async function showMode(next: typeof mode) {
+  const request = ++modeRequest;
+  window.clearTimeout(searchTimer);
+  if (next === 'wildlife' && !sites.size) {
+    mapStatus.textContent = 'Loading wildlife…';
+    try {
+      const data = await loadWildlife();
+      if (request !== modeRequest) return false;
+      mountWildlife(data);
+    } catch {
+      if (request === modeRequest) {
+        mapStatus.textContent = 'Wildlife couldn’t load. Select Wildlife to retry.';
+      }
+      return false;
+    }
+  }
+  mapStatus.textContent = '';
   mode = next;
   for (const layer of layout.querySelectorAll<HTMLElement>('[data-layer]')) {
     layer.hidden = layer.dataset.layer !== mode;
@@ -176,7 +248,9 @@ function showMode(next: typeof mode) {
   for (const button of map.querySelectorAll('[data-mode]')) {
     button.setAttribute('aria-pressed', String(button.getAttribute('data-mode') === mode));
   }
-  resetView();
+  if (next === 'wildlife') applyFilters();
+  else resetView();
+  return true;
 }
 
 // A zoom of 1 fits the world. Keep the centre in degrees across viewport changes.
@@ -275,14 +349,17 @@ function draw(duringGesture = false) {
   if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height, routeLabelSizes);
 }
 
+function refreshEmptyState() {
+  for (const empty of layout.querySelectorAll<HTMLElement>('[data-empty]')) empty.hidden = mode !== 'wildlife' || matches.length > 0;
+}
+
 function resetView() {
   cancelGesture();
   if (trail) setRoute();
-  for (const empty of layout.querySelectorAll<HTMLElement>('[data-empty]')) empty.hidden = mode !== 'wildlife' || matches.length > 0;
+  refreshEmptyState();
   camera.lon = camera.lat = 0;
   camera.zoom = 1;
-  const selected = [...points].find(button => button.getAttribute('aria-pressed') === 'true')?.dataset.point;
-  selectPoint(mode === 'route' ? 'overview' : matches.some(pin => pin.dataset.point === selected) ? selected! : '');
+  selectPoint(mode === 'route' ? 'overview' : matchedPoints.has(selectedPoint) ? selectedPoint : '');
   draw();
 }
 
@@ -310,8 +387,9 @@ function showRegion(longitude: number, latitude: number) {
 
 function revealPoint(point: string) {
   cancelGesture();
-  const pin = map.querySelector<HTMLElement>(`[data-point="${point}"]`)!;
   if (mode === 'route') {
+    const pin = map.querySelector<HTMLElement>(`[data-point="${point}"]`);
+    if (!pin) return;
     const id = pin.closest<HTMLElement>('[data-trail]')!.dataset.trail;
     if (trail?.dataset.trail !== id) setRoute(id);
     if (!fitRoute) {
@@ -320,7 +398,9 @@ function revealPoint(point: string) {
     }
     draw();
   } else {
-    showRegion(Number(pin.dataset.lon), Number(pin.dataset.lat));
+    const site = sites.get(point)?.site;
+    if (!site) return;
+    showRegion(site.longitude, site.latitude);
   }
   selectPoint(point);
 }
@@ -448,28 +528,36 @@ form.addEventListener('submit', event => {
   filters.close();
 });
 
-searchInput.addEventListener('input', () => {
-  searchQuery = searchInput.value;
-  applyFilters(false);
-});
+function scheduleSearch() {
+  window.clearTimeout(searchTimer);
+  searchTimer = window.setTimeout(() => {
+    if (mode === 'wildlife') applyFilters(false);
+  }, 150);
+}
 
-function locateExperience(id: string) {
+searchInput.addEventListener('input', event => {
+  if (!(event as InputEvent).isComposing) scheduleSearch();
+});
+searchInput.addEventListener('compositionstart', () => window.clearTimeout(searchTimer));
+searchInput.addEventListener('compositionend', scheduleSearch);
+
+async function locateExperience(id: string) {
   for (const panel of layout.querySelectorAll<HTMLDialogElement>('.travel-dialog[open]')) panel.close();
-  const targets = [...cards].filter(card => card.dataset.open === id || card.dataset.experience === id);
-  const target = targets.find(card => card.dataset.card!.startsWith(mode)) ?? targets[0];
-  if (!target) return;
-  const point = target.dataset.card!;
+  const routeTarget = cards.find(card => card.dataset.open === id);
+  const wildlifeTarget = layout.querySelector<HTMLButtonElement>(`.animal-location[data-experience="${id}"]`);
+  const useWildlife = !!wildlifeTarget && (mode === 'wildlife' || !routeTarget);
+  const point = useWildlife ? wildlifeTarget.dataset.point : routeTarget?.dataset.card;
+  if (!point) return;
   showSection('atlas');
-  showMode(point.startsWith('route') ? 'route' : 'wildlife');
-  if (mode === 'wildlife' && !matches.some(pin => pin.dataset.point === point)) {
+  if (!await showMode(useWildlife ? 'wildlife' : 'route')) return;
+  if (useWildlife && !matchedPoints.has(point)) {
     applied = new FormData();
-    searchQuery = '';
     searchInput.value = '';
     applyFilters();
   }
   revealPoint(point);
   revealMap();
-  target.focus({ preventScroll: true });
+  (useWildlife ? wildlifeCard : routeTarget)?.focus({ preventScroll: true });
 }
 
 layout.addEventListener('click', event => {
@@ -484,10 +572,11 @@ layout.addEventListener('click', event => {
   if (!button) return;
   const data = button.dataset;
   if (data.tab) showSection(data.tab);
-  if (data.mode && mode !== data.mode) showMode(data.mode as typeof mode);
+  if (data.mode && (mode !== data.mode || mapStatus.textContent)) void showMode(data.mode as typeof mode);
   if (data.route) {
     routePicker.close();
     showSection('atlas');
+    if (mode !== 'route' || mapStatus.textContent) void showMode('route');
     setRoute(data.route);
     revealPoint(stops[0].dataset.point!);
     revealMap();
@@ -498,7 +587,6 @@ layout.addEventListener('click', event => {
   }
   if (data.clear !== undefined) {
     applied = new FormData();
-    searchQuery = '';
     searchInput.value = '';
     applyFilters();
   }
@@ -531,6 +619,11 @@ layout.addEventListener('click', event => {
   }
   if (data.open) {
     const panel = document.getElementById(data.open) as HTMLDialogElement;
+    if (panel === wildlifeDialog) {
+      const site = sites.get(data.point ?? selectedPoint)?.site;
+      if (!site) return;
+      renderWildlifeDetails(wildlifeDialog, site);
+    }
     if (panel === filters) {
       form.reset();
       for (const input of form.querySelectorAll('input')) {
@@ -541,10 +634,9 @@ layout.addEventListener('click', event => {
     panel.scrollTop = 0;
   }
   if (data.close !== undefined) button.closest('dialog')?.close();
-  if (data.locate) locateExperience('experience-' + data.locate);
+  if (data.locate) void locateExperience('experience-' + data.locate);
 });
 
-applyFilters();
 new ResizeObserver(() => draw()).observe(surface);
 document.fonts.ready.then(() => {
   routeLabelSizes.clear();
