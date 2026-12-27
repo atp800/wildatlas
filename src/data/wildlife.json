@@ -7596,5 +7596,1184 @@
         "links": []
       }
     ]
+  },
+  {
+    "name": "Capybara",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Semi-aquatic",
+    "type": "Capybaras",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Porto Jofre, northern Pantanal",
+        "country": "Brazil",
+        "latitude": -17.364,
+        "longitude": -56.787,
+        "description": "Family groups graze the riverbanks and rest on the sand beside caimans. As the floodplain dries, groups become easier to find near remaining water. Choose a boat that passes slowly and leaves a clear route between the bank and the river.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [7, 8, 9, 10],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Laguna Iberá, Colonia Carlos Pellegrini",
+        "country": "Argentina",
+        "latitude": -28.538,
+        "longitude": -57.171,
+        "description": "Look for carpinchos grazing around the lagoon or half submerged among floating plants. Small boats give a good view of family groups. Ask the skipper to keep clear of the reeds when animals retreat into them.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Parque Barigui, Curitiba",
+        "country": "Brazil",
+        "latitude": -25.425,
+        "longitude": -49.312,
+        "description": "Wild capybaras share this city park with runners and cyclists. Try the lawns along the lake margins early in the day. Give the herd a wide berth, keep dogs away and resist offering picnic food.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Giant anteater",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Anteaters",
+    "subtype": "Giant anteater",
+    "sites": [
+      {
+        "location": "Pousada Aguapé, southern Pantanal",
+        "country": "Brazil",
+        "latitude": -20.096,
+        "longitude": -55.967,
+        "description": "Search open pasture and the edges of palm groves on a guided drive. In hot weather, start early or wait until late afternoon. An anteater feeding with its head down may barely notice you, so leave plenty of room.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Katoonarib, South Rupununi",
+        "country": "Guyana",
+        "latitude": 2.768,
+        "longitude": -59.576,
+        "description": "Community guides look for giant anteaters crossing the savannah between feeding grounds. Arrange access locally and follow the tracker’s lead. Watch across the grass and leave the animal free to choose its direction.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Central American silky anteater",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Anteaters",
+    "subtype": "Silky anteater",
+    "sites": [
+      {
+        "location": "Isla Damas mangroves, Quepos",
+        "country": "Costa Rica",
+        "latitude": 9.454,
+        "longitude": -84.203,
+        "description": "From a kayak or small boat, scan the mangrove branches for what looks like a golden ball of fur. A sleeping anteater can be inches from view and still go unnoticed. Never let a guide pull a branch down or wake one for a photo.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "La Selva Biological Station, Sarapiquí",
+        "country": "Costa Rica",
+        "latitude": 10.422,
+        "longitude": -84.015,
+        "description": "A curled-up silky anteater has occasionally been spotted above the trails. A naturalist may help you distinguish one from a tangle of leaves. Use the authorised visitor walks and leave sleeping animals undisturbed.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Northern tamandua",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Anteaters",
+    "subtype": "Tamandua",
+    "sites": [
+      {
+        "location": "Corcovado National Park, Sirena",
+        "country": "Costa Rica",
+        "latitude": 8.481,
+        "longitude": -83.589,
+        "description": "Check horizontal branches as well as the forest floor. A tamandua may spend the heat of the day draped over a limb. Keep the group on the trail and never surround one on the ground. Sirena closes in October.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Manuel Antonio National Park",
+        "country": "Costa Rica",
+        "latitude": 9.392,
+        "longitude": -84.137,
+        "description": "Watch for a pale tail wrapped around a branch or the dark vest of a climbing anteater. Sightings are occasional. Keep the path clear and let the animal cross between trees without a crowd gathering beneath it.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Southern tamandua",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Anteaters",
+    "subtype": "Tamandua",
+    "sites": [
+      {
+        "location": "Pousada Aguapé, southern Pantanal",
+        "country": "Brazil",
+        "latitude": -20.096,
+        "longitude": -55.967,
+        "description": "Look in the trees lining the ranch tracks as well as around termite mounds on the ground. A tamandua can climb surprisingly quickly using its tail for support. Ask guides to keep night lighting brief and avoid following one into cover.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Hoffmann’s two-toed sloth",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Sloths",
+    "subtype": "Two-toed sloth",
+    "sites": [
+      {
+        "location": "Manuel Antonio National Park",
+        "country": "Costa Rica",
+        "latitude": 9.392,
+        "longitude": -84.137,
+        "description": "Two-toed sloths often sleep tucked into dense foliage. A guide with a scope can pick out the long, pale muzzle among the leaves. Use the scope from the trail and never encourage anyone to wake a sloth.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Cahuita National Park, Kelly Creek",
+        "country": "Costa Rica",
+        "latitude": 9.737,
+        "longitude": -82.839,
+        "description": "Search the forks of trees along the coastal trail, particularly where vines form a dense tangle. A motionless animal may be visible from only one angle. Move along the path for a better view and leave the vegetation untouched.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Corcovado National Park, Sirena",
+        "country": "Costa Rica",
+        "latitude": 8.481,
+        "longitude": -83.589,
+        "description": "A guide may spot a sleeping two-toed sloth on the forest walks around the station. Keep voices low and allow animals descending a trunk to reach the ground undisturbed. Sirena closes in October.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Brown-throated three-toed sloth",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Sloths",
+    "subtype": "Three-toed sloth",
+    "sites": [
+      {
+        "location": "Manuel Antonio National Park",
+        "country": "Costa Rica",
+        "latitude": 9.392,
+        "longitude": -84.137,
+        "description": "Look for the dark eye mask of a sloth feeding in the more open crowns beside the trails. This popular park gets busy. Take turns at viewing spots and leave any animal crossing the trail a generous gap.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Cahuita National Park, Kelly Creek",
+        "country": "Costa Rica",
+        "latitude": 9.737,
+        "longitude": -82.839,
+        "description": "Cecropia trees are a useful starting point along the beachside forest. Look for a rounded back beside the large, fingered leaves. Stay on the public path and never reach for a sloth on a low branch.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Pipeline Road, Soberanía National Park",
+        "country": "Panama",
+        "latitude": 9.121,
+        "longitude": -79.716,
+        "description": "Look along the skyline where the canopy opens above the track. A tuft of fur moving slowly against the sky may be a sloth changing trees. Use binoculars and keep to the accessible section of road.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Manaus, captive sloth photo encounters",
+        "country": "Brazil",
+        "latitude": -3.13,
+        "longitude": -60.02,
+        "ethics": "unethical",
+        "description": "The pin marks the city where these excursions have been sold. Researchers documented wild-caught sloths being passed between visitors and held in ways that restricted their movement. Avoid any tour offering sloth handling or posed selfies. This warning applies only to that activity.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Temminck’s ground pangolin",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Pangolins",
+    "subtype": "Ground pangolin",
+    "sites": [
+      {
+        "location": "Tswalu Kalahari Reserve",
+        "country": "South Africa",
+        "latitude": -27.3,
+        "longitude": 22.53,
+        "description": "On colder winter days a pangolin may start searching for ants before sunset. Even with experienced trackers, a sighting is a stroke of luck. Leave its path clear and keep precise sightings and geotagged photos private.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [6, 7, 8],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Phinda Private Game Reserve, KwaZulu-Natal",
+        "country": "South Africa",
+        "latitude": -27.87,
+        "longitude": 32.34,
+        "description": "Some guests can accompany conservation staff monitoring reintroduced pangolins. Access depends on the research team’s work and animal welfare. Let staff set the distance and end the visit, and never share tracking information or exact locations.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Sunda pangolin",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Pangolins",
+    "subtype": "Sunda pangolin",
+    "sites": [
+      {
+        "location": "Pulau Ubin",
+        "country": "Singapore",
+        "latitude": 1.402,
+        "longitude": 103.97,
+        "description": "The island supports wild pangolins, but most visitors never see one. The pin marks the public jetty. Stick to permitted routes and, if you happen upon a pangolin, give it space to leave. Keep the sighting location private.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Bukit Timah Nature Reserve",
+        "country": "Singapore",
+        "latitude": 1.35,
+        "longitude": 103.78,
+        "description": "A chance sighting is possible in this protected forest, though the animals are mostly nocturnal and the reserve closes in the evening. Respect opening hours, avoid searching for dens and never post the animal’s coordinates.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Six-banded armadillo",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Armadillos",
+    "subtype": "Six-banded armadillo",
+    "sites": [
+      {
+        "location": "Pousada Aguapé, southern Pantanal",
+        "country": "Brazil",
+        "latitude": -20.096,
+        "longitude": -55.967,
+        "ethics": "ethical-concerns",
+        "description": "These stocky yellowish armadillos often wander through the grounds in daylight. Animals have also been seen around a feeding station. Food near the dining area can encourage them to seek scraps. Observe natural digging along the trails and never feed them.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Rio Claro area, Transpantaneira",
+        "country": "Brazil",
+        "latitude": -16.621,
+        "longitude": -56.738,
+        "description": "Look for movement on the grassy verges during daylight drives. A foraging armadillo often stops to dig, then trots off with its nose close to the soil. Keep vehicles on the track and never stand between an animal and its burrow.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Southern nine-banded armadillo",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Armadillos",
+    "subtype": "Nine-banded armadillo",
+    "sites": [
+      {
+        "location": "Pousada Aguapé, southern Pantanal",
+        "country": "Brazil",
+        "latitude": -20.096,
+        "longitude": -55.967,
+        "description": "Look along wooded edges in the evening for a long snout, tall ears and narrow bands across the back. Unlike the stockier six-banded armadillos here, these are usually seen after dark. Keep lights low and do not probe burrows.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Aardvark",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Aardvarks",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Tswalu Kalahari Reserve",
+        "country": "South Africa",
+        "latitude": -27.3,
+        "longitude": 22.53,
+        "description": "Winter can bring normally nocturnal aardvarks out in the late afternoon. Scan open ground for long ears above the grass and stop well short of the digging animal. Never block the route back to a burrow.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [6, 7, 8],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Samara Karoo Reserve, Eastern Cape",
+        "country": "South Africa",
+        "latitude": -32.354,
+        "longitude": 24.861,
+        "description": "Cool winter afternoons offer a chance to see an aardvark feeding before dark. A guide may first notice the freshly turned soil. Keep back from occupied burrows and let the animal continue feeding at its own pace.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [6, 7, 8],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Marrick, near Kimberley",
+        "country": "South Africa",
+        "latitude": -28.787,
+        "longitude": 24.621,
+        "description": "Guided night drives search the open veld for aardvarks working between termite colonies. Watch for a hunched back and heavy tail. Choose a drive that uses brief, indirect lighting and moves on if the animal changes course.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "American pika",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Pikas",
+    "subtype": "American pika",
+    "sites": [
+      {
+        "location": "Rock Cut, Rocky Mountain National Park",
+        "country": "United States",
+        "latitude": 40.412,
+        "longitude": -105.733,
+        "description": "Listen for a sharp squeak among the rocks on the Tundra Communities Trail. By late summer, pikas carry mouthfuls of plants to their winter stores. Keep to the trail and leave these little hay piles intact. Snow controls road access.",
+        "possibleMonths": [5, 6, 7, 8, 9, 10],
+        "bestMonths": [7, 8, 9],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Logan Pass, Glacier National Park",
+        "country": "United States",
+        "latitude": 48.696,
+        "longitude": -113.718,
+        "description": "Pause beside the broken rock on the high trails and watch for a small, round-eared animal dashing between gaps. Leaving the boardwalk damages alpine plants the pikas gather. The road usually opens around early summer and closes with snow.",
+        "possibleMonths": [6, 7, 8, 9, 10],
+        "bestMonths": [7, 8, 9],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Sunrise, Mount Rainier National Park",
+        "country": "United States",
+        "latitude": 46.914,
+        "longitude": -121.643,
+        "description": "On cooler mornings, listen at the edge of the boulder fields above Sunrise. Scan exposed rocks without scrambling over the animals’ shelter. This road normally opens in July and may close as early as September.",
+        "possibleMonths": [7, 8, 9, 10],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Northern pika",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Pikas",
+    "subtype": "Northern pika",
+    "sites": [
+      {
+        "location": "Lake Shikaribetsu, Hokkaido",
+        "country": "Japan",
+        "latitude": 43.273,
+        "longitude": 143.105,
+        "description": "The local Ezo pika lives in gaps between volcanic rocks. Listen from established lakeside mountain trails when the rocks are clear of snow. Avoid playback, bait and moving stones. Snow can shorten the walking season.",
+        "possibleMonths": [5, 6, 7, 8, 9, 10, 11],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Olympic marmot",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Marmots",
+    "subtype": "Olympic marmot",
+    "sites": [
+      {
+        "location": "Hurricane Ridge, Olympic National Park",
+        "country": "United States",
+        "latitude": 47.97,
+        "longitude": -123.499,
+        "description": "This marmot lives only in the Olympic Mountains. Scan meadow edges for animals sunning themselves near burrows between spring emergence and autumn hibernation. Stay on the trail and keep all food packed away.",
+        "possibleMonths": [4, 5, 6, 7, 8, 9, 10],
+        "bestMonths": [6, 7, 8],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Yellow-bellied marmot",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Marmots",
+    "subtype": "Yellow-bellied marmot",
+    "sites": [
+      {
+        "location": "Rock Cut, Rocky Mountain National Park",
+        "country": "United States",
+        "latitude": 40.412,
+        "longitude": -105.733,
+        "description": "Check sunlit rock shelves beside Trail Ridge Road for a marmot stretched out on its belly. The active season is short at this elevation. Watch from the path and keep snacks out of sight, even when a marmot approaches.",
+        "possibleMonths": [5, 6, 7, 8, 9],
+        "bestMonths": [6, 7, 8],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Hoary marmot",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Marmots",
+    "subtype": "Hoary marmot",
+    "sites": [
+      {
+        "location": "Sunrise, Mount Rainier National Park",
+        "country": "United States",
+        "latitude": 46.914,
+        "longitude": -121.643,
+        "description": "Look across the subalpine meadows for a silvery back above the flowers. A whistle may alert the whole group to danger. If the marmots stop feeding to watch you, back away. Access is limited to the summer road season.",
+        "possibleMonths": [7, 8, 9],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Logan Pass, Glacier National Park",
+        "country": "United States",
+        "latitude": 48.696,
+        "longitude": -113.718,
+        "description": "Hoary marmots often rest on rocks between bouts of grazing near the pass. Watch from the trail and let them cross without offering food. The animals hibernate for much of the year and snow can delay access.",
+        "possibleMonths": [6, 7, 8, 9],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Alpine marmot",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Marmots",
+    "subtype": "Alpine marmot",
+    "sites": [
+      {
+        "location": "Valnontey, Gran Paradiso National Park",
+        "country": "Italy",
+        "latitude": 45.588,
+        "longitude": 7.367,
+        "description": "Check the grassy slopes above the valley path for animals standing upright near burrows. Listen for a whistle, then scan from where you are. Do not imitate alarm calls or cross the meadow to get closer.",
+        "possibleMonths": [4, 5, 6, 7, 8, 9, 10],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Spielboden, Saas-Fee",
+        "country": "Switzerland",
+        "latitude": 46.092,
+        "longitude": 7.9,
+        "ethics": "ethical-concerns",
+        "description": "Marmots approach visitors here and food is sold for hand-feeding. Repeated feeding encourages dependence on people and close contact. Watch from the trail without offering anything. The animals usually disappear underground by mid-October.",
+        "possibleMonths": [5, 6, 7, 8, 9, 10],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "North American beaver",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Semi-aquatic",
+    "type": "Beavers",
+    "subtype": "North American beaver",
+    "sites": [
+      {
+        "location": "Beaver Pond Trail, Algonquin Provincial Park",
+        "country": "Canada",
+        "latitude": 45.592,
+        "longitude": -78.341,
+        "description": "Check the quiet water around the lodges for a V-shaped wake in the evening. In winter much of the activity takes place under ice. Stay on the trail and leave dams, lodges and stored branches untouched.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [5, 6, 7, 8, 9, 10],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Schwabacher Landing, Grand Teton National Park",
+        "country": "United States",
+        "latitude": 43.712,
+        "longitude": -110.671,
+        "description": "Watch the still side channels of the Snake River early or late in the day. A floating branch travelling against the current can give a beaver away. Keep off dams and away from lodge entrances. Vehicle access usually runs from mid-May to mid-October.",
+        "possibleMonths": [5, 6, 7, 8, 9, 10],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Eurasian beaver",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Semi-aquatic",
+    "type": "Beavers",
+    "subtype": "Eurasian beaver",
+    "sites": [
+      {
+        "location": "River Otter, Otterton, Devon",
+        "country": "United Kingdom",
+        "latitude": 50.66,
+        "longitude": -3.304,
+        "description": "Follow the public riverside paths from Otterton and settle quietly before dusk. Family territories shift along the river, so a previously busy stretch may be empty. Keep dogs on leads and leave the banks clear around lodges.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Knapdale Forest, Barnluasgan, Argyll",
+        "country": "United Kingdom",
+        "latitude": 56.06,
+        "longitude": -5.55,
+        "description": "Start at Barnluasgan and follow the signed beaver trails around the lochs. Look for pale chisel marks on branches before settling down to watch at dusk. Keep away from lodge entrances and never pull sticks from a dam.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "River Tay, Perth, Scotland",
+        "country": "United Kingdom",
+        "latitude": 56.397,
+        "longitude": -3.426,
+        "description": "Watch the slower water along the city’s riverside paths in the evening. Local guided walks can help distinguish a beaver from an otter swimming low in the water. Use natural light and avoid following the animal along the bank.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Cape porcupine",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Porcupines",
+    "subtype": "Old World porcupine",
+    "sites": [
+      {
+        "location": "Marrick, near Kimberley",
+        "country": "South Africa",
+        "latitude": -28.787,
+        "longitude": 24.621,
+        "description": "Look for black-and-white quills catching the light on a guided night drive. Porcupines sometimes cross the road in pairs. Stop well back and let them move off without keeping them in a spotlight.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Malayan porcupine",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Porcupines",
+    "subtype": "Old World porcupine",
+    "sites": [
+      {
+        "location": "Lam Ta Khong campsite, Khao Yai National Park",
+        "country": "Thailand",
+        "latitude": 14.424,
+        "longitude": 101.387,
+        "ethics": "ethical-concerns",
+        "description": "Porcupines occasionally wander between tents at night. Accessible food can draw them into repeated contact with campers. Store supplies securely and watch from a distance without tempting them closer. Check seasonal campsite closures.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "North American porcupine",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Porcupines",
+    "subtype": "New World porcupine",
+    "sites": [
+      {
+        "location": "Les Graves trail, Forillon National Park",
+        "country": "Canada",
+        "latitude": 48.751,
+        "longitude": -64.163,
+        "description": "The walk towards Cap-Gaspé passes old fields and forest edges. Look for dark shapes in the branches and listen for chewing. Keep dogs clear and leave any animal on the trail an escape route. Snow limits access outside the main walking season.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Savage River, Denali National Park",
+        "country": "United States",
+        "latitude": 63.717,
+        "longitude": -149.261,
+        "description": "Scan the willow scrub and forest margins on the way to Savage River. A porcupine may be easier to spot crossing a clearing than among the branches. Let it cross without following. The road usually reaches this area only in the warmer months.",
+        "possibleMonths": [4, 5, 6, 7, 8, 9, 10],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Mexican hairy dwarf porcupine",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Porcupines",
+    "subtype": "New World porcupine",
+    "sites": [
+      {
+        "location": "Monteverde cloud forest area",
+        "country": "Costa Rica",
+        "latitude": 10.291,
+        "longitude": -84.825,
+        "description": "A local naturalist may find this small, tree-dwelling porcupine on a night walk in a private forest reserve. Check the branches for a prehensile tail. Choose a small group and avoid sustained torchlight or flash.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Siberian flying squirrel",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Flying squirrels",
+    "subtype": "Siberian flying squirrel",
+    "sites": [
+      {
+        "location": "Tokachi region, Obihiro, Hokkaido",
+        "country": "Japan",
+        "latitude": 42.924,
+        "longitude": 143.196,
+        "description": "The local Ezo momonga is easiest to pick out against bare branches, especially from late February into early March. The pin marks the regional base for guided outings. Keep clear of tree cavities, avoid flash and keep nest locations private.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [2, 3],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Japanese giant flying squirrel",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Flying squirrels",
+    "subtype": "Giant flying squirrel",
+    "sites": [
+      {
+        "location": "Mount Takao, Hachiōji",
+        "country": "Japan",
+        "latitude": 35.625,
+        "longitude": 139.244,
+        "description": "Watch for a broad silhouette gliding across the canopy near Yakuō-in around half an hour after sunset. Ask the visitor centre about guided walks and return transport. Keep temple paths clear and avoid lighting up nesting trees.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Red giant flying squirrel",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Flying squirrels",
+    "subtype": "Giant flying squirrel",
+    "sites": [
+      {
+        "location": "Rainforest Discovery Centre, Sepilok, Sabah",
+        "country": "Malaysia",
+        "latitude": 5.876,
+        "longitude": 117.944,
+        "description": "The canopy walkway gives a good view of the gaps between tall trees as daylight fades. Check evening access or book a guided night walk. Wait quietly on the platform and never tap a tree to prompt a glide.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Grey-headed flying fox",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bats",
+    "subtype": "Flying fox",
+    "sites": [
+      {
+        "location": "Bellbird Picnic Area, Yarra Bend Park, Melbourne",
+        "country": "Australia",
+        "latitude": -37.797,
+        "longitude": 145.019,
+        "description": "From the viewing platform, watch the colony stir before waves of bats leave along the river at dusk. Numbers swell in the Australian summer. Keep to the designated paths and give the camp extra space on very hot days.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [1, 2, 12],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Botanic Park, Adelaide",
+        "country": "Australia",
+        "latitude": -34.916,
+        "longitude": 138.607,
+        "description": "Look for clusters hanging in the tall trees by day or watch the evening departure from open ground. Avoid standing beneath the colony, particularly during heat stress, and leave any grounded bat to trained rescuers.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Lachlan Swamp, Centennial Park, Sydney",
+        "country": "Australia",
+        "latitude": -33.9,
+        "longitude": 151.232,
+        "description": "The paperbarks shelter a roost close to the centre of Sydney. Follow the public paths and look up through the canopy. Observe quietly from outside the roost and keep dogs well away.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Spectacled flying fox",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bats",
+    "subtype": "Flying fox",
+    "sites": [
+      {
+        "location": "Tolga Bat Hospital, Atherton Tablelands, Queensland",
+        "country": "Australia",
+        "latitude": -17.296,
+        "longitude": 145.453,
+        "description": "A booked visitor-centre tour introduces bats in human care, including spectacled flying foxes. This is a rescue and rehabilitation setting. Follow staff directions and leave all contact with the animals to carers.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "African straw-coloured fruit bat",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bats",
+    "subtype": "Other fruit bat",
+    "sites": [
+      {
+        "location": "Kasanka National Park, Wasa area",
+        "country": "Zambia",
+        "latitude": -12.55,
+        "longitude": 30.22,
+        "description": "Migrating fruit bats gather in the swamp forest from around mid-October to late December. The mass flight is usually most impressive from early November to mid-December. Use an authorised viewing platform and keep drones and bright lights away from the colony.",
+        "possibleMonths": [10, 11, 12],
+        "bestMonths": [11, 12],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Common vampire bat",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bats",
+    "subtype": "Vampire bat",
+    "sites": [
+      {
+        "location": "Santa Rosa National Park, Guanacaste",
+        "country": "Costa Rica",
+        "latitude": 10.834,
+        "longitude": -85.612,
+        "description": "Naturalists recorded common vampire bats here in 2010. Daytime access makes a visitor sighting unlikely. The pin marks the public visitor area. Stay out of roosts and never handle a bat.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Honduran white bat",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bats",
+    "subtype": "Tent-making bat",
+    "sites": [
+      {
+        "location": "Tirimbina Biological Reserve, Sarapiquí",
+        "country": "Costa Rica",
+        "latitude": 10.4,
+        "longitude": -84.115,
+        "description": "Guided forest walks sometimes reveal tiny white bats beneath a folded heliconia leaf. The group can change tents frequently. Let the guide find a viewing angle without lifting the leaf or exposing the bats to flash.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Brazilian free-tailed bat",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bats",
+    "subtype": "Free-tailed bat",
+    "sites": [
+      {
+        "location": "Carlsbad Caverns National Park, New Mexico",
+        "country": "United States",
+        "latitude": 32.177,
+        "longitude": -104.441,
+        "description": "Watch from the amphitheatre as the bats spiral out of the natural entrance. Numbers usually peak in August and September as young bats take flight and migrants arrive. Follow the park’s ban on photography and electronic devices during the flight.",
+        "possibleMonths": [4, 5, 6, 7, 8, 9, 10],
+        "bestMonths": [8, 9],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Congress Avenue Bridge, Austin, Texas",
+        "country": "United States",
+        "latitude": 30.261,
+        "longitude": -97.745,
+        "description": "Also called Mexican free-tailed bats, these animals emerge from narrow gaps under the bridge. Late summer brings the year’s young into the flight. Watch from the public viewing area, keeping lights and drones away from the stream of bats.",
+        "possibleMonths": [3, 4, 5, 6, 7, 8, 9, 10],
+        "bestMonths": [7, 8],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Bracken Cave Preserve, Texas",
+        "country": "United States",
+        "latitude": 29.687,
+        "longitude": -98.353,
+        "description": "This enormous maternity colony leaves the cave in a rising spiral. Access is by advance reservation on scheduled evenings. Stay with the conservation team in the viewing area and leave the cave entrance clear.",
+        "possibleMonths": [5, 6, 7, 8, 9],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Devil’s Sinkhole, Rocksprings, Texas",
+        "country": "United States",
+        "latitude": 30.016,
+        "longitude": -100.206,
+        "description": "Meet the official tour in Rocksprings for the evening flight from a deep limestone shaft. The pin marks the town. Access is guided, so book ahead and follow the guide’s instructions on lighting and where to stand.",
+        "possibleMonths": [5, 6, 7, 8, 9, 10],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Wrinkle-lipped free-tailed bat",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bats",
+    "subtype": "Free-tailed bat",
+    "sites": [
+      {
+        "location": "Deer Cave, Gunung Mulu National Park, Sarawak",
+        "country": "Malaysia",
+        "latitude": 4.025,
+        "longitude": 114.823,
+        "description": "Watch from the outdoor observatory as long ribbons of bats twist over the rainforest. Heavy rain can delay or prevent the evening flight. Use the designated viewing area and keep lighting and drones away from the exit.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Common pipistrelle",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bats",
+    "subtype": "Pipistrelle",
+    "sites": [
+      {
+        "location": "Hyde Park, London",
+        "country": "United Kingdom",
+        "latitude": 51.505,
+        "longitude": -0.166,
+        "description": "Watch the gaps between trees near the Serpentine at dusk on a warm, still evening. Several small bats share this feeding ground, so a detector and an experienced guide help with identification. Keep torches away from the trees.",
+        "possibleMonths": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+        "bestMonths": [5, 6, 7, 8, 9],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Soprano pipistrelle",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bats",
+    "subtype": "Pipistrelle",
+    "sites": [
+      {
+        "location": "Hyde Park, London",
+        "country": "United Kingdom",
+        "latitude": 51.505,
+        "longitude": -0.166,
+        "description": "Look over the water margins just after sunset. Soprano and common pipistrelles look very similar in flight, but their calls differ in frequency. Listen with a bat detector and leave roosting trees undisturbed.",
+        "possibleMonths": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+        "bestMonths": [5, 6, 7, 8, 9],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Rock hyrax",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Hyraxes",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Table Mountain, Cape Town",
+        "country": "South Africa",
+        "latitude": -33.958,
+        "longitude": 18.403,
+        "description": "Look for dassies sunning themselves on ledges around the upper cable station. Keep to marked paths and leave them room to retreat between rocks. Wind can close the cableway at short notice.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Gearing’s Point, Hermanus",
+        "country": "South Africa",
+        "latitude": -34.422,
+        "longitude": 19.244,
+        "ethics": "ethical-concerns",
+        "description": "Dassies rest on the rocks along the cliff path. The municipality has reported people feeding them here for tourist tips. Handouts can alter their diet and draw them into close contact with visitors. Watch from the path and decline paid feeding encounters.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Augrabies Falls National Park",
+        "country": "South Africa",
+        "latitude": -28.59,
+        "longitude": 20.34,
+        "description": "Scan the granite slabs around the waterfall viewpoints as the rocks warm in the morning. A whole group can vanish into narrow cracks within seconds. Stay on the walkways and leave food in closed bags.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
   }
 ]
