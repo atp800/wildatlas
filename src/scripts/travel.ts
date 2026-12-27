@@ -1,4 +1,6 @@
 import { arrangeStops, type StopLabelSizes } from './arrangeStops';
+import { atlasCoast } from './atlasCoast';
+import { wildlifeLabels, type LabelSite } from './wildlifeLabels';
 import { renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
 import type { WildlifeSite } from '../data/wildlifeSites';
 
@@ -7,6 +9,9 @@ const map = layout.querySelector<HTMLElement>('.travel-map')!;
 const slot = layout.querySelector<HTMLElement>('.map-slot')!;
 const plane = map.querySelector<HTMLElement>('.map-plane')!;
 const surface = map.querySelector<HTMLElement>('.map-surface')!;
+const showCoast = atlasCoast(map.querySelector<HTMLImageElement>('.world-coast-overview')!,
+  map.querySelector<HTMLElement>('.world-coast-detail')!);
+const mapLabels = wildlifeLabels(map.querySelector<HTMLElement>('.wildlife-map-labels')!);
 const expanded = layout.querySelector<HTMLDialogElement>('#expanded-map')!;
 const resizeButton = map.querySelector<HTMLButtonElement>('.map-size')!;
 const tabs = layout.querySelectorAll<HTMLButtonElement>('[data-tab]');
@@ -62,7 +67,10 @@ function selectPoint(point: string) {
   }
   for (const card of cards) card.hidden = card.dataset.card !== point;
   renderWildlifeCard(wildlifeCard, mode === 'wildlife' ? sites.get(point)?.site : undefined);
-  if (mode === 'wildlife') highlightGroup();
+  if (mode === 'wildlife') {
+    highlightGroup();
+    drawWildlifeLabels();
+  }
   currentStop = stops.findIndex(pin => pin.dataset.point === point);
   routeCard.hidden = currentStop < 0 || !!map.querySelector('[data-card]:not([hidden])');
   if (!routeCard.hidden) {
@@ -78,6 +86,8 @@ const wildlifeLayer = map.querySelector<HTMLElement>('.wildlife')!;
 const nearbyDialog = layout.querySelector<HTMLDialogElement>('#nearby-sites')!;
 const nearbyList = nearbyDialog.querySelector<HTMLElement>('.nearby-list')!;
 const groupedPins = new Map<HTMLButtonElement, HTMLButtonElement[]>();
+let ungroupedLabels: LabelSite[] = [];
+let hoveredPin: HTMLButtonElement | null = null;
 let pinScale = 0;
 let settleTimer: number | undefined;
 let settleFrame = 0;
@@ -119,6 +129,58 @@ function highlightGroup() {
   }
 }
 
+function labelSite(site: WildlifeSite): LabelSite {
+  return { point: site.point, name: site.name, latitude: site.latitude, longitude: site.longitude,
+    markerRadius: site.images ? (scale >= 24 ? 22 : 14) : 12 };
+}
+
+function drawWildlifeLabels() {
+  const width = viewportWidth, height = viewportHeight;
+  if (!width || !height) return;
+  const originY = mapOriginY(height, scale);
+  const view = {
+    width, height,
+    project: (site: LabelSite) => ({
+      x: width / 2 + (site.longitude - camera.lon) * scale,
+      y: originY + (camera.lat - site.latitude) * scale * stretch,
+    }),
+  };
+  if (mode !== 'wildlife') {
+    mapLabels.render(view, [], []);
+    return;
+  }
+  const priority: LabelSite[] = [];
+  for (const target of [document.activeElement, hoveredPin]) {
+    if (!(target instanceof HTMLButtonElement) || target.hidden || !wildlifeLayer.contains(target)) continue;
+    const group = groupedPins.get(target);
+    const anchor = group?.find(pin => pin.dataset.point === selectedPoint) ?? group?.[0] ?? target;
+    const site = sites.get(anchor.dataset.point ?? '')?.site;
+    if (!site) continue;
+    const label = labelSite(site);
+    priority.push(group && anchor.dataset.point !== selectedPoint
+      ? { ...label, point: 'group-' + label.point, name: group.length + ' locations', markerRadius: 15 }
+      : label);
+  }
+  const selected = sites.get(selectedPoint)?.site;
+  if (selected && matchedPoints.has(selectedPoint)) priority.push(labelSite(selected));
+  mapLabels.render(view, priority, scale >= 24 ? ungroupedLabels : []);
+}
+
+function hoveredWildlifePin(event: PointerEvent) {
+  if (event.pointerType === 'touch') return;
+  const target = (event.type === 'pointerout' ? event.relatedTarget : event.target);
+  const pin = target instanceof Element ? target.closest<HTMLButtonElement>('.wildlife .map-pin') : null;
+  if (hoveredPin !== pin) {
+    hoveredPin = pin;
+    drawWildlifeLabels();
+  }
+}
+
+wildlifeLayer.addEventListener('pointerover', hoveredWildlifePin);
+wildlifeLayer.addEventListener('pointerout', hoveredWildlifePin);
+wildlifeLayer.addEventListener('focusin', drawWildlifeLabels);
+wildlifeLayer.addEventListener('focusout', drawWildlifeLabels);
+
 // Group by screen distance so zooming separates pins, including across filters.
 function updatePins() {
   pinScale = scale;
@@ -152,6 +214,7 @@ function updatePins() {
     const hidden = !singles.has(pin);
     if (pin.hidden !== hidden) pin.hidden = hidden;
   }
+  ungroupedLabels = [...singles].map(pin => labelSite(sites.get(pin.dataset.point!)!.site));
   highlightGroup();
 }
 
@@ -335,6 +398,8 @@ function draw(duringGesture = false) {
   plane.style.transform = `translate(${left}px, ${top}px) scale(${ratio})`;
   map.classList.toggle('local', local);
   map.classList.toggle('overview', camera.zoom < 2.5);
+  const regionalCoast = local || (!!trail && camera.zoom >= 2.5);
+  if (!regionalCoast || !duringGesture || ratio === 1) showCoast(regionalCoast);
   cancelSettle();
   const needsGroups = mode === 'wildlife' && pinScale !== scale;
   if (duringGesture && (needsGroups || planeScale !== scale)) {
@@ -347,6 +412,7 @@ function draw(duringGesture = false) {
     updatePins();
   }
   if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height, routeLabelSizes);
+  drawWildlifeLabels();
 }
 
 function refreshEmptyState() {
@@ -640,6 +706,8 @@ layout.addEventListener('click', event => {
 new ResizeObserver(() => draw()).observe(surface);
 document.fonts.ready.then(() => {
   routeLabelSizes.clear();
+  mapLabels.clearMetrics();
   if (trail) draw();
+  else drawWildlifeLabels();
 });
 draw();

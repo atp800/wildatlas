@@ -10,7 +10,8 @@ import Icon from '../components/TravelIcon.astro';
 import { SITE_TITLE } from '../consts';
 import { experiences, months, routes, places, type Stop, worldLabels } from '../data/travel';
 import { animals, wildlifeSites } from '../data/wildlifeSites';
-import coastline from '../assets/travel/world.svg?raw';
+import overviewCoastline from '../assets/travel/world-overview.svg?url';
+import detailedCoastline from '../assets/travel/world.svg?url';
 import '../styles/travel.css';
 
 const posts = (await getCollection('articles', post =>
@@ -190,7 +191,8 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
         <section class="travel-map" aria-label="World travel map">
           <div class="map-surface">
             <div class="map-plane">
-              <Fragment set:html={coastline} />
+              <img class="world-coast world-coast-overview" src={overviewCoastline} alt="" />
+              <div class="world-coast-detail" data-coast-src={detailedCoastline} hidden></div>
               {worldLabels.map(place => <span aria-hidden="true" class:list={['place', 'world-label', place.style || 'island']} style={position(place)}>{place.name}</span>)}
               {places.map(place => <span aria-hidden="true" class:list={['place', 'local-label', place.style]} style={position(place)}>{place.name}</span>)}
               <div class="route" data-layer="route">
@@ -214,6 +216,7 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
               </div>
               <div class="wildlife" data-layer="wildlife" hidden></div>
             </div>
+            <div class="wildlife-map-labels" aria-hidden="true"></div>
           </div>
           <button class="map-back" data-close><Icon name="back" />Back</button>
           <div class="map-modes" role="group" aria-label="Map mode">

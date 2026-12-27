@@ -119,7 +119,8 @@
   left: 49%;
   top: 40%;
 }
-.world-coast { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.world-coast, .world-coast-detail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.travel-layout img.world-coast-overview { object-fit: fill; }
 .travel-map:not(.on-route) .sea-borders { display: none; }
 .travel-map.overview .world-coast { mask-image: linear-gradient(black 87%, transparent); }
 .map-surface::after {
@@ -182,11 +183,27 @@
 .wildlife .map-pin { width: 28px; height: 28px; border-color: white; }
 .wildlife .map-pin:not(:has(img, svg)):not(.region) { width: 18px; height: 18px; }
 .local .wildlife .map-pin:has(img) { width: 44px; height: 44px; }
-.travel-map:not(.local) .wildlife .map-pin span { display: none; }
 .travel-map .map-pin.region { background: var(--gold); color: #113a41; }
 .travel-map .map-pin.region:hover { background: #ffdf9c; }
 .wildlife .map-pin img { width: 100%; height: 100%; border-radius: 50%; }
-.wildlife .map-pin span { font-size: 12px; }
+.wildlife-map-labels { position: absolute; inset: 0; pointer-events: none; }
+.wildlife-map-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 20px;
+  line-height: 20px;
+  padding: 0 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #fcf7e8;
+  background: #0c3037ec;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.wildlife-map-label.priority { background: #13221f; color: #ffdf9c; z-index: 1; }
 .map-modes, .map-tools, .travel-map :is(.map-size, .map-back, .map-card) {
   position: absolute;
   display: flex;
@@ -399,8 +416,6 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   .travel-map .wildlife .map-pin { width: 23px; height: 23px; }
   .travel-map .route .region { width: 29px; height: 29px; }
   .route .region span { right: -13px; }
-  .map-pin[data-point="wildlife1"] span { left: auto; right: 0; top: calc(100% + 9px); }
-  .map-pin[data-point="wildlife0"] span { top: -24px; left: 0; }
   .place.minor { display: none; }
   .place { font-size: 10px; }
   .sea { font-size: 13px; }

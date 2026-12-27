@@ -33,9 +33,6 @@ export function wildlifePin(site: WildlifeSite, dialogId: string) {
     image.src = site.images.pin;
     button.append(image);
   }
-  const label = document.createElement('span');
-  label.textContent = site.name;
-  button.append(label);
   return button;
 }
 
