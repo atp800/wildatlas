@@ -9,7 +9,7 @@ export type LabelSite = {
 type Bounds = { x: number; y: number; width: number; height: number };
 type View = { width: number; height: number; project: (site: LabelSite) => { x: number; y: number } };
 
-const limit = 6;
+const limit = 10;
 const height = 20;
 const margin = 5;
 
