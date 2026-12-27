@@ -320,7 +320,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   align-items: baseline;
   column-gap: 12px;
   margin-bottom: 16px;
-  font: 600 clamp(17px, 4.5vw, 24px)/1.15 var(--body-font);
+  font: 400 clamp(17px, 4.5vw, 24px)/1.15 var(--display-font);
 }
 .wildlife-location-heading h3 { margin: 0; font: inherit; text-wrap: balance; }
 .travel-layout [data-ethics="unethical"] {
@@ -797,7 +797,6 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .route-workspace-heading h2 { margin: 0; }
 .travel-layout .route-heading-info { display: grid; place-items: center; flex: none; width: 36px; height: 36px; color: var(--highlight); }
 .route-heading-info svg { width: 22px; height: 22px; }
-.travel-layout .route-workspace h2,
 .travel-layout .route-select :is(.travel-name, .route-region-name),
 .travel-layout .route-itinerary-stop .travel-name,
 .travel-layout .route-visits-list .travel-name,
