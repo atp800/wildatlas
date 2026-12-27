@@ -458,7 +458,18 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   border-left: 1px solid var(--rule);
   font-size: 14px;
 }
-.animal-location svg { width: 16px; }
+.animal-location > svg {
+  box-sizing: border-box;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  margin-left: auto;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--highlight);
+}
+.animal-location:is(:hover, :focus-visible, [aria-pressed=true]) > svg { background: var(--highlight); color: var(--background); }
 .wildlife-ethics-icon {
   display: inline-flex;
   margin-inline-start: .35em;
@@ -565,6 +576,8 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .stop small { display: block; margin-top: 4px; }
 .route-tree { margin-top: 15px; }
 .route-row { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--rule); }
+/* Regional rows sit inside their national route group, so they share its vertical guide line instead of separate rules. */
+.route-row.level-regional { border-top: 0; }
 .travel-layout .route-select { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 14px 0; }
 .route-row.level-international .route-select { padding: 16px 0 12px; }
 .route-select .travel-label { font-size: 11px; color: var(--highlight); }
@@ -573,11 +586,31 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .route-select:is(:hover, :focus-visible, [aria-pressed=true]) { color: var(--highlight); }
 .route-select[aria-pressed=true] .travel-label { text-decoration: underline; text-underline-offset: 5px; }
 .travel-layout .route-stops { flex: none; padding: 12px 0; white-space: nowrap; font-size: 11px; color: var(--secondary); }
-.route-toggle { display: grid; place-items: center; flex: none; width: 32px; height: 44px; }
-.route-toggle svg { width: 15px; transition: transform .15s; }
-.route-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
-.route-toggle:is(:hover, :focus-visible) { color: var(--highlight); }
+.route-open {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--highlight);
+}
+.route-open svg { width: 16px; height: 16px; }
+.route-open:is(:hover, :focus-visible) { background: var(--highlight); color: var(--background); }
+.route-bar .route-stops { margin-left: auto; }
+.route-bar:is(:hover, :focus-visible, [aria-pressed=true]) .route-open { background: var(--highlight); color: var(--background); }
 .route-children { margin-left: 5px; padding-left: 13px; border-left: 1px solid var(--rule); }
+.route-children .route-children { position: relative; border-left: 0; }
+.route-children .route-children::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--rule);
+}
 #routes { width: min(94vw, 530px); }
 #routes .route-tree { padding: 0 5% 12px; margin: 0; }
 #routes .dialog-heading { padding-inline: 5%; }

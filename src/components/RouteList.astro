@@ -16,7 +16,12 @@ const stopCount = (route: RouteNode) => route.level === 'international'
   {routeTree.map(route => (
     <div class="route-node" data-route-node={route.id}>
       <div class:list={['route-row', 'level-' + route.level]}>
-        <button class="route-select" data-route={route.id} aria-pressed="false">
+        <button
+          class="route-select"
+          data-route={route.id}
+          aria-pressed={route.children.length ? undefined : 'false'}
+          aria-expanded={route.children.length ? 'false' : undefined}
+        >
           <span class={nameClass(route)}>
             {route.level === 'international' && <Icon name="route" />}
             {route.title}
@@ -25,11 +30,9 @@ const stopCount = (route: RouteNode) => route.level === 'international'
         <span class="route-stops">
           {stopCount(route)}
         </span>
-        {route.children.length > 0 && (
-          <button class="route-toggle" data-route-toggle aria-expanded="false" aria-label={'Routes in ' + route.title}>
-            <Icon name="chevron" />
-          </button>
-        )}
+        <button class="route-open" data-route={route.id} aria-label={'Open ' + route.title + ' route'}>
+          <Icon name="arrow" />
+        </button>
       </div>
       {route.children.length > 0 && <div class="route-children" role="group" hidden></div>}
     </div>

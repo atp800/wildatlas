@@ -3,7 +3,7 @@ import { atlasCoast } from './atlasCoast';
 import { wildlifeLabels, type LabelSite } from './wildlifeLabels';
 import { renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
 import { countLabel, createAnimalSection, fillAnimalSection, groupAnimalsByType, icon, type SidebarAnimals } from './wildlifeSidebar';
-import { createRouteNode } from './routeSidebar';
+import { createRouteNode, routeExpandable } from './routeSidebar';
 import { createTransferGroup } from './transferView';
 import { openRouteProfile, openStopProfile, stopSummary } from './routeProfile';
 import { routes, stopId, stopPlaces, percentPosition, routePath, type RouteNode } from '../data/travel';
@@ -491,11 +491,15 @@ function syncRouteNode(node: HTMLElement) {
   const route = routeById.get(id);
   if (!route) return;
   node.hidden = !routeVisible.has(id);
-  node.querySelector(':scope > .route-row > .route-select')?.setAttribute('aria-pressed', String(id === trail?.dataset.trail));
+  const expandable = routeExpandable(route);
+  const open = route.children.length > 0 && (!expandable || openRoutes.has(id));
+  const select = node.querySelector(':scope > .route-row > .route-select');
+  if (select) {
+    if (expandable) select.setAttribute('aria-expanded', String(open));
+    else select.setAttribute('aria-pressed', String(id === trail?.dataset.trail));
+  }
   const children = node.querySelector<HTMLElement>(':scope > .route-children');
   if (!children) return;
-  const open = openRoutes.has(id);
-  node.querySelector(':scope > .route-row > .route-toggle')?.setAttribute('aria-expanded', String(open));
   if (open) renderRouteChildren(children, route);
   children.hidden = !open;
   if (open) for (const child of children.querySelectorAll<HTMLElement>(':scope > .route-node')) syncRouteNode(child);
@@ -1209,10 +1213,14 @@ layout.addEventListener('click', event => {
   if (data.tab) showSection(data.tab);
   if (data.mode && (mode !== data.mode || mapStatus.textContent)) void showMode(data.mode as typeof mode);
   if (data.route) {
+    const route = routeById.get(data.route);
+    if (route && routeExpandable(route) && button.classList.contains('route-select')) {
+      toggleRoute(route.id);
+      return;
+    }
     routePicker.close();
     selectRoute(data.route);
   }
-  if (data.routeToggle !== undefined) toggleRoute(button.closest<HTMLElement>('.route-node')!.dataset.routeNode!);
   if (data.routeBrowserBack !== undefined) {
     routeStops.hidden = true;
     routeBrowser.hidden = false;

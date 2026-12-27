@@ -6539,5 +6539,1062 @@
         "ethicsNote": "Follow Parks Canada’s visit conditions, keep at least 20 metres away from horses and leave dune vegetation undisturbed."
       }
     ]
+  },
+  {
+    "name": "Red kangaroo",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Kangaroos",
+    "subtype": "Red kangaroo",
+    "sites": [
+      {
+        "location": "Mungo National Park, New South Wales",
+        "country": "Australia",
+        "latitude": -33.723,
+        "longitude": 143.027,
+        "description": "Scan the open plains from the visitor centre roads early or late in the day. At midday, look for long ears sticking up above the saltbush. Watch from the formed roads and leave resting mobs undisturbed.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Lake Hattah, Hattah–Kulkyne National Park, Victoria",
+        "country": "Australia",
+        "latitude": -34.757,
+        "longitude": 142.346,
+        "description": "Look out across the drier, open country beyond the lake. Both grey species live here too, and female reds can be blue-grey. Use binoculars to check the white cheek markings without pushing a mob into flight.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Eastern grey kangaroo",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Kangaroos",
+    "subtype": "Grey kangaroo",
+    "sites": [
+      {
+        "location": "Pebbly Beach, Murramarang National Park, New South Wales",
+        "country": "Australia",
+        "latitude": -35.608,
+        "longitude": 150.326,
+        "description": "The grassy picnic area behind the sand is usually a better bet than the beach itself. Kangaroos here are used to people. Keep food packed away and let them choose how close to come.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Prom Wildlife Walk, Wilsons Promontory, Victoria",
+        "country": "Australia",
+        "latitude": -38.949,
+        "longitude": 146.274,
+        "description": "Follow the loop across the old airstrip towards dusk. Mobs often graze in plain view on either side of the path. Stay on the walk and leave a clear route between the grass and the scrub.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Churchill National Park, Victoria",
+        "country": "Australia",
+        "latitude": -37.951,
+        "longitude": 145.251,
+        "description": "Check the clearings between the gums in the cooler hours. A stationary observer often gets a good view as the mob feeds across the grass. Keep to the paths and never offer food.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Springlawn, Narawntapu National Park, Tasmania",
+        "country": "Australia",
+        "latitude": -41.149,
+        "longitude": 146.603,
+        "description": "Forester kangaroos are Tasmania’s eastern greys. The lawns near the visitor centre are particularly good at dusk, when the much larger kangaroos graze alongside wallabies and pademelons. Watch from the edge of the grass.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Darlington, Maria Island National Park, Tasmania",
+        "country": "Australia",
+        "latitude": -42.58,
+        "longitude": 148.064,
+        "description": "Forester kangaroos graze the clearings around the old settlement, often alongside wombats. The island population was introduced for conservation. Let animals cross the track and give females with young extra space.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Casuarina Beach, Cape Hillsborough, Queensland",
+        "country": "Australia",
+        "latitude": -20.922,
+        "longitude": 149.051,
+        "ethics": "ethical-concerns",
+        "description": "Eastern greys sometimes join the more numerous wallabies on the beach around sunrise. Seaweed and seed pods wash up naturally, but supplementary feeding has also been reported at organised viewings. Stay behind the viewing line and never bring food to attract them.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Western grey kangaroo",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Kangaroos",
+    "subtype": "Grey kangaroo",
+    "sites": [
+      {
+        "location": "Stokes Bay, Kangaroo Island, South Australia",
+        "country": "Australia",
+        "latitude": -35.629,
+        "longitude": 137.203,
+        "description": "The dark, stocky Kangaroo Island kangaroo is an island subspecies of western grey. Look across the flats near the beach car park and up the grassy slopes. Watch from public land and leave resting groups in the shade.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Rocky River, Flinders Chase National Park, Kangaroo Island, South Australia",
+        "country": "Australia",
+        "latitude": -35.95,
+        "longitude": 136.74,
+        "description": "Look where the grass around Rocky River meets low coastal scrub. The island’s only kangaroo species often comes out to graze late in the day. Keep your distance on the paths and drive slowly as animals start to move.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Lucky Bay, Cape Le Grand National Park, Western Australia",
+        "country": "Australia",
+        "latitude": -33.993,
+        "longitude": 122.22,
+        "ethics": "ethical-concerns",
+        "description": "Kangaroos sometimes rest in the seaweed on the white sand. Check the vegetated edge of the beach too. Past visitor feeding has led to aggressive food-seeking behaviour here. Keep bags closed and skip close-up selfies.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Lake Hattah, Hattah–Kulkyne National Park, Victoria",
+        "country": "Australia",
+        "latitude": -34.757,
+        "longitude": 142.346,
+        "description": "Check the woodland edges around the lake for mobs feeding in the softer light of morning or evening. Reds and eastern greys also occur in the park. Watch from the trail and avoid walking between animals.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Red-necked wallaby",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wallabies",
+    "subtype": "Red-necked wallaby",
+    "sites": [
+      {
+        "location": "Springlawn, Narawntapu National Park, Tasmania",
+        "country": "Australia",
+        "latitude": -41.149,
+        "longitude": 146.603,
+        "description": "Bennett’s wallaby is the Tasmanian form of the red-necked wallaby. Look for the rusty wash across the shoulders of animals grazing close to the bush at dusk. Give them a clear retreat into cover.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Darlington, Maria Island National Park, Tasmania",
+        "country": "Australia",
+        "latitude": -42.58,
+        "longitude": 148.064,
+        "description": "Bennett’s wallabies feed around the grassy margins of Darlington. Look for the black nose and dark paws. Let them forage naturally and keep picnic scraps out of reach.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Adventure Bay, Bruny Island, Tasmania",
+        "country": "Australia",
+        "latitude": -43.356,
+        "longitude": 147.328,
+        "description": "Most Bennett’s wallabies here are brown, but a few are strikingly white. A white sighting takes luck. Search from the public tracks around the bay and respect private gardens, even when a wallaby is clearly visible inside.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Agile wallaby",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wallabies",
+    "subtype": "Agile wallaby",
+    "sites": [
+      {
+        "location": "Casuarina Beach, Cape Hillsborough, Queensland",
+        "country": "Australia",
+        "latitude": -20.922,
+        "longitude": 149.051,
+        "ethics": "ethical-concerns",
+        "description": "Arrive before sunrise to watch wallabies pick through material washed up by the tide. Supplementary feeding and crowds at the organised beach encounter can change how they forage. Observe from the designated area and leave the animals a clear route back to the bush.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Swamp wallaby",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wallabies",
+    "subtype": "Swamp wallaby",
+    "sites": [
+      {
+        "location": "Churchill National Park, Victoria",
+        "country": "Australia",
+        "latitude": -37.951,
+        "longitude": 145.251,
+        "description": "Check the darker undergrowth beside the open kangaroo lawns. Swamp wallabies tend to browse alone, often half hidden by shrubs. Pause on the track instead of following one into cover.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Green Patch, Booderee National Park, Jervis Bay Territory",
+        "country": "Australia",
+        "latitude": -35.138,
+        "longitude": 150.722,
+        "description": "Look along the bush tracks behind the beach for a dark wallaby with a long, tapering tail. Keep picnic food sealed so animals continue browsing the surrounding vegetation.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Tammar wallaby",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wallabies",
+    "subtype": "Tammar wallaby",
+    "sites": [
+      {
+        "location": "D’Estrees Bay, Cape Gantheaume Conservation Park, Kangaroo Island, South Australia",
+        "country": "Australia",
+        "latitude": -35.918,
+        "longitude": 137.648,
+        "description": "Wait beside a grassy opening along the public road towards Wheaton’s Beach. Small groups begin venturing out from thick scrub in the evening. Park well off the road and avoid shining headlights at them.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Boyagin Rock, Boyagin Nature Reserve, Western Australia",
+        "country": "Australia",
+        "latitude": -32.471,
+        "longitude": 116.881,
+        "description": "Tammars live in the woodland surrounding the granite outcrop but can be difficult to pick out. Watch the fringe of dense vegetation late in the day. Keep to the trails and let the animals emerge on their own.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Yellow-footed rock-wallaby",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wallabies",
+    "subtype": "Rock-wallaby",
+    "sites": [
+      {
+        "location": "Brachina Gorge, Ikara–Flinders Ranges National Park, South Australia",
+        "country": "Australia",
+        "latitude": -31.334,
+        "longitude": 138.562,
+        "description": "Use binoculars to scan boulder ledges from the gorge road in the cooler hours. A ringed tail is often the first giveaway. Keep off the scree so the colony can retreat into the rocks undisturbed.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Black-footed rock-wallaby",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wallabies",
+    "subtype": "Rock-wallaby",
+    "sites": [
+      {
+        "location": "Simpsons Gap, Tjoritja / West MacDonnell National Park, Northern Territory",
+        "country": "Australia",
+        "latitude": -23.676,
+        "longitude": 133.719,
+        "description": "At dawn or dusk, stop on the path near the waterhole and scan the boulders for a flick of an ear. Stay off the rock piles and keep voices low around this important Arrernte site.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Allied rock-wallaby",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wallabies",
+    "subtype": "Rock-wallaby",
+    "sites": [
+      {
+        "location": "Geoffrey Bay, Magnetic Island, Queensland",
+        "country": "Australia",
+        "latitude": -19.15,
+        "longitude": 146.867,
+        "ethics": "ethical-concerns",
+        "description": "Look among the granite boulders beside the old jetty road in the late afternoon. Hand-feeding is widely promoted here and encourages the colony to approach people for food. Leave treats behind and watch from the road.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Lumholtz’s tree-kangaroo",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Tree kangaroos",
+    "subtype": "Lumholtz’s tree-kangaroo",
+    "sites": [
+      {
+        "location": "Malanda Falls Conservation Park, Queensland",
+        "country": "Australia",
+        "latitude": -17.352,
+        "longitude": 145.593,
+        "description": "Start at the visitor centre and scan the forks of canopy trees on the rainforest walks. A long tail draped below a branch can reveal a sleeping animal. Stay on the formed paths and never shake branches to get a reaction.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Curtain Fig National Park, Yungaburra, Queensland",
+        "country": "Australia",
+        "latitude": -17.286,
+        "longitude": 145.574,
+        "description": "Look back into the surrounding rainforest as you circle the giant fig. A dark, rounded shape in a neighbouring tree may be easier to spot from the far side of the boardwalk. Keep to the raised walkway to protect the forest floor.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Wongabel State Forest, Queensland",
+        "country": "Australia",
+        "latitude": -17.332,
+        "longitude": 145.5,
+        "description": "Walk the rainforest circuit slowly, checking heavy branches for a dangling tail. A guided night walk can help locate animals that blend into the canopy by day. Use brief, low-intensity light and move on if the animal reacts.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Bennett’s tree-kangaroo",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Tree kangaroos",
+    "subtype": "Bennett’s tree-kangaroo",
+    "sites": [
+      {
+        "location": "Jindalba, Daintree National Park, Queensland",
+        "country": "Australia",
+        "latitude": -16.239,
+        "longitude": 145.433,
+        "description": "Pause along the rainforest boardwalk to listen for movement high in the canopy. Even local guides seldom see this elusive species. Follow any track closures and resist the temptation to go into the forest after a rustle.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Koala",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Koalas",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "The Forts Walk, Magnetic Island, Queensland",
+        "country": "Australia",
+        "latitude": -19.123,
+        "longitude": 146.871,
+        "description": "Look into the forks of the low eucalypts beside the track. A koala can be almost at eye level on a sloping section. Keep the track clear and leave sleeping animals to rest.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Tower Hill Wildlife Reserve, Victoria",
+        "country": "Australia",
+        "latitude": -38.318,
+        "longitude": 142.36,
+        "description": "Walk the wooded trails inside the volcanic crater, scanning the forks of manna gums from several angles. Koalas spend much of the day asleep. Watch quietly and keep away from the base of occupied trees.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Morialta Conservation Park, Adelaide, South Australia",
+        "country": "Australia",
+        "latitude": -34.903,
+        "longitude": 138.708,
+        "description": "Scan the river red gums along the walk towards First Falls. A pale rump against a dark fork is often easier to pick out than a face. Give any koala moving on the ground a clear route to its next tree.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Grey River Road, Kennett River, Victoria",
+        "country": "Australia",
+        "latitude": -38.668,
+        "longitude": 143.859,
+        "ethics": "ethical-concerns",
+        "description": "Koalas often rest in the eucalypts above the road. Residents have reported visitors throwing objects to wake them and trespassing for photos. Watch from public paths, keep noise down and leave the animal exactly as you found it.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Currumbin Wildlife Sanctuary, Queensland",
+        "country": "Australia",
+        "latitude": -28.136,
+        "longitude": 153.488,
+        "ethics": "unethical",
+        "description": "This is a paid photo with a captive koala. Handling a koala for photographs can cause stress and gives it little control over contact. The warning applies to the holding experience. Choose observation without handling instead.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Common wombat",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wombats",
+    "subtype": "Bare-nosed wombat",
+    "sites": [
+      {
+        "location": "Darlington, Maria Island National Park, Tasmania",
+        "country": "Australia",
+        "latitude": -42.58,
+        "longitude": 148.064,
+        "ethics": "ethical-concerns",
+        "description": "Bare-nosed wombats graze in the open around the convict settlement, often in daylight. Visitors have crowded and touched wombats for selfies, prompting an island wildlife pledge. Keep several metres away and let them walk past freely.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Ronny Creek, Cradle Mountain–Lake St Clair National Park, Tasmania",
+        "country": "Australia",
+        "latitude": -41.636,
+        "longitude": 145.949,
+        "description": "Scan the low grass beside the boardwalk, especially late in the afternoon. A grazing wombat can look like a grey boulder until it moves. Stay on the boards to protect the wet ground and keep burrow entrances clear.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Bendeela Recreation Area, Kangaroo Valley, New South Wales",
+        "country": "Australia",
+        "latitude": -34.741,
+        "longitude": 150.475,
+        "description": "Wombats emerge from the vegetation surrounding the camping areas around dusk. Watch them graze from a stationary spot, keep tents away from burrows and report any animal showing signs of mange to site staff.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Tidal River, Wilsons Promontory National Park, Victoria",
+        "country": "Australia",
+        "latitude": -39.031,
+        "longitude": 146.32,
+        "description": "Wombats regularly wander between campsites after dark. Secure food and rubbish so they have no reason to investigate tents. A quiet watch from the paths is usually enough.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Southern hairy-nosed wombat",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wombats",
+    "subtype": "Hairy-nosed wombat",
+    "sites": [
+      {
+        "location": "Brookfield Conservation Park, South Australia",
+        "country": "Australia",
+        "latitude": -34.359,
+        "longitude": 139.488,
+        "description": "The broad burrow entrances and spoil heaps are easier to find than the wombats. Scan open ground late in the day during permitted visiting hours. Stick to the public routes, keep away from warrens and check the park closure dates.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Quokka",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Quokkas",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Thomson Bay, Wadjemup / Rottnest Island, Western Australia",
+        "country": "Australia",
+        "latitude": -31.996,
+        "longitude": 115.545,
+        "ethics": "ethical-concerns",
+        "description": "Quokkas are easy to see around the settlement year-round. In August joeys start peeking out of pouches and in September some take their first hops. Feeding and crowding for selfies can harm the animals. Keep snacks and water bottles to yourself and let quokkas move away freely.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Waychinicup National Park, Western Australia",
+        "country": "Australia",
+        "latitude": -34.88,
+        "longitude": 118.403,
+        "description": "The mainland population is far more secretive than the island animals. Quokkas move through tunnels in dense vegetation near the inlet. Watch quietly from the public paths and leave those tunnels intact, even if you hear movement close by.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Tasmanian devil",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Tasmanian devils",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Darlington, Maria Island National Park, Tasmania",
+        "country": "Australia",
+        "latitude": -42.58,
+        "longitude": 148.064,
+        "description": "An overnight stay gives you a chance of seeing a devil around Darlington after the day visitors leave. These free-ranging animals were introduced as a safeguard against facial tumour disease. Secure rubbish, keep lights low and never use scraps to lure one closer.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Mountain Valley Private Nature Reserve, Loongana, Tasmania",
+        "country": "Australia",
+        "latitude": -41.411,
+        "longitude": 145.963,
+        "ethics": "ethical-concerns",
+        "description": "Wild devils sometimes visit the cabins at night for food put out by the hosts. The reserve protects native habitat, but predictable feeding can change scavenging behaviour and bring animals together. Watch from inside and never add bait of your own.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Devils@Cradle, Cradle Mountain, Tasmania",
+        "country": "Australia",
+        "latitude": -41.59,
+        "longitude": 145.932,
+        "description": "This is a captive conservation facility. On the evening tour, keepers feed the devils and explain their social behaviour. Watch from the visitor side of the enclosure and leave feeding to the keepers.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Numbat",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Numbats",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Dryandra Woodland National Park, Western Australia",
+        "country": "Australia",
+        "latitude": -32.779,
+        "longitude": 117,
+        "description": "Look for a striped back and bushy tail among fallen logs in the wandoo woodland. Numbats follow termite activity, so try early or late in summer and closer to midday in winter. Leave logs in place and never flush an animal from a hollow.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Boyagin Rock, Boyagin Nature Reserve, Western Australia",
+        "country": "Australia",
+        "latitude": -32.471,
+        "longitude": 116.881,
+        "description": "Search the open woodland around the granite outcrop in daylight. A numbat may pause upright before disappearing into a log. Keep to established routes and wait quietly if one takes cover.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Eastern quoll",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Quolls",
+    "subtype": "Eastern quoll",
+    "sites": [
+      {
+        "location": "North Bruny Island, Tasmania",
+        "country": "Australia",
+        "latitude": -43.12,
+        "longitude": 147.34,
+        "description": "On a guided night walk, check the boundary between pasture and woodland for a spotted animal with a plain tail. Eastern quolls can be sandy brown or almost black. Keep lights dim and stay on public land unless you have permission.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Cradle Valley, Cradle Mountain–Lake St Clair National Park, Tasmania",
+        "country": "Australia",
+        "latitude": -41.61,
+        "longitude": 145.94,
+        "description": "Occasional sightings come from the edges of open grassland after dark. A guided evening outing is a good way to search without adding traffic to the park road. Keep torch beams off the animal’s face.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Devils@Cradle, Cradle Mountain, Tasmania",
+        "country": "Australia",
+        "latitude": -41.59,
+        "longitude": 145.932,
+        "description": "The sanctuary keeps eastern quolls as part of its captive conservation work. Look for spots on the body and an unspotted tail. Quiet observation from outside the enclosure gives the animals room to retreat.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Spotted-tailed quoll",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Quolls",
+    "subtype": "Spotted-tailed quoll",
+    "sites": [
+      {
+        "location": "Mountain Valley Private Nature Reserve, Loongana, Tasmania",
+        "country": "Australia",
+        "latitude": -41.411,
+        "longitude": 145.963,
+        "ethics": "ethical-concerns",
+        "description": "Spotted-tailed quolls sometimes come to the cabins after dark. The white markings continue onto the tail. Food provided for wildlife viewing can draw these normally solitary hunters into repeated contact with people and other animals. Observe from indoors without offering extra food.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "South Coast Track, via Cockle Creek, Tasmania",
+        "country": "Australia",
+        "latitude": -43.582,
+        "longitude": 146.894,
+        "ethics": "ethical-concerns",
+        "description": "Walkers occasionally encounter quolls around remote campsites on this multi-day track. The pin marks the eastern trailhead. Some quolls have learnt to investigate campers’ supplies, so secure all food and pack out every scrap.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Devils@Cradle, Cradle Mountain, Tasmania",
+        "country": "Australia",
+        "latitude": -41.59,
+        "longitude": 145.932,
+        "description": "This captive breeding facility offers a chance to compare Tasmania’s two quolls. Look for the heavier build and spotted tail. Watch quietly from designated areas and allow animals to stay hidden if they choose.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Sugar glider",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Gliding possums",
+    "subtype": "Sugar glider",
+    "sites": [
+      {
+        "location": "Dalrymple-Hay Nature Reserve, St Ives, New South Wales",
+        "country": "Australia",
+        "latitude": -33.737,
+        "longitude": 151.154,
+        "description": "As the light fades, listen for calls in the blue gum canopy and watch gaps between trunks for a short glide. Keep to the track, use a dim red light briefly and avoid disturbing nesting hollows.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Yuelarbah walking track, Glenrock State Conservation Area, New South Wales",
+        "country": "Australia",
+        "latitude": -32.961,
+        "longitude": 151.721,
+        "description": "Park twilight walks sometimes turn up sugar gliders among the trees above the track. A guide can help separate them from other gliders. Let your eyes adjust to the dark and avoid flash photography or recorded calls.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Platypus",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Semi-aquatic",
+    "type": "Monotremes",
+    "subtype": "Platypus",
+    "sites": [
+      {
+        "location": "Broken River, Eungella National Park, Queensland",
+        "country": "Australia",
+        "latitude": -21.168,
+        "longitude": 148.505,
+        "description": "Watch the quiet pools from the viewing platforms early or late in the day. Winter and early spring are particularly productive. Look for a bow wave followed by a neat dive. Stay above the bank so you do not disturb burrows.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [6, 7, 8, 9],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Peterson Creek, Yungaburra, Queensland",
+        "country": "Australia",
+        "latitude": -17.271,
+        "longitude": 145.579,
+        "description": "Start at the roadside viewing platform, then try the quieter bends along the creek walk. Wait for a line of small bubbles to end in a surfacing platypus. Keep voices low and avoid walking down the bank.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Lake Elizabeth, Great Otway National Park, Victoria",
+        "country": "Australia",
+        "latitude": -38.553,
+        "longitude": 143.759,
+        "description": "Watch the gaps between the drowned tree trunks at first light or dusk. Late winter and early spring are productive across Victoria as animals spend longer feeding. Watch from the lakeside or let a guide keep the canoe well clear of surfacing animals.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [8, 9],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Yarra River, Warburton, Victoria",
+        "country": "Australia",
+        "latitude": -37.754,
+        "longitude": 145.689,
+        "description": "Use the riverside paths to find a slow pool where ripples stand out. Victorian sighting surveys favour late winter and early spring. Stay on the path and keep dogs away from the water’s edge.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [8, 9],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Bombala River, Bombala, New South Wales",
+        "country": "Australia",
+        "latitude": -36.91,
+        "longitude": 149.24,
+        "description": "From town, follow Delegate Road about 4 km to the Platypus Reserve. The raised platform gives a clear view of the river early and late in the day. Use the walkways and let diving animals resurface without following them along the bank.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Founders Lake, Tasmanian Arboretum, Eugenana, Tasmania",
+        "country": "Australia",
+        "latitude": -41.229,
+        "longitude": 146.3,
+        "description": "This is one of Tasmania’s most reliable places to see a free-ranging platypus, even in the middle of the day. Watch the calm water from the hide during opening hours. Keep voices down and leave the shoreline undisturbed.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Fern Glade Reserve, Burnie, Tasmania",
+        "country": "Australia",
+        "latitude": -41.08,
+        "longitude": 145.921,
+        "description": "Pause at a quiet stretch of the Emu River and scan the surface beside overhanging vegetation. Stay on the riverside path and avoid crowding a spot when another visitor finds a platypus.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Heritage Park, Geeveston, Tasmania",
+        "country": "Australia",
+        "latitude": -43.163,
+        "longitude": 146.926,
+        "description": "Follow the platypus walk beside the river and pause at the viewing points. Watch for small rings spreading across the quieter pools. Keep off the banks and avoid shining lights into the water.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Mountain Valley Private Nature Reserve, Loongana, Tasmania",
+        "country": "Australia",
+        "latitude": -41.411,
+        "longitude": 145.963,
+        "description": "Guided dusk walks follow the Leven River to pools where wild platypuses forage. This is a quiet riverside watch, separate from the reserve’s feeding of land mammals. Observe from the bank without entering the water.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Rocky River, Flinders Chase National Park, Kangaroo Island, South Australia",
+        "country": "Australia",
+        "latitude": -35.95,
+        "longitude": 136.74,
+        "description": "The Platypus Waterholes Walk follows part of the Rocky River, home to an introduced population. Sightings can take considerable patience. Check current trail access after fire or flood and use the viewing areas to avoid damaging burrows.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Short-beaked echidna",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Monotremes",
+    "subtype": "Echidna",
+    "sites": [
+      {
+        "location": "Rocky River, Flinders Chase National Park, Kangaroo Island, South Australia",
+        "country": "Australia",
+        "latitude": -35.95,
+        "longitude": 136.74,
+        "description": "Listen for scratching under the leaf litter on the Rocky River walks. Between May and September you might see a train of males following a female. Give them room to pass and never try to separate the group.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Tower Hill Wildlife Reserve, Victoria",
+        "country": "Australia",
+        "latitude": -38.318,
+        "longitude": 142.36,
+        "description": "Look for freshly disturbed soil along the crater trails and listen for rustling near fallen timber. If an echidna starts digging itself in as you approach, step back and wait for it to relax.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Green Patch, Booderee National Park, Jervis Bay Territory",
+        "country": "Australia",
+        "latitude": -35.138,
+        "longitude": 150.722,
+        "description": "The sandy bush tracks behind Green Patch are a good place to look for small feeding pits. If you find an echidna probing the ground, let it carry on and leave fallen wood intact.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Boyagin Rock, Boyagin Nature Reserve, Western Australia",
+        "country": "Australia",
+        "latitude": -32.471,
+        "longitude": 116.881,
+        "description": "Watch the woodland floor around the base of the rock for a slow-moving mound of spines. Echidnas may shelter in the same fallen timber as other native mammals. Leave bark, logs and crevices undisturbed.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Founders Lake, Tasmanian Arboretum, Eugenana, Tasmania",
+        "country": "Australia",
+        "latitude": -41.229,
+        "longitude": 146.3,
+        "description": "Occasional echidnas forage in the arboretum grounds. Tasmanian echidnas spend much of winter inactive, making the warmer months a better bet. Stay on the paths and never try to lift an animal for a photograph.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [1, 2, 3, 11, 12],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Freycinet National Park, Coles Bay, Tasmania",
+        "country": "Australia",
+        "latitude": -42.125,
+        "longitude": 148.297,
+        "description": "Listen for leaf litter moving beside the coastal tracks in the warmer months. The local echidnas often have thick hair between their spines. Give them space to cross the trail and keep away from any animal sheltering beneath a log.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [1, 2, 3, 11, 12],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      }
+    ]
   }
 ]

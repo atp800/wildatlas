@@ -4,6 +4,9 @@ import { countLabel, icon } from './wildlifeSidebar';
 const nameClass = (route: RouteNode) => route.level === 'international' ? 'travel-label'
   : route.level === 'national' ? 'travel-name' : 'route-region-name';
 
+// Regional routes always show under their national route, so only international routes expand.
+export const routeExpandable = (route: RouteNode) => route.children.length > 0 && route.level !== 'national';
+
 // Top-level route rows are server-rendered by RouteList.astro.
 // Lower-level rows use the same markup and are built on first expand.
 export function createRouteNode(route: RouteNode) {
@@ -14,14 +17,9 @@ export function createRouteNode(route: RouteNode) {
   const row = document.createElement('div');
   row.className = 'route-row level-' + route.level;
 
-  const select = document.createElement('button');
-  select.className = 'route-select';
-  select.dataset.route = route.id;
-  select.setAttribute('aria-pressed', 'false');
   const name = document.createElement('span');
   name.className = nameClass(route);
   name.textContent = route.title;
-  select.append(name);
 
   const stops = document.createElement('span');
   stops.className = 'route-stops';
@@ -29,16 +27,35 @@ export function createRouteNode(route: RouteNode) {
     ? route.points.length + (route.points.length === 1 ? ' country' : ' countries')
     : countLabel(route.points.length, 'stop');
 
-  row.append(select, stops);
+  if (route.level === 'international') {
+    // International routes keep separate controls: the name expands its parts, the arrow opens the route.
+    const select = document.createElement('button');
+    select.className = 'route-select';
+    select.dataset.route = route.id;
+    select.setAttribute('aria-expanded', 'false');
+    select.append(name);
 
-  if (route.children.length) {
-    const toggle = document.createElement('button');
-    toggle.className = 'route-toggle';
-    toggle.dataset.routeToggle = '';
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Routes in ' + route.title);
-    toggle.append(icon('chevron'));
-    row.append(toggle);
+    const open = document.createElement('button');
+    open.className = 'route-open';
+    open.dataset.route = route.id;
+    open.setAttribute('aria-label', 'Open ' + route.title + ' route');
+    open.append(icon('arrow'));
+
+    row.append(select, stops, open);
+  } else {
+    // Other routes are one button, so the whole bar opens the route.
+    const bar = document.createElement('button');
+    bar.className = 'route-select route-bar';
+    bar.dataset.route = route.id;
+    bar.setAttribute('aria-pressed', 'false');
+
+    const open = document.createElement('span');
+    open.className = 'route-open';
+    open.setAttribute('aria-hidden', 'true');
+    open.append(icon('arrow'));
+
+    bar.append(name, stops, open);
+    row.append(bar);
   }
   node.append(row);
 
