@@ -1503,7 +1503,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Leopard",
+    "subtype": "Other wild cats",
     "sites": [
       {
         "location": "Kaeng Krachan National Park, Phetchaburi",
@@ -1563,7 +1563,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Leopard",
+    "subtype": "Other wild cats",
     "sites": [
       {
         "location": "Deramakot Forest Reserve, Sabah, Borneo",
@@ -2309,7 +2309,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Bobcat",
+    "subtype": "Other wild cats",
     "sites": [
       {
         "location": "Point Reyes National Seashore, California",
@@ -2398,7 +2398,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Caracal",
+    "subtype": "Other wild cats",
     "sites": [
       {
         "location": "Cape Peninsula, Table Mountain National Park",
@@ -2483,7 +2483,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Serval",
+    "subtype": "Other wild cats",
     "sites": [
       {
         "location": "Ngorongoro Crater",
@@ -2572,7 +2572,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Ocelot",
+    "subtype": "Other wild cats",
     "sites": [
       {
         "location": "Fazenda San Francisco, Miranda, southern Pantanal",
@@ -2657,7 +2657,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Pallas’s cat",
+    "subtype": "Other wild cats",
     "sites": [
       {
         "location": "Sükhbaatar Province, eastern steppe",
@@ -2731,7 +2731,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Sand cat",
+    "subtype": "Other wild cats",
     "sites": [
       {
         "location": "Dakhla–Aousserd road, Oued Ed-Dahab",
