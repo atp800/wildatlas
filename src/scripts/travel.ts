@@ -87,6 +87,7 @@ const nearbyDialog = layout.querySelector<HTMLDialogElement>('#nearby-sites')!;
 const nearbyList = nearbyDialog.querySelector<HTMLElement>('.nearby-list')!;
 const groupedPins = new Map<HTMLButtonElement, HTMLButtonElement[]>();
 let ungroupedLabels: LabelSite[] = [];
+let singlePins = new Set<HTMLButtonElement>();
 let hoveredPin: HTMLButtonElement | null = null;
 let pinScale = 0;
 let settleTimer: number | undefined;
@@ -163,7 +164,10 @@ function drawWildlifeLabels() {
   }
   const selected = sites.get(selectedPoint)?.site;
   if (selected && matchedPoints.has(selectedPoint)) priority.push(labelSite(selected));
-  mapLabels.render(view, priority, scale >= 24 ? ungroupedLabels : []);
+  const nearby = scale >= 24
+    ? ungroupedLabels.filter(site => sites.get(site.point)?.pin.hidden === false)
+    : [];
+  mapLabels.render(view, priority, nearby);
 }
 
 function hoveredWildlifePin(event: PointerEvent) {
@@ -196,11 +200,11 @@ function updatePins() {
     if (group) group.push(pin);
     else groups.push([pin]);
   }
-  const singles = new Set<HTMLButtonElement>();
+  singlePins = new Set<HTMLButtonElement>();
   for (const group of groups) {
     const anchor = group[0];
     if (group.length === 1) {
-      singles.add(anchor);
+      singlePins.add(anchor);
       continue;
     }
     const button = previous.get(anchor) ?? createGroupButton();
@@ -210,12 +214,32 @@ function updatePins() {
     button.setAttribute('aria-label', 'Explore ' + group.length + ' wildlife listings');
   }
   for (const button of previous.values()) button.remove();
-  for (const { pin } of sites.values()) {
-    const hidden = !singles.has(pin);
+  ungroupedLabels = [...singlePins].map(pin => labelSite(sites.get(pin.dataset.point!)!.site));
+  highlightGroup();
+}
+
+const cullMargin = 32;
+
+function inView(longitude: number, latitude: number) {
+  const x = viewportWidth / 2 + (longitude - camera.lon) * scale;
+  const y = mapOriginY(viewportHeight, scale) + (camera.lat - latitude) * scale * stretch;
+  return x >= -cullMargin && x <= viewportWidth + cullMargin &&
+    y >= -cullMargin && y <= viewportHeight + cullMargin;
+}
+
+// Hide wildlife pins outside the view so panning and pinching skip their style and paint work.
+function cullPins() {
+  if (mode !== 'wildlife' || !viewportWidth || !viewportHeight) return;
+  for (const { site, pin } of sites.values()) {
+    const hidden = !singlePins.has(pin) || !inView(site.longitude, site.latitude);
     if (pin.hidden !== hidden) pin.hidden = hidden;
   }
-  ungroupedLabels = [...singles].map(pin => labelSite(sites.get(pin.dataset.point!)!.site));
-  highlightGroup();
+  for (const [button, pins] of groupedPins) {
+    const anchor = pins.find(pin => pin.getAttribute('aria-pressed') === 'true') ?? pins[0];
+    const hidden = !inView(Number(anchor.dataset.lon), Number(anchor.dataset.lat));
+    if (button.hidden !== hidden) button.hidden = hidden;
+  }
+  if (hoveredPin?.hidden) hoveredPin = null;
 }
 
 function createGroupButton() {
@@ -402,14 +426,15 @@ function draw(duringGesture = false) {
   if (!regionalCoast || !duringGesture || ratio === 1) showCoast(regionalCoast);
   cancelSettle();
   const needsGroups = mode === 'wildlife' && pinScale !== scale;
-  if (duringGesture && (needsGroups || planeScale !== scale)) {
+  if (duringGesture) {
     settleTimer = window.setTimeout(() => {
       settleFrame = requestAnimationFrame(() => {
         if (!gestureFrame) draw();
       });
     }, 140);
-  } else if (needsGroups) {
-    updatePins();
+  } else {
+    if (needsGroups) updatePins();
+    cullPins();
   }
   if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height, routeLabelSizes);
   drawWildlifeLabels();
