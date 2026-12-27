@@ -6,6 +6,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
 import RouteList from '../components/RouteList.astro';
+import RouteProfile from '../components/RouteProfile.astro';
 import Icon from '../components/TravelIcon.astro';
 import { SITE_TITLE } from '../consts';
 import { experiences, months, routes, stopId, stopPlaces, places, percentPosition, routePath, worldLabels } from '../data/travel';
@@ -230,6 +231,7 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
               </div>
               <div class="route-card-actions">
                 <button data-open="route-stops" aria-haspopup="dialog">View itinerary <Icon name="arrow" /></button>
+                <button data-stop-profile aria-haspopup="dialog">Stop details</button>
                 <button data-route-experience aria-haspopup="dialog" hidden>View experience <Icon name="up" /></button>
               </div>
             </div>
@@ -319,6 +321,19 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
             <Image src={experiences[name].image} alt="" width={144} height={130} />
           </template>
         ))}
+      </dialog>
+      <dialog class="travel-dialog route-profile-dialog" id="route-profile" aria-labelledby="route-profile-title">
+        <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+          <symbol id="route-expense-symbol" viewBox="0 0 24 24">
+            <path d="M20 13V4h-9l-8 8 9 9 8-8ZM16 8h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </symbol>
+        </svg>
+        <div class="dialog-heading">
+          <h2 id="route-profile-title"></h2>
+          <button data-close aria-label="Close"><Icon name="close" /></button>
+        </div>
+        <div data-route-profile-content></div>
+        {routes.map(route => <RouteProfile route={route} />)}
       </dialog>
       <dialog class="travel-dialog" id="route-filters" aria-label="Route filters">
         <div class="dialog-heading">

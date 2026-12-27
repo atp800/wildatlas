@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './TravelIcon.astro';
+import { experiences, project, routes, routePath, type RouteNode } from '../data/travel';
+import { internationalInfo, nationalInfo, regionalInfo } from '../data/routeInfo';
+import coastline from '../assets/travel/world-overview.svg?url';
+
+interface Props { route: RouteNode }
+const { route } = Astro.props;
+const national = nationalInfo[route.level === 'regional' ? route.parent! : route.id];
+const regional = regionalInfo[route.id];
+const destination = national ? { ...national, ...regional } : undefined;
+const international = route.level === 'international' ? internationalInfo : undefined;
+if (!destination && !international) throw new Error('Missing travel information for ' + route.id);
+if (route.level === 'regional' && !regional) throw new Error('Missing regional information for ' + route.id);
+
+const facts = destination ?? internationalInfo;
+const phraseLabels = ['Yes', 'No', 'Please', 'Thank you', 'Just looking, thanks', 'Can I have …?'];
+const projects = route.points.map(point => project(point.longitude, point.latitude));
+const x = projects.map(point => point.x);
+const y = projects.map(point => point.y);
+const middleX = (Math.min(...x) + Math.max(...x)) / 2;
+const middleY = (Math.min(...y) + Math.max(...y)) / 2;
+const width = Math.max(180, (Math.max(...x) - Math.min(...x)) * 1.25, (Math.max(...y) - Math.min(...y)) * 2.7);
+const height = width / 2.1;
+const viewBox = [middleX - width / 2, middleY - height / 2, width, height].join(' ');
+const adviceRoutes = (international ? route.children : route.level === 'national' ? [route] : [])
+  .map(country => ({ title: country.title, slug: nationalInfo[country.id]?.advice }))
+  .filter(country => country.slug);
+const parentRoute = route.parent ? routes.find(item => item.id === route.parent) : undefined;
+const expense = '£'.repeat(facts.expense[0]) + '–' + '£'.repeat(facts.expense[1]);
+---
+<template data-route-profile={route.id}>
+  <article class="route-profile">
+    {destination && (
+      destination.photo ? (
+        <figure class="route-profile-visual">
+          <Image src={experiences[destination.photo.experience].image} alt={destination.photo.alt} width={840} height={400} />
+          <figcaption>{destination.photo.caption}</figcaption>
+        </figure>
+      ) : (
+        <figure class="route-profile-visual">
+          <svg role="img" aria-label={'Locator map of ' + route.title} viewBox={viewBox}>
+            <image href={coastline} width="36000" height="18000" />
+            <path d={routePath(route.points)} fill="none" stroke="#f7ce89" stroke-width="2" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" />
+            {projects.map(point => <circle cx={point.x} cy={point.y} r={width / 113} fill="#f7ce89" stroke="#163539" stroke-width="1" vector-effect="non-scaling-stroke" />)}
+          </svg>
+          <figcaption>{route.title} · Natural Earth locator map</figcaption>
+        </figure>
+      )
+    )}
+    <p class="route-profile-intro">{international?.explanation ?? route.description}</p>
+    <dl class="route-profile-facts">
+      {destination && <>
+        <div><dt><Icon name="clock" /> Time zone</dt><dd>{destination.timezone}</dd></div>
+        <div><dt><Icon name="language" /> Languages</dt><dd>{destination.languages}</dd></div>
+        <div><dt><Icon name="currency" /> Currency</dt><dd>{destination.currency}</dd></div>
+      </>}
+      <div><dt><svg class="route-expense-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#route-expense-symbol" /></svg> Travel expense</dt><dd>{expense}<small> Shoestring to typical backpacker spend</small></dd></div>
+    </dl>
+    {international && <p>{international.budgetNote}</p>}
+    <section>
+      <h3>Safety</h3>
+      <dl class="route-profile-safety">
+        <div><dt>General</dt><dd>{facts.safety.general}</dd></div>
+        <div><dt>Women travellers</dt><dd>{facts.safety.women}</dd></div>
+        <div><dt>LGBTQ+ travellers</dt><dd>{facts.safety.lgbtq}</dd></div>
+      </dl>
+    </section>
+    {destination && <>
+      <section><h3>Getting around</h3><p>{destination.transport}</p><p class="route-profile-rides"><strong>Ride services</strong> {destination.rides}</p></section>
+      <section><h3>Tap water</h3><p>{destination.water}</p></section>
+      <section><h3>Travel notes</h3><p>{destination.notes}</p></section>
+      <details class="route-profile-phrases">
+        <summary>Useful phrases</summary>
+        <p>{destination.phraseLanguage}</p>
+        <dl>
+          {phraseLabels.map((phrase, index) => <div><dt>{phrase}</dt><dd>{destination.phrases[index]}</dd></div>)}
+        </dl>
+      </details>
+      {destination.guide && <section><h3>Travel guide</h3><a href={destination.guide.href}>{destination.guide.title}</a></section>}
+    </>}
+    {international && <>
+      <section><h3>Vaccinations</h3><p>{international.vaccinations}</p></section>
+      <section><h3>Useful tips</h3><ul>{international.tips.map(tip => <li>{tip}</li>)}</ul></section>
+    </>}
+    {adviceRoutes.length > 0 && (
+      <footer class="route-profile-advice">
+        <p>Wild Atlas provides general planning information. Local conditions, laws and health advice can change. For the most up-to-date information, check UK government travel advice before booking and again before departure.</p>
+        <ul>
+          {adviceRoutes.map(country => <li><a href={'https://www.gov.uk/foreign-travel-advice/' + country.slug}>{country.title} travel advice on GOV.UK</a></li>)}
+        </ul>
+      </footer>
+    )}
+    {parentRoute && route.level === 'regional' && (
+      <button class="route-info-action" data-route-info={parentRoute.id}>View {parentRoute.title} travel information</button>
+    )}
+  </article>
+</template>

@@ -695,3 +695,62 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   .route-card [data-step] { width: 30px; }
   .route-transfer { padding-left: 15px; }
 }
+
+.travel-layout .route-profile-dialog { width: min(92vw, 720px); }
+.route-profile-dialog .dialog-heading { z-index: 1; padding-inline: 5%; }
+.route-profile {
+  display: grid;
+  gap: 18px;
+  padding: 20px 5% 28px;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.route-profile :is(p, dl, figure, h3) { margin: 0; }
+.route-profile h3 { font-size: 17px; line-height: 1.25; margin-bottom: 5px; }
+.route-profile-intro { font-size: 16px; }
+.route-profile a { text-decoration: underline; text-underline-offset: 3px; }
+.route-profile-visual { overflow: hidden; border: 1px solid var(--rule); border-radius: 8px; }
+.route-profile-visual :is(svg, img) { display: block; width: 100%; height: auto; aspect-ratio: 2.1; object-fit: cover; background: #153e45; }
+.route-profile-visual figcaption { padding: 4px 10px; color: var(--secondary); font-size: 12px; }
+.route-profile-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 10px 16px;
+  padding: 12px 0;
+  border-block: 1px solid var(--rule);
+}
+.route-profile dt { font-weight: 650; }
+.route-profile-facts dt { display: flex; align-items: center; gap: 7px; }
+.route-profile-facts dt svg { width: 16px; height: 16px; flex: none; }
+.route-profile .route-profile-rides { margin-top: 6px; }
+.route-profile dd { margin: 0; }
+.route-profile small { display: block; color: var(--secondary); }
+.route-profile-safety, .route-profile-phrases dl { display: grid; gap: 8px; }
+.route-profile section p + ul { margin-top: 8px; }
+.route-profile ul { padding-inline-start: 20px; margin-block: 0; }
+.route-profile ul li + li { margin-top: 4px; }
+.route-profile-phrases { padding-block: 8px; border-block: 1px solid var(--rule); }
+.route-profile-phrases summary { cursor: pointer; font-weight: 650; }
+.route-profile-phrases p { color: var(--secondary); margin-block: 8px; }
+.route-profile-phrases dl > div { display: grid; grid-template-columns: minmax(95px, 1fr) 1.5fr; gap: 10px; }
+.route-profile-advice { border-top: 1px solid var(--rule); padding-top: 12px; font-size: 13px; color: var(--secondary); }
+.route-profile-advice ul { margin-top: 8px; }
+.route-profile .route-wildlife-list { display: grid; gap: 8px; padding: 0; list-style: none; }
+.travel-layout .route-info-action,
+.travel-layout .route-stop-info {
+  padding: 5px 10px;
+  min-height: 36px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.route-info-action:is(:hover, :focus-visible),
+.route-stop-info:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.route-profile .route-info-action { justify-self: start; }
+.route-itinerary-info { margin: 6px 5% 10px; }
+.route-itinerary-stop { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; border-top: 1px solid var(--rule); }
+.route-itinerary-stop:first-child { border-top: 0; }
+.route-itinerary-stop .travel-row { min-width: 0; border-top: 0; }
+.route-itinerary-stop .travel-name { overflow-wrap: anywhere; }

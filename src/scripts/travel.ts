@@ -5,6 +5,7 @@ import { renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildli
 import { countLabel, createAnimalSection, fillAnimalSection, groupAnimalsByType, icon, type SidebarAnimals } from './wildlifeSidebar';
 import { createRouteNode } from './routeSidebar';
 import { createTransferGroup } from './transferView';
+import { openRouteProfile, openStopProfile } from './routeProfile';
 import { routes, stopId, stopPlaces, percentPosition, routePath, type RouteNode } from '../data/travel';
 import type { WildlifeSite } from '../data/wildlifeSites';
 
@@ -59,6 +60,7 @@ let matchedPoints = new Set<string>();
 let mode: 'route' | 'wildlife' = 'route';
 const routePicker = layout.querySelector<HTMLDialogElement>('#routes')!;
 const routeStops = layout.querySelector<HTMLDialogElement>('#route-stops')!;
+const routeProfile = layout.querySelector<HTMLDialogElement>('#route-profile')!;
 const routeVisits = layout.querySelector<HTMLDialogElement>('#route-visits')!;
 const routeTrees = layout.querySelectorAll<HTMLElement>('[data-route-tree]');
 const routeSearch = layout.querySelector<HTMLInputElement>('.route-search')!;
@@ -114,6 +116,9 @@ function selectPoint(point: string) {
   routeCard.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled = currentStop === stops.length - 1;
   const photo = routeCard.querySelector<HTMLElement>('[data-route-photo]')!;
   const experience = routeCard.querySelector<HTMLButtonElement>('[data-route-experience]')!;
+  const profile = routeCard.querySelector<HTMLButtonElement>('[data-stop-profile]')!;
+  profile.dataset.stopProfile = stop.name;
+  profile.textContent = route.level === 'international' ? 'Country information' : 'Stop details';
   if (photo.dataset.experience !== stop.experience) {
     const image = stopPhoto(stop.experience);
     photo.replaceChildren(...(image ? [image] : []));
@@ -635,6 +640,11 @@ function renderRouteStops(route: RouteNode) {
   routeStops.setAttribute('aria-label', 'Stops in ' + route.title);
   const description = document.createElement('p');
   description.textContent = route.description;
+  const info = document.createElement('button');
+  info.className = 'route-info-action route-itinerary-info';
+  info.dataset.routeInfo = route.id;
+  info.setAttribute('aria-haspopup', 'dialog');
+  info.textContent = route.level === 'international' ? 'About this route' : 'Travel information';
   const list = document.createElement('div');
   list.className = 'route-stops-list';
   const rows = document.createDocumentFragment();
@@ -661,7 +671,16 @@ function renderRouteStops(route: RouteNode) {
     }
     button.append(text, icon('arrow'));
     registerPoint(button);
-    rows.append(button);
+    const row = document.createElement('div');
+    row.className = 'route-itinerary-stop';
+    const profile = document.createElement('button');
+    profile.className = 'route-stop-info';
+    profile.dataset.stopProfile = point.name;
+    profile.setAttribute('aria-haspopup', 'dialog');
+    profile.setAttribute('aria-label', 'Information about ' + point.name);
+    profile.textContent = 'Info';
+    row.append(button, profile);
+    rows.append(row);
     const options = route.legs[index];
     if (options?.length) {
       const destination = route.points[index + 1].name;
@@ -670,7 +689,7 @@ function renderRouteStops(route: RouteNode) {
   });
   list.append(rows);
   for (const old of content.querySelectorAll<HTMLButtonElement>('button[data-point]')) unregisterPoint(old);
-  content.replaceChildren(description, list);
+  content.replaceChildren(description, info, list);
   if (route.onward) {
     if (route.onward.route) {
       const onward = document.createElement('button');
@@ -1055,6 +1074,20 @@ layout.addEventListener('click', event => {
   const button = element.closest('button');
   if (!button) return;
   const data = button.dataset;
+  if (data.routeInfo) {
+    const route = routeById.get(data.routeInfo);
+    if (route) openRouteProfile(routeProfile, route);
+    return;
+  }
+  if (data.stopProfile) {
+    const country = routeStops.contains(button)
+      ? routeById.get(routeStops.querySelector<HTMLElement>('[data-route-itinerary]')?.dataset.route ?? '')?.children
+      : routeById.get(trail?.dataset.trail ?? '')?.children;
+    const overview = country?.find(route => route.level === 'national' && route.title === data.stopProfile);
+    if (overview) openRouteProfile(routeProfile, overview);
+    else void openStopProfile(routeProfile, data.stopProfile);
+    return;
+  }
   if (data.points && map.contains(button)) {
     showRouteVisits(button);
     return;
