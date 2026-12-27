@@ -172,6 +172,10 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
               <Icon name="filter" /> Filters <span data-count></span>
             </button>
             <input class="wildlife-search" type="search" placeholder="Search animals, places or types" aria-label="Search wildlife" autocomplete="off" />
+            <div class="wildlife-toggles">
+              <button class="list-toggle" data-expand-types>Expand all</button>
+              <button class="list-toggle" data-collapse-types>Collapse all</button>
+            </div>
             {animalTypes.map(({ type, icon, animals: typeAnimals }) => (
               <details class="animal-type">
                 <summary>
@@ -374,6 +378,12 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
               {site.likelihood != null && <div><dt>{site.bestMonths.length ? 'Likelihood in Best Months' : 'Likelihood'}</dt><dd>{site.likelihood}</dd></div>}
             </dl>
             <p>{site.description}</p>
+            {'ethicsNote' in site && site.ethicsNote && (
+              <div class="wildlife-ethics-note">
+                <h4>Ethics</h4>
+                <p>{site.ethicsNote}</p>
+              </div>
+            )}
             {(site.experience || site.links?.length > 0) && (
               <div class="wildlife-links">
                 {site.experience && (

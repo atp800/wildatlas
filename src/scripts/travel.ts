@@ -410,6 +410,13 @@ layout.addEventListener('click', event => {
       revealMap();
     }
   }
+  if (data.expandTypes !== undefined) {
+    for (const group of animalTypes) group.open = true;
+  }
+  if (data.collapseTypes !== undefined) {
+    for (const group of animalTypes) group.open = false;
+    for (const animal of animals) animal.open = false;
+  }
   if (data.zoom === 'reset') resetView();
   if (data.zoom === 'in') zoomBy(1.6);
   if (data.zoom === 'out') zoomBy(1 / 1.6);

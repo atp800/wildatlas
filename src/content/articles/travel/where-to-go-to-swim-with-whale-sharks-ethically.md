@@ -119,7 +119,7 @@ Having said that, Ningaloo is an incredible destination in its own right, with m
 
 #### **La Paz, Mexico**
 
-**Recommendation: Very good**
+**Recommendation: Good**
 
 **Best time to visit: October–April (but check seasonal opening dates)**
 
@@ -200,7 +200,7 @@ Anyway, they’ve also helped establish a network of responsible marine tourism 
 | Ningaloo Reef, Australia | March–July | Excellent |
 | Donsol, Philippines | February–April | Very good |
 | Southern Leyte, Philippines | November–May | Very good |
-| La Paz, Mexico | October–April | Very good |
+| La Paz, Mexico | October–April | Good |
 | Isla Mujeres & Holbox, Mexico | June–September | Overcrowding concerns |
 | South Ari Atoll, Maldives | Year-round | Operator-dependent |
 | Mafia Island, Tanzania | October–February | Very good |

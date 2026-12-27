@@ -327,6 +327,12 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 }
 .wildlife-detail dt { font-size: 12px; color: var(--secondary); }
 .wildlife-detail dd { margin: 2px 0 0; }
+.wildlife-ethics-note {
+  margin-top: 16px;
+  padding: 12px 0;
+  border-block: 1px solid var(--rule);
+}
+.wildlife-ethics-note h4 { margin: 0 0 4px; font: 600 13px/1.4 var(--body-font); }
 .wildlife-links { display: grid; justify-items: start; }
 .wildlife-links .travel-action { gap: 8px; }
 .animal-location .animal-country { display: block; white-space: normal; }
@@ -462,6 +468,17 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   margin-bottom: 20px;
 }
 .filter-trigger:hover, .filter-actions button:hover { opacity: .8; }
+.wildlife-toggles { display: flex; gap: 8px; margin-bottom: 8px; }
+.travel-layout .list-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.list-toggle:is(:hover, :focus-visible) { color: var(--highlight); border-color: currentColor; }
 .travel-layout .wildlife-search {
   display: block;
   width: 100%;

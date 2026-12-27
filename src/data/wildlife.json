@@ -13,7 +13,7 @@
         "latitude": 12.9,
         "longitude": 123.6,
         "ethics": "ethical-concerns",
-        "description": "Whale sharks gather in Donsol Bay to feed on plankton. The sharks are unbaited, but researchers have documented swimmers getting too close, which can interrupt feeding and cause sharks to change course. Choose a guide who enforces the limits on swimmers and distance, and stay aboard if other groups are already crowding the shark.",
+        "description": "Whale sharks gather in Donsol Bay to feed on naturally occurring plankton, and they are not fed. Only six swimmers are meant to be with a shark at once, but overcrowding and broken rules have been a problem, so choose an operator who enforces the limits and stay aboard if other groups are already crowding the shark. Sightings are not guaranteed.",
         "possibleMonths": [
           11,
           12,
@@ -43,7 +43,7 @@
         "country": "Philippines",
         "latitude": 9.95,
         "longitude": 125.02,
-        "description": "In Sogod Bay near Pintuyan, community spotters look for whale sharks feeding on naturally occurring plankton. Choose a small group with a registered local spotter and give the shark room to pass. Repeated close approaches can interrupt feeding, even at an unbaited site.",
+        "description": "In Sogod Bay near Pintuyan, local fishers help locate whale sharks feeding on naturally occurring plankton instead of feeding them. Research by LAMAVE has identified Southern Leyte as a particularly sustainable tourism model. It is harder to reach and gets fewer crowds than Donsol; choose a small group with a registered local spotter and give the shark room to pass.",
         "possibleMonths": [
           11,
           12,
@@ -77,7 +77,7 @@
         "latitude": 9.4632,
         "longitude": 123.3799,
         "ethics": "unethical",
-        "description": "At Tan-Awan, operators feed whale sharks year-round to attract them for close encounters. Researchers found that repeated provisioning changes how the sharks feed and how long they stay in the area. Choose an unbaited encounter elsewhere, such as the community-run trips near Pintuyan.",
+        "description": "At Tan-Awan, whale sharks are fed shrimp every morning to keep them in a small area of shallow water for tourists. Studies show that fed sharks stay longer, change their diving behaviour and use more energy, and rules on swimmer distance are often broken. Avoid this encounter and choose an unbaited trip elsewhere, such as near Pintuyan.",
         "possibleMonths": [
           1,
           2,
@@ -108,7 +108,7 @@
         "latitude": 24.2,
         "longitude": -110.4,
         "ethics": "ethical-concerns",
-        "description": "Young whale sharks feed in the shallows of La Paz Bay, where boat traffic can put them at risk of propeller strikes. Use a permitted operator who respects speed and vessel limits, and give the shark a clear path. The authorised viewing season depends on local conditions.",
+        "description": "Young whale sharks gather naturally in the shallow waters of La Paz Bay. The industry is well regulated, with limits on boats, GPS tracking and no feeding, though boat strikes are still a concern. It is a good choice as long as you use a responsible operator. Check the seasonal opening dates before you go.",
         "possibleMonths": [
           10,
           11,
@@ -141,7 +141,7 @@
         "latitude": -7.9,
         "longitude": 39.6,
         "ethics": "ethical-concerns",
-        "description": "Whale sharks feed naturally in the waters around Mafia Island. Local researchers have documented more boats and swimmers sharing encounters as tourism has grown. Choose a guide who follows the local code and stay aboard if a shark is already surrounded.",
+        "description": "Whale sharks feed naturally in the waters around Mafia Island, and acoustic tag tracking shows many stay in the area all year, moving deeper and further offshore outside the main season. Tourism is still relatively small, but overcrowding may grow as the island becomes more popular, so choose a guide who follows the local code and stay aboard if a shark is already surrounded.",
         "possibleMonths": [
           1,
           2,
@@ -176,7 +176,7 @@
         "country": "Australia",
         "latitude": -22.4,
         "longitude": 113.8,
-        "description": "Licensed operators use spotter planes to find whale sharks feeding naturally offshore. Ningaloo regulates boat approaches and swimmer numbers. Close approaches can still make sharks alter course, so follow the guide’s distance rules and let the shark set the pace.",
+        "description": "Licensed operators use spotter planes to find whale sharks feeding naturally offshore. Rules limit how many boats and swimmers can be near a shark at once and how close they can get, and these rules are relatively well enforced. Some short-term changes in shark behaviour have been seen, so follow the guide’s distance rules and let the shark set the pace.",
         "possibleMonths": [
           3,
           4,
@@ -4611,6 +4611,1932 @@
         "likelihood": null,
         "experience": null,
         "links": []
+      }
+    ]
+  },
+  {
+    "name": "African savannah elephant",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Elephants",
+    "subtype": "African elephant",
+    "sites": [
+      {
+        "location": "Chobe Riverfront, Kasane",
+        "country": "Botswana",
+        "latitude": -17.81,
+        "longitude": 25.15,
+        "description": "Watch from a boat as family groups come down to drink, bathe and sometimes swim across the channel. The river draws particularly large herds as inland pools dry up.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [8, 9, 10],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Choose a boat that stays back from the bank and lets swimming animals reach shore without crossing its path."
+      },
+      {
+        "location": "Amboseli National Park",
+        "country": "Kenya",
+        "latitude": -2.65,
+        "longitude": 37.26,
+        "description": "The marshes fed by groundwater from Kilimanjaro draw elephants out into the open. Watch for the line of adults and calves crossing the dusty flats on their way to the water.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from designated tracks. If a herd is heading towards a marsh, leave the route between the animals and the water open."
+      },
+      {
+        "location": "Addo Elephant National Park, Main Camp",
+        "country": "South Africa",
+        "latitude": -33.445,
+        "longitude": 25.745,
+        "description": "The underground hide puts you almost at water level. Stay a while after the first group finishes drinking, as another family may already be on its way.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use the camp’s hide and keep voices low. Give visiting herds room to move between the waterhole and surrounding bush."
+      },
+      {
+        "location": "Kruger National Park, Lower Sabie",
+        "country": "South Africa",
+        "latitude": -25.12,
+        "longitude": 31.915,
+        "description": "Look along the Sabie River from the public roads. On hot afternoons elephants often come down the banks to drink and spray themselves with water.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the public roads and use legal stopping places. If wildlife is crossing or moving along the road, wait and give it an open route."
+      }
+    ]
+  },
+  {
+    "name": "African forest elephant",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Elephants",
+    "subtype": "African elephant",
+    "sites": [
+      {
+        "location": "Dzanga Bai, via Bayanga",
+        "country": "Central African Republic",
+        "latitude": 2.912,
+        "longitude": 16.261,
+        "description": "The pin marks Bayanga, where reserve visits are arranged. From the observation platform, watch elephants dig for mineral-rich water in the forest clearing. The UK Foreign Office currently advises against all travel to this area. Check current guidance before planning a visit.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch quietly from the reserve’s viewing platform with a local guide. Leave the clearing to the animals and avoid sharing live locations."
+      },
+      {
+        "location": "Langoué Bai, Ivindo National Park",
+        "country": "Gabon",
+        "latitude": -0.18854,
+        "longitude": 12.55899,
+        "description": "A forest trek leads to a clearing where elephants visit mineral-rich pools. They can stay hidden in the surrounding trees for hours. Arrange access with the park well ahead and confirm whether the camp is operating.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Stay on the authorised approach and observation platform. Give animals moving between the forest and clearing room to do so undisturbed."
+      }
+    ]
+  },
+  {
+    "name": "Asian elephant",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Elephants",
+    "subtype": "Asian elephant",
+    "sites": [
+      {
+        "location": "Minneriya National Park",
+        "country": "Sri Lanka",
+        "latitude": 8.035,
+        "longitude": 80.904,
+        "description": "As reservoir levels fall, exposed grass can draw Asian elephant herds to Minneriya and neighbouring Kaudulla. The gathering has often peaked in August and September, but its size, location and timing vary with water management and rainfall.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [8, 9],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Safari traffic can change elephant behaviour. Ask your driver to stay back from family groups and leave their routes to water and grazing clear."
+      },
+      {
+        "location": "Kui Buri National Park, wildlife viewing area",
+        "country": "Thailand",
+        "latitude": 12.139,
+        "longitude": 99.646,
+        "description": "Use the dedicated wildlife entrance for an afternoon drive with local guides. Elephants often emerge from the forest to feed in grassy clearings towards the end of the day.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Choose the park’s guided viewing drive. Watch from the designated stops and give herds space to move through the clearing."
+      },
+      {
+        "location": "Bardia National Park, Thakurdwara",
+        "country": "Nepal",
+        "latitude": 28.45,
+        "longitude": 81.24,
+        "description": "Resident and migratory elephants use the riverine forest. Look across the open channels of the Karnali with a guide. Dense vegetation can conceal even a large herd.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Observe from public viewpoints or a park-authorised drive. Leave river crossings open and avoid following animals into dense cover."
+      },
+      {
+        "location": "Kaziranga National Park, Kohora",
+        "country": "India",
+        "latitude": 26.59,
+        "longitude": 93.41,
+        "description": "Wild herds feed in the tall grass and cross the tracks between wetlands. Choose a jeep drive. Captive elephants used for rides are a separate attraction. The monsoon closure dates vary.",
+        "possibleMonths": [1, 2, 3, 4, 5, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Look for wild elephants on a permitted jeep safari. Captive elephant rides are marketed separately and raise welfare concerns."
+      },
+      {
+        "location": "Sauraha, captive elephant rides",
+        "country": "Nepal",
+        "latitude": 27.58,
+        "longitude": 84.5,
+        "description": "Sauraha has marketed tourist rides on captive elephants near Chitwan. Keeping elephants restrained and using them for close-contact rides raises welfare concerns. This pin refers to those rides, separate from viewing free-ranging wildlife in the national park.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "unethical",
+        "ethicsNote": "Skip captive rides and close-contact attractions. A park-authorised jeep safari offers a way to look for free-ranging animals."
+      },
+      {
+        "location": "Amer Fort, elephant rides, Jaipur",
+        "country": "India",
+        "latitude": 26.985,
+        "longitude": 75.851,
+        "description": "This attraction uses captive elephants to carry visitors uphill to Amer Fort. An official welfare inspection documented health problems among elephants used for rides in Jaipur.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "unethical",
+        "ethicsNote": "Skip the captive ride. Choose access to the fort that does not use elephants."
+      }
+    ]
+  },
+  {
+    "name": "White rhinoceros",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Rhinoceroses",
+    "subtype": "White rhino",
+    "sites": [
+      {
+        "location": "Hluhluwe–iMfolozi Park",
+        "country": "South Africa",
+        "latitude": -28.22,
+        "longitude": 31.95,
+        "description": "Search the open grassland in the iMfolozi section. White rhinos graze with their broad mouths close to the ground and often travel in small groups.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from a public road or authorised drive and leave precise rhino locations out of posts and live trackers."
+      },
+      {
+        "location": "Nairobi National Park",
+        "country": "Kenya",
+        "latitude": -1.36,
+        "longitude": 36.83,
+        "description": "Look across short grass on a morning game drive. Both African rhinos live here. A broad, square lip and low grazing posture help distinguish a white rhino.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Give rhinos a wide berth from designated roads. Leave the spot where you saw them out of photos, posts and live trackers."
+      },
+      {
+        "location": "Kruger National Park, Lower Sabie",
+        "country": "South Africa",
+        "latitude": -25.12,
+        "longitude": 31.915,
+        "description": "The open grasslands of southern Kruger offer a chance of seeing grazing rhinos on a game drive. Leave precise sightings off social media to reduce the risk of poaching.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the public roads. Leave precise sightings and geotags off social media to reduce the risk of poaching."
+      }
+    ]
+  },
+  {
+    "name": "Black rhinoceros",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Rhinoceroses",
+    "subtype": "Black rhino",
+    "sites": [
+      {
+        "location": "Etosha National Park, Okaukuejo",
+        "country": "Namibia",
+        "latitude": -19.18,
+        "longitude": 15.92,
+        "description": "Wait quietly at the camp waterhole after dark. Black rhinos often emerge from the scrub to drink when seasonal pools have dried up. Allow more than one evening.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [6, 7, 8, 9, 10],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Watch quietly from the established viewing area. The artificial water point draws rhinos out of the scrub. Leave their approaches to the water clear and keep precise sightings private."
+      },
+      {
+        "location": "Hluhluwe–iMfolozi Park",
+        "country": "South Africa",
+        "latitude": -28.22,
+        "longitude": 31.95,
+        "description": "Scan the edges of thorn thickets for a solitary browser feeding on twigs. Black rhinos are much easier to overlook here than their grazing white relatives.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from a public road or authorised drive and leave precise rhino locations out of posts and live trackers."
+      },
+      {
+        "location": "Nairobi National Park",
+        "country": "Kenya",
+        "latitude": -1.36,
+        "longitude": 36.83,
+        "description": "Check gaps in the scrub as well as the open plains. The pointed upper lip helps a black rhino strip leaves from bushes. Keep sightings off public live trackers.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Give rhinos a wide berth from designated roads. Leave the spot where you saw them out of photos, posts and live trackers."
+      }
+    ]
+  },
+  {
+    "name": "Indian rhinoceros",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Rhinoceroses",
+    "subtype": "Greater one-horned rhino",
+    "sites": [
+      {
+        "location": "Kaziranga National Park, Kohora",
+        "country": "India",
+        "latitude": 26.59,
+        "longitude": 93.41,
+        "description": "Look for the folds of a rhino’s armour-like skin above the grass near shallow pools. Jeep routes reopen in stages after the monsoon. Check current opening dates and which ranges are accessible.",
+        "possibleMonths": [1, 2, 3, 4, 5, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Choose a permitted jeep drive over a captive-elephant ride. Leave precise sightings and geotags off public posts."
+      },
+      {
+        "location": "Chitwan National Park, Sauraha",
+        "country": "Nepal",
+        "latitude": 27.575,
+        "longitude": 84.495,
+        "description": "Watch the banks of the Rapti from a canoe or search the grassland by jeep. In the heat of the day a wallowing rhino may show little more than its ears and nostrils.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use a permitted canoe or jeep and keep banks and routes to water clear. Leave exact rhino locations out of public posts."
+      },
+      {
+        "location": "Bardia National Park, Thakurdwara",
+        "country": "Nepal",
+        "latitude": 28.45,
+        "longitude": 81.24,
+        "description": "Guided drives and watches over river channels offer a chance to see rhinos moving between grassland and pools. Numbers are smaller here than in Chitwan.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use an authorised drive or public viewpoint. Avoid following rhinos into cover and keep recent sightings and geotags private."
+      }
+    ]
+  },
+  {
+    "name": "Javan rhinoceros",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Rhinoceroses",
+    "subtype": "Javan rhino",
+    "sites": [
+      {
+        "location": "Ujung Kulon National Park, Sumur gateway",
+        "country": "Indonesia",
+        "latitude": -6.65767,
+        "longitude": 105.58307,
+        "description": "The pin marks Sumur, a gateway for permitted park visits. The core habitat of the Javan rhino is restricted. Treat the wider park as a wildlife visit and assume any rhino encounter is exceptional.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Treat the pin as a public gateway. Stay outside restricted rhino habitat and decline any offer to enter the core or obtain recent rhino locations."
+      }
+    ]
+  },
+  {
+    "name": "Common hippopotamus",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Semi-aquatic",
+    "type": "Hippos",
+    "subtype": "Common hippo",
+    "sites": [
+      {
+        "location": "St Lucia Estuary, iSimangaliso Wetland Park",
+        "country": "South Africa",
+        "latitude": -28.37,
+        "longitude": 32.41,
+        "description": "Boat trips pass pods resting in the shallows. Look for eyes, ears and nostrils appearing together as a hippo surfaces. Give animals on shore plenty of space.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Choose a skipper who leaves a wide gap between the boat and resting pods, and keeps animals’ routes to deeper water clear."
+      },
+      {
+        "location": "Murchison Falls National Park, Paraa",
+        "country": "Uganda",
+        "latitude": 2.285,
+        "longitude": 31.57,
+        "description": "The launch trip towards the falls passes large pods in the quieter reaches of the Victoria Nile. Watch shallow bays along the river margins.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Choose a skipper who watches from a distance and keeps the boat clear of shallow areas where pods rest or surface."
+      },
+      {
+        "location": "Kruger National Park, Lower Sabie",
+        "country": "South Africa",
+        "latitude": -25.12,
+        "longitude": 31.915,
+        "description": "Sunset Dam near Lower Sabie is a good place to watch hippos from a stationary vehicle. On cooler days several may haul out together on the bank.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch quietly from the designated stop at Sunset Dam and leave the bank and paths back into the water clear."
+      }
+    ]
+  },
+  {
+    "name": "Pygmy hippopotamus",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Semi-aquatic",
+    "type": "Hippos",
+    "subtype": "Pygmy hippo",
+    "sites": [
+      {
+        "location": "Tiwai Island Wildlife Sanctuary",
+        "country": "Sierra Leone",
+        "latitude": 7.544,
+        "longitude": -11.349,
+        "description": "Pygmy hippos move quietly through swamp forest and along the Moa River, mostly after dark. A local guide may find tracks or droppings. Even several nights on the island rarely produce a direct sighting.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use local sanctuary guides, and leave footprints or distant views as the encounter. Avoid following hippos into cover or using a bright light to make them move."
+      }
+    ]
+  },
+  {
+    "name": "Giraffe",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Giraffes and okapi",
+    "subtype": "Giraffe",
+    "sites": [
+      {
+        "location": "Samburu National Reserve",
+        "country": "Kenya",
+        "latitude": 0.57,
+        "longitude": 37.53,
+        "description": "The pale lines between the large chestnut patches of reticulated giraffes are particularly striking here. Scan the thorn trees on both sides of the Ewaso Ng’iro.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Stay on authorised tracks. Give herds a clear route between the river and scrub, especially if other vehicles are already present."
+      },
+      {
+        "location": "Murchison Falls National Park, Paraa",
+        "country": "Uganda",
+        "latitude": 2.285,
+        "longitude": 31.57,
+        "description": "Look across the open savannah north of the Nile for loose groups of Nubian giraffes. The long view over the grass makes it easy to follow them between feeding trees.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use a permitted drive or cruise. Keep routes across the road and between the riverbank and open water clear."
+      },
+      {
+        "location": "Kruger National Park, Lower Sabie",
+        "country": "South Africa",
+        "latitude": -25.12,
+        "longitude": 31.915,
+        "description": "Southern giraffes feed beside the roads through the thornveld. Check the gaps below the canopy for legs when the heads are hidden in foliage.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the public roads and use legal stopping places. If wildlife is crossing or moving along the road, wait and give it an open route."
+      },
+      {
+        "location": "Hell’s Gate National Park",
+        "country": "Kenya",
+        "latitude": -0.91,
+        "longitude": 36.33,
+        "description": "Masai giraffes browse the scattered trees beneath the cliffs. Their patches have irregular, deeply cut edges. Leave room for animals to cross the track.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch quietly from designated roads or paths. If wildlife is crossing a cycling or walking route, stop and let it move through."
+      }
+    ]
+  },
+  {
+    "name": "Plains zebra",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Zebras",
+    "subtype": "Plains zebra",
+    "sites": [
+      {
+        "location": "Maasai Mara National Reserve",
+        "country": "Kenya",
+        "latitude": -1.49,
+        "longitude": 35.14,
+        "description": "Resident zebras are joined by large migratory herds from the Serengeti. August and September often bring the biggest concentrations, although the timing follows the rains.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [8, 9],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Vehicles can crowd a crossing. Wait well back, keep withdrawal routes open and leave if there is a line of vehicles already there."
+      },
+      {
+        "location": "Lake Ndutu, southern Serengeti plains",
+        "country": "Tanzania",
+        "latitude": -3.004,
+        "longitude": 35.002,
+        "description": "Zebras spread across the short-grass plains alongside wildebeest when the rains bring fresh grazing. Numbers fall sharply as the herds move north.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [1, 2, 3],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Ask your guide to stay back from groups with newborns and leave animals room to move between feeding areas."
+      },
+      {
+        "location": "Kruger National Park, Lower Sabie",
+        "country": "South Africa",
+        "latitude": -25.12,
+        "longitude": 31.915,
+        "description": "Look for family groups grazing alongside wildebeest. On many of the zebras here a faint brown shadow stripe runs between the bold black stripes.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the public roads and use legal stopping places. If wildlife is crossing or moving along the road, wait and give it an open route."
+      }
+    ]
+  },
+  {
+    "name": "Mountain zebra",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Zebras",
+    "subtype": "Mountain zebra",
+    "sites": [
+      {
+        "location": "Mountain Zebra National Park",
+        "country": "South Africa",
+        "latitude": -32.224,
+        "longitude": 25.48,
+        "description": "The park was established to protect Cape mountain zebras. Scan the upland grasslands on the Rooiplaat loop for small herds with white bellies and a fold of skin under the throat.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use the park’s viewing loops and designated stopping points. Leave feeding groups room to cross between the grasslands and cover."
+      },
+      {
+        "location": "Augrabies Falls National Park",
+        "country": "South Africa",
+        "latitude": -28.59,
+        "longitude": 20.34,
+        "description": "Hartmann’s mountain zebras move across rocky slopes away from the waterfall viewpoints. Take the game-viewing roads and scan the ridges as well as the valley floor.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the game-viewing roads. Use binoculars on distant slopes and give zebras room to move towards water."
+      }
+    ]
+  },
+  {
+    "name": "Grevy’s zebra",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Zebras",
+    "subtype": "Grevy’s zebra",
+    "sites": [
+      {
+        "location": "Samburu National Reserve",
+        "country": "Kenya",
+        "latitude": 0.57,
+        "longitude": 37.53,
+        "description": "Watch the open ground leading down to the river. Look for narrow stripes, a white belly and unusually large rounded ears.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Stay on authorised tracks. Give herds a clear route between the river and scrub, especially if other vehicles are already present."
+      },
+      {
+        "location": "Meru National Park",
+        "country": "Kenya",
+        "latitude": 0.15,
+        "longitude": 38.2,
+        "description": "Grevy’s and plains zebras both live here. Check the drier open country and compare stripe widths if you see the two species together.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from designated routes and give grazing zebras and any foals room to move without changing direction."
+      }
+    ]
+  },
+  {
+    "name": "Blue wildebeest",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wildebeest",
+    "subtype": "Blue wildebeest",
+    "sites": [
+      {
+        "location": "Lake Ndutu, southern Serengeti plains",
+        "country": "Tanzania",
+        "latitude": -3.004,
+        "longitude": 35.002,
+        "description": "The migration spreads out over the plains around Ndutu to calve. February usually brings the most births, with newborn calves on their feet within minutes. Herds disperse as the grazing changes.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [1, 2, 3],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Ask your guide to stay back from groups with newborns and leave animals room to move between feeding areas."
+      },
+      {
+        "location": "Maasai Mara National Reserve",
+        "country": "Kenya",
+        "latitude": -1.49,
+        "longitude": 35.14,
+        "description": "The migrating herds often peak in August and September. Crossings are unpredictable. At busy river bends, lines of vehicles can block animals approaching the water. Choose a guide who leaves crossing routes clear.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [8, 9],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Vehicles can crowd a crossing. Wait well back, keep withdrawal routes open and leave if there is a line of vehicles already there."
+      },
+      {
+        "location": "Kruger National Park, Lower Sabie",
+        "country": "South Africa",
+        "latitude": -25.12,
+        "longitude": 31.915,
+        "description": "Resident herds graze on the open flats of southern Kruger throughout the year. Look for dark vertical stripes on the shoulders and a black tail.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the public roads and use legal stopping places. If wildlife is crossing or moving along the road, wait and give it an open route."
+      }
+    ]
+  },
+  {
+    "name": "Black wildebeest",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wildebeest",
+    "subtype": "Black wildebeest",
+    "sites": [
+      {
+        "location": "Mountain Zebra National Park",
+        "country": "South Africa",
+        "latitude": -32.224,
+        "longitude": 25.48,
+        "description": "Scan the open plateau for herds with long white tails. The horns curve forwards before turning sharply upwards, a useful distinction from blue wildebeest.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use the park’s viewing loops and designated stopping points. Leave feeding groups room to cross between the grasslands and cover."
+      }
+    ]
+  },
+  {
+    "name": "African buffalo",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Buffalo",
+    "subtype": "African buffalo",
+    "sites": [
+      {
+        "location": "Chobe Riverfront, Kasane",
+        "country": "Botswana",
+        "latitude": -17.81,
+        "longitude": 25.15,
+        "description": "Large herds gather along the floodplain as inland water sources disappear. A boat gives a clear view of buffalo grazing on the islands and wading between them.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [8, 9, 10],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Choose a boat that stays back from the bank and lets swimming animals reach shore without crossing its path."
+      },
+      {
+        "location": "Kruger National Park, Lower Sabie",
+        "country": "South Africa",
+        "latitude": -25.12,
+        "longitude": 31.915,
+        "description": "Check the Sabie River and nearby pools for older bulls resting in mud. Much larger breeding herds sometimes take several minutes to cross a road.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the public roads and use legal stopping places. If wildlife is crossing or moving along the road, wait and give it an open route."
+      },
+      {
+        "location": "Murchison Falls National Park, Paraa",
+        "country": "Uganda",
+        "latitude": 2.285,
+        "longitude": 31.57,
+        "description": "Look for buffalo grazing on the north bank and cooling off close to the water. A boat trip and a drive across the savannah give different views of the herds.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use a permitted drive or cruise. Keep routes across the road and between the riverbank and open water clear."
+      }
+    ]
+  },
+  {
+    "name": "Wild water buffalo",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Buffalo",
+    "subtype": "Asian water buffalo",
+    "sites": [
+      {
+        "location": "Kaziranga National Park, Kohora",
+        "country": "India",
+        "latitude": 26.59,
+        "longitude": 93.41,
+        "description": "Look across the wetlands for the wide sweep of the horns of wild Asian water buffalo. These are distinct from the domestic buffalo often seen in villages outside the park. Jeep access varies with flooding.",
+        "possibleMonths": [1, 2, 3, 4, 5, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Choose a permitted jeep drive and remain on open routes. Leave space around high grass, water and crossings, where animals can be hidden."
+      },
+      {
+        "location": "Koshi Tappu Wildlife Reserve, Kusaha",
+        "country": "Nepal",
+        "latitude": 26.59,
+        "longitude": 86.94,
+        "description": "Known locally as arna, wild buffalo graze the floodplain and use islands in the Koshi. Ask a reserve guide to distinguish them from domestic and mixed-ancestry animals. Flooding can restrict access.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Explore permitted routes with a reserve guide. Wait away from river channels and leave approaching herds a clear path."
+      }
+    ]
+  },
+  {
+    "name": "American bison",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bison",
+    "subtype": "American bison",
+    "sites": [
+      {
+        "location": "Yellowstone National Park, Lamar Valley",
+        "country": "United States",
+        "latitude": 44.9,
+        "longitude": -110.23,
+        "description": "Bison graze across the valley year-round. In July and August the rut brings bulls into the herds and you can often hear them bellowing from the road. Use pull-outs and stay well back.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [7, 8],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use pull-outs and watch from a distance. Leave the road clear while herds cross and avoid closing in on rutting or resting animals."
+      },
+      {
+        "location": "Badlands National Park, Sage Creek Rim Road",
+        "country": "United States",
+        "latitude": 43.88,
+        "longitude": -102.32,
+        "description": "Look over the rolling prairie towards Sage Creek. A whole herd can disappear into a shallow dip in the grassland. The unpaved road sometimes closes after rain or snow.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Scan from the roadside overlooks or another permitted pull-out. Leave wildlife enough space to move across the road or back onto the prairie."
+      },
+      {
+        "location": "Elk Island National Park, Alberta",
+        "country": "Canada",
+        "latitude": 53.63,
+        "longitude": -112.86,
+        "description": "The Bison Loop is a good starting point for plains bison. Highway 16 separates two managed conservation herds, with plains bison to the north and wood bison to the south.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "The park manages separate conservation herds. Stay on authorised routes and give bison room to cross roads and trails."
+      }
+    ]
+  },
+  {
+    "name": "European bison",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bison",
+    "subtype": "European bison",
+    "sites": [
+      {
+        "location": "Białowieża Forest, Białowieża",
+        "country": "Poland",
+        "latitude": 52.7,
+        "longitude": 23.85,
+        "description": "Free-ranging European bison, or wisent, may leave the forest for open ground in winter. The national park also uses supplementary feeding. The nearby show reserve houses animals in enclosures.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [1, 2, 12],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Winter feed put out by park managers can concentrate bison. Watch away from feeding stations, and be clear about whether you’re visiting a free-ranging herd or the enclosed show reserve."
+      },
+      {
+        "location": "Zuid-Kennemerland National Park, Kraansvlak Wisentenpad",
+        "country": "Netherlands",
+        "latitude": 52.39,
+        "longitude": 4.57,
+        "description": "The marked trail crosses a fenced dune landscape grazed by a conservation herd. Look across the hollows from the path. The trail closes from March through August, though other viewpoints may remain accessible.",
+        "possibleMonths": [1, 2, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "This is a fenced conservation herd. Use the public lookout or marked trail when open, and respect the closure that gives the dune wildlife a quieter season."
+      }
+    ]
+  },
+  {
+    "name": "Musk ox",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Musk oxen",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Dovrefjell, Kongsvoll",
+        "country": "Norway",
+        "latitude": 62.306,
+        "longitude": 9.605,
+        "description": "Guides search the open slopes for shaggy herds, often visible from far across the valley. Summer routes and winter excursions differ. Use binoculars and give the animals a wide berth.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "The park asks visitors to stay at least 200 metres away. Use binoculars or a scope and let the herd choose its own route."
+      },
+      {
+        "location": "Kangerlussuaq",
+        "country": "Greenland",
+        "latitude": 67.01,
+        "longitude": -50.69,
+        "description": "Scan the hills beside the road towards the Greenland ice sheet. The dark shapes on the slopes can look like boulders until one starts grazing. The population descends from animals moved here from eastern Greenland.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from established stops or with a local guide. Leave musk oxen room to move between the slopes, road and water."
+      }
+    ]
+  },
+  {
+    "name": "Moose",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Deer",
+    "subtype": "Moose",
+    "sites": [
+      {
+        "location": "Algonquin Provincial Park, Highway 60",
+        "country": "Canada",
+        "latitude": 45.58,
+        "longitude": -78.42,
+        "description": "In late spring, moose come to the roadside for salty meltwater left by winter gritting. Scan wet ditches from safe parking areas. Later in summer check ponds and shallow bays for feeding animals.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [5, 6],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from a proper pull-out and leave moose a clear way across the road. Never put out salt or food to prolong an encounter."
+      },
+      {
+        "location": "Grand Teton National Park, Willow Flats",
+        "country": "United States",
+        "latitude": 43.8802,
+        "longitude": -110.8983,
+        "description": "Use the overlook to scan the wetlands and willow flats near Jackson Lake. Look for the ears or back of a browsing moose above the shrubs. Respect seasonal closures on the flats.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use a designated overlook and scan the willows from there. Respect seasonal closures and give browsing animals room to move."
+      },
+      {
+        "location": "Cape Breton Highlands National Park, Skyline Trail",
+        "country": "Canada",
+        "latitude": 46.74,
+        "longitude": -60.88,
+        "description": "Watch the edges of the highland forest as the trail opens onto the headland. Allow a moose on the path to move away. Check for trail reservations and winter access restrictions.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Stay on the trail and boardwalk. If a moose is using the path, wait back and let it move away in its own time."
+      }
+    ]
+  },
+  {
+    "name": "Reindeer (caribou)",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Deer",
+    "subtype": "Reindeer",
+    "sites": [
+      {
+        "location": "Longyearbyen, Svalbard",
+        "country": "Norway",
+        "latitude": 78.22,
+        "longitude": 15.64,
+        "description": "Short-legged Svalbard reindeer often graze between buildings or on the slopes above town. Look within the settlement and give feeding animals room, particularly in winter when they need to conserve energy.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from established paths and give reindeer extra space in winter, when disturbance can cost them energy."
+      },
+      {
+        "location": "Denali National Park, Park Road",
+        "country": "United States",
+        "latitude": 63.73,
+        "longitude": -149,
+        "description": "Look for caribou crossing open tundra above the tree line from a park bus. Summer bus schedules and the accessible length of the road vary, so check the current season before planning around a specific section.",
+        "possibleMonths": [5, 6, 7, 8, 9],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use the park bus to watch crossings without pursuing the herd. Leave caribou room to move between the road and tundra."
+      },
+      {
+        "location": "Gros Morne National Park",
+        "country": "Canada",
+        "latitude": 49.57,
+        "longitude": -57.88,
+        "description": "Woodland caribou range between high barrens and lowland bogs. Scan open country from established trails and viewpoints and avoid following animals across fragile bogs.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use binoculars from trails and overlooks. Give caribou room to pass and avoid leaving the path to follow them across the bog."
+      }
+    ]
+  },
+  {
+    "name": "Red deer",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Deer",
+    "subtype": "Red deer",
+    "sites": [
+      {
+        "location": "Richmond Park, London",
+        "country": "United Kingdom",
+        "latitude": 51.443,
+        "longitude": -0.274,
+        "description": "Free-roaming deer live within this enclosed royal park. The autumn rut brings stags into conspicuous groups of hinds. Listen for roaring around dawn and stay clear of competing males.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [9, 10],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Keep at least 50 metres away, as the Royal Parks advises. Leave stags and bucks room to move during the rut and never offer food."
+      },
+      {
+        "location": "Kilmory, Isle of Rum",
+        "country": "United Kingdom",
+        "latitude": 57.04,
+        "longitude": -6.34,
+        "description": "A long walk from Kinloch leads to open ground near Kilmory Bay. Watch the hillside from a distance during the autumn rut, when stags gather hinds and roar across the glen.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [9, 10],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch through a scope from an established route. Give rutting stags space and let the herd move between the glen and hillside."
+      }
+    ]
+  },
+  {
+    "name": "Elk (wapiti)",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Deer",
+    "subtype": "Elk",
+    "sites": [
+      {
+        "location": "Yellowstone National Park, Mammoth Hot Springs",
+        "country": "United States",
+        "latitude": 44.976,
+        "longitude": -110.701,
+        "description": "Elk regularly graze around the historic buildings. Bulls bugle and gather cows in September and October. Follow ranger directions as the herds move through the settlement.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [9, 10],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from approved areas and follow ranger directions. Keep pathways clear around grazing or rutting elk in the village."
+      },
+      {
+        "location": "Rocky Mountain National Park, Moraine Park",
+        "country": "United States",
+        "latitude": 40.355,
+        "longitude": -105.596,
+        "description": "Autumn brings groups of elk into the meadow, especially towards dusk. Listen for bugling from the roadside and observe seasonal meadow closures during the rut.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [9, 10],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use designated viewpoints and follow the seasonal meadow closures. Give elk room to feed and move during the rut."
+      }
+    ]
+  },
+  {
+    "name": "European roe deer",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Deer",
+    "subtype": "Roe deer",
+    "sites": [
+      {
+        "location": "New Forest, Lyndhurst",
+        "country": "United Kingdom",
+        "latitude": 50.87,
+        "longitude": -1.58,
+        "description": "Look for small, usually solitary deer where woodland meets heath. The pale rump and almost invisible tail are useful clues when an animal turns to slip back into cover.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from paths or established parking areas. Let deer move between lawns and cover, and avoid drawing them towards people with food."
+      },
+      {
+        "location": "Great Wood, Quantock Hills",
+        "country": "United Kingdom",
+        "latitude": 51.15,
+        "longitude": -3.17,
+        "description": "Walk slowly along the forest rides early or late in the day. Check the edges of clearings for a small deer standing still among the bracken.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the forest rides and let deer move into cover. Keep dogs under close control near the woodland edge."
+      }
+    ]
+  },
+  {
+    "name": "Fallow deer",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Deer",
+    "subtype": "Fallow deer",
+    "sites": [
+      {
+        "location": "New Forest, Lyndhurst",
+        "country": "United Kingdom",
+        "latitude": 50.87,
+        "longitude": -1.58,
+        "description": "Groups often feed on the open lawns beside woodland. Coat colours range from almost white to very dark brown. In autumn listen for the bucks’ low, repeated groans.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [10],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from paths or established parking areas. Let deer move between lawns and cover, and avoid drawing them towards people with food."
+      },
+      {
+        "location": "Richmond Park, London",
+        "country": "United Kingdom",
+        "latitude": 51.443,
+        "longitude": -0.274,
+        "description": "The managed herd includes pale, dark and spotted animals. Broad, flattened antlers distinguish mature bucks from the red stags sharing the park. October is a good time to watch the rut from a distance.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [10],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Keep at least 50 metres away, as the Royal Parks advises. Leave stags and bucks room to move during the rut and never offer food."
+      }
+    ]
+  },
+  {
+    "name": "Sika deer",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Deer",
+    "subtype": "Sika deer",
+    "sites": [
+      {
+        "location": "Nara Park",
+        "country": "Japan",
+        "latitude": 34.685,
+        "longitude": 135.843,
+        "description": "Free-ranging sika deer gather near temples and paths where visitors offer deer crackers. This can encourage crowds and food-seeking behaviour. Deer can also swallow discarded wrappers and bags.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Feeding draws deer into crowded areas. Watch them grazing away from stalls, avoid offering food and take all packaging away."
+      }
+    ]
+  },
+  {
+    "name": "Alpine ibex",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild sheep and goats",
+    "subtype": "Ibex",
+    "sites": [
+      {
+        "location": "Gran Paradiso National Park, Valnontey",
+        "country": "Italy",
+        "latitude": 45.59,
+        "longitude": 7.34,
+        "description": "Scan the sunny slopes above the valley path from Valnontey. In spring, ibex follow the first green shoots at lower elevations before moving higher as the snow retreats.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [4, 5],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use the valley trail and view ibex through binoculars. Leave the rocky slopes and feeding areas open to the animals."
+      }
+    ]
+  },
+  {
+    "name": "Bighorn sheep",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild sheep and goats",
+    "subtype": "Bighorn sheep",
+    "sites": [
+      {
+        "location": "Rocky Mountain National Park, Sheep Lakes",
+        "country": "United States",
+        "latitude": 40.404,
+        "longitude": -105.62,
+        "description": "From May to mid-August bighorns often descend to the mineral-rich lakes. Watch from the designated viewing area and leave a clear path across the road between the cliffs and the water.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [5, 6, 7, 8],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the marked viewing area and obey ranger directions. Give sheep priority when they cross between the slopes and mineral licks."
+      },
+      {
+        "location": "Badlands National Park, Pinnacles Overlook",
+        "country": "United States",
+        "latitude": 43.88,
+        "longitude": -102.23,
+        "description": "Look down as well as across the cliffs. Ewes and lambs can stand on surprisingly narrow shelves just below the rim. Keep away from the edge and leave their route clear.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from behind the overlook barriers. Give sheep room along the cliff face and skip any sighting that requires leaving the path."
+      },
+      {
+        "location": "Glacier National Park, Logan Pass",
+        "country": "United States",
+        "latitude": 48.696,
+        "longitude": -113.718,
+        "description": "Scan the rocky slopes and open alpine meadows from the established trails. Most visitors reach the pass from July to September. Snow determines when the high road opens and closes.",
+        "possibleMonths": [6, 7, 8, 9, 10],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the boardwalk or established trails. Give animals room on narrow sections and let them move across the trail."
+      }
+    ]
+  },
+  {
+    "name": "Mountain goat",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild sheep and goats",
+    "subtype": "Mountain goat",
+    "sites": [
+      {
+        "location": "Glacier National Park, Logan Pass",
+        "country": "United States",
+        "latitude": 48.696,
+        "longitude": -113.718,
+        "description": "A white coat and short black horns distinguish mountain goats from bighorn sheep at Logan Pass. Look from the boardwalk and established trails. Snow determines when road access opens and closes.",
+        "possibleMonths": [6, 7, 8, 9, 10],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Some Logan Pass goats seek out salt associated with people. Never offer salt or food. If a goat enters the trail, move back and let it pass without interaction."
+      },
+      {
+        "location": "Jasper National Park, Mount Kerkeslin Goat Lick",
+        "country": "Canada",
+        "latitude": 52.617,
+        "longitude": -117.827,
+        "description": "The Icefields Parkway viewpoint overlooks mineral-rich slopes above the Athabasca River. Goats sometimes come down from the high country to lick exposed soil.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Stay at the official viewpoint. Keep the slope and approach to the natural mineral lick free of people."
+      }
+    ]
+  },
+  {
+    "name": "Markhor",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild sheep and goats",
+    "subtype": "Markhor",
+    "sites": [
+      {
+        "location": "Chitral Gol National Park, Chitral",
+        "country": "Pakistan",
+        "latitude": 35.86,
+        "longitude": 71.78,
+        "description": "Kashmir markhor live in Chitral Gol. Use a spotting scope to look for their spiral horns on exposed ledges and slopes. Confirm park access and current local travel advice before visiting.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch through a scope from a spot agreed with the park. Avoid steep ledges used by the animals and let groups move undisturbed."
+      }
+    ]
+  },
+  {
+    "name": "Saiga antelope",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Antelopes",
+    "subtype": "Saiga",
+    "sites": [
+      {
+        "location": "Korgalzhyn State Nature Reserve, Korgalzhyn",
+        "country": "Kazakhstan",
+        "latitude": 50.584,
+        "longitude": 70.018,
+        "description": "Arrange a permitted steppe excursion through the reserve. Saiga can cover great distances and the herds move between years. Ask about recent sightings before setting out and never chase them by vehicle. The pin marks the gateway village.",
+        "possibleMonths": [4, 5, 6, 7, 8, 9, 10],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Travel only on permitted tracks with a reserve guide. If saiga move away, stop and let them continue across the steppe."
+      }
+    ]
+  },
+  {
+    "name": "Springbok",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Antelopes",
+    "subtype": "Springbok",
+    "sites": [
+      {
+        "location": "Kgalagadi Transfrontier Park, Twee Rivieren",
+        "country": "South Africa",
+        "latitude": -26.47,
+        "longitude": 20.61,
+        "description": "Watch the dry Auob and Nossob riverbeds for grazing herds. A springbok may suddenly leap stiff-legged into the air, arching its back and flashing a white crest.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from designated riverbed roads. Give feeding groups space at shaded banks and near water."
+      },
+      {
+        "location": "Etosha National Park, Okaukuejo",
+        "country": "Namibia",
+        "latitude": -19.18,
+        "longitude": 15.92,
+        "description": "Large herds feed on the short grass along the pan. Check the open ground between waterholes as well as the water itself.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Watch quietly from the camp hide or designated roads. The artificial waterhole concentrates animals, so leave approaches to the water clear."
+      },
+      {
+        "location": "Mountain Zebra National Park",
+        "country": "South Africa",
+        "latitude": -32.224,
+        "longitude": 25.48,
+        "description": "The open upland grasslands make the dark stripe along each animal’s flank easy to pick out. Look for groups feeding among the larger grazers.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use the park’s viewing loops and designated stopping points. Leave feeding groups room to cross between the grasslands and cover."
+      }
+    ]
+  },
+  {
+    "name": "Impala",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Antelopes",
+    "subtype": "Impala",
+    "sites": [
+      {
+        "location": "Kruger National Park, Lower Sabie",
+        "country": "South Africa",
+        "latitude": -25.12,
+        "longitude": 31.915,
+        "description": "One of the most frequent sightings along the Sabie River. Check the shade beneath trees for resting herds and listen for the short, sharp snorts of alarm.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the public roads and use legal stopping places. If wildlife is crossing or moving along the road, wait and give it an open route."
+      },
+      {
+        "location": "Samburu National Reserve",
+        "country": "Kenya",
+        "latitude": 0.57,
+        "longitude": 37.53,
+        "description": "Look along the transition from river woodland to open scrub for groups of females and separate bachelor herds. Only the males carry the long lyre-shaped horns.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Stay on authorised tracks. Give herds a clear route between the river and scrub, especially if other vehicles are already present."
+      }
+    ]
+  },
+  {
+    "name": "Gemsbok",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Antelopes",
+    "subtype": "Oryx",
+    "sites": [
+      {
+        "location": "Kgalagadi Transfrontier Park, Twee Rivieren",
+        "country": "South Africa",
+        "latitude": -26.47,
+        "longitude": 20.61,
+        "description": "Look for long straight horns silhouetted on the dune crests. These southern African oryx also graze the dry riverbeds and can go long periods without drinking.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from designated riverbed roads. Give feeding groups space at shaded banks and near water."
+      },
+      {
+        "location": "Etosha National Park, Okaukuejo",
+        "country": "Namibia",
+        "latitude": -19.18,
+        "longitude": 15.92,
+        "description": "Gemsbok stand out against the pale pan thanks to their bold facial markings and dark flanks. Scan open gravel plains on the drive between waterholes.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Watch quietly from the camp hide or designated roads. The artificial waterhole concentrates animals, so leave approaches to the water clear."
+      }
+    ]
+  },
+  {
+    "name": "Beisa oryx",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Antelopes",
+    "subtype": "Oryx",
+    "sites": [
+      {
+        "location": "Samburu National Reserve",
+        "country": "Kenya",
+        "latitude": 0.57,
+        "longitude": 37.53,
+        "description": "Search the dry plains further back from the Ewaso Ng’iro. The neat black side stripe and pale grey coat distinguish this East African oryx from the darker-flanked gemsbok.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Stay on authorised tracks. Give herds a clear route between the river and scrub, especially if other vehicles are already present."
+      }
+    ]
+  },
+  {
+    "name": "Arabian oryx",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Antelopes",
+    "subtype": "Oryx",
+    "sites": [
+      {
+        "location": "Shaumari Wildlife Reserve",
+        "country": "Jordan",
+        "latitude": 31.752,
+        "longitude": 36.755,
+        "description": "Guided visits offer views of a managed conservation herd in a fenced desert reserve. Once extinct in the wild, the species has returned to parts of Arabia through breeding and reintroduction programmes.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "This is a fenced conservation and breeding reserve. Use the guided visit to see the managed herd, and leave feeding and handling to staff."
+      }
+    ]
+  },
+  {
+    "name": "Greater kudu",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Antelopes",
+    "subtype": "Kudu",
+    "sites": [
+      {
+        "location": "Kruger National Park, Lower Sabie",
+        "country": "South Africa",
+        "latitude": -25.12,
+        "longitude": 31.915,
+        "description": "Look into the bush along drainage lines. Large ears and thin white stripes often give away a motionless kudu before you notice the spiral horns of a bull.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from the public roads and use legal stopping places. If wildlife is crossing or moving along the road, wait and give it an open route."
+      },
+      {
+        "location": "Mountain Zebra National Park",
+        "country": "South Africa",
+        "latitude": -32.224,
+        "longitude": 25.48,
+        "description": "Search the wooded valleys below the open plateau. Kudu browse among thorn trees and may stand quietly in heavy shade during the middle of the day.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use the park’s viewing loops and designated stopping points. Leave feeding groups room to cross between the grasslands and cover."
+      }
+    ]
+  },
+  {
+    "name": "Common eland",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Antelopes",
+    "subtype": "Eland",
+    "sites": [
+      {
+        "location": "Hell’s Gate National Park",
+        "country": "Kenya",
+        "latitude": -0.91,
+        "longitude": 36.33,
+        "description": "Look across the open valley floor for groups of large, pale antelope moving between grazing areas. Both sexes have short, twisted horns.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch quietly from designated roads or paths. If wildlife is crossing a cycling or walking route, stop and let it move through."
+      },
+      {
+        "location": "Mountain Zebra National Park",
+        "country": "South Africa",
+        "latitude": -32.224,
+        "longitude": 25.48,
+        "description": "Scan the grassy slopes and plateaux for these heavy, tawny antelope. They can be surprisingly wary, so a distant group is often best watched through binoculars.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use the park’s viewing loops and designated stopping points. Leave feeding groups room to cross between the grasslands and cover."
+      }
+    ]
+  },
+  {
+    "name": "Pronghorn",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Pronghorn",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Yellowstone National Park, Lamar Valley",
+        "country": "United States",
+        "latitude": 44.9,
+        "longitude": -110.23,
+        "description": "Often called American antelope, pronghorn belong to a family of their own. Look for white rumps on the open summer grasslands. Most move towards lower ground near Gardiner in winter.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [6, 7, 8],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use pull-outs and watch from a distance. Leave the road clear while herds cross and avoid closing in on rutting or resting animals."
+      },
+      {
+        "location": "Badlands National Park, Sage Creek Rim Road",
+        "country": "United States",
+        "latitude": 43.88,
+        "longitude": -102.32,
+        "description": "Check the rolling grasslands west of the main formations. Pronghorn favour open country where they can spot movement from a long way off.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Scan from the roadside overlooks or another permitted pull-out. Leave wildlife enough space to move across the road or back onto the prairie."
+      }
+    ]
+  },
+  {
+    "name": "Wild Bactrian camel",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild camelids",
+    "subtype": "Wild camel",
+    "sites": [
+      {
+        "location": "Great Gobi A Strictly Protected Area, Bayantooroi",
+        "country": "Mongolia",
+        "latitude": 44.925,
+        "longitude": 96.752,
+        "description": "Bayantooroi is the reserve headquarters. Wild camels are a separate species from the domestic Bactrian camels commonly seen in Mongolia. Only consider an authorised expedition with the reserve. Even experienced teams may spend days scanning the desert without finding one. Never pursue a herd or wait at a water source.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use the pin as the reserve’s gateway. Enter only with authorisation, and leave water sources clear of vehicles and waiting visitors."
+      }
+    ]
+  },
+  {
+    "name": "Guanaco",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild camelids",
+    "subtype": "Guanaco",
+    "sites": [
+      {
+        "location": "Torres del Paine National Park, Laguna Amarga",
+        "country": "Chile",
+        "latitude": -50.98,
+        "longitude": -72.801,
+        "description": "Family groups graze the open steppe near the eastern entrance. Look for a lone animal standing on a ridge while the rest of the group feeds below.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from marked routes near the entrance. Give family groups room to cross between the lagoon and open slopes."
+      },
+      {
+        "location": "Península Valdés, Istmo Carlos Ameghino",
+        "country": "Argentina",
+        "latitude": -42.51,
+        "longitude": -64.8,
+        "description": "Look across the scrub on the approach to the peninsula and along the gravel roads beyond the visitor centre. Guanacos often stand close to fences before leaping across.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use designated roads and viewpoints. Slow down near fences and give guanacos time to cross without pressure."
+      }
+    ]
+  },
+  {
+    "name": "Vicuña",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild camelids",
+    "subtype": "Vicuña",
+    "sites": [
+      {
+        "location": "Chimborazo Fauna Production Reserve",
+        "country": "Ecuador",
+        "latitude": -1.47,
+        "longitude": -78.85,
+        "description": "Watch the open páramo on the approach to the lower refuge. The vicuñas here descend from a reintroduction programme. Slow down on the road as small groups often cross together.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Watch from roads or marked routes and let vicuñas cross at their own pace. Avoid drawing them towards visitors with food."
+      },
+      {
+        "location": "Salinas y Aguada Blanca National Reserve, Pampa Cañahuas",
+        "country": "Peru",
+        "latitude": -16.05,
+        "longitude": -71.4,
+        "description": "The high plains along the road from Arequipa towards the Colca Valley are good for watching family groups. Look for a slender neck, cinnamon back and white chest. Llamas and alpacas also graze in the region.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Stop only at established viewpoints. Leave groups room to move between open grazing areas and keep dogs away."
+      }
+    ]
+  },
+  {
+    "name": "Baird’s tapir",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Tapirs",
+    "subtype": "Baird’s tapir",
+    "sites": [
+      {
+        "location": "Corcovado National Park, Sirena",
+        "country": "Costa Rica",
+        "latitude": 8.481,
+        "longitude": -83.589,
+        "description": "On a guided walk, check shaded hollows, muddy pools and forest edges for Baird’s tapirs. Sirena can close in October. Confirm the current schedule with the park.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Follow the guide’s route and watch resting tapirs from the trail. Avoid entering secluded hollows or blocking their return to cover."
+      }
+    ]
+  },
+  {
+    "name": "Lowland tapir",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Tapirs",
+    "subtype": "Lowland tapir",
+    "sites": [
+      {
+        "location": "Northern Pantanal, Transpantaneira",
+        "country": "Brazil",
+        "latitude": -16.51,
+        "longitude": -56.72,
+        "description": "South American tapirs sometimes step onto the raised road or cross lodge tracks after dark. A guided evening drive gives you a chance of seeing one moving between forest and wetland. Flooding can cut off side roads.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Choose a drive that keeps to established roads and leaves tapirs room to cross. Ask the guide to keep artificial lighting brief and indirect."
+      },
+      {
+        "location": "Cristalino River reserve, Alta Floresta",
+        "country": "Brazil",
+        "latitude": -9.598,
+        "longitude": -55.931,
+        "description": "Scan muddy river margins on quiet boat trips and ask the guides about forest observation hides. A fresh set of tracks on the bank is much more common than a clear view of the animal.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use the authorised hides and quiet boat trips. Keep banks and access points clear for tapirs coming to the water."
+      }
+    ]
+  },
+  {
+    "name": "Malayan tapir",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Tapirs",
+    "subtype": "Malayan tapir",
+    "sites": [
+      {
+        "location": "Taman Negara, Kuala Tahan",
+        "country": "Malaysia",
+        "latitude": 4.385,
+        "longitude": 102.4,
+        "description": "Ask park staff about approved observation hides overlooking mineral licks. A tapir can be difficult to see in the dark forest, despite its pale saddle. Some animals have become accustomed to visitors near accommodation.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Watch from designated hides. Some tapirs around accommodation have become accustomed to people, so skip close encounters and never offer food."
+      }
+    ]
+  },
+  {
+    "name": "Mountain tapir",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Tapirs",
+    "subtype": "Mountain tapir",
+    "sites": [
+      {
+        "location": "Papallacta, eastern Andes",
+        "country": "Ecuador",
+        "latitude": -0.378,
+        "longitude": -78.14,
+        "description": "The cloud forest and high grassland around Papallacta offer a slim chance of spotting this woolly tapir. Search open slopes from permitted roads and trails with a local naturalist. Sightings can be brief and mist often obscures the hillside.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Stay on permitted trails or roads. Scan from a distance and give tapirs room to move back into the cloud forest."
+      }
+    ]
+  },
+  {
+    "name": "Wild yak",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cattle",
+    "subtype": "Yak",
+    "sites": [
+      {
+        "location": "Hoh Xil, Qinghai–Tibet Highway via Kunlun Pass",
+        "country": "China",
+        "latitude": 35.633,
+        "longitude": 94.067,
+        "description": "Scan the open plateau from permitted roadside stops on the G109 south of Golmud. Solitary wild bulls sometimes appear in the buffer zone. Domestic yaks are much more common, so check identification with an experienced guide. Confirm current access restrictions and stay outside the protected core.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Use permitted roadside viewpoints outside the reserve core. Avoid off-road driving or following wild yaks across the plateau."
+      }
+    ]
+  },
+  {
+    "name": "Przewalski’s horse",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild horses",
+    "subtype": "Przewalski’s horse",
+    "sites": [
+      {
+        "location": "Hustai National Park",
+        "country": "Mongolia",
+        "latitude": 47.7,
+        "longitude": 105.9,
+        "description": "Known locally as takhi, these reintroduced wild horses often descend from the hills to drink and graze in the valleys towards evening. Scan the ridgelines earlier in the day for their upright dark manes.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Follow park rules and watch from authorised roads or viewpoints. Leave the horses’ evening access to grazing and water undisturbed."
+      },
+      {
+        "location": "Great Gobi B Strictly Protected Area, Takhiin Tal",
+        "country": "Mongolia",
+        "latitude": 45.537,
+        "longitude": 93.651,
+        "description": "The reintroduced herds range across a vast stretch of desert steppe. Arrange a ranger-led visit through the protected area and allow time to search. Roads and visitor access depend on local conditions.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Arrange visits with the reserve. Use a scope and keep horses’ routes to water and across the steppe clear."
+      }
+    ]
+  },
+  {
+    "name": "Mustang",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild horses",
+    "subtype": "Feral horse",
+    "sites": [
+      {
+        "location": "Onaqui Mountains, Simpson Springs",
+        "country": "United States",
+        "latitude": 40.035,
+        "longitude": -112.782,
+        "description": "These free-roaming horses descend from domestic stock. Look over the open range along the Pony Express Road. Horses accustomed to people can draw crowds seeking close photographs.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Keep at least 100 feet away and never chase, feed or touch the horses. Let them approach water without people standing in the way."
+      }
+    ]
+  },
+  {
+    "name": "Assateague horse",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild horses",
+    "subtype": "Feral horse",
+    "sites": [
+      {
+        "location": "Assateague Island National Seashore, Maryland",
+        "country": "United States",
+        "latitude": 38.21,
+        "longitude": -75.155,
+        "description": "The Maryland herd lives freely on the barrier island and descends from domestic horses. Feeding by visitors has encouraged horses to search campsites for food, putting both animals and people at risk.",
+        "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethics": "ethical-concerns",
+        "ethicsNote": "Stay at least 40 feet away, secure your food and avoid contact even if the horses approach. Habituated horses sometimes search campsites for food."
+      }
+    ]
+  },
+  {
+    "name": "Sable Island horse",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild horses",
+    "subtype": "Feral horse",
+    "sites": [
+      {
+        "location": "Sable Island National Park Reserve",
+        "country": "Canada",
+        "latitude": 43.93,
+        "longitude": -60.01,
+        "description": "Free-roaming horses descended from domestic animals graze the dunes and grasslands of this remote Atlantic island. Visits need advance arrangements with Parks Canada, and landings depend on weather.",
+        "possibleMonths": [6, 7, 8, 9, 10],
+        "bestMonths": [],
+        "likelihood": null,
+        "experience": null,
+        "links": [],
+        "ethicsNote": "Follow Parks Canada’s visit conditions, keep at least 20 metres away from horses and leave dune vegetation undisturbed."
       }
     ]
   }
