@@ -169,37 +169,6 @@
     ]
   },
   {
-    "name": "Reef fish",
-    "image": "reef-safe-sunscreens/reef-safe-sunscreens.jpg",
-    "group": "Fish",
-    "habitat": "Marine",
-    "type": "Reef fish",
-    "subtype": null,
-    "sites": [
-      {
-        "location": "Tubbataha Reefs",
-        "country": "Philippines",
-        "latitude": 8.89,
-        "longitude": 119.86,
-        "description": "Liveaboard dive trips reach these remote reefs in the Sulu Sea. Look for schools of reef fish along the coral walls and drop-offs.",
-        "possibleMonths": [
-          3,
-          4,
-          5,
-          6
-        ],
-        "bestMonths": [
-          3,
-          4,
-          5
-        ],
-        "likelihood": null,
-        "experience": "tubbataha",
-        "links": []
-      }
-    ]
-  },
-  {
     "name": "Humpback whales",
     "group": "Mammal",
     "habitat": "Marine",
@@ -840,6 +809,326 @@
           12
         ],
         "bestMonths": [],
+        "likelihood": "Very Unlikely",
+        "experience": null,
+        "links": []
+      }
+    ]
+  },
+  {
+    "name": "Sri Lankan leopards",
+    "image": null,
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Wild cats",
+    "subtype": "Leopard",
+    "sites": [
+      {
+        "location": "Yala National Park (Block 1)",
+        "country": "Sri Lanka",
+        "latitude": 6.55,
+        "longitude": 81.5,
+        "description": "Block 1 has the highest leopard density in Sri Lanka and the best chance of a sighting. It is also the busiest park: hundreds of jeeps a day in peak season, and a leopard sighting quickly draws a pack of jeeps. Blocks 1 and 2 usually close for part of September and October. February to July gives the best odds.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11,
+          12
+        ],
+        "bestMonths": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "likelihood": "Very Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Wilpattu National Park",
+        "country": "Sri Lanka",
+        "latitude": 8.433,
+        "longitude": 80,
+        "description": "A wilder, quieter park than Yala and often recommended as the best alternative. At 1,317 sq km it is Sri Lanka's largest national park, with far fewer jeeps than Yala. Leopards are here in good numbers (a 2018 survey estimated about 144), but thick forest around the villus makes sightings less predictable. Best from February to September; give it a full day or more.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "likelihood": "Likely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Kumana National Park",
+        "country": "Sri Lanka",
+        "latitude": 6.513,
+        "longitude": 81.688,
+        "description": "Quieter and wilder than Yala, with a fraction of the visitors and long stretches without another jeep. Leopard sightings are less reliable than in Yala or Wilpattu, but there is still a decent chance; a 2025 camera-trap study estimated about 41 leopards per 100 sq km in the eastern part. Good if you want a less touristy trip and are happy with a lower chance, or keep another park as a backup. Best from February to September, and April to July for the birds at Kumana Villu.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "likelihood": "Reasonable",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Horton Plains National Park",
+        "country": "Sri Lanka",
+        "latitude": 6.8,
+        "longitude": 80.8,
+        "description": "Leopards live on this high, misty plateau, but sightings are rare and there are no jeep safaris here, only walking trails. Go at dawn before the mist closes in for the best chance. Most visitors come for World's End and Baker's Falls. The plateau is clearest from January to March.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          1,
+          2,
+          3
+        ],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Wasgamuwa National Park",
+        "country": "Sri Lanka",
+        "latitude": 7.717,
+        "longitude": 80.933,
+        "description": "A quiet dry-zone park of about 393 sq km with very few visitors. Leopards are present but rarely seen, though a 2018 camera-trap study recorded 21 in one part of the park. Best from June to September, when water dries up and animals gather near the tanks and rivers.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Gal Oya National Park",
+        "country": "Sri Lanka",
+        "latitude": 7.217,
+        "longitude": 81.367,
+        "description": "A remote park around Senanayake Samudra, Sri Lanka's largest reservoir. Leopards live here and camera traps have recorded several, but they are seldom seen; dawn drives offer the best chance. The dry season from May to September concentrates wildlife near the water. Visited by jeep and by boat.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Lunugamvehera National Park",
+        "country": "Sri Lanka",
+        "latitude": 6.46,
+        "longitude": 81.21,
+        "description": "A quiet park that links Yala with Udawalawe. Leopards are present but at low density and are rarely seen, so do not plan a trip around them. Most visitors come for elephants and birds around the reservoir. Best from May to September in the dry season.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "likelihood": "Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Udawalawe National Park",
+        "country": "Sri Lanka",
+        "latitude": 6.438,
+        "longitude": 80.888,
+        "description": "Leopards live in the park, but sightings are very rare; this is elephant country. Come for the elephants, which are seen year-round, and treat a leopard as a bonus. The driest months are about May to September.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "likelihood": "Very Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Minneriya National Park",
+        "country": "Sri Lanka",
+        "latitude": 7.979,
+        "longitude": 80.849,
+        "description": "Leopards live in the park but are very rarely spotted. The main draw is the elephant gathering at the reservoir from about July to October, so treat a leopard as a long shot. Best in the dry months, roughly July to October.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "likelihood": "Very Unlikely",
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Kaudulla National Park",
+        "country": "Sri Lanka",
+        "latitude": 8.161,
+        "longitude": 80.905,
+        "description": "Leopards are present but very rarely seen. Visit from about August to November for the elephant herds around the reservoir, not for leopards. Best in the dry months, roughly August to November.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          8,
+          9,
+          10,
+          11
+        ],
         "likelihood": "Very Unlikely",
         "experience": null,
         "links": []

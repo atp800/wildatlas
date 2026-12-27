@@ -183,7 +183,6 @@
 .wildlife .map-pin:not(:has(img, svg)):not(.region) { width: 18px; height: 18px; }
 .local .wildlife .map-pin:has(img) { width: 44px; height: 44px; }
 .travel-map:not(.local) .wildlife .map-pin span { display: none; }
-.wildlife .map-pin[data-name="Reef fish"] span { left: auto; right: calc(100% + 8px); }
 .travel-map .map-pin.region { background: var(--gold); color: #113a41; }
 .travel-map .map-pin.region:hover { background: #ffdf9c; }
 .wildlife .map-pin img { width: 100%; height: 100%; border-radius: 50%; }
@@ -359,7 +358,6 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   .route .region span { right: -13px; }
   .map-pin[data-point="wildlife1"] span { left: auto; right: 0; top: calc(100% + 9px); }
   .map-pin[data-point="wildlife0"] span { top: -24px; left: 0; }
-  .wildlife .map-pin[data-name="Reef fish"] span { top: calc(100% + 9px); left: 0; right: auto; }
   .place.minor { display: none; }
   .place { font-size: 10px; }
   .sea { font-size: 13px; }

@@ -70,8 +70,8 @@ const wildlifeSites = sitesByAnimal.flat().map((site, index) => {
     experience,
   };
 });
-const typeIcons: Record<string, 'fish' | 'shark' | 'whale' | 'bird' | 'bear' | 'cat' | 'wildlife'> = {
-  'Reef fish': 'fish', Sharks: 'shark', Whales: 'whale', Seabirds: 'bird', Bears: 'bear', 'Wild cats': 'cat',
+const typeIcons: Record<string, 'shark' | 'whale' | 'bird' | 'bear' | 'cat' | 'wildlife'> = {
+  Sharks: 'shark', Whales: 'whale', Seabirds: 'bird', Bears: 'bear', 'Wild cats': 'cat',
 };
 const animalTypes = [...new Set(animals.map(animal => animal.type).filter(Boolean))]
   .sort((a, b) => a.localeCompare(b))
