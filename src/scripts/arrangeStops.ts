@@ -9,7 +9,8 @@ export function arrangeStops(
   center: { lon: number; lat: number }, width: number, height: number, labelSizes: StopLabelSizes,
 ) {
   const gap = width <= 610 ? 30 : 36;
-  const stops = pins.map(pin => {
+  // Hidden markers for a repeated place share the pin of its first stop.
+  const stops = pins.filter(pin => !pin.hidden).map(pin => {
     const x = width / 2 + (Number(pin.dataset.lon) - center.lon) * scale;
     const y = height / 2 - (Number(pin.dataset.lat) - center.lat) * verticalScale;
     const label = pin.querySelector('span')!;
@@ -18,7 +19,9 @@ export function arrangeStops(
       size = { width: label.offsetWidth, height: label.offsetHeight };
       labelSizes.set(label, size);
     }
-    return { pin, x, y, ox: x, oy: y, label, w: size.width, h: size.height };
+    // Pins are round bubbles, or a wider pill for a repeated place.
+    const pw = Math.max(gap, pin.offsetWidth + 10);
+    return { pin, x, y, ox: x, oy: y, label, w: size.width, h: size.height, pw };
   });
 
   for (let pass = 0; pass < 40; pass++) {
@@ -28,9 +31,10 @@ export function arrangeStops(
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const distance = Math.hypot(dx, dy);
-        if (distance >= gap - .1) continue;
+        const min = (a.pw + b.pw) / 2;
+        if (distance >= min - .1) continue;
         const angle = Math.atan2(dy, dx);
-        const push = (gap - distance) / 2;
+        const push = (min - distance) / 2;
         a.x -= Math.cos(angle) * push;
         b.x += Math.cos(angle) * push;
         a.y -= Math.sin(angle) * push;
@@ -43,7 +47,7 @@ export function arrangeStops(
 
   // Give each label the first free space alongside its pin. The full name
   // stays available in the stop list and selection card at every zoom level.
-  const boxes: Box[] = stops.map(({x, y}) => ({x, y, w: gap, h: gap}));
+  const boxes: Box[] = stops.map(({x, y, pw}) => ({x, y, w: pw, h: gap}));
   const mid = (Math.min(...stops.map(s => s.x)) + Math.max(...stops.map(s => s.x))) / 2;
   const bottom = width <= 610 ? 110 : 145;
   for (const { pin, x, y, ox, oy, label, w, h } of stops) {

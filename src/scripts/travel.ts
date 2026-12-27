@@ -5,7 +5,7 @@ import { renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildli
 import { countLabel, createAnimalSection, fillAnimalSection, groupAnimalsByType, icon, type SidebarAnimals } from './wildlifeSidebar';
 import { createRouteNode } from './routeSidebar';
 import { createTransferChip } from './transferView';
-import { routes, stopId, percentPosition, routePath, type RouteNode } from '../data/travel';
+import { routes, stopId, stopPlaces, percentPosition, routePath, type RouteNode } from '../data/travel';
 import type { WildlifeSite } from '../data/wildlifeSites';
 
 const layout = document.querySelector<HTMLElement>('.travel-layout')!;
@@ -20,16 +20,21 @@ const expanded = layout.querySelector<HTMLDialogElement>('#expanded-map')!;
 const resizeButton = map.querySelector<HTMLButtonElement>('.map-size')!;
 const tabs = layout.querySelectorAll<HTMLButtonElement>('[data-tab]');
 const pointButtons = new Map<string, HTMLButtonElement[]>();
+const pointIds = (button: HTMLButtonElement) =>
+  button.dataset.points ? button.dataset.points.split(' ') : button.dataset.point ? [button.dataset.point] : [];
 function registerPoint(button: HTMLButtonElement) {
-  const point = button.dataset.point!;
-  const buttons = pointButtons.get(point) ?? [];
-  buttons.push(button);
-  pointButtons.set(point, buttons);
+  for (const point of pointIds(button)) {
+    const buttons = pointButtons.get(point) ?? [];
+    buttons.push(button);
+    pointButtons.set(point, buttons);
+  }
 }
 function unregisterPoint(button: HTMLButtonElement) {
-  const buttons = button.dataset.point ? pointButtons.get(button.dataset.point) : undefined;
-  const index = buttons?.indexOf(button) ?? -1;
-  if (index >= 0) buttons!.splice(index, 1);
+  for (const point of pointIds(button)) {
+    const buttons = pointButtons.get(point);
+    const index = buttons?.indexOf(button) ?? -1;
+    if (index >= 0) buttons!.splice(index, 1);
+  }
 }
 for (const button of layout.querySelectorAll<HTMLButtonElement>('button[data-point]')) registerPoint(button);
 let selectedPoint = '';
@@ -522,19 +527,36 @@ function createRouteTrail(id: string) {
   svg.append(path);
   newTrail.append(svg);
   const pins = document.createDocumentFragment();
+  const repeats = stopPlaces(route.points);
   route.points.forEach((point, index) => {
+    const group = repeats.get(index);
     const button = document.createElement('button');
+    // A repeated place gets one pill with every stop number. Later stops at
+    // that place stay as hidden markers for the stop steps.
+    if (group && group[0] !== index) {
+      button.hidden = true;
+      button.dataset.point = stopId(id, index);
+      button.dataset.lon = String(point.longitude);
+      button.dataset.lat = String(point.latitude);
+      button.dataset.title = point.name;
+      pins.append(button);
+      return;
+    }
     button.className = 'map-pin stop-pin';
+    if (group) button.classList.add('repeat');
     const at = percentPosition(point.longitude, point.latitude);
     button.style.left = at.left;
     button.style.top = at.top;
     button.dataset.point = stopId(id, index);
+    if (group) button.dataset.points = group.map(i => stopId(id, i)).join(' ');
     button.dataset.lon = String(point.longitude);
     button.dataset.lat = String(point.latitude);
     button.dataset.title = point.name;
-    button.setAttribute('aria-label', (index + 1) + '. ' + point.name);
+    button.setAttribute('aria-label', group
+      ? 'Stops ' + group.map(i => i + 1).join(' and ') + ': ' + point.name
+      : (index + 1) + '. ' + point.name);
     button.setAttribute('aria-pressed', 'false');
-    button.append(String(index + 1));
+    button.append(group ? group.map(i => i + 1).join(', ') : String(index + 1));
     const label = document.createElement('span');
     label.textContent = point.short ?? point.name;
     button.append(label);
@@ -602,11 +624,18 @@ function renderRouteStops(route: RouteNode) {
   for (const old of content.querySelectorAll<HTMLButtonElement>('button[data-point]')) unregisterPoint(old);
   content.replaceChildren(description, list);
   if (route.onward) {
-    const onward = document.createElement('button');
-    onward.className = 'travel-action';
-    onward.dataset.route = route.onward.route;
-    onward.append(route.onward.label, icon('arrow'));
-    content.append(onward);
+    if (route.onward.route) {
+      const onward = document.createElement('button');
+      onward.className = 'travel-action';
+      onward.dataset.route = route.onward.route;
+      onward.append(route.onward.label, icon('arrow'));
+      content.append(onward);
+    } else {
+      const onward = document.createElement('p');
+      onward.className = 'route-onward-label';
+      onward.textContent = route.onward.label;
+      content.append(onward);
+    }
     if (route.onward.legs?.length) {
       const transfer = document.createElement('div');
       transfer.className = 'route-transfer';

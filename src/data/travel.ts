@@ -70,7 +70,7 @@ interface RouteSource {
   parts?: string[];
   // Transfer options for the legs between one part and the next, when a route joins parts.
   joins?: TransferOption[][];
-  onward?: { route: string; label: string; legs?: TransferOption[] };
+  onward?: { route?: string; label: string; legs?: TransferOption[] };
 }
 
 export type RouteLevel = 'international' | 'national' | 'regional';
@@ -88,7 +88,7 @@ export interface RouteNode {
   // Transfer options for each leg: legs[i] is the leg from points[i] to points[i + 1].
   legs: TransferOption[][];
   children: RouteNode[];
-  onward?: { route: string; label: string; legs?: TransferOption[] };
+  onward?: { route?: string; label: string; legs?: TransferOption[] };
 }
 
 // Thailand to Laos: shared by the Southeast Asia route and the Thailand onward link.
@@ -96,6 +96,17 @@ const thailandToLaos: TransferOption[] = [
   { mode: 'boat', label: 'Slow boat', note: 'from Chiang Khong' },
   { mode: 'bus', label: 'Night bus', note: 'direct' },
   { mode: 'plane', label: 'Flight', note: 'direct' },
+];
+
+// Koh Lipe to Bangkok: shared by the Thailand route and the South Thailand onward link.
+const kohLipeToBangkok: TransferOption[] = [
+  { mode: 'boat', label: 'Speedboat + minivan + flight', note: 'via Pak Bara and Hat Yai' },
+];
+
+// Flores back to Bali: shared by the Indonesia and Bali routes.
+const floresToBali: TransferOption[] = [
+  { mode: 'plane', label: 'Flight', note: 'direct' },
+  { mode: 'plane', label: 'Flight + private transfer', note: 'via Denpasar' },
 ];
 
 const routeSources: RouteSource[] = [
@@ -108,7 +119,7 @@ const routeSources: RouteSource[] = [
     points: [
       { name: 'Thailand', detail: 'Start in Bangkok', longitude: 100.5, latitude: 13.75 },
       { name: 'Laos', longitude: 100.41, latitude: 20.28 },
-      { name: 'Vietnam', detail: 'Start in Hanoi', longitude: 105.85, latitude: 21.03 },
+      { name: 'Vietnam', detail: 'Start in Ho Chi Minh City', longitude: 105.85, latitude: 21.03 },
       { name: 'The Philippines', short: 'Philippines', detail: 'Start in Coron', longitude: 120.2, latitude: 12 },
       { name: 'Indonesia', detail: 'Start in Bali', longitude: 115.14, latitude: -8.65 },
     ],
@@ -118,6 +129,14 @@ const routeSources: RouteSource[] = [
       [{ mode: 'plane', label: 'Flight' }],
       [{ mode: 'plane', label: 'Flight' }],
     ],
+    onward: {
+      route: 'thailand',
+      label: 'Return to Thailand',
+      legs: [
+        { mode: 'plane', label: 'Flight', note: 'direct' },
+        { mode: 'plane', label: 'Flight', note: 'via Kuala Lumpur' },
+      ],
+    },
   },
   {
     id: 'thailand',
@@ -125,9 +144,7 @@ const routeSources: RouteSource[] = [
     description: 'Island-hop south from Bangkok to Koh Lipe, return to Bangkok, then head north through Ayutthaya, Sukhothai and the mountains to Chiang Rai.',
     parts: ['thailand-south', 'thailand-north'],
     // Koh Lipe is the last stop in the south and Bangkok is the first in the north.
-    joins: [
-      [{ mode: 'boat', label: 'Speedboat + minivan + flight', note: 'via Pak Bara and Hat Yai' }],
-    ],
+    joins: [kohLipeToBangkok],
     onward: { route: 'laos', label: 'Continue to Laos', legs: thailandToLaos },
   },
   {
@@ -161,6 +178,7 @@ const routeSources: RouteSource[] = [
       [{ mode: 'van', label: 'Minivan' }, { mode: 'boat', label: 'Ferry' }],
       [{ mode: 'boat', label: 'Speedboat' }],
     ],
+    onward: { route: 'thailand-north', label: 'Continue to North Thailand', legs: kohLipeToBangkok },
   },
   {
     id: 'thailand-north',
@@ -214,46 +232,65 @@ const routeSources: RouteSource[] = [
       [{ mode: 'bus', label: 'Local bus' }, { mode: 'bus', label: 'Night bus' }, { mode: 'car', label: 'Private transfer' }],
       [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }, { mode: 'car', label: 'Private transfer' }],
     ],
+    onward: {
+      route: 'vietnam',
+      label: 'Continue to Vietnam',
+      legs: [
+        { mode: 'bus', label: 'Night bus', note: 'via Cambodia' },
+        { mode: 'plane', label: 'Flight', note: 'from Pakse' },
+      ],
+    },
   },
   {
     id: 'vietnam',
     title: 'Vietnam',
-    description: 'Start in Hanoi and head into the northern mountains. Follow the coast south, turning inland for Da Lat and finishing on Phu Quoc.',
+    description: 'Start in Ho Chi Minh City and explore the Mekong Delta and Phu Quoc. Head up the coast from Mui Ne to Hoi An and Da Nang, continue north through Hue, Phong Nha and Ninh Binh, then finish in Hanoi and the northern mountains of Ha Giang, Cao Bang and Sapa.',
     points: [
-      { name: 'Hanoi', longitude: 105.85, latitude: 21.03 },
-      { name: 'Sapa', longitude: 103.84, latitude: 22.34 },
-      { name: 'Ha Giang', longitude: 104.98, latitude: 22.82 },
-      { name: 'Cao Bang', longitude: 106.25, latitude: 22.67 },
-      { name: 'Ha Long Bay / Cat Ba', short: 'Cat Ba', longitude: 107.05, latitude: 20.73 },
-      { name: 'Ninh Binh / Tam Coc', short: 'Ninh Binh', longitude: 105.94, latitude: 20.22 },
-      { name: 'Phong Nha', longitude: 106.31, latitude: 17.61 },
-      { name: 'Hue', longitude: 107.59, latitude: 16.46 },
-      { name: 'Da Nang', longitude: 108.2, latitude: 16.05 },
-      { name: 'Hoi An', longitude: 108.33, latitude: 15.88 },
-      { name: 'Nha Trang', longitude: 109.2, latitude: 12.24, via: [[109.22, 13.77]] },
-      { name: 'Da Lat', longitude: 108.44, latitude: 11.94 },
-      { name: 'Mui Ne', longitude: 108.29, latitude: 10.93 },
       { name: 'Ho Chi Minh City', longitude: 106.7, latitude: 10.78 },
       { name: 'Mekong Delta', longitude: 105.78, latitude: 10.04, detail: 'Explore the delta from Can Tho' },
       { name: 'Phu Quoc', longitude: 103.97, latitude: 10.22, via: [[104.48, 10.38]] },
+      { name: 'Ho Chi Minh City', longitude: 106.7, latitude: 10.78 },
+      { name: 'Mui Ne', longitude: 108.29, latitude: 10.93 },
+      { name: 'Da Lat', longitude: 108.44, latitude: 11.94 },
+      { name: 'Nha Trang', longitude: 109.2, latitude: 12.24 },
+      { name: 'Hoi An', longitude: 108.33, latitude: 15.88, via: [[109.22, 13.77]] },
+      { name: 'Da Nang', longitude: 108.2, latitude: 16.05 },
+      { name: 'Hue', longitude: 107.59, latitude: 16.46 },
+      { name: 'Phong Nha', longitude: 106.31, latitude: 17.61 },
+      { name: 'Ninh Binh / Tam Coc', short: 'Ninh Binh', longitude: 105.94, latitude: 20.22 },
+      { name: 'Ha Long Bay / Cat Ba', short: 'Cat Ba', longitude: 107.05, latitude: 20.73 },
+      { name: 'Hanoi', longitude: 105.85, latitude: 21.03 },
+      { name: 'Ha Giang', longitude: 104.98, latitude: 22.82 },
+      { name: 'Cao Bang', longitude: 106.25, latitude: 22.67 },
+      { name: 'Sapa', longitude: 103.84, latitude: 22.34 },
     ],
     legs: [
-      [{ mode: 'bus', label: 'Night bus' }, { mode: 'train', label: 'Night train' }, { mode: 'van', label: 'Minivan' }],
-      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Local bus + ferry' }, { mode: 'van', label: 'Minivan' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Night bus' }, { mode: 'train', label: 'Train + local bus' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Local bus' }, { mode: 'train', label: 'Train + local bus' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'train', label: 'Train' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Night bus' }, { mode: 'train', label: 'Train' }, { mode: 'plane', label: 'Flight' }],
-      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }],
       [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
       [{ mode: 'bus', label: 'Coach + ferry', note: 'via Ha Tien' }, { mode: 'van', label: 'Group transfer', note: 'via Ha Tien' }, { mode: 'car', label: 'Private transfer', note: 'via Ha Tien' }],
+      [{ mode: 'boat', label: 'Ferry + coach', note: 'via Ha Tien' }, { mode: 'plane', label: 'Flight', note: 'direct' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Night bus' }, { mode: 'train', label: 'Train' }, { mode: 'plane', label: 'Flight' }],
+      [{ mode: 'scooter', label: 'One-way moped hire', note: 'via Hai Van Pass' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'train', label: 'Train' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'train', label: 'Train + local bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Night bus' }, { mode: 'train', label: 'Train + local bus' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus + ferry' }, { mode: 'van', label: 'Minivan' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Local bus + ferry' }, { mode: 'van', label: 'Minivan + ferry' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Night bus' }, { mode: 'van', label: 'Minivan' }, { mode: 'bus', label: 'Local bus' }],
+      [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'bus', label: 'Night bus', note: 'via Hanoi' }, { mode: 'train', label: 'Night bus + night train', note: 'via Hanoi' }, { mode: 'van', label: 'Minivan', note: 'via Hanoi' }],
     ],
+    onward: {
+      route: 'philippines',
+      label: 'Continue to The Philippines',
+      legs: [
+        { mode: 'bus', label: 'Night bus + flight', note: 'via Hanoi' },
+        { mode: 'train', label: 'Night train + flight', note: 'via Hanoi' },
+        { mode: 'van', label: 'Minivan + flight', note: 'via Hanoi' },
+      ],
+    },
   },
   {
     id: 'philippines',
@@ -272,12 +309,18 @@ const routeSources: RouteSource[] = [
       [{ mode: 'boat', label: 'Ferry' }, { mode: 'plane', label: 'Flight + van' }, { mode: 'car', label: 'Private transfer' }],
       [{ mode: 'bus', label: 'Coach + van' }, { mode: 'plane', label: 'Flight' }, { mode: 'car', label: 'Private transfer' }],
     ],
+    onward: {
+      route: 'indonesia',
+      label: 'Continue to Indonesia',
+      legs: [{ mode: 'plane', label: 'Flight', note: 'via Manila' }],
+    },
   },
   {
     id: 'indonesia',
     title: 'Indonesia',
     description: 'Island-hop east from Bali through Lombok, Komodo and Flores.',
     parts: ['bali'],
+    onward: { label: 'Return to Bali', legs: floresToBali },
   },
   {
     id: 'bali',
@@ -312,6 +355,7 @@ const routeSources: RouteSource[] = [
       [{ mode: 'boat', label: 'Group boat tour', note: 'via Sumbawa' }, { mode: 'plane', label: 'Flight', note: 'direct' }, { mode: 'boat', label: 'Private boat', note: 'via Sumbawa' }],
       [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Speedboat' }],
     ],
+    onward: { label: 'Return to Bali', legs: floresToBali },
   },
 ];
 
@@ -363,6 +407,23 @@ function flattenRoutes(nodes: RouteNode[]): RouteNode[] {
 export const routes: RouteNode[] = flattenRoutes(routeTree);
 
 export const stopId = (routeId: string, index: number) => 'route-' + routeId + '-' + index;
+
+// Stops of a route that share a place. Each entry maps a stop index to all stop
+// indexes at that place, in travel order. Single stops have no entry.
+export function stopPlaces(points: Stop[]) {
+  const places = new Map<string, number[]>();
+  points.forEach((point, index) => {
+    const key = [point.name, point.longitude, point.latitude].join('|');
+    const indices = places.get(key) ?? [];
+    indices.push(index);
+    places.set(key, indices);
+  });
+  const result = new Map<number, number[]>();
+  for (const indices of places.values()) {
+    if (indices.length > 1) for (const index of indices) result.set(index, indices);
+  }
+  return result;
+}
 
 // Equirectangular Natural Earth coastline, in hundredths of a degree.
 export function project(longitude: number, latitude: number) {

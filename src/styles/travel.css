@@ -588,6 +588,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .route-stops-list { padding: 0 5%; }
 .route-stops-list .travel-row:first-child { border-top: 0; }
 .route-itinerary > .travel-action { margin: 16px 5% 22px; }
+.route-itinerary > .route-onward-label { margin: 16px 5% 22px; font-size: 14px; font-weight: 500; }
 .route-itinerary > .route-transfer { margin: -8px 5% 22px; padding: 0; }
 .route-card .route-caption { display: inline-flex; align-items: center; gap: 8px; color: var(--secondary); font-size: 13px; }
 .route-caption:hover { text-decoration: underline; }
@@ -604,6 +605,13 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .stop[aria-pressed=true] .stop-index { border-color: currentColor; }
 .travel-layout .stop .travel-name { font-size: 20px; }
 .travel-map .stop-pin span { left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.travel-map .stop-pin.repeat {
+  width: auto;
+  min-width: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 .travel-map .stop-pin[aria-pressed=true] { background: #13383c; color: var(--gold); border-color: var(--gold); }
 .travel-map .stop-pin::before {
   content: '';
