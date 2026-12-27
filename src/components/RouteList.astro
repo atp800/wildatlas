@@ -25,7 +25,7 @@ const stopsLabel = (route: RouteNode) => route.level === 'international'
             {route.title}
           </span>
         </button>
-        <button class="route-stops" data-route-stops={route.id} aria-label={stopsLabel(route)}>
+        <button class="route-stops" data-route-stops={route.id} aria-label={stopsLabel(route)} aria-haspopup="dialog">
           {stopCount(route)}
         </button>
         {route.children.length > 0 && (

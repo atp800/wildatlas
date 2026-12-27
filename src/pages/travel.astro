@@ -176,7 +176,7 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
                         <button class:list={['map-pin', 'stop-pin', { repeat: !!group }]} style={position(point)} data-point={stopId(route.id, index)}
                           data-points={group ? group.map(i => stopId(route.id, i)).join(' ') : undefined}
                           data-lon={point.longitude} data-lat={point.latitude} data-title={point.name}
-                          aria-label={label} aria-pressed="false">
+                          aria-label={label} aria-pressed="false" aria-haspopup={group ? 'dialog' : undefined}>
                           {numbers}<span>{point.short ?? point.name}</span>
                         </button>
                       );
@@ -216,25 +216,23 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
               <Icon name="arrow" />
             </button>
             <div class="map-card route-card" hidden>
-              <div>
-                <button class="route-caption" data-open="route-stops" aria-haspopup="dialog"><span class="travel-label"></span><Icon name="chevron" /></button>
-                <span class="travel-name"></span>
-                <small></small>
+              <div class="route-card-summary">
+                <span data-route-photo hidden></span>
+                <div>
+                  <span class="travel-label"></span>
+                  <span class="travel-name"></span>
+                  <small></small>
+                </div>
               </div>
-              <button data-step="-1" aria-label="Previous stop"><Icon name="back" /></button>
-              <button data-step="1" aria-label="Next stop"><Icon name="arrow" /></button>
+              <div class="route-card-steps">
+                <button data-step="-1" aria-label="Previous stop"><Icon name="back" /></button>
+                <button data-step="1" aria-label="Next stop"><Icon name="arrow" /></button>
+              </div>
+              <div class="route-card-actions">
+                <button data-open="route-stops" aria-haspopup="dialog">View itinerary <Icon name="arrow" /></button>
+                <button data-route-experience aria-haspopup="dialog" hidden>View experience <Icon name="up" /></button>
+              </div>
             </div>
-            {leafRoutes.map(route => route.points.map((point, index) => point.experience && (
-              <button class="map-card" data-card={stopId(route.id, index)} data-open={'experience-' + point.experience} hidden>
-                <Image src={experiences[point.experience].image} width={180} height={180} alt="" />
-                <span>
-                  <span class="travel-label">Philippines</span>
-                  <span class="travel-name">{point.name}</span>
-                  <small>{point.detail} · View experience</small>
-                </span>
-                <Icon name="up" />
-              </button>
-            )))}
             <button class="map-card wildlife-card" hidden data-open="wildlife-details" aria-haspopup="dialog">
               <img width="180" height="180" alt="" hidden />
               <span>
@@ -297,7 +295,18 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
           <h2>Routes</h2>
           <button data-close aria-label="Close"><Icon name="close" /></button>
         </div>
+        <div class="route-picker-state" data-route-picker-state hidden>
+          <p data-route-picker-summary role="status"></p>
+          <button class="travel-action" data-clear-routes hidden>Clear filters <Icon name="close" /></button>
+        </div>
         <RouteList tree="dialog" />
+      </dialog>
+      <dialog class="travel-dialog" id="route-visits" aria-labelledby="route-visits-title">
+        <div class="dialog-heading">
+          <h2 id="route-visits-title"></h2>
+          <button data-close aria-label="Close"><Icon name="close" /></button>
+        </div>
+        <div class="route-visits-list" data-route-visits></div>
       </dialog>
       <dialog class="travel-dialog" id="route-stops" aria-label="Route stops">
         <div class="dialog-heading">
@@ -327,7 +336,7 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
             ))}
           </fieldset>
           <fieldset>
-            <legend>Country</legend>
+            <legend>Includes country</legend>
             {routeCountries.map(country => (
               <label>
                 <input type="checkbox" name="country" value={country} />

@@ -1,4 +1,4 @@
-export type StopLabelSizes = Map<HTMLSpanElement, { width: number; height: number }>;
+export type StopSizes = Map<HTMLButtonElement, { labelWidth: number; labelHeight: number; pinWidth: number }>;
 
 interface Box { x: number; y: number; w: number; h: number; }
 
@@ -6,7 +6,7 @@ interface Box { x: number; y: number; w: number; h: number; }
 // screen space and draw leaders back to their stops, even for small islands.
 export function arrangeStops(
   pins: HTMLButtonElement[], scale: number, verticalScale: number,
-  center: { lon: number; lat: number }, width: number, height: number, labelSizes: StopLabelSizes,
+  center: { lon: number; lat: number }, width: number, height: number, sizes: StopSizes,
 ) {
   const gap = width <= 610 ? 30 : 36;
   // Hidden markers for a repeated place share the pin of its first stop.
@@ -14,14 +14,14 @@ export function arrangeStops(
     const x = width / 2 + (Number(pin.dataset.lon) - center.lon) * scale;
     const y = height / 2 - (Number(pin.dataset.lat) - center.lat) * verticalScale;
     const label = pin.querySelector('span')!;
-    let size = labelSizes.get(label);
+    let size = sizes.get(pin);
     if (!size) {
-      size = { width: label.offsetWidth, height: label.offsetHeight };
-      labelSizes.set(label, size);
+      size = { labelWidth: label.offsetWidth, labelHeight: label.offsetHeight, pinWidth: pin.offsetWidth };
+      sizes.set(pin, size);
     }
     // Pins are round bubbles, or a wider pill for a repeated place.
-    const pw = Math.max(gap, pin.offsetWidth + 10);
-    return { pin, x, y, ox: x, oy: y, label, w: size.width, h: size.height, pw };
+    const pw = Math.max(gap, size.pinWidth + 10);
+    return { pin, x, y, ox: x, oy: y, label, w: size.labelWidth, h: size.labelHeight, pw };
   });
 
   for (let pass = 0; pass < 40; pass++) {

@@ -26,8 +26,11 @@ export function createRouteNode(route: RouteNode) {
   const stops = document.createElement('button');
   stops.className = 'route-stops';
   stops.dataset.routeStops = route.id;
-  stops.setAttribute('aria-label', 'Show stops in ' + route.title);
-  stops.textContent = countLabel(route.points.length, 'stop');
+  stops.setAttribute('aria-haspopup', 'dialog');
+  stops.setAttribute('aria-label', 'Show ' + (route.level === 'international' ? 'countries' : 'stops') + ' in ' + route.title);
+  stops.textContent = route.level === 'international'
+    ? route.points.length + (route.points.length === 1 ? ' country' : ' countries')
+    : countLabel(route.points.length, 'stop');
 
   row.append(select, stops);
 

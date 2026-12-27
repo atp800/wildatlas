@@ -3,7 +3,7 @@ import { transferIcons, type TransferOption } from '../data/transfers';
 const svgNs = 'http://www.w3.org/2000/svg';
 
 // One transfer option: a small mode icon and a short label.
-export function createTransferChip(option: TransferOption) {
+function createTransferChip(option: TransferOption) {
   const chip = document.createElement('span');
   chip.className = 'transfer-chip';
   const svg = document.createElementNS(svgNs, 'svg');
@@ -28,5 +28,41 @@ export function createTransferChip(option: TransferOption) {
     note.textContent = option.note;
     chip.append(note);
   }
+  if (option.duration) {
+    const duration = document.createElement('span');
+    duration.className = 'transfer-note';
+    duration.textContent = option.duration;
+    chip.append(duration);
+  }
   return chip;
+}
+
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+});
+
+export function createTransferGroup(options: TransferOption[], heading: string, label: string) {
+  const group = document.createElement('div');
+  group.className = 'route-transfer';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', label);
+  const title = document.createElement('p');
+  title.className = 'route-transfer-heading';
+  title.textContent = heading;
+  const chips = document.createElement('div');
+  chips.className = 'route-transfer-options';
+  chips.append(...options.map(createTransferChip));
+  group.append(title, chips);
+
+  const sources = new Map(options.flatMap(option => option.source ? [[option.source.url, option.source] as const] : []));
+  for (const source of sources.values()) {
+    const reference = document.createElement('small');
+    reference.className = 'route-transfer-source';
+    const checked = document.createElement('time');
+    checked.dateTime = source.checked;
+    checked.textContent = dateFormat.format(new Date(source.checked));
+    reference.append(source.label, ' · Checked ', checked);
+    group.append(reference);
+  }
+  return group;
 }

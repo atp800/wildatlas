@@ -1,10 +1,10 @@
-import { arrangeStops, type StopLabelSizes } from './arrangeStops';
+import { arrangeStops, type StopSizes } from './arrangeStops';
 import { atlasCoast } from './atlasCoast';
 import { wildlifeLabels, type LabelSite } from './wildlifeLabels';
 import { renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
 import { countLabel, createAnimalSection, fillAnimalSection, groupAnimalsByType, icon, type SidebarAnimals } from './wildlifeSidebar';
 import { createRouteNode } from './routeSidebar';
-import { createTransferChip } from './transferView';
+import { createTransferGroup } from './transferView';
 import { routes, stopId, stopPlaces, percentPosition, routePath, type RouteNode } from '../data/travel';
 import type { WildlifeSite } from '../data/wildlifeSites';
 
@@ -38,7 +38,7 @@ function unregisterPoint(button: HTMLButtonElement) {
 }
 for (const button of layout.querySelectorAll<HTMLButtonElement>('button[data-point]')) registerPoint(button);
 let selectedPoint = '';
-const cards = [...map.querySelectorAll<HTMLButtonElement>('[data-card]')];
+const routeOverview = map.querySelector<HTMLButtonElement>('[data-card="overview"]')!;
 const wildlifeCard = map.querySelector<HTMLButtonElement>('.wildlife-card')!;
 const wildlifeDialog = layout.querySelector<HTMLDialogElement>('#wildlife-details')!;
 const mapStatus = map.querySelector<HTMLElement>('.map-load-status')!;
@@ -59,11 +59,13 @@ let matchedPoints = new Set<string>();
 let mode: 'route' | 'wildlife' = 'route';
 const routePicker = layout.querySelector<HTMLDialogElement>('#routes')!;
 const routeStops = layout.querySelector<HTMLDialogElement>('#route-stops')!;
+const routeVisits = layout.querySelector<HTMLDialogElement>('#route-visits')!;
 const routeTrees = layout.querySelectorAll<HTMLElement>('[data-route-tree]');
 const routeSearch = layout.querySelector<HTMLInputElement>('.route-search')!;
 const routeFilters = layout.querySelector<HTMLDialogElement>('#route-filters')!;
 const routeForm = routeFilters.querySelector('form')!;
 const routeEmpty = layout.querySelector<HTMLElement>('[data-route-empty]')!;
+const routePickerState = routePicker.querySelector<HTMLElement>('[data-route-picker-state]')!;
 const routeById = new Map(routes.map(route => [route.id, route]));
 const routeSearchText = new Map(routes.map(route => [route.id,
   [route.title, route.country ?? '', route.description, ...route.points.map(point => point.name)]
@@ -78,7 +80,7 @@ let trail: HTMLElement | null = null;
 let stops: HTMLButtonElement[] = [];
 let currentStop = 0;
 let fitRoute = false;
-const routeLabelSizes: StopLabelSizes = new Map();
+const routeSizes: StopSizes = new Map();
 
 function showSection(section: string) {
   for (const tab of tabs) {
@@ -94,22 +96,34 @@ function selectPoint(point: string) {
     for (const button of pointButtons.get(point) ?? []) button.setAttribute('aria-pressed', 'true');
     selectedPoint = point;
   }
-  for (const card of cards) card.hidden = card.dataset.card !== point;
+  routeOverview.hidden = point !== 'overview' || mode !== 'route';
   renderWildlifeCard(wildlifeCard, mode === 'wildlife' ? sites.get(point)?.site : undefined);
   if (mode === 'wildlife') {
     highlightGroup();
     drawWildlifeLabels();
   }
   currentStop = stops.findIndex(pin => pin.dataset.point === point);
-  routeCard.hidden = currentStop < 0 || !!map.querySelector('[data-card]:not([hidden])');
-  if (!routeCard.hidden) {
-    routeCard.querySelector('.travel-label')!.textContent = trail!.dataset.title!;
-    routeCard.querySelector('.route-caption')!.setAttribute('aria-label', 'Show stops in ' + trail!.dataset.title!);
-    routeCard.querySelector('.travel-name')!.textContent = stops[currentStop].dataset.title!;
-    routeCard.querySelector('small')!.textContent = 'Stop ' + (currentStop + 1) + ' of ' + stops.length;
-    routeCard.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled = currentStop === 0;
-    routeCard.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled = currentStop === stops.length - 1;
+  const route = mode === 'route' && trail ? routeById.get(trail.dataset.trail!) : undefined;
+  const stop = route?.points[currentStop];
+  routeCard.hidden = !stop;
+  if (!route || !stop) return;
+  routeCard.querySelector('.travel-label')!.textContent = route.title;
+  routeCard.querySelector('.travel-name')!.textContent = stop.name;
+  routeCard.querySelector('small')!.textContent = 'Stop ' + (currentStop + 1) + ' of ' + stops.length;
+  routeCard.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled = currentStop === 0;
+  routeCard.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled = currentStop === stops.length - 1;
+  const photo = routeCard.querySelector<HTMLElement>('[data-route-photo]')!;
+  const experience = routeCard.querySelector<HTMLButtonElement>('[data-route-experience]')!;
+  if (photo.dataset.experience !== stop.experience) {
+    const image = stopPhoto(stop.experience);
+    photo.replaceChildren(...(image ? [image] : []));
+    photo.hidden = !image;
+    if (stop.experience) photo.dataset.experience = stop.experience;
+    else delete photo.dataset.experience;
   }
+  experience.hidden = !stop.experience;
+  if (stop.experience) experience.dataset.open = 'experience-' + stop.experience;
+  else delete experience.dataset.open;
 }
 
 const wildlifeLayer = map.querySelector<HTMLElement>('.wildlife')!;
@@ -424,8 +438,7 @@ function syncRouteNode(node: HTMLElement) {
   const id = node.dataset.routeNode ?? '';
   const route = routeById.get(id);
   if (!route) return;
-  const filtered = node.closest<HTMLElement>('[data-route-tree]')?.dataset.routeTree !== 'dialog';
-  node.hidden = filtered && !routeVisible.has(id);
+  node.hidden = !routeVisible.has(id);
   node.querySelector(':scope > .route-row > .route-select')?.setAttribute('aria-pressed', String(id === trail?.dataset.trail));
   const children = node.querySelector<HTMLElement>(':scope > .route-children');
   if (!children) return;
@@ -475,12 +488,13 @@ function applyRouteFilters() {
   const countries = routeApplied.getAll('country');
   const query = routeSearch.value.trim().toLowerCase();
   const words = searchWords(query);
+  const activeCount = levels.length + countries.length + (query ? 1 : 0);
   const routeMatched = new Set<string>();
   routeVisible = new Set();
   for (const route of routes) {
     const levelOk = !levels.length || levels.includes(route.level);
-    const countryOk = !countries.length ||
-      (route.level !== 'international' && countries.includes(route.country ?? ''));
+    const countryOk = !countries.length || countries.includes(route.country ?? '') ||
+      route.children.some(child => countries.includes(child.country ?? ''));
     if (levelOk && countryOk && words.every(word => word.test(routeSearchText.get(route.id)!))) {
       routeMatched.add(route.id);
     }
@@ -489,15 +503,20 @@ function applyRouteFilters() {
     let node = routeById.get(id);
     while (node) {
       routeVisible.add(node.id);
-      if (node.parent) openRoutes.add(node.parent);
+      if (activeCount && node.parent) openRoutes.add(node.parent);
       node = node.parent ? routeById.get(node.parent) : undefined;
     }
   }
-  const count = levels.length + countries.length + (query ? 1 : 0);
   for (const badge of layout.querySelectorAll<HTMLElement>('[data-route-count]')) {
-    badge.textContent = count ? '(' + count + ')' : '';
+    badge.textContent = activeCount ? '(' + activeCount + ')' : '';
   }
-  layout.querySelector<HTMLButtonElement>('[data-clear-routes]')!.hidden = !count;
+  for (const clear of layout.querySelectorAll<HTMLButtonElement>('[data-clear-routes]')) {
+    clear.hidden = !activeCount;
+  }
+  routePickerState.hidden = !activeCount;
+  routePickerState.querySelector('[data-route-picker-summary]')!.textContent = routeMatched.size
+    ? countLabel(routeMatched.size, 'matching route')
+    : 'No routes match these filters.';
   routeEmpty.hidden = routeMatched.size > 0;
   if (trail && !routeVisible.has(trail.dataset.trail ?? '')) resetView();
   else syncRouteTrees();
@@ -548,7 +567,10 @@ function createRouteTrail(id: string) {
     button.style.left = at.left;
     button.style.top = at.top;
     button.dataset.point = stopId(id, index);
-    if (group) button.dataset.points = group.map(i => stopId(id, i)).join(' ');
+    if (group) {
+      button.dataset.points = group.map(i => stopId(id, i)).join(' ');
+      button.setAttribute('aria-haspopup', 'dialog');
+    }
     button.dataset.lon = String(point.longitude);
     button.dataset.lat = String(point.latitude);
     button.dataset.title = point.name;
@@ -572,6 +594,39 @@ function routeTrail(id: string) {
   return map.querySelector<HTMLElement>(`[data-trail="${id}"]`) ?? createRouteTrail(id);
 }
 
+function stopPhoto(experience?: string) {
+  if (!experience) return undefined;
+  const template = routeStops.querySelector<HTMLTemplateElement>(`template[data-stop-image="${experience}"]`);
+  return template?.content.firstElementChild?.cloneNode(true);
+}
+
+function showRouteVisits(pin: HTMLButtonElement) {
+  const route = trail && routeById.get(trail.dataset.trail!);
+  if (!route) return;
+  routeVisits.querySelector('h2')!.textContent = pin.dataset.title ?? route.title;
+  const choices = document.createDocumentFragment();
+  for (const id of pointIds(pin)) {
+    const index = stops.findIndex(stop => stop.dataset.point === id);
+    if (index < 0) continue;
+    const choice = document.createElement('button');
+    choice.className = 'travel-row stop';
+    choice.dataset.routeVisit = id;
+    if (selectedPoint === id) choice.setAttribute('aria-current', 'step');
+    const text = document.createElement('span');
+    const title = document.createElement('span');
+    title.className = 'travel-name';
+    title.textContent = 'Stop ' + (index + 1);
+    const detail = document.createElement('small');
+    detail.textContent = index ? 'From ' + route.points[index - 1].name : 'Start of the route';
+    if (route.points[index + 1]) detail.textContent += ' · Next is ' + route.points[index + 1].name;
+    text.append(title, detail);
+    choice.append(text, icon('arrow'));
+    choices.append(choice);
+  }
+  routeVisits.querySelector('[data-route-visits]')!.replaceChildren(choices);
+  routeVisits.showModal();
+}
+
 function renderRouteStops(route: RouteNode) {
   const content = routeStops.querySelector<HTMLElement>('[data-route-itinerary]')!;
   if (content.dataset.route === route.id) return;
@@ -588,15 +643,12 @@ function renderRouteStops(route: RouteNode) {
     button.className = 'travel-row stop';
     button.dataset.point = stopId(route.id, index);
     button.setAttribute('aria-pressed', String(button.dataset.point === selectedPoint));
-    if (point.experience) {
-      const template = routeStops.querySelector<HTMLTemplateElement>(`template[data-stop-image="${point.experience}"]`);
-      if (template) button.append(template.content.cloneNode(true));
-    } else {
-      const number = document.createElement('span');
-      number.className = 'stop-index';
-      number.textContent = String(index + 1);
-      button.append(number);
-    }
+    const number = document.createElement('span');
+    number.className = 'stop-index';
+    number.textContent = String(index + 1);
+    button.append(number);
+    const photo = stopPhoto(point.experience);
+    if (photo) button.append(photo);
     const text = document.createElement('span');
     const name = document.createElement('span');
     name.className = 'travel-name';
@@ -612,12 +664,8 @@ function renderRouteStops(route: RouteNode) {
     rows.append(button);
     const options = route.legs[index];
     if (options?.length) {
-      const transfer = document.createElement('div');
-      transfer.className = 'route-transfer';
-      transfer.setAttribute('role', 'group');
-      transfer.setAttribute('aria-label', 'Transfer from ' + point.name + ' to ' + route.points[index + 1].name);
-      for (const option of options) transfer.append(createTransferChip(option));
-      rows.append(transfer);
+      const destination = route.points[index + 1].name;
+      rows.append(createTransferGroup(options, 'To ' + destination, 'Transfer from ' + point.name + ' to ' + destination));
     }
   });
   list.append(rows);
@@ -637,12 +685,7 @@ function renderRouteStops(route: RouteNode) {
       content.append(onward);
     }
     if (route.onward.legs?.length) {
-      const transfer = document.createElement('div');
-      transfer.className = 'route-transfer';
-      transfer.setAttribute('role', 'group');
-      transfer.setAttribute('aria-label', 'Onward transfer options');
-      for (const option of route.onward.legs) transfer.append(createTransferChip(option));
-      content.append(transfer);
+      content.append(createTransferGroup(route.onward.legs, 'Onward travel', 'Onward transfer options'));
     }
   }
 }
@@ -656,7 +699,7 @@ function fillRouteStops(id?: string) {
 }
 
 function setRoute(id?: string) {
-  routeLabelSizes.clear();
+  routeSizes.clear();
   trail = id ? routeTrail(id) : null;
   stops = trail ? [...trail.querySelectorAll<HTMLButtonElement>('[data-point]')] : [];
   for (const view of map.querySelectorAll<HTMLElement>('[data-trail]')) {
@@ -691,7 +734,7 @@ function frameRoute(width: number, height: number) {
   const west = Math.min(...lon), east = Math.max(...lon);
   const south = Math.min(...lat), north = Math.max(...lat);
   const top = expanded.open ? 162 : 102;
-  const bottom = width <= 610 ? 150 : 175;
+  const bottom = width <= 610 ? 165 : 185;
   const size = Math.min((width - Math.min(240, width * .43)) / (east - west),
     Math.max(100, height - top - bottom) / ((north - south) * stretch));
   camera.zoom = size / worldScale(width, height);
@@ -708,7 +751,7 @@ function draw(duringGesture = false) {
   const height = duringGesture ? viewportHeight : surface.clientHeight;
   if (!width || !height) return;
   if (width !== viewportWidth || height !== viewportHeight) {
-    routeLabelSizes.clear();
+    routeSizes.clear();
     viewportWidth = width;
     viewportHeight = height;
   }
@@ -755,7 +798,7 @@ function draw(duringGesture = false) {
     if (needsGroups) updatePins();
     cullPins();
   }
-  if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height, routeLabelSizes);
+  if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height, routeSizes);
   drawWildlifeLabels();
 }
 
@@ -973,15 +1016,17 @@ routeSearch.addEventListener('compositionend', scheduleRouteSearch);
 
 async function locateExperience(id: string) {
   for (const panel of layout.querySelectorAll<HTMLDialogElement>('.travel-dialog[open]')) panel.close();
-  const routeTarget = cards.find(card => card.dataset.open === id);
+  const experienceId = id.slice('experience-'.length);
+  const route = routes.find(item => !item.children.length && item.points.some(stop => stop.experience === experienceId));
+  const routePoint = route ? stopId(route.id, route.points.findIndex(stop => stop.experience === experienceId)) : undefined;
   let site: WildlifeSite | undefined;
-  if (mode === 'wildlife' || !routeTarget) {
+  if (mode === 'wildlife' || !routePoint) {
     if (!await showMode('wildlife')) return;
     site = [...sites.values()]
       .find(({ site }) => site.experience && 'experience-' + site.experience.id === id)?.site;
-    if (!site && !routeTarget) return;
+    if (!site && !routePoint) return;
   }
-  const point = site?.point ?? routeTarget?.dataset.card;
+  const point = site?.point ?? routePoint;
   if (!point) return;
   showSection('atlas');
   if (!site) {
@@ -996,7 +1041,7 @@ async function locateExperience(id: string) {
   }
   revealPoint(point);
   revealMap();
-  (site ? wildlifeCard : routeTarget)?.focus({ preventScroll: true });
+  (site ? wildlifeCard : routeCard.querySelector<HTMLButtonElement>('[data-route-experience]'))?.focus({ preventScroll: true });
 }
 
 layout.addEventListener('click', event => {
@@ -1010,6 +1055,15 @@ layout.addEventListener('click', event => {
   const button = element.closest('button');
   if (!button) return;
   const data = button.dataset;
+  if (data.points && map.contains(button)) {
+    showRouteVisits(button);
+    return;
+  }
+  if (data.routeVisit) {
+    routeVisits.close();
+    revealPoint(data.routeVisit);
+    return;
+  }
   if (data.tab) showSection(data.tab);
   if (data.mode && (mode !== data.mode || mapStatus.textContent)) void showMode(data.mode as typeof mode);
   if (data.route) {
@@ -1059,6 +1113,7 @@ layout.addEventListener('click', event => {
     routeForm.reset();
     routeSearch.value = '';
     applyRouteFilters();
+    if (routePicker.contains(button)) routePicker.querySelector<HTMLButtonElement>('.route-select:not([hidden])')?.focus();
   }
   if (data.zoom === 'reset') resetView();
   if (data.zoom === 'in' || data.zoom === 'out') {
@@ -1102,7 +1157,7 @@ layout.addEventListener('click', event => {
 syncRouteTrees();
 new ResizeObserver(() => draw()).observe(surface);
 document.fonts.ready.then(() => {
-  routeLabelSizes.clear();
+  routeSizes.clear();
   mapLabels.clearMetrics();
   if (trail) draw();
   else drawWildlifeLabels();

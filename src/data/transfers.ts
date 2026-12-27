@@ -5,6 +5,8 @@ export interface TransferOption {
   label: string;
   // Route note shown beside the label, for example 'via Chumphon' or 'direct'.
   note?: string;
+  duration?: string;
+  source?: { label: string; url: string; checked: string };
 }
 
 // Line icons on a 24 by 24 grid, in the same stroke style as the travel icons.

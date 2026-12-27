@@ -81,7 +81,7 @@ export function fillAnimalSection(
 
     const place = document.createElement('span');
     place.append(site.location);
-    if (site.ethics) {
+    if (site.ethics === 'unethical' || site.ethics === 'ethical-concerns') {
       const status = wildlifeEthics[site.ethics];
       button.setAttribute('aria-description', status.description);
       const ethics = document.createElement('span');

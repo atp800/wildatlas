@@ -582,16 +582,22 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 #routes { width: min(94vw, 530px); }
 #routes .route-tree { padding: 0 5% 12px; margin: 0; }
 #routes .dialog-heading { padding-inline: 5%; }
+.route-picker-state { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 5%; }
+.route-picker-state p { font-size: 13px; color: var(--secondary); }
 #route-stops { width: min(94vw, 640px); }
 #route-stops .dialog-heading { z-index: 1; padding-inline: 5%; }
+#route-visits { width: min(94vw, 410px); }
+.route-visits-list { padding: 0 5% 12px; }
+.route-visits-list .travel-row:first-child { border-top: 0; }
+.route-visits-list [aria-current="step"] { color: var(--highlight); }
 .route-itinerary > p { margin: 18px 5% 4px; font-size: 14px; color: var(--secondary); }
 .route-stops-list { padding: 0 5%; }
 .route-stops-list .travel-row:first-child { border-top: 0; }
+.route-stops-list .stop img { width: 52px; height: 46px; }
+.route-stops-list .stop > svg { width: 17px; }
 .route-itinerary > .travel-action { margin: 16px 5% 22px; }
 .route-itinerary > .route-onward-label { margin: 16px 5% 22px; font-size: 14px; font-weight: 500; }
 .route-itinerary > .route-transfer { margin: -8px 5% 22px; padding: 0; }
-.route-card .route-caption { display: inline-flex; align-items: center; gap: 8px; color: var(--secondary); font-size: 13px; }
-.route-caption:hover { text-decoration: underline; }
 .travel-layout .stop-index {
   display: grid;
   place-items: center;
@@ -630,21 +636,54 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .transfer-label { white-space: nowrap; }
 .transfer-note { font-size: 11px; font-weight: 400; opacity: .72; }
 .transfer-note::before { content: '· '; }
-.route-transfer { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 10px 14px; }
+.route-transfer { display: grid; gap: 6px; padding: 0 0 14px 43px; }
+.route-transfer .route-transfer-heading {
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.route-transfer-options { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .route-transfer .transfer-chip {
+  min-width: 0;
+  max-width: 100%;
   padding: 5px 10px;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--secondary);
   font-size: 12px;
   font-weight: 500;
 }
-.route-transfer .transfer-chip:first-child { color: var(--highlight); border-color: currentColor; }
+.route-transfer .transfer-label { white-space: normal; }
+.route-transfer-source { color: var(--secondary); font-size: 11px; }
 .map-card[data-card="overview"] > svg:first-child { width: 32px; height: 32px; margin: 0 8px; }
-.travel-map .route-card { gap: 4px; padding-left: 16px; }
-.route-card > div { margin-right: auto; }
-.route-card .route-caption { gap: 4px; color: #576157; }
-.route-card .route-caption svg { width: 13px; height: 13px; }
+.travel-map .route-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 12px 14px;
+}
+.route-card-summary { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.route-card-summary > div { overflow-wrap: anywhere; }
+.route-card-summary img { width: 50px; height: 48px; }
+.route-card-steps { display: flex; }
+.route-card-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  border-top: 1px solid #24382e26;
+  padding-top: 5px;
+}
+.travel-layout .route-card-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.route-card-actions button:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.route-card-actions svg { width: 14px; height: 14px; margin: 0; }
 .route-card [data-step] { flex: none; display: grid; place-items: center; width: 36px; height: 40px; }
 .route-card [data-step] svg { width: 20px; margin: 0; }
 .route-card [data-step]:enabled:hover { background: #d5e2d5; }
@@ -652,6 +691,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   .route-card .travel-label { display: block; font-size: 9px; }
   .route-card .travel-name { font-size: 18px; }
-  .travel-map .route-card { padding: 7px 4px 7px 10px; }
+  .travel-map .route-card { gap: 5px; padding: 8px 9px; }
   .route-card [data-step] { width: 30px; }
+  .route-transfer { padding-left: 15px; }
 }

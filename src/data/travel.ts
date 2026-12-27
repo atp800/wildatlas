@@ -91,56 +91,84 @@ export interface RouteNode {
   onward?: { route?: string; label: string; legs?: TransferOption[] };
 }
 
-// Thailand to Laos: shared by the Southeast Asia route and the Thailand onward link.
+// Dates record when the published connection details were checked.
+const checked = '2026-12-27';
+const samuiTravel = {
+  label: 'Bangkok Airways guide',
+  url: 'https://blog.bangkokair.com/en/how-to-go-koh-samui-phangan-tao-from-bangkok/',
+  checked,
+};
+const andamanSpeedboat = {
+  label: 'Bundhaya Speedboat routes',
+  url: 'https://www.bundhayaspeedboat.com/routes',
+  checked,
+};
+const laosTourism = {
+  label: 'Laos tourism guide',
+  url: 'https://www.tourismlaos.org/northern-provinces/bokeo/',
+  checked,
+};
+const komodoTravel = {
+  label: 'Indonesia tourism guide',
+  url: 'https://www.indonesia.travel/gb/en/travel-ideas/adventure/rute-backpacker-an-dari-bali-ke-labuan-bajo',
+  checked,
+};
+
+// The overland border connection ends in Huay Xai. The slow boat is a separate leg.
 const thailandToLaos: TransferOption[] = [
-  { mode: 'boat', label: 'Slow boat', note: 'from Chiang Khong' },
-  { mode: 'bus', label: 'Night bus', note: 'direct' },
-  { mode: 'plane', label: 'Flight', note: 'direct' },
+  { mode: 'bus', label: 'Road transfers', note: 'Chiang Rai → Chiang Khong → Huay Xai, via the Fourth Thai–Lao Friendship Bridge', source: laosTourism },
 ];
 
 // Koh Lipe to Bangkok: shared by the Thailand route and the South Thailand onward link.
 const kohLipeToBangkok: TransferOption[] = [
-  { mode: 'boat', label: 'Speedboat + minivan + flight', note: 'via Pak Bara and Hat Yai' },
+  { mode: 'boat', label: 'Speedboat + minivan + flight', note: 'Koh Lipe → Pak Bara Pier → Hat Yai Airport → Bangkok', source: andamanSpeedboat },
 ];
 
 // Flores back to Bali: shared by the Indonesia and Bali routes.
 const floresToBali: TransferOption[] = [
-  { mode: 'plane', label: 'Flight', note: 'direct' },
-  { mode: 'plane', label: 'Flight + private transfer', note: 'via Denpasar' },
+  { mode: 'plane', label: 'Flight + road transfer', note: 'Komodo Airport (Labuan Bajo) → Ngurah Rai Airport (Bali), then onward by road', duration: 'About 1 hr 10 min in the air', source: komodoTravel },
 ];
 
 // Laos to Cambodia: shared by the Southeast Asia route and the Laos onward link.
 const laosToCambodia: TransferOption[] = [
-  { mode: 'bus', label: 'Night bus', note: 'via Stung Treng and Kampong Thom' },
-  { mode: 'plane', label: 'Flight', note: 'from Pakse' },
+  { mode: 'bus', label: 'Overland connections', note: 'Si Phan Don via the Laos–Cambodia border and Stung Treng to Siem Reap. Check the connection from your island.' },
 ];
 
 // Cambodia to Vietnam: shared by the Southeast Asia route and the Cambodia onward link.
 const cambodiaToVietnam: TransferOption[] = [
-  { mode: 'bus', label: 'Night bus', note: 'via Bavet' },
-  { mode: 'bus', label: 'Coach', note: 'via Bavet' },
-  { mode: 'plane', label: 'Flight', note: 'direct' },
+  { mode: 'bus', label: 'Coach', note: 'Phnom Penh → Ho Chi Minh City via Bavet–Moc Bai', duration: 'About 6 hr, subject to border delays',
+    source: { label: 'Giant Ibis timetable', url: 'https://giantibis.com/routes/phnom-penh-to-ho-chi-minh', checked } },
 ];
 
 // Singapore to Thailand: shared by the Southeast Asia route and the Singapore onward link.
 const singaporeToThailand: TransferOption[] = [
-  { mode: 'plane', label: 'Flight', note: 'direct' },
-  { mode: 'bus', label: 'Coach', note: 'via Kuala Lumpur' },
+  { mode: 'plane', label: 'Flight', note: 'Singapore Changi (SIN) → Bangkok Suvarnabhumi (BKK)',
+    source: { label: 'Singapore Airlines route', url: 'https://www.singaporeair.com/sg/en/plan-travel/destinations/flights-from-singapore-to-bangkok/', checked } },
+  { mode: 'bus', label: 'Overland connections', note: 'via Kuala Lumpur and Hat Yai, with separate legs' },
+];
+
+const vietnamToPhilippines: TransferOption[] = [
+  { mode: 'plane', label: 'Road transfer + flights', note: 'Sapa → Hanoi, then fly via Manila to Busuanga Airport for Coron' },
+];
+
+const philippinesToIndonesia: TransferOption[] = [
+  { mode: 'plane', label: 'Road transfer + flights', note: 'Donsol → Bicol International Airport (Daraga), then fly via Manila to Bali',
+    source: { label: 'Philippine Airlines Manila–Bali route', url: 'https://flights.philippineairlines.com/en-ph/flights-from-manila-to-bali-denpasar', checked } },
 ];
 
 const routeSources: RouteSource[] = [
   {
     id: 'southeast-asia',
     title: 'Southeast Asia',
-    description: 'Follow the Banana Pancake Trail between Singapore, Thailand, Laos, Cambodia, Vietnam, the Philippines and Indonesia. Start in Singapore, travel north through Thailand, take the Mekong slow boat into Laos, travel south through Cambodia, travel the length of Vietnam, then island-hop in the Philippines and Indonesia.',
+    description: 'Follow one version of the Banana Pancake Trail from Singapore through Thailand, Laos, Cambodia, Vietnam, the Philippines and Indonesia. Cross into Laos at Huay Xai, then take the Mekong slow boat to Luang Prabang. The map marks where each country itinerary starts. Transfer notes name the connections between itineraries.',
     parts: ['singapore', 'thailand', 'laos', 'cambodia', 'vietnam', 'philippines', 'indonesia'],
     // One stop for each country on the Banana Pancake Trail.
     points: [
       { name: 'Singapore', detail: 'Start in Singapore', longitude: 103.85, latitude: 1.35 },
-      { name: 'Thailand', longitude: 100.5, latitude: 13.75 },
-      { name: 'Laos', longitude: 100.41, latitude: 20.28 },
+      { name: 'Thailand', detail: 'Start in Bangkok', longitude: 100.5, latitude: 13.75 },
+      { name: 'Laos', detail: 'Start in Huay Xai', longitude: 100.41, latitude: 20.28 },
       { name: 'Cambodia', detail: 'Start in Siem Reap', longitude: 103.86, latitude: 13.36 },
-      { name: 'Vietnam', detail: 'Start in Ho Chi Minh City', longitude: 105.85, latitude: 21.03 },
+      { name: 'Vietnam', detail: 'Start in Ho Chi Minh City', longitude: 106.7, latitude: 10.78 },
       { name: 'The Philippines', short: 'Philippines', detail: 'Start in Coron', longitude: 120.2, latitude: 12 },
       { name: 'Indonesia', detail: 'Start in Bali', longitude: 115.14, latitude: -8.65 },
     ],
@@ -149,8 +177,8 @@ const routeSources: RouteSource[] = [
       thailandToLaos,
       laosToCambodia,
       cambodiaToVietnam,
-      [{ mode: 'plane', label: 'Flight' }],
-      [{ mode: 'plane', label: 'Flight' }],
+      vietnamToPhilippines,
+      philippinesToIndonesia,
     ],
     onward: {
       route: 'thailand',
@@ -182,7 +210,7 @@ const routeSources: RouteSource[] = [
   {
     id: 'thailand-south',
     title: 'South Thailand',
-    description: 'Take a night bus and ferry, or a night train and ferry, from Bangkok to Koh Tao. Island-hop south through Koh Samui, cross the mainland at Khao Sok and follow the Andaman coast to Koh Lipe.',
+    description: 'Travel from Bangkok to Koh Tao by bus and ferry, train and ferry, or by flying to Koh Samui and taking the ferry. Island-hop south through Koh Samui, cross the mainland at Khao Sok and follow the Andaman coast to Koh Lipe.',
     points: [
       { name: 'Bangkok', detail: 'Start in Bangkok', longitude: 100.5, latitude: 13.75 },
       { name: 'Koh Tao', longitude: 99.84, latitude: 10.1 },
@@ -197,9 +225,10 @@ const routeSources: RouteSource[] = [
     ],
     legs: [
       [
-        { mode: 'bus', label: 'Night bus + ferry', note: 'via Chumphon or Surat Thani' },
-        { mode: 'train', label: 'Night train + ferry', note: 'via Chumphon or Surat Thani' },
-        { mode: 'plane', label: 'Flight', note: 'direct' },
+        { mode: 'bus', label: 'Night bus + ferry', note: 'via Thung Makham Noi Pier, Chumphon, to Mae Haad, Koh Tao', source: samuiTravel },
+        { mode: 'train', label: 'Night train + pier transfer + ferry', note: 'Krung Thep Aphiwat → Surat Thani station → Don Sak Pier', duration: 'About 13–14 hr including connections', source: samuiTravel },
+        { mode: 'plane', label: 'Flight + ferry via Koh Samui', note: 'Bangkok Suvarnabhumi → Samui Airport, then transfer to the ferry pier for Koh Tao',
+          duration: 'About 1½ hr flight + 1½–3 hr ferry, plus transfer and waiting time', source: samuiTravel },
       ],
       [{ mode: 'boat', label: 'Ferry' }],
       [{ mode: 'boat', label: 'Ferry' }],
@@ -208,7 +237,7 @@ const routeSources: RouteSource[] = [
       [{ mode: 'boat', label: 'Ferry' }],
       [{ mode: 'boat', label: 'Ferry' }],
       [{ mode: 'van', label: 'Minivan' }, { mode: 'boat', label: 'Ferry' }],
-      [{ mode: 'boat', label: 'Speedboat' }],
+      [{ mode: 'boat', label: 'Seasonal speedboat', note: 'from Saladan Pier, Koh Lanta', duration: 'About 3 hr', source: andamanSpeedboat }],
     ],
     onward: { route: 'thailand-north', label: 'Continue to North Thailand', legs: kohLipeToBangkok },
   },
@@ -231,7 +260,7 @@ const routeSources: RouteSource[] = [
       [{ mode: 'train', label: 'Train' }],
       [{ mode: 'train', label: 'Train + local bus', note: 'via Phitsanulok' }],
       [{ mode: 'bus', label: 'Coach' }],
-      [{ mode: 'scooter', label: 'One-way moped hire' }, { mode: 'van', label: 'Minivan' }],
+      [{ mode: 'van', label: 'Minivan' }, { mode: 'scooter', label: 'One-way moped hire', note: 'check licence and insurance requirements' }],
       [{ mode: 'van', label: 'Minivan' }],
       [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }],
       [{ mode: 'bus', label: 'Local bus' }],
@@ -255,7 +284,8 @@ const routeSources: RouteSource[] = [
       { name: 'Si Phan Don (4000 Islands)', short: 'Si Phan Don', longitude: 105.92, latitude: 13.98 },
     ],
     legs: [
-      [{ mode: 'boat', label: 'Slow boat', note: 'via Pakbeng' }, { mode: 'boat', label: 'Speedboat', note: 'direct' }, { mode: 'bus', label: 'Local bus', note: 'direct' }],
+      [{ mode: 'boat', label: 'Mekong slow boat', note: 'Huay Xai → Luang Prabang, with an overnight stop in Pakbeng', duration: 'About 2 days', source: laosTourism },
+        { mode: 'bus', label: 'Overland bus', note: 'check current connections' }],
       [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
       [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Private boat' }],
       [{ mode: 'boat', label: 'Boat + local bus', note: 'via Nong Khiaw and Luang Prabang' }, { mode: 'van', label: 'Minivan', note: 'via Nong Khiaw and Luang Prabang' }, { mode: 'car', label: 'Private transfer', note: 'via Nong Khiaw and Luang Prabang' }],
@@ -321,7 +351,8 @@ const routeSources: RouteSource[] = [
       [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Minivan' }],
       [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
       [{ mode: 'bus', label: 'Local bus' }, { mode: 'van', label: 'Group transfer' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Night bus' }, { mode: 'train', label: 'Train' }, { mode: 'plane', label: 'Flight' }],
+      [{ mode: 'bus', label: 'Night bus' }, { mode: 'train', label: 'Train + road transfer', note: 'Nha Trang station → Da Nang station, then onward to Hoi An',
+        source: { label: 'Vietnam tourism transport guide', url: 'https://vietnam.travel/place-to-go/south-central-coast-central-highlands/da-nang/', checked } }],
       [{ mode: 'scooter', label: 'One-way moped hire', note: 'via Hai Van Pass' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
       [{ mode: 'train', label: 'Train' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
       [{ mode: 'bus', label: 'Local bus' }, { mode: 'train', label: 'Train + local bus' }, { mode: 'car', label: 'Private transfer' }],
@@ -335,11 +366,7 @@ const routeSources: RouteSource[] = [
     onward: {
       route: 'philippines',
       label: 'Continue to The Philippines',
-      legs: [
-        { mode: 'bus', label: 'Night bus + flight', note: 'via Hanoi' },
-        { mode: 'train', label: 'Night train + flight', note: 'via Hanoi' },
-        { mode: 'van', label: 'Minivan + flight', note: 'via Hanoi' },
-      ],
+      legs: vietnamToPhilippines,
     },
   },
   {
@@ -356,13 +383,15 @@ const routeSources: RouteSource[] = [
     legs: [
       [{ mode: 'boat', label: 'Ferry' }, { mode: 'boat', label: 'Speedboat' }, { mode: 'boat', label: 'Group boat tour' }],
       [{ mode: 'bus', label: 'Coach + flight' }, { mode: 'plane', label: 'Flight' }],
-      [{ mode: 'boat', label: 'Ferry' }, { mode: 'plane', label: 'Flight + van' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Coach + van' }, { mode: 'plane', label: 'Flight' }, { mode: 'car', label: 'Private transfer' }],
+      [{ mode: 'boat', label: 'Ferry + road transfer', note: 'Cebu to Leyte, then onward to Southern Leyte' },
+        { mode: 'plane', label: 'Flight + van', note: 'fly from Cebu to Tacloban, then continue by road',
+          source: { label: 'Philippine Airlines Cebu–Tacloban route', url: 'https://flights.philippineairlines.com/en/flights-from-cebu-to-tacloban-city', checked } }],
+      [{ mode: 'bus', label: 'Overland transfer + ferry', note: 'via the Samar–Bicol crossing, then onward by road to Donsol' }],
     ],
     onward: {
       route: 'indonesia',
       label: 'Continue to Indonesia',
-      legs: [{ mode: 'plane', label: 'Flight', note: 'via Manila' }],
+      legs: philippinesToIndonesia,
     },
   },
   {
@@ -395,14 +424,16 @@ const routeSources: RouteSource[] = [
       [{ mode: 'scooter', label: 'Scooter taxi' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
       [{ mode: 'van', label: 'Group transfer' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
       [{ mode: 'scooter', label: 'Scooter taxi' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'bus', label: 'Local bus + fast boat', note: 'via Sanur' }, { mode: 'van', label: 'Group transfer', note: 'via Sanur' }, { mode: 'car', label: 'Private transfer', note: 'via Sanur' }],
+      [{ mode: 'boat', label: 'Road transfer + fast boat', note: 'from Sanur Harbour to Nusa Lembongan', duration: 'About 30 min on the boat',
+        source: { label: 'Setia Fast Ferry timetable', url: 'https://setiafastferry.com/timetable/', checked } }],
       [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Speedboat' }],
       [{ mode: 'boat', label: 'Fast boat' }, { mode: 'van', label: 'Group transfer' }],
       [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Private boat' }],
       [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Private boat' }],
       [{ mode: 'boat', label: 'Local boat + van', note: 'via Bangsal' }, { mode: 'van', label: 'Group transfer', note: 'via Bangsal' }, { mode: 'car', label: 'Private transfer', note: 'via Bangsal' }],
       [{ mode: 'van', label: 'Group transfer' }, { mode: 'bus', label: 'Local bus' }, { mode: 'car', label: 'Private transfer' }],
-      [{ mode: 'boat', label: 'Group boat tour', note: 'via Sumbawa' }, { mode: 'plane', label: 'Flight', note: 'direct' }, { mode: 'boat', label: 'Private boat', note: 'via Sumbawa' }],
+      [{ mode: 'boat', label: 'Group sailing trip', note: 'via Sumbawa; check the itinerary and wildlife stops before booking' },
+        { mode: 'plane', label: 'Flights + park boat', note: 'connect via Bali to Komodo Airport in Labuan Bajo, then take a boat to the park', source: komodoTravel }],
       [{ mode: 'boat', label: 'Local boat' }, { mode: 'boat', label: 'Speedboat' }],
     ],
     onward: { label: 'Return to Bali', legs: floresToBali },
@@ -410,6 +441,29 @@ const routeSources: RouteSource[] = [
 ];
 
 const sourcesById = new Map(routeSources.map(source => [source.id, source]));
+if (sourcesById.size !== routeSources.length) throw new Error('Duplicate route ID');
+
+// Onward journeys can intentionally loop. Only the hierarchy of route parts must be acyclic.
+const parentsById = new Map<string, string>();
+for (const source of routeSources) {
+  for (const id of source.parts ?? []) {
+    if (!sourcesById.has(id)) throw new Error('Unknown route part: ' + id + ' in ' + source.id);
+    if (parentsById.has(id)) throw new Error('Route part listed more than once: ' + id);
+    parentsById.set(id, source.id);
+  }
+  if (source.onward?.route && !sourcesById.has(source.onward.route)) {
+    throw new Error('Unknown onward route: ' + source.onward.route + ' from ' + source.id);
+  }
+}
+for (const source of routeSources) {
+  const chain = new Set<string>();
+  let id: string | undefined = source.id;
+  while (id !== undefined) {
+    if (chain.has(id)) throw new Error('Cycle in the route hierarchy at ' + id);
+    chain.add(id);
+    id = parentsById.get(id);
+  }
+}
 
 function buildRoute(source: RouteSource, depth: number, parent?: RouteNode, country?: string): RouteNode {
   const level: RouteLevel = depth === 0 ? 'international' : depth === 1 ? 'national' : 'regional';
@@ -425,11 +479,7 @@ function buildRoute(source: RouteSource, depth: number, parent?: RouteNode, coun
     children: [],
     onward: source.onward,
   };
-  route.children = (source.parts ?? []).map(id => {
-    const child = sourcesById.get(id);
-    if (!child) throw new Error('Unknown route part: ' + id);
-    return buildRoute(child, depth + 1, route, route.country);
-  });
+  route.children = (source.parts ?? []).map(id => buildRoute(sourcesById.get(id)!, depth + 1, route, route.country));
   route.points = source.points ?? route.children.flatMap(child => child.points);
   // A route with its own stops lists its own legs. A route that joins parts
   // keeps each part's legs and adds the legs between one part and the next.
@@ -438,15 +488,15 @@ function buildRoute(source: RouteSource, depth: number, parent?: RouteNode, coun
     const join = source.joins?.[index - 1];
     return join ? [join, ...child.legs] : child.legs;
   });
-  if (route.legs.length !== Math.max(0, route.points.length - 1) || route.legs.some(leg => !leg.length)) {
+  if (!route.points.length) throw new Error('Route has no stops: ' + source.id);
+  if (route.legs.length !== route.points.length - 1 || route.legs.some(leg => !leg.length)) {
     throw new Error('Transfer legs do not match the stops of route: ' + source.id);
   }
   return route;
 }
 
-const listedParts = new Set(routeSources.flatMap(source => source.parts ?? []));
 export const routeTree: RouteNode[] = routeSources
-  .filter(source => !listedParts.has(source.id))
+  .filter(source => !parentsById.has(source.id))
   .map(source => buildRoute(source, 0));
 
 function flattenRoutes(nodes: RouteNode[]): RouteNode[] {
