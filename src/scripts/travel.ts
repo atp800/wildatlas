@@ -1,4 +1,4 @@
-import { arrangeStops } from './arrangeStops';
+import { arrangeStops, type StopLabelSizes } from './arrangeStops';
 
 const layout = document.querySelector<HTMLElement>('.travel-layout')!;
 const map = layout.querySelector<HTMLElement>('.travel-map')!;
@@ -28,6 +28,7 @@ let trail: HTMLElement | null = null;
 let stops: HTMLButtonElement[] = [];
 let currentStop = 0;
 let fitRoute = false;
+const routeLabelSizes: StopLabelSizes = new Map();
 
 function showSection(section: string) {
   for (const tab of tabs) {
@@ -59,6 +60,8 @@ const nearbyDialog = layout.querySelector<HTMLDialogElement>('#nearby-sites')!;
 const nearbyList = nearbyDialog.querySelector<HTMLElement>('.nearby-list')!;
 const groupedPins = new Map<HTMLButtonElement, HTMLButtonElement[]>();
 let pinScale = 0;
+let settleTimer: number | undefined;
+let settleFrame = 0;
 
 function highlightGroup() {
   for (const [button, pins] of groupedPins) {
@@ -73,9 +76,8 @@ function highlightGroup() {
 // Group by screen distance so zooming separates pins, including across filters.
 function updatePins() {
   pinScale = scale;
-  for (const button of groupedPins.keys()) button.remove();
+  const previous = new Map([...groupedPins].map(([button, pins]) => [pins[0], button]));
   groupedPins.clear();
-  for (const pin of sites) pin.hidden = true;
   const groups: HTMLButtonElement[][] = [];
   for (const pin of matches) {
     const group = groups.find(([anchor]) => {
@@ -86,32 +88,44 @@ function updatePins() {
     if (group) group.push(pin);
     else groups.push([pin]);
   }
+  const singles = new Set<HTMLButtonElement>();
   for (const group of groups) {
     const anchor = group[0];
     if (group.length === 1) {
-      anchor.hidden = false;
+      singles.add(anchor);
       continue;
     }
-    const button = document.createElement('button');
-    button.className = 'map-pin region site-group';
+    const button = previous.get(anchor) ?? createGroupButton();
+    previous.delete(anchor);
     groupedPins.set(button, group);
-    button.textContent = String(group.length);
+    if (button.textContent !== String(group.length)) button.textContent = String(group.length);
     button.setAttribute('aria-label', 'Explore ' + group.length + ' wildlife listings');
-    button.setAttribute('aria-haspopup', 'dialog');
-    button.dataset.open = nearbyDialog.id;
-    button.addEventListener('click', () => {
-      nearbyList.replaceChildren(...group.map(pin => {
-        const item = document.createElement('button');
-        item.className = 'travel-row';
-        item.textContent = pin.getAttribute('aria-label');
-        item.dataset.point = pin.dataset.point;
-        item.dataset.open = pin.dataset.open;
-        return item;
-      }));
-    });
-    wildlifeLayer.append(button);
+  }
+  for (const button of previous.values()) button.remove();
+  for (const pin of sites) {
+    const hidden = !singles.has(pin);
+    if (pin.hidden !== hidden) pin.hidden = hidden;
   }
   highlightGroup();
+}
+
+function createGroupButton() {
+  const button = document.createElement('button');
+  button.className = 'map-pin region site-group';
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.dataset.open = nearbyDialog.id;
+  button.addEventListener('click', () => {
+    nearbyList.replaceChildren(...groupedPins.get(button)!.map(pin => {
+      const item = document.createElement('button');
+      item.className = 'travel-row';
+      item.textContent = pin.getAttribute('aria-label');
+      item.dataset.point = pin.dataset.point;
+      item.dataset.open = pin.dataset.open;
+      return item;
+    }));
+  });
+  wildlifeLayer.append(button);
+  return button;
 }
 
 function applyFilters(reset = true) {
@@ -168,13 +182,18 @@ function showMode(next: typeof mode) {
 // A zoom of 1 fits the world. Keep the centre in degrees across viewport changes.
 const camera = { lon: 0, lat: 0, zoom: 1 };
 let scale = 1;
+let planeScale = 0;
+let gestureScaleRatio = 1;
+let viewportWidth = 0;
+let viewportHeight = 0;
 const stretch = 1.15;
 const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
-function worldScale() {
-  return Math.min((surface.clientWidth - 24) / 360, (surface.clientHeight - 100) / (180 * stretch));
+function worldScale(width = viewportWidth, height = viewportHeight) {
+  return Math.min((width - 24) / 360, (height - 100) / (180 * stretch));
 }
 
 function setRoute(id?: string) {
+  routeLabelSizes.clear();
   trail = id ? map.querySelector<HTMLElement>(`[data-trail="${id}"]`) : null;
   stops = trail ? [...trail.querySelectorAll<HTMLButtonElement>('[data-point]')] : [];
   routeList.hidden = !!trail;
@@ -195,7 +214,7 @@ function frameRoute(width: number, height: number) {
   const bottom = width <= 610 ? 150 : 175;
   const size = Math.min((width - Math.min(240, width * .43)) / (east - west),
     Math.max(100, height - top - bottom) / ((north - south) * stretch));
-  camera.zoom = size / worldScale();
+  camera.zoom = size / worldScale(width, height);
   camera.lon = (west + east) / 2;
   camera.lat = (south + north) / 2 + (top - bottom) / (2 * stretch * size);
 }
@@ -204,28 +223,60 @@ function mapOriginY(height: number, pixelsPerDegree: number) {
   return height * (trail ? .5 : pixelsPerDegree >= 24 ? .4 : .47);
 }
 
-function draw() {
-  const width = surface.clientWidth;
-  const height = surface.clientHeight;
+function draw(duringGesture = false) {
+  const width = duringGesture ? viewportWidth : surface.clientWidth;
+  const height = duringGesture ? viewportHeight : surface.clientHeight;
   if (!width || !height) return;
+  if (width !== viewportWidth || height !== viewportHeight) {
+    routeLabelSizes.clear();
+    viewportWidth = width;
+    viewportHeight = height;
+  }
   if (fitRoute) frameRoute(width, height);
   scale = worldScale() * camera.zoom;
   const local = scale >= 24;
   const y = mapOriginY(height, scale);
-  plane.style.setProperty('--unit', String(100 / scale));
   camera.lon = clamp(camera.lon, Math.max(0, 180 - width * .45 / scale));
   camera.lat = clamp(camera.lat, Math.max(0, 90 - height * .4 / (scale * stretch)));
-  plane.style.width = 360 * scale + 'px';
-  plane.style.height = 180 * scale * stretch + 'px';
-  plane.style.left = width / 2 - camera.lon * scale + 'px';
-  plane.style.top = y + camera.lat * scale * stretch + 'px';
+  // Scale the overview and wildlife map during a pinch, then resize once it settles.
+  // Active routes lay out their stop labels against the current viewport on each frame.
+  if (planeScale !== scale && (!duringGesture || !planeScale || trail)) {
+    if (!planeScale) {
+      plane.style.left = '0';
+      plane.style.top = '0';
+      plane.style.transformOrigin = '0 0';
+    }
+    planeScale = scale;
+    plane.style.setProperty('--unit', String(100 / scale));
+    plane.style.width = 360 * scale + 'px';
+    plane.style.height = 180 * scale * stretch + 'px';
+  }
+  const ratio = scale / planeScale;
+  if (ratio !== gestureScaleRatio) {
+    gestureScaleRatio = ratio;
+    plane.style.setProperty('--pin-scale', String(1 / ratio));
+  }
+  const left = width / 2 - (camera.lon + 180) * scale;
+  const top = y + (camera.lat - 90) * scale * stretch;
+  plane.style.transform = `translate(${left}px, ${top}px) scale(${ratio})`;
   map.classList.toggle('local', local);
   map.classList.toggle('overview', camera.zoom < 2.5);
-  if (mode === 'wildlife' && pinScale !== scale) updatePins();
-  if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height);
+  cancelSettle();
+  const needsGroups = mode === 'wildlife' && pinScale !== scale;
+  if (duringGesture && (needsGroups || planeScale !== scale)) {
+    settleTimer = window.setTimeout(() => {
+      settleFrame = requestAnimationFrame(() => {
+        if (!gestureFrame) draw();
+      });
+    }, 140);
+  } else if (needsGroups) {
+    updatePins();
+  }
+  if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height, routeLabelSizes);
 }
 
 function resetView() {
+  cancelGesture();
   if (trail) setRoute();
   for (const empty of layout.querySelectorAll<HTMLElement>('[data-empty]')) empty.hidden = mode !== 'wildlife' || matches.length > 0;
   camera.lon = camera.lat = 0;
@@ -235,30 +286,30 @@ function resetView() {
   draw();
 }
 
-function zoomBy(factor: number, x = surface.clientWidth / 2, y = surface.clientHeight / 2) {
+function zoomBy(factor: number, x = viewportWidth / 2, y = viewportHeight / 2) {
   const old = camera.zoom;
   camera.zoom = Math.max(1, Math.min(300, old * factor));
-  if (camera.zoom === old) return;
+  if (camera.zoom === old) return false;
   fitRoute = false;
   // Keep the point under the cursor fixed as the regional labels appear.
-  const nextScale = scale * camera.zoom / old;
-  const height = surface.clientHeight;
-  camera.lon += (x - surface.clientWidth / 2) * (1 / scale - 1 / nextScale);
-  camera.lat += ((y - mapOriginY(height, nextScale)) / nextScale
-    - (y - mapOriginY(height, scale)) / scale) / stretch;
-  if (camera.zoom === 1) resetView();
-  else draw();
+  const oldScale = worldScale() * old;
+  const nextScale = worldScale() * camera.zoom;
+  camera.lon += (x - viewportWidth / 2) * (1 / oldScale - 1 / nextScale);
+  camera.lat += ((y - mapOriginY(viewportHeight, nextScale)) / nextScale
+    - (y - mapOriginY(viewportHeight, oldScale)) / oldScale) / stretch;
+  return true;
 }
 
 function showRegion(longitude: number, latitude: number) {
   camera.lon = longitude;
   camera.lat = latitude;
   const regionScale = Math.max(26, Math.min(surface.clientWidth / 10.6, surface.clientHeight / 12.5));
-  camera.zoom = regionScale / worldScale();
+  camera.zoom = regionScale / worldScale(surface.clientWidth, surface.clientHeight);
   draw();
 }
 
 function revealPoint(point: string) {
+  cancelGesture();
   const pin = map.querySelector<HTMLElement>(`[data-point="${point}"]`)!;
   if (mode === 'route') {
     const id = pin.closest<HTMLElement>('[data-trail]')!.dataset.trail;
@@ -281,22 +332,68 @@ function revealMap() {
 }
 
 const pointers = new Map<number, PointerEvent>();
-let pendingZoom = 1;
-let zoomFrame = 0;
+let gestureFrame = 0;
+let panX = 0;
+let panY = 0;
+let zoomFactor = 1;
+let zoomX = 0;
+let zoomY = 0;
+
+function cancelSettle() {
+  window.clearTimeout(settleTimer);
+  cancelAnimationFrame(settleFrame);
+  settleFrame = 0;
+}
+
+function cancelGesture() {
+  cancelAnimationFrame(gestureFrame);
+  gestureFrame = 0;
+  panX = panY = 0;
+  zoomFactor = 1;
+}
+
+function scheduleGesture() {
+  cancelSettle();
+  if (gestureFrame) return;
+  gestureFrame = requestAnimationFrame(() => {
+    gestureFrame = 0;
+    if (!viewportWidth || !viewportHeight) {
+      cancelGesture();
+      return;
+    }
+    let zoomed = false;
+    if (zoomFactor !== 1) {
+      const bounds = surface.getBoundingClientRect();
+      zoomed = zoomBy(zoomFactor, zoomX - bounds.left, zoomY - bounds.top);
+    }
+    const gestureScale = worldScale() * camera.zoom;
+    const moved = panX !== 0 || panY !== 0;
+    if (moved) {
+      fitRoute = false;
+      camera.lon -= panX / gestureScale;
+      camera.lat += panY / (gestureScale * stretch);
+    }
+    const reachedOverview = zoomed && camera.zoom === 1;
+    panX = panY = 0;
+    zoomFactor = 1;
+    if (reachedOverview) resetView();
+    else if (zoomed || moved || planeScale !== scale || (mode === 'wildlife' && pinScale !== scale)) draw(true);
+  });
+}
+
+function queueZoom(factor: number, x: number, y: number) {
+  zoomFactor *= factor;
+  zoomX = x;
+  zoomY = y;
+  scheduleGesture();
+}
 
 // Browsers on Windows report touchpad pinches as Ctrl+wheel events.
 map.addEventListener('wheel', event => {
   if (!event.ctrlKey || !event.cancelable) return;
   event.preventDefault();
   const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
-  pendingZoom *= Math.exp(-clamp(event.deltaY * unit, 60) / 100);
-  if (zoomFrame) return;
-  zoomFrame = requestAnimationFrame(() => {
-    const bounds = surface.getBoundingClientRect();
-    zoomBy(pendingZoom, event.clientX - bounds.left, event.clientY - bounds.top);
-    pendingZoom = 1;
-    zoomFrame = 0;
-  });
+  queueZoom(Math.exp(-clamp(event.deltaY * unit, 60) / 100), event.clientX, event.clientY);
 }, { passive: false });
 
 function pinchDistance() {
@@ -316,18 +413,19 @@ surface.addEventListener('pointermove', event => {
   pointers.set(event.pointerId, event);
   if (distance) {
     const [a, b] = pointers.values();
-    const bounds = surface.getBoundingClientRect();
-    zoomBy(pinchDistance() / distance, (a.clientX + b.clientX) / 2 - bounds.left, (a.clientY + b.clientY) / 2 - bounds.top);
-  } else {
-    fitRoute = false;
-    camera.lon -= (event.clientX - previous.clientX) / scale;
-    camera.lat += (event.clientY - previous.clientY) / (scale * stretch);
-    draw();
+    panX += (event.clientX - previous.clientX) / 2;
+    panY += (event.clientY - previous.clientY) / 2;
+    queueZoom(pinchDistance() / distance, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+  } else if (pointers.size === 1) {
+    panX += event.clientX - previous.clientX;
+    panY += event.clientY - previous.clientY;
+    scheduleGesture();
   }
 });
 surface.addEventListener('lostpointercapture', event => pointers.delete(event.pointerId));
 
 function expandMap() {
+  cancelGesture();
   expanded.append(map);
   resizeButton.setAttribute('aria-label', 'Shrink map');
   expanded.showModal();
@@ -336,6 +434,7 @@ function expandMap() {
 }
 
 expanded.addEventListener('close', () => {
+  cancelGesture();
   slot.append(map);
   resizeButton.setAttribute('aria-label', 'Expand map');
   draw();
@@ -419,8 +518,13 @@ layout.addEventListener('click', event => {
     for (const animal of animals) animal.open = false;
   }
   if (data.zoom === 'reset') resetView();
-  if (data.zoom === 'in') zoomBy(1.6);
-  if (data.zoom === 'out') zoomBy(1 / 1.6);
+  if (data.zoom === 'in' || data.zoom === 'out') {
+    cancelGesture();
+    if (zoomBy(data.zoom === 'in' ? 1.6 : 1 / 1.6)) {
+      if (camera.zoom === 1) resetView();
+      else draw();
+    }
+  }
   if (data.expand !== undefined) {
     if (expanded.open) expanded.close();
     else expandMap();
@@ -441,5 +545,9 @@ layout.addEventListener('click', event => {
 });
 
 applyFilters();
-new ResizeObserver(draw).observe(surface);
+new ResizeObserver(() => draw()).observe(surface);
+document.fonts.ready.then(() => {
+  routeLabelSizes.clear();
+  if (trail) draw();
+});
 draw();

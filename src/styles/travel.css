@@ -134,19 +134,19 @@
 }
 .place {
   position: absolute;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(var(--pin-scale, 1));
   font-size: 11px;
   opacity: .78;
   white-space: nowrap;
   pointer-events: none;
 }
 .island { text-transform: uppercase; letter-spacing: .24em; }
-.angled { transform: translate(-50%, -50%) rotate(-49deg); }
+.angled { transform: translate(-50%, -50%) rotate(-49deg) scale(var(--pin-scale, 1)); }
 .sea { font: italic 15px Georgia, serif; color: #b9e3e1; }
 .route-line { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--gold); pointer-events: none; }
 .travel-map .map-pin {
   position: absolute;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(var(--pin-scale, 1));
   display: grid;
   place-items: center;
   background: var(--gold);

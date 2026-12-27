@@ -1,15 +1,22 @@
+export type StopLabelSizes = Map<HTMLSpanElement, { width: number; height: number }>;
+
 // Keep the path at the actual coordinates. Separate nearby numbered pins in
 // screen space and draw leaders back to their stops, even for small islands.
 export function arrangeStops(
   pins: HTMLButtonElement[], scale: number, verticalScale: number,
-  center: { lon: number; lat: number }, width: number, height: number,
+  center: { lon: number; lat: number }, width: number, height: number, labelSizes: StopLabelSizes,
 ) {
   const gap = width <= 610 ? 30 : 36;
   const stops = pins.map(pin => {
     const x = width / 2 + (Number(pin.dataset.lon) - center.lon) * scale;
     const y = height / 2 - (Number(pin.dataset.lat) - center.lat) * verticalScale;
     const label = pin.querySelector('span')!;
-    return { pin, x, y, ox: x, oy: y, label, w: label.offsetWidth, h: label.offsetHeight };
+    let size = labelSizes.get(label);
+    if (!size) {
+      size = { width: label.offsetWidth, height: label.offsetHeight };
+      labelSizes.set(label, size);
+    }
+    return { pin, x, y, ox: x, oy: y, label, w: size.width, h: size.height };
   });
 
   for (let pass = 0; pass < 40; pass++) {
