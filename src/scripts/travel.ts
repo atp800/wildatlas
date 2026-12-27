@@ -2,6 +2,7 @@ import { arrangeStops, type StopLabelSizes } from './arrangeStops';
 import { atlasCoast } from './atlasCoast';
 import { wildlifeLabels, type LabelSite } from './wildlifeLabels';
 import { renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
+import { countLabel, createAnimalSection, fillAnimalSection, groupAnimalsByType, type SidebarAnimals } from './wildlifeSidebar';
 import type { WildlifeSite } from '../data/wildlifeSites';
 
 const layout = document.querySelector<HTMLElement>('.travel-layout')!;
@@ -31,8 +32,10 @@ const mapStatus = map.querySelector<HTMLElement>('.map-load-status')!;
 const sites = new Map<string, { site: WildlifeSite; pin: HTMLButtonElement; search: string }>();
 let wildlifeRequest: Promise<WildlifeSite[]> | undefined;
 let modeRequest = 0;
-const animals = layout.querySelectorAll<HTMLDetailsElement>('.animal-locations');
 const animalTypes = layout.querySelectorAll<HTMLDetailsElement>('.animal-type');
+let sidebarAnimals: SidebarAnimals | undefined;
+let matchedCounts = new Map<string, number>();
+const animalKey = (type: string, name: string) => type + '\u0000' + name;
 const searchInput = layout.querySelector<HTMLInputElement>('.wildlife-search')!;
 let searchTimer: number | undefined;
 const filters = layout.querySelector<HTMLDialogElement>('#wildlife-filters')!;
@@ -108,6 +111,7 @@ function loadWildlife() {
 }
 
 function mountWildlife(data: WildlifeSite[]) {
+  sidebarAnimals = groupAnimalsByType(data);
   const pins = document.createDocumentFragment();
   for (const site of data) {
     const search = [site.name, site.group, site.habitat, site.type, site.subtype, site.location, site.country]
@@ -118,6 +122,29 @@ function mountWildlife(data: WildlifeSite[]) {
     pins.append(pin);
   }
   wildlifeLayer.append(pins);
+}
+
+function renderAnimal(typeGroup: HTMLDetailsElement) {
+  if (typeGroup.dataset.rendered || !sidebarAnimals) return;
+  typeGroup.dataset.rendered = 'true';
+  const type = typeGroup.dataset.type ?? '';
+  const fragment = document.createDocumentFragment();
+  for (const animal of sidebarAnimals.get(type) ?? []) {
+    const section = createAnimalSection(animal, matchedCounts.get(animalKey(type, animal.name)) ?? 0);
+    section.addEventListener('toggle', () => {
+      if (!section.open || section.dataset.rendered) return;
+      section.dataset.rendered = 'true';
+      for (const button of fillAnimalSection(section, animal, matchedPoints, selectedPoint)) registerPoint(button);
+    });
+    fragment.append(section);
+  }
+  typeGroup.append(fragment);
+}
+
+for (const typeGroup of animalTypes) {
+  typeGroup.addEventListener('toggle', () => {
+    if (typeGroup.open) renderAnimal(typeGroup);
+  });
 }
 
 function highlightGroup() {
@@ -273,6 +300,7 @@ function applyFilters(reset = true) {
   const monthRange = applied.get('month-range') === 'best' ? 'bestMonths' : 'possibleMonths';
   matches = [];
   matchedPoints = new Set();
+  matchedCounts = new Map();
   for (const { site, pin, search } of sites.values()) {
     if (groups.length && !groups.includes(site.group) ||
         habitats.length && !habitats.includes(site.habitat) ||
@@ -282,23 +310,25 @@ function applyFilters(reset = true) {
         months.length && !site[monthRange].some(month => months.includes(month))) continue;
     matches.push(pin);
     matchedPoints.add(site.point);
+    const key = animalKey(site.type ?? '', site.name);
+    matchedCounts.set(key, (matchedCounts.get(key) ?? 0) + 1);
   }
   pinScale = 0;
-  for (const animal of animals) {
-    let count = 0;
-    for (const location of animal.querySelectorAll<HTMLButtonElement>('button[data-point]')) {
-      const hidden = !matchedPoints.has(location.dataset.point!);
-      if (location.hidden !== hidden) location.hidden = hidden;
-      if (!hidden) count++;
-    }
-    animal.hidden = !count;
-    animal.querySelector('summary small')!.textContent = count === 1 ? '1 location' : count + ' locations';
-  }
   for (const typeGroup of animalTypes) {
-    const count = [...typeGroup.querySelectorAll<HTMLDetailsElement>('.animal-locations')]
-      .filter(animal => !animal.hidden).length;
+    const type = typeGroup.dataset.type ?? '';
+    const animals = sidebarAnimals?.get(type) ?? [];
+    const count = animals.filter(animal => matchedCounts.get(animalKey(type, animal.name))).length;
     typeGroup.hidden = !count;
-    typeGroup.querySelector(':scope > summary small')!.textContent = count === 1 ? '1 animal' : count + ' animals';
+    typeGroup.querySelector(':scope > summary small')!.textContent = countLabel(count, 'animal');
+    for (const animal of typeGroup.querySelectorAll<HTMLDetailsElement>('.animal-locations')) {
+      const animalCount = matchedCounts.get(animalKey(type, animal.dataset.animal!)) ?? 0;
+      animal.hidden = !animalCount;
+      animal.querySelector(':scope > summary small')!.textContent = countLabel(animalCount, 'location');
+      for (const location of animal.querySelectorAll<HTMLButtonElement>(':scope > button[data-point]')) {
+        const hidden = !matchedPoints.has(location.dataset.point!);
+        if (location.hidden !== hidden) location.hidden = hidden;
+      }
+    }
   }
   const count = groups.length + habitats.length + types.length + subtypes.length + months.length + (words.length ? 1 : 0);
   for (const badge of layout.querySelectorAll('[data-count]')) badge.textContent = count ? '(' + count + ')' : '';
@@ -635,20 +665,29 @@ searchInput.addEventListener('compositionend', scheduleSearch);
 async function locateExperience(id: string) {
   for (const panel of layout.querySelectorAll<HTMLDialogElement>('.travel-dialog[open]')) panel.close();
   const routeTarget = cards.find(card => card.dataset.open === id);
-  const wildlifeTarget = layout.querySelector<HTMLButtonElement>(`.animal-location[data-experience="${id}"]`);
-  const useWildlife = !!wildlifeTarget && (mode === 'wildlife' || !routeTarget);
-  const point = useWildlife ? wildlifeTarget.dataset.point : routeTarget?.dataset.card;
+  let site: WildlifeSite | undefined;
+  if (mode === 'wildlife' || !routeTarget) {
+    if (!await showMode('wildlife')) return;
+    site = [...sites.values()]
+      .find(({ site }) => site.experience && 'experience-' + site.experience.id === id)?.site;
+    if (!site && !routeTarget) return;
+  }
+  const point = site?.point ?? routeTarget?.dataset.card;
   if (!point) return;
   showSection('atlas');
-  if (!await showMode(useWildlife ? 'wildlife' : 'route')) return;
-  if (useWildlife && !matchedPoints.has(point)) {
+  if (!site) {
+    if (!await showMode('route')) return;
+  } else if (mode !== 'wildlife') {
+    if (!await showMode('wildlife')) return;
+  }
+  if (site && !matchedPoints.has(point)) {
     applied = new FormData();
     searchInput.value = '';
     applyFilters();
   }
   revealPoint(point);
   revealMap();
-  (useWildlife ? wildlifeCard : routeTarget)?.focus({ preventScroll: true });
+  (site ? wildlifeCard : routeTarget)?.focus({ preventScroll: true });
 }
 
 layout.addEventListener('click', event => {
@@ -690,11 +729,14 @@ layout.addEventListener('click', event => {
     }
   }
   if (data.expandTypes !== undefined) {
-    for (const group of animalTypes) group.open = true;
+    for (const group of animalTypes) {
+      group.open = true;
+      renderAnimal(group);
+    }
   }
   if (data.collapseTypes !== undefined) {
     for (const group of animalTypes) group.open = false;
-    for (const animal of animals) animal.open = false;
+    for (const animal of layout.querySelectorAll<HTMLDetailsElement>('.animal-locations')) animal.open = false;
   }
   if (data.zoom === 'reset') resetView();
   if (data.zoom === 'in' || data.zoom === 'out') {

@@ -9,7 +9,7 @@ import RouteList from '../components/RouteList.astro';
 import Icon from '../components/TravelIcon.astro';
 import { SITE_TITLE } from '../consts';
 import { experiences, months, routes, places, type Stop, worldLabels } from '../data/travel';
-import { animals, wildlifeSites } from '../data/wildlifeSites';
+import { animals } from '../data/wildlifeSites';
 import overviewCoastline from '../assets/travel/world-overview.svg?url';
 import detailedCoastline from '../assets/travel/world.svg?url';
 import '../styles/travel.css';
@@ -125,41 +125,12 @@ const stopId = (id: string, index: number) => 'route-' + id + '-' + index;
               <button class="list-toggle" data-collapse-types>Collapse all</button>
             </div>
             {animalTypes.map(({ type, icon, animals: typeAnimals }) => (
-              <details class="animal-type">
+              <details class="animal-type" data-type={type}>
                 <summary>
                   <span class="travel-label"><Icon name={icon} /> {type}</span>
                   <small>{typeAnimals.length} {typeAnimals.length === 1 ? 'animal' : 'animals'}</small>
                   <Icon name="chevron" />
                 </summary>
-                {typeAnimals.map(animal => (
-                  <details class="animal-locations">
-                    <summary class="travel-row animal">
-                      <span class="travel-name">{animal.name}</span>
-                      <small>{animal.sites.length} {animal.sites.length === 1 ? 'location' : 'locations'}</small>
-                      <Icon name="chevron" />
-                    </summary>
-                    {wildlifeSites.filter(site => site.name === animal.name).map(site => (
-                      <button class="animal-location" data-point={site.point} aria-pressed="false"
-                        aria-description={site.ethicsStatus?.description}
-                        data-experience={site.experience ? 'experience-' + site.experience.id : undefined}>
-                        <span>
-                          {site.location}
-                          {site.ethicsStatus && (
-                            <span class="wildlife-ethics-icon" data-ethics={site.ethics} title={site.ethicsStatus.description}>
-                              <Icon name={site.ethicsStatus.icon} />
-                            </span>
-                          )}
-                          <small class="animal-country">{site.country}</small>
-                        </span>
-                        <small class="viewing-months">
-                          <span>Possible Months <strong>{site.possibleSeason}</strong></span>
-                          <span>Best Months <strong>{site.bestSeason}</strong></span>
-                        </small>
-                        <Icon name="arrow" />
-                      </button>
-                    ))}
-                  </details>
-                ))}
               </details>
             ))}
             <p data-empty hidden>No animals match these filters.</p>

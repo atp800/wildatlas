@@ -1,5 +1,6 @@
 import animals from './wildlife.json';
 import { experiences, months } from './travel';
+import { wildlifeEthics } from './wildlifeEthics';
 
 export { animals };
 
@@ -20,19 +21,6 @@ function formatMonths(values: number[]) {
 }
 
 const likelihoodRatings = ['Very Unlikely', 'Unlikely', 'Reasonable', 'Likely', 'Very Likely'];
-const ethicsStatuses = {
-  unethical: {
-    label: 'Unethical',
-    description: 'This location is known for unethical wildlife viewing practices.',
-    icon: 'stop',
-  },
-  'ethical-concerns': {
-    label: 'Ethical concerns',
-    description: 'Wildlife viewing here can raise ethical concerns. Practices may vary by operator or encounter.',
-    icon: 'warning',
-  },
-} as const;
-
 const experienceTitles = new Map(Object.entries(experiences).map(([id, item]) => [id, item.title]));
 let pointIndex = 0;
 export const wildlifeSites = animals.flatMap(animal => animal.sites.map(site => {
@@ -60,7 +48,7 @@ export const wildlifeSites = animals.flatMap(animal => animal.sites.map(site => 
     experience: experienceId && title ? { id: experienceId, title } : undefined,
     ethics,
     ethicsNote: 'ethicsNote' in site ? site.ethicsNote : undefined,
-    ethicsStatus: ethics ? ethicsStatuses[ethics] : undefined,
+    ethicsStatus: ethics ? wildlifeEthics[ethics] : undefined,
   };
 }));
 
