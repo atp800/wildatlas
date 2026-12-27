@@ -401,10 +401,22 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   font-size: 14px;
 }
 .animal-location svg { width: 16px; }
+.animal-location > span:first-child { min-width: 0; }
 .viewing-months > span { display: block; }
 .viewing-months strong { margin-left: 4px; font-weight: 600; }
 .map-card .viewing-months { margin-top: 5px; }
 .animal-location .viewing-months { white-space: normal; flex-shrink: 0; font-size: 11px; }
+.travel-panel [data-layer="wildlife"] { container-type: inline-size; }
+@container (max-width: 380px) {
+  .travel-layout .animal-location {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 4px;
+  }
+  .animal-location > span:first-child { grid-column: 1; grid-row: 1; }
+  .animal-location > svg { grid-column: 2; grid-row: 1; }
+  .animal-location .viewing-months { grid-column: 1 / -1; grid-row: 2; margin-left: 0; }
+}
 .animal-locations:has([aria-pressed=true]) .animal,
 .animal-location:is(:hover, [aria-pressed=true]) { color: var(--highlight); }
 .animal-location[aria-pressed=true] { border-left-color: var(--highlight); }
