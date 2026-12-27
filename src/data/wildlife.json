@@ -4,7 +4,7 @@
     "image": "swim-ethically-with-whale-sharks/3ba511f6-00a0-44c4-a6e6-8458d80bfdda_still (2).jpeg",
     "group": "Fish",
     "habitat": "Marine",
-    "type": "Shark",
+    "type": "Sharks",
     "subtype": null,
     "sites": [
       {
@@ -203,7 +203,7 @@
     "name": "Humpback whales",
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whale",
+    "type": "Whales",
     "subtype": null,
     "sites": [
       {
@@ -234,7 +234,7 @@
     "name": "Atlantic puffins",
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Seabird",
+    "type": "Seabirds",
     "subtype": null,
     "sites": [
       {
@@ -262,7 +262,7 @@
     "name": "Brown bears",
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Bear",
+    "type": "Bears",
     "subtype": null,
     "sites": [
       {
@@ -292,7 +292,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Lion",
     "sites": [
       {
@@ -481,7 +481,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Lion",
     "sites": [
       {
@@ -539,7 +539,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Tiger",
     "sites": [
       {
@@ -731,7 +731,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Tiger",
     "sites": [
       {
@@ -791,7 +791,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Tiger",
     "sites": [
       {
@@ -851,7 +851,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Leopard",
     "sites": [
       {
@@ -1046,7 +1046,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Leopard",
     "sites": [
       {
@@ -1106,7 +1106,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Leopard",
     "sites": [
       {
@@ -1213,7 +1213,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Leopard",
     "sites": [
       {
@@ -1273,7 +1273,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Leopard",
     "sites": [
       {
@@ -1333,7 +1333,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Jaguar",
     "sites": [
       {
@@ -1497,7 +1497,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Cheetah",
     "sites": [
       {
@@ -1684,7 +1684,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Puma",
     "sites": [
       {
@@ -1861,7 +1861,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Lynx",
     "sites": [
       {
@@ -1952,7 +1952,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Lynx",
     "sites": [
       {
@@ -2019,7 +2019,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Bobcat",
     "sites": [
       {
@@ -2108,7 +2108,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Caracal",
     "sites": [
       {
@@ -2193,7 +2193,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Serval",
     "sites": [
       {
@@ -2282,7 +2282,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Ocelot",
     "sites": [
       {
@@ -2367,7 +2367,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Pallas’s cat",
     "sites": [
       {
@@ -2441,7 +2441,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cat",
+    "type": "Wild cats",
     "subtype": "Sand cat",
     "sites": [
       {

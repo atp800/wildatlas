@@ -12,6 +12,7 @@ const points = layout.querySelectorAll<HTMLButtonElement>('[data-point]');
 const cards = map.querySelectorAll<HTMLElement>('[data-card]');
 const sites = [...map.querySelectorAll<HTMLButtonElement>('[data-name]')];
 const animals = layout.querySelectorAll<HTMLDetailsElement>('.animal-locations');
+const animalTypes = layout.querySelectorAll<HTMLDetailsElement>('.animal-type');
 const searchInput = layout.querySelector<HTMLInputElement>('.wildlife-search')!;
 let searchQuery = '';
 const filters = layout.querySelector<HTMLDialogElement>('#wildlife-filters')!;
@@ -140,6 +141,12 @@ function applyFilters(reset = true) {
     }
     animal.hidden = !count;
     animal.querySelector('summary small')!.textContent = count === 1 ? '1 location' : count + ' locations';
+  }
+  for (const typeGroup of animalTypes) {
+    const count = [...typeGroup.querySelectorAll<HTMLDetailsElement>('.animal-locations')]
+      .filter(animal => !animal.hidden).length;
+    typeGroup.hidden = !count;
+    typeGroup.querySelector(':scope > summary small')!.textContent = count === 1 ? '1 animal' : count + ' animals';
   }
   const count = groups.length + habitats.length + types.length + subtypes.length + months.length + (words.length ? 1 : 0);
   for (const badge of layout.querySelectorAll('[data-count]')) badge.textContent = count ? '(' + count + ')' : '';
