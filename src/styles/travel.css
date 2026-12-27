@@ -178,7 +178,7 @@
 .travel-map .route .region { width: 36px; height: 36px; outline: 1px solid var(--gold); outline-offset: 4px; }
 .route .region span { left: auto; top: calc(100% + 12px); }
 .world-label { pointer-events: none; text-align: center; text-shadow: 0 1px 4px #102925; }
-.world-label.island { font-size: clamp(9px, 1.1cqw, 14px); white-space: normal; width: 100px; }
+.world-label.island { font-size: clamp(9px, 1.1cqw, 14px); white-space: normal; width: 130px; }
 .wildlife .map-pin { width: 28px; height: 28px; border-color: white; }
 .wildlife .map-pin:not(:has(img, svg)):not(.region) { width: 18px; height: 18px; }
 .local .wildlife .map-pin:has(img) { width: 44px; height: 44px; }
