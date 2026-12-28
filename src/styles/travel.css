@@ -156,9 +156,6 @@
 .sea { font: italic 15px Georgia, serif; color: #b9e3e1; }
 .route-line { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--gold); pointer-events: none; }
 .route-line .route-dot { color: #fff6dd; }
-@media (prefers-reduced-motion: reduce) {
-  .route-line .route-dot { display: none; }
-}
 .travel-map .map-pin {
   position: absolute;
   transform: translate(-50%, -50%) scale(var(--pin-scale, 1));
@@ -558,6 +555,24 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   padding: 6px 11px;
 }
 #expanded-map .filter-trigger { top: calc(var(--edge) + var(--control) + 76px); }
+.travel-map .animation-toggle {
+  position: absolute;
+  top: calc(var(--edge) + 62px);
+  left: var(--edge);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border-radius: 4px;
+  background: var(--map-panel);
+  color: #24382e;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  cursor: pointer;
+}
+.travel-map .animation-toggle input { width: 15px; height: 15px; margin: 0; accent-color: var(--highlight); cursor: pointer; }
+#expanded-map .animation-toggle { top: calc(var(--edge) + var(--control) + 117px); }
+.travel-layout:not(:has(#atlas-panel:not([hidden]))) .map-slot .animation-toggle { top: calc(var(--edge) + 107px); }
 .travel-layout:has(#atlas-panel:not([hidden])) .map-slot .filter-trigger { display: none; }
 #wildlife-filters, #route-filters { width: min(94vw, 640px); }
 #wildlife-filters .dialog-heading, #route-filters .dialog-heading { z-index: 1; padding: 20px 5%; }
@@ -595,6 +610,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   #wildlife-filters fieldset[data-group="month"], #route-filters fieldset { grid-template-columns: repeat(2, 1fr); }
   #wildlife-filters label, #route-filters label { font-size: 13px; }
   .travel-map .filter-trigger { top: calc(var(--edge) + 49px); }
+  .travel-map .animation-toggle { top: calc(var(--edge) + 49px); }
 }
 
 .stop small { display: block; margin-top: 4px; }

@@ -795,34 +795,41 @@ function showRouteStops(route: RouteNode) {
 
 const svgNs = 'http://www.w3.org/2000/svg';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const animationToggle = map.querySelector<HTMLInputElement>('[data-animate-routes]')!;
+let animateRoutes = !reduceMotion.matches;
+animationToggle.checked = animateRoutes;
+animationToggle.addEventListener('change', () => {
+  animateRoutes = animationToggle.checked;
+  if (!trail) return;
+  if (animateRoutes) addRouteDots(trail);
+  else for (const dot of trail.querySelectorAll('.route-dot')) dot.remove();
+});
+const dotCount = 10;
 
-// Dots ride the route line. A round line cap on a zero-length path gives a dot
+// Dots ride the route line. A round line cap on a short line gives a dot
 // that keeps its size at any zoom (non-scaling-stroke).
 function addRouteDots(trailView: HTMLElement) {
-  if (reduceMotion.matches || trailView.querySelector('.route-dot')) return;
+  if (!animateRoutes || trailView.querySelector('.route-dot')) return;
   const line = trailView.querySelector<SVGPathElement>('svg.route-line > path:first-of-type');
   if (!line) return;
-  if (!line.id) line.id = 'route-line-' + trailView.dataset.trail;
   const length = line.getTotalLength();
   if (!length) return;
   const duration = Math.max(8, Math.round(length / 60));
   const dots = document.createDocumentFragment();
-  for (let index = 0; index < 3; index++) {
+  for (let index = 0; index < dotCount; index++) {
     const dot = document.createElementNS(svgNs, 'path');
     dot.setAttribute('class', 'route-dot');
-    dot.setAttribute('d', 'M0 0');
+    dot.setAttribute('d', 'M0 0L0.01 0');
     dot.setAttribute('fill', 'none');
     dot.setAttribute('stroke', 'currentColor');
     dot.setAttribute('stroke-width', '9');
     dot.setAttribute('stroke-linecap', 'round');
     dot.setAttribute('vector-effect', 'non-scaling-stroke');
     const motion = document.createElementNS(svgNs, 'animateMotion');
+    motion.setAttribute('path', line.getAttribute('d')!);
     motion.setAttribute('dur', duration + 's');
     motion.setAttribute('repeatCount', 'indefinite');
-    motion.setAttribute('begin', (-duration * index / 3) + 's');
-    const mpath = document.createElementNS(svgNs, 'mpath');
-    mpath.setAttribute('href', '#' + line.id);
-    motion.append(mpath);
+    motion.setAttribute('begin', (-duration * index / dotCount) + 's');
     dot.append(motion);
     dots.append(dot);
   }
