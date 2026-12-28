@@ -800,11 +800,22 @@ let animateRoutes = !reduceMotion.matches;
 animationToggle.checked = animateRoutes;
 animationToggle.addEventListener('change', () => {
   animateRoutes = animationToggle.checked;
-  if (!trail) return;
-  if (animateRoutes) addRouteDots(trail);
-  else for (const dot of trail.querySelectorAll('.route-dot')) dot.remove();
+  if (animateRoutes && trail) {
+    addRouteDots(trail);
+    pauseRouteDots(Boolean(gestureFrame || settleTimer));
+  }
+  if (!animateRoutes) for (const dot of map.querySelectorAll('.route-dot')) dot.remove();
 });
-const dotCount = 10;
+const maxRouteDots = 10;
+const routeDotSpeed = 60; // SVG map units per second.
+
+function pauseRouteDots(paused: boolean) {
+  if (!animateRoutes) return;
+  const line = trail?.querySelector<SVGSVGElement>('svg.route-line');
+  if (!line || line.animationsPaused() === paused) return;
+  if (paused) line.pauseAnimations();
+  else line.unpauseAnimations();
+}
 
 // Dots ride the route line. A round line cap on a short line gives a dot
 // that keeps its size at any zoom (non-scaling-stroke).
@@ -814,7 +825,8 @@ function addRouteDots(trailView: HTMLElement) {
   if (!line) return;
   const length = line.getTotalLength();
   if (!length) return;
-  const duration = Math.max(8, Math.round(length / 60));
+  const dotCount = Math.min(maxRouteDots, trailView.querySelectorAll('button[data-point]').length);
+  const duration = length / routeDotSpeed;
   const dots = document.createDocumentFragment();
   for (let index = 0; index < dotCount; index++) {
     const dot = document.createElementNS(svgNs, 'path');
@@ -838,6 +850,7 @@ function addRouteDots(trailView: HTMLElement) {
 
 function setRoute(id?: string) {
   routeSizes.clear();
+  pauseRouteDots(true);
   trail = id ? routeTrail(id) : null;
   stops = trail ? [...trail.querySelectorAll<HTMLButtonElement>('[data-point]')] : [];
   for (const view of map.querySelectorAll<HTMLElement>('[data-trail]')) {
@@ -933,6 +946,7 @@ function draw(duringGesture = false) {
   cancelSettle();
   const needsGroups = mode === 'wildlife' && pinScale !== scale;
   if (duringGesture) {
+    pauseRouteDots(true);
     settleTimer = window.setTimeout(() => {
       settleFrame = requestAnimationFrame(() => {
         if (!gestureFrame) draw();
@@ -942,6 +956,7 @@ function draw(duringGesture = false) {
     if (needsGroups) updatePins();
     cullPins();
     if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height, routeSizes);
+    if (!pointers.size) pauseRouteDots(false);
   }
   drawWildlifeLabels();
 }
@@ -1026,6 +1041,7 @@ let zoomY = 0;
 
 function cancelSettle() {
   window.clearTimeout(settleTimer);
+  settleTimer = undefined;
   cancelAnimationFrame(settleFrame);
   settleFrame = 0;
 }
@@ -1038,7 +1054,6 @@ function cancelGesture() {
 }
 
 function scheduleGesture() {
-  cancelSettle();
   if (gestureFrame) return;
   gestureFrame = requestAnimationFrame(() => {
     gestureFrame = 0;
@@ -1062,7 +1077,8 @@ function scheduleGesture() {
     panX = panY = 0;
     zoomFactor = 1;
     if (reachedOverview) resetView();
-    else if (zoomed || moved || planeScale !== scale || (mode === 'wildlife' && pinScale !== scale)) draw(true);
+    else if (zoomed || moved || planeScale !== scale || settleTimer !== undefined
+      || (mode === 'wildlife' && pinScale !== scale)) draw(true);
   });
 }
 
@@ -1116,6 +1132,7 @@ surface.addEventListener('pointerup', event => {
 surface.addEventListener('lostpointercapture', event => {
   pointers.delete(event.pointerId);
   if (mapTap?.pointerId === event.pointerId) mapTap = undefined;
+  if (!pointers.size && !gestureFrame && settleTimer === undefined) pauseRouteDots(false);
 });
 
 function expandMap() {
