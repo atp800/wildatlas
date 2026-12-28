@@ -861,9 +861,8 @@ function draw(duringGesture = false) {
   const y = mapOriginY(height, scale);
   camera.lon = clamp(camera.lon, Math.max(0, 180 - width * .45 / scale));
   camera.lat = clamp(camera.lat, Math.max(0, 90 - height * .4 / (scale * stretch)));
-  // Scale the overview and wildlife map during a pinch, then resize once it settles.
-  // Active routes lay out their stop labels against the current viewport on each frame.
-  if (planeScale !== scale && (!duringGesture || !planeScale || trail)) {
+  // Transform both map modes during gestures and resize once the view settles.
+  if (planeScale !== scale && (!duringGesture || !planeScale)) {
     if (!planeScale) {
       plane.style.left = '0';
       plane.style.top = '0';
@@ -885,7 +884,7 @@ function draw(duringGesture = false) {
   map.classList.toggle('local', local);
   map.classList.toggle('overview', camera.zoom < 2.5);
   const regionalCoast = local || (!!trail && camera.zoom >= 2.5);
-  if (!regionalCoast || !duringGesture || ratio === 1) showCoast(regionalCoast);
+  showCoast(regionalCoast && !duringGesture);
   cancelSettle();
   const needsGroups = mode === 'wildlife' && pinScale !== scale;
   if (duringGesture) {
@@ -897,8 +896,8 @@ function draw(duringGesture = false) {
   } else {
     if (needsGroups) updatePins();
     cullPins();
+    if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height, routeSizes);
   }
-  if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height, routeSizes);
   drawWildlifeLabels();
 }
 
@@ -1269,7 +1268,7 @@ layout.addEventListener('click', event => {
     cancelGesture();
     if (zoomBy(data.zoom === 'in' ? 1.6 : 1 / 1.6)) {
       if (camera.zoom === 1) resetView();
-      else draw();
+      else draw(true);
     }
   }
   if (data.expand !== undefined) {
