@@ -5,7 +5,6 @@ import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { getCollection } from 'astro:content';
-import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
 
 // Import all of your distinct layout components
 import GridLayout from '../components/GridLayout.astro';
@@ -59,7 +58,6 @@ const posts = allPosts
 </head>
 <body>
     <Nav />
-	<GTMBodyNoScript />
     <main class="page-content">
 		<h1 class="page-title">{title}</h1>
 		<!-- 4. Dynamically render the correct layout component -->

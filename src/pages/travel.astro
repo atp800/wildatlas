@@ -4,7 +4,6 @@ import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
 import RouteList from '../components/RouteList.astro';
 import RouteProfile from '../components/RouteProfile.astro';
 import Icon from '../components/TravelIcon.astro';
@@ -69,7 +68,6 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
   </head>
   <body class="travel-page">
     <Nav />
-    <GTMBodyNoScript />
     <main class="travel-layout">
       <section class="travel-sidebar" aria-label="Travel guide">
         <h1>Travel</h1>

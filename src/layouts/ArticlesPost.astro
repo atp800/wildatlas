@@ -4,7 +4,6 @@ import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import PostLayoutLeft from '../components/PostLayoutLeft.astro';
-import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
 
 type Props = CollectionEntry<'articles'>['data'];
 
@@ -17,7 +16,6 @@ const { title, description, published_at, updated_at, image } = Astro.props;
     <BaseHead title={title} description={description} />
   </head>
   <body>
-    <GTMBodyNoScript />
     <PostLayoutLeft
       title={title}
       description={description}

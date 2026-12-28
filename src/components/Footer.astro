@@ -1,4 +1,6 @@
 ---
+import ConsentBanner from './ConsentBanner.astro';
+
 const today = new Date();
 ---
 
@@ -54,6 +56,17 @@ const today = new Date();
 		}
 		.theme-toggle[hidden] { display: none; }
 		.theme-toggle:hover { background: var(--surface, #e5e5e5); }
+		.cookie-settings {
+			margin-inline-start: 0.65rem;
+			border: 0;
+			padding: 0;
+			background: transparent;
+			color: inherit;
+			font: inherit;
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+			cursor: pointer;
+		}
 		.theme-track { width: 30px; height: 18px; border-radius: 12px; background: var(--border, #bbb); padding: 2px; box-sizing: border-box; }
 		.theme-track::after { content: ''; display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--text, #fff); }
 		.theme-toggle[aria-pressed='true'] .theme-track::after { transform: translateX(12px); }
@@ -70,6 +83,7 @@ const today = new Date();
 
 
 	&copy; {today.getFullYear()} Wild Atlas. All rights reserved.
+	<button class="cookie-settings" type="button" data-consent-settings hidden>Cookie settings</button>
 	<div class="social-links">
 		<a href="https://www.instagram.com/andreas.panay/" target="_blank">
 			<span class="sr-only">Instagram</span>
@@ -103,5 +117,6 @@ const today = new Date();
 		<span>Dark mode</span><span class="theme-track" aria-hidden="true"></span>
 	</button>
 </footer>
+<ConsentBanner />
 
 

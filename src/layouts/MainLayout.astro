@@ -2,7 +2,6 @@
 // MainLayout.astro
 // import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
-import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
 ---
 <html>
 <head>  
@@ -11,7 +10,6 @@ import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
   <!-- your head elements -->
 </head>
 <body>
-  <GTMBodyNoScript />
   <Nav />
   <slot /> <!-- Where your page content will go -->
 </body>

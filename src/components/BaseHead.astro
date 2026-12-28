@@ -50,33 +50,6 @@ const imageSrc = typeof image === 'string' ? image : image.src;
 
 <meta name='impact-site-verification' value='47395ee4-6dbe-4bf9-a844-1cce4728ed56'>
 
-<!-- Google Tag Manager - Ultra-optimized loading -->
-<script>
-  // Initialize dataLayer immediately but defer GTM script loading
-  window.dataLayer = window.dataLayer || [];
-  
-  // Defer GTM loading until user interaction or 3 seconds after page load
-  function loadGTM() {
-    if (window.gtmLoaded) return;
-    window.gtmLoaded = true;
-    
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-NVLX56RN');
-  }
-  
-  // Load GTM on user interaction
-  ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'].forEach(function(event) {
-    window.addEventListener(event, loadGTM, {once: true, passive: true});
-  });
-  
-  // Fallback: load after 3 seconds
-  setTimeout(loadGTM, 3000);
-</script>
-<!-- End Google Tag Manager -->
-
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content={Astro.url} />

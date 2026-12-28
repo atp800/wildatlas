@@ -6,7 +6,6 @@ import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { siteConfig } from '../config';
-import GTMBodyNoScript from '../components/GTMBodyNoScript.astro';
 import { getImage } from 'astro:assets';
 import '../styles/global.css';
 
@@ -64,7 +63,6 @@ const optimisedHomepageImage = await getImage({
   </style>
 </head>
 <body>
-  <GTMBodyNoScript />
 	
   <Nav />
   <div class="hero-image" style={`background-image: url('${optimisedHomepageImage.src}');`}>
