@@ -793,6 +793,42 @@ function showRouteStops(route: RouteNode) {
   routeHeading.focus();
 }
 
+const svgNs = 'http://www.w3.org/2000/svg';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Dots ride the route line. A round line cap on a zero-length path gives a dot
+// that keeps its size at any zoom (non-scaling-stroke).
+function addRouteDots(trailView: HTMLElement) {
+  if (reduceMotion.matches || trailView.querySelector('.route-dot')) return;
+  const line = trailView.querySelector<SVGPathElement>('svg.route-line > path:first-of-type');
+  if (!line) return;
+  if (!line.id) line.id = 'route-line-' + trailView.dataset.trail;
+  const length = line.getTotalLength();
+  if (!length) return;
+  const duration = Math.max(8, Math.round(length / 60));
+  const dots = document.createDocumentFragment();
+  for (let index = 0; index < 3; index++) {
+    const dot = document.createElementNS(svgNs, 'path');
+    dot.setAttribute('class', 'route-dot');
+    dot.setAttribute('d', 'M0 0');
+    dot.setAttribute('fill', 'none');
+    dot.setAttribute('stroke', 'currentColor');
+    dot.setAttribute('stroke-width', '9');
+    dot.setAttribute('stroke-linecap', 'round');
+    dot.setAttribute('vector-effect', 'non-scaling-stroke');
+    const motion = document.createElementNS(svgNs, 'animateMotion');
+    motion.setAttribute('dur', duration + 's');
+    motion.setAttribute('repeatCount', 'indefinite');
+    motion.setAttribute('begin', (-duration * index / 3) + 's');
+    const mpath = document.createElementNS(svgNs, 'mpath');
+    mpath.setAttribute('href', '#' + line.id);
+    motion.append(mpath);
+    dot.append(motion);
+    dots.append(dot);
+  }
+  line.parentElement!.append(dots);
+}
+
 function setRoute(id?: string) {
   routeSizes.clear();
   trail = id ? routeTrail(id) : null;
@@ -800,6 +836,7 @@ function setRoute(id?: string) {
   for (const view of map.querySelectorAll<HTMLElement>('[data-trail]')) {
     view.hidden = view.dataset.trail !== id;
   }
+  if (trail) addRouteDots(trail);
   map.classList.toggle('on-route', !!trail);
   fitRoute = !!trail;
   if (id) openRouteParents(id);

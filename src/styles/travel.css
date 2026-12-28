@@ -15,7 +15,15 @@
   font: 400 15px/1.52 var(--body-font);
 }
 :root:not([data-theme='light']) .travel-layout { --highlight: #e5c48e; }
-:root[data-theme='light'] .travel-layout { --map-panel: #fafcf9; }
+/* Light mode uses one white, the page background, for every atlas surface. */
+:root[data-theme='light'] .travel-layout {
+  --map-panel: #fbfcfa;
+  --map-white: #fbfcfa;
+}
+:root[data-theme='light'] .travel-layout :is(.map-modes button[aria-pressed=true], .map-tools button, .travel-map .map-size, .travel-map .map-back) {
+  background: var(--map-white);
+}
+:root[data-theme='light'] .travel-page :is(.site-header, footer) { background: rgb(var(--light-beige)); }
 .travel-layout * { box-sizing: border-box; }
 .travel-layout [hidden] { display: none !important; }
 .travel-layout :is(h1, h2, p) { margin: 0; color: inherit; }
@@ -147,6 +155,10 @@
 .angled { transform: translate(-50%, -50%) rotate(-49deg) scale(var(--pin-scale, 1)); }
 .sea { font: italic 15px Georgia, serif; color: #b9e3e1; }
 .route-line { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--gold); pointer-events: none; }
+.route-line .route-dot { color: #fff6dd; }
+@media (prefers-reduced-motion: reduce) {
+  .route-line .route-dot { display: none; }
+}
 .travel-map .map-pin {
   position: absolute;
   transform: translate(-50%, -50%) scale(var(--pin-scale, 1));
@@ -701,10 +713,10 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   gap: 9px;
   padding: 14px 17px 10px;
 }
-.travel-layout .route-card-summary { display: flex; align-items: start; gap: 12px; min-width: 0; max-height: min(38svh, 300px); overflow-y: auto; }
+.travel-layout .route-card-summary { display: flex; align-items: start; gap: 12px; min-width: 0; max-height: min(36svh, 280px); overflow-y: auto; }
 .route-card-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .route-card-summary:is(:hover, :focus-visible) .travel-name { text-decoration: underline; text-underline-offset: 3px; }
-.route-card-expand { display: grid; place-items: center; flex: none; width: 34px; height: 34px; background: #24382e; color: #faf8f0; border-radius: 4px; }
+.route-card-expand { display: grid; place-items: center; flex: none; width: 34px; height: 34px; margin-right: 6px; background: #24382e; color: #faf8f0; border-radius: 4px; }
 .route-card-expand svg { width: 19px; height: 19px; margin: 0; }
 .route-card-summary:is(:hover, :focus-visible) .route-card-expand { background: #3e5949; }
 .route-card-facts, .route-card-preview, .route-card-safety { color: #40534a; font-size: 13px; line-height: 1.4; }
@@ -740,7 +752,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .travel-layout .route-card [data-route-onward] { color: #875125; }
 @media (max-width: 760px) {
   .map-slot:has(.travel-map.on-route) { height: max(510px, 62svh); }
-  .travel-layout .route-card-summary { max-height: min(34svh, 225px); }
+  .travel-layout .route-card-summary { max-height: min(32svh, 210px); }
   .route-card-facts, .route-card-preview, .route-card-safety { font-size: 11px; }
   .route-card .travel-label { display: block; font-size: 9px; }
   .route-card .travel-name { font-size: 18px; }
