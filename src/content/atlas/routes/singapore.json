@@ -8,7 +8,7 @@
     "legs": [
       {
         "mode": "bus",
-        "label": "Cross-border coach",
+        "label": "Coach",
         "note": "Singapore → Melaka. Check the exact boarding point and allow for immigration delays.",
         "source": {
           "label": "Easybook Singapore–Melaka listings",

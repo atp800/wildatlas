@@ -12,7 +12,7 @@
     "legs": [
       {
         "mode": "bus",
-        "label": "Road transfers",
+        "label": "Local bus + border transfer",
         "note": "Chiang Rai → Chiang Khong → Huay Xai, via the Fourth Thai–Lao Friendship Bridge",
         "source": {
           "label": "Laos tourism guide",

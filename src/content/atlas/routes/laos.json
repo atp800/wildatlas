@@ -7,8 +7,8 @@
     "label": "Continue to Cambodia",
     "legs": [
       {
-        "mode": "bus",
-        "label": "Overland connections",
+        "mode": "van",
+        "label": "Minivan + boat",
         "note": "Si Phan Don via the Laos–Cambodia border and Stung Treng to Siem Reap. Check the connection from your island."
       }
     ]
@@ -29,7 +29,7 @@
         },
         {
           "mode": "bus",
-          "label": "Overland bus",
+          "label": "Night bus",
           "note": "check current connections"
         }
       ]

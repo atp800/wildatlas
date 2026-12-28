@@ -11,6 +11,7 @@ import Icon from '../components/TravelIcon.astro';
 import { SITE_TITLE } from '../consts';
 import { experiences, months, routes, stopId, stopPlaces, places, percentPosition, routePath, worldLabels } from '../data/travel';
 import { animals } from '../data/wildlifeSites';
+import { wildlifeSymbolHref } from '../data/wildlifeSymbols';
 import overviewCoastline from '../assets/travel/world-overview.svg?url';
 import detailedCoastline from '../assets/travel/world.svg?url';
 import '../styles/travel.css';
@@ -31,17 +32,11 @@ const sections = [
   { id: 'articles', title: 'Articles', items: articles, action: 'See more' },
 ];
 const eventType = 'Events and phenomena';
-const typeIcons: Record<string, 'event' | 'shark' | 'whale' | 'bird' | 'cat' | 'bear' | 'wolf' | 'monkey' | 'elephant' | 'zebra' | 'antelope'> = {
-  [eventType]: 'event',
-  Sharks: 'shark', 'Whales, dolphins and porpoises': 'whale', 'Wild cats': 'cat',
-  'Bears, otters and relatives': 'bear', 'Wild dogs': 'wolf', Primates: 'monkey',
-  Elephants: 'elephant', 'Hoofed mammals (odd-toed)': 'zebra', 'Hoofed mammals (even-toed)': 'antelope',
-};
 const animalTypes = [...new Set(animals.map(animal => animal.type).filter(Boolean))]
   .sort((a, b) => Number(b === eventType) - Number(a === eventType) || a.localeCompare(b))
   .map(type => ({
     type,
-    icon: typeIcons[type] ?? (animals.some(animal => animal.type === type && animal.group === 'Bird') ? 'bird' : 'wildlife'),
+    symbol: wildlifeSymbolHref(type),
     animals: animals.filter(animal => animal.type === type).sort((a, b) => a.name.localeCompare(b.name)),
   }));
 const animalGroups = ['Mammal', 'Bird', 'Reptile', 'Amphibian', 'Fish', 'Invertebrate', 'Protist'];
@@ -118,10 +113,14 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
               <button class="list-toggle" data-expand-types>Expand all</button>
               <button class="list-toggle" data-collapse-types>Collapse all</button>
             </div>
-            {animalTypes.map(({ type, icon, animals: typeAnimals }) => (
+            {animalTypes.map(({ type, symbol, animals: typeAnimals }) => (
               <details class="animal-type" data-type={type}>
                 <summary>
-                  <span class="travel-label"><Icon name={icon} /> {type}</span>
+                  <span class="travel-label">
+                    {symbol ? <svg class="wildlife-symbol" viewBox="0 0 48 48" aria-hidden="true"><use href={symbol} /></svg>
+                      : <Icon name={type === eventType ? 'event' : 'wildlife'} />}
+                    {type}
+                  </span>
                   <small>{typeAnimals.length} {typeAnimals.length === 1 ? 'animal' : 'animals'}</small>
                   <Icon name="chevron" />
                 </summary>

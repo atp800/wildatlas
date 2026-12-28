@@ -35,6 +35,7 @@ or regional guide goes into `public/atlas-images/`. [CMS config](../public/admin
 - Give each adjacent pair of stops one entry in `legs`, shaped as `{ "options": [...] }`. For a national route assembled from regions, use one `joins` group per gap between regions.
 - Use `onward.route` for the destination route ID, `onward.label` for its displayed name and `onward.legs` for the transfer options. For the derived international itinerary, each country’s onward connection supplies the leg to the next country. An onward entry with only a label and transfer options appears in the sidebar. The final-stop map card links onward when there’s a destination route ID.
 - Give transfer options a `mode` and `label`, with an optional `note` and approximate `duration`. Modes are `bus`, `van`, `train`, `boat`, `plane`, `car` and `scooter`. Spell out mixed connections and border crossings. For example, travel by air from Bangkok to Koh Tao requires a flight to Koh Samui, a pier transfer and a ferry.
+- Use **Night bus** for a commonly used overnight service when one is available, **Local bus** for local services, and **Coach** for daytime intercity buses and coaches. Use `bus` as the transport mode for all three labels.
 - When verified, store transfer source `label`, `url` and ISO `checked` date. The sidebar displays the source name and date as plain text.
 
 Examples and validation live in the [Malaysia route](../src/content/atlas/routes/malaysia.json),
@@ -129,3 +130,8 @@ visitor practices. [Ethics definitions](../src/data/wildlifeEthics.ts)
 The [wildlife loader](../src/data/wildlifeSites.ts) formats seasons and ethics.
 The [wildlife endpoint](../src/pages/travel/wildlife.json.ts) generates the map feed
 and image variants. The page loads the feed when visitors enter Wildlife mode.
+
+The [wildlife symbol pack](../src/assets/travel/wildlife-symbols/) contains the
+individual SVGs, sprite, category manifest, motif descriptions and preview. The
+site uses the sprite and exact type names from the manifest. When changing a
+symbol or type name, update the source SVG, sprite and manifest together.

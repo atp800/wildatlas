@@ -1,4 +1,21 @@
 import type { WildlifeSite } from '../data/wildlifeSites';
+import { wildlifeSymbolHref } from '../data/wildlifeSymbols';
+
+const svgNamespace = 'http://www.w3.org/2000/svg';
+
+export function addWildlifePinSymbol(pin: HTMLButtonElement, type: string) {
+  if (pin.hasChildNodes()) return;
+  const href = wildlifeSymbolHref(type);
+  if (!href) return;
+  const symbol = document.createElementNS(svgNamespace, 'svg');
+  symbol.setAttribute('class', 'wildlife-symbol');
+  symbol.setAttribute('viewBox', '0 0 48 48');
+  symbol.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(svgNamespace, 'use');
+  use.setAttribute('href', href);
+  symbol.append(use);
+  pin.append(symbol);
+}
 
 const locationLabel = (site: WildlifeSite) => site.location + ', ' + site.country;
 

@@ -18,7 +18,7 @@
       "options": [
         {
           "mode": "bus",
-          "label": "Local bus"
+          "label": "Coach"
         },
         {
           "mode": "van",
@@ -67,7 +67,7 @@
       "options": [
         {
           "mode": "bus",
-          "label": "Local bus"
+          "label": "Coach"
         },
         {
           "mode": "van",
@@ -79,7 +79,7 @@
       "options": [
         {
           "mode": "bus",
-          "label": "Local bus"
+          "label": "Coach"
         },
         {
           "mode": "van",
@@ -95,7 +95,7 @@
       "options": [
         {
           "mode": "bus",
-          "label": "Local bus"
+          "label": "Coach"
         },
         {
           "mode": "van",
@@ -150,7 +150,7 @@
         },
         {
           "mode": "bus",
-          "label": "Local bus"
+          "label": "Coach"
         },
         {
           "mode": "car",
@@ -162,7 +162,7 @@
       "options": [
         {
           "mode": "bus",
-          "label": "Local bus"
+          "label": "Coach"
         },
         {
           "mode": "train",
@@ -194,7 +194,7 @@
       "options": [
         {
           "mode": "bus",
-          "label": "Local bus + ferry"
+          "label": "Coach + ferry"
         },
         {
           "mode": "van",
@@ -210,7 +210,7 @@
       "options": [
         {
           "mode": "bus",
-          "label": "Local bus + ferry"
+          "label": "Coach + ferry"
         },
         {
           "mode": "van",
@@ -234,7 +234,7 @@
         },
         {
           "mode": "bus",
-          "label": "Local bus"
+          "label": "Coach"
         }
       ]
     },

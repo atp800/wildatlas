@@ -1,7 +1,7 @@
 import { arrangeStops, type StopSizes } from './arrangeStops';
 import { atlasCoast } from './atlasCoast';
 import { wildlifeLabels, type LabelSite } from './wildlifeLabels';
-import { renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
+import { addWildlifePinSymbol, renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
 import { countLabel, createAnimalSection, fillAnimalSection, groupAnimalsByType, icon, type SidebarAnimals } from './wildlifeSidebar';
 import { createRouteNode, routeExpandable } from './routeSidebar';
 import { createTransferGroup } from './transferView';
@@ -352,6 +352,7 @@ function cullPins() {
   if (mode !== 'wildlife' || !viewportWidth || !viewportHeight) return;
   for (const { site, pin } of sites.values()) {
     const hidden = !singlePins.has(pin) || !inView(site.longitude, site.latitude);
+    if (!hidden) addWildlifePinSymbol(pin, site.type);
     if (pin.hidden !== hidden) pin.hidden = hidden;
   }
   for (const [button, pins] of groupedPins) {

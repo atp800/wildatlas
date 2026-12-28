@@ -53,6 +53,7 @@ The stylesheet defines the theme variables and display font.
 - The white route card shows a route overview or the selected stop. Clicking empty map space clears the stop selection. Use the high-contrast expand icon for the full guide, previous and next arrows for stops, and the onward action at the last stop when a linked route follows. Stop popups also let visitors move between stops.
 - International, national and regional cards show the description, expense and general safety. Add time zone and languages at national and regional levels, and currency at national level. Stop cards show description, vibe and expense.
 - In Wildlife mode, put the collapsed **Events and phenomena** group first. Selecting a sidebar location centres the map and shows the white card. The map pin or card opens the full location popup.
+- Use the 48 × 48 outline symbols for wildlife type headings and single-location pins without photos. The symbols inherit the current text colour. Grouped pins keep their counts, and the Events and phenomena heading uses the calendar icon. [Wildlife symbol preview](../src/assets/travel/wildlife-symbols/preview.svg)
 - Keep the wildlife location name and smaller muted coordinates on the same heading row. Use red for **Unethical** and amber for **Ethical concerns**, with a text label in the popup and an accessible explanation in the sidebar.
 - Keep route information panels easy to scan. Use labelled icons for time zone, languages, currency and travel expense, with section cards for safety and practical details.
 
