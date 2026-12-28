@@ -40,6 +40,24 @@ The stylesheet defines the theme variables and display font.
 - Lead the store with a collection photograph. Keep product images square and place variant previews below them.
 - Use text links for categories and the same dropdown filters across the catalogue.
 
+## Travel Atlas
+
+| Role | Style |
+| --- | --- |
+| Route and stop lists, wildlife names, white map-card titles and route popup section headings | Public Sans |
+| Selected route heading beside the information icon, popup window titles, wildlife location and coordinates inside the popup | Book Antiqua |
+| Southeast Asia label in the route browser | Existing uppercase label styling |
+
+- Keep the map palette consistent across light and dark themes. Use warm gold for route pins and an off-white background for the selected map card. Keep the card readable at mobile widths and reserve map space above it for pins.
+- Opening a route fits it on the map and opens its numbered stops in the sidebar. Use the target icon to centre a stop, the information icon beside the route title for the full guide, and an inline disclosure for each transfer leg. Give transport options equal visual weight.
+- The white route card shows a route overview or the selected stop. Clicking empty map space clears the stop selection. Use the high-contrast expand icon for the full guide, previous and next arrows for stops, and the onward action at the last stop when a linked route follows. Stop popups also let visitors move between stops.
+- International, national and regional cards show the description, expense and general safety. Add time zone and languages at national and regional levels, and currency at national level. Stop cards show description, vibe and expense.
+- In Wildlife mode, put the collapsed **Events and phenomena** group first. Selecting a sidebar location centres the map and shows the white card. The map pin or card opens the full location popup.
+- Keep the wildlife location name and smaller muted coordinates on the same heading row. Use red for **Unethical** and amber for **Ethical concerns**, with a text label in the popup and an accessible explanation in the sidebar.
+- Keep route information panels easy to scan. Use labelled icons for time zone, languages, currency and travel expense, with section cards for safety and practical details.
+
+[Atlas stylesheet](../src/styles/travel.css) · [Atlas icons](../src/components/TravelIcon.astro) · [Atlas content conventions](TRAVEL_ATLAS.md)
+
 ## Legacy
 
 - Default theme — light → dark
@@ -53,3 +71,7 @@ The stylesheet defines the theme variables and display font.
 - Homepage wordmark asset — PNG → outlined SVG
 - Store All filters — pill buttons → shared dropdowns
 - Page scrollbar — visible → hidden
+- Atlas itinerary — popup → inline sidebar
+- Atlas route card on route selection — first stop → route overview
+- Atlas wildlife categories — many narrow types → broader types and shared subtypes
+- Atlas event type — Event → Events and phenomena at the top of the Wildlife list

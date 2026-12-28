@@ -390,6 +390,7 @@ function applyFilters(reset = true) {
   window.clearTimeout(searchTimer);
   const groups = applied.getAll('group');
   const habitats = applied.getAll('habitat');
+  const countries = applied.getAll('country');
   const types = applied.getAll('type');
   const subtypes = applied.getAll('subtype');
   const months = applied.getAll('month').map(Number);
@@ -401,6 +402,7 @@ function applyFilters(reset = true) {
   for (const { site, pin, search } of sites.values()) {
     if (groups.length && !groups.includes(site.group) ||
         habitats.length && !habitats.includes(site.habitat) ||
+        countries.length && !countries.includes(site.country) ||
         types.length && !types.includes(site.type ?? '') ||
         subtypes.length && !subtypes.includes(site.subtype ?? '') ||
         !words.every(word => word.test(search)) ||
@@ -427,7 +429,7 @@ function applyFilters(reset = true) {
       }
     }
   }
-  const count = groups.length + habitats.length + types.length + subtypes.length + months.length + (words.length ? 1 : 0);
+  const count = groups.length + habitats.length + countries.length + types.length + subtypes.length + months.length + (words.length ? 1 : 0);
   for (const badge of layout.querySelectorAll('[data-count]')) badge.textContent = count ? '(' + count + ')' : '';
   layout.querySelector<HTMLElement>('[data-clear]')!.hidden = !count;
   if (reset) resetView();

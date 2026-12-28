@@ -49,6 +49,9 @@ is currently commented out; do not assume drafts automatically become pull reque
 The older scripts/add-article.js uses CommonJS require in an ES-module project.
 It needs repair before being used as the supported authoring workflow.
 
+For Atlas information panels and the repository workflow for map data, see the
+[Travel Atlas guide](TRAVEL_ATLAS.md).
+
 ## Products and Stripe
 
 For a sale, keep `price` and `stripePriceId` as the regular price and its Stripe ID. Set `salePrice` and `saleStripePriceId` together on the product or individual variant. The sale must be positive and below the regular price. Clear both sale fields to end it. Record known supplier costs with `supplierCost` (per unit) and `supplierCurrency` (e.g. GBP or USD). Leave unknown costs empty. Refresh the [preview catalogue](DATABASE.md#connected-shop-preview) after publishing price edits.

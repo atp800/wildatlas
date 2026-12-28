@@ -50,6 +50,7 @@ const groups = [
   { name: 'month', title: 'Month', options: months },
   { name: 'group', title: 'Group', options: animalGroups.filter(group => animals.some(animal => animal.group === group)) },
   { name: 'habitat', title: 'Habitat', options: habitatTypes.filter(habitat => animals.some(animal => animal.habitat === habitat)) },
+  { name: 'country', title: 'Country', options: [...new Set(animals.flatMap(animal => animal.sites.map(site => site.country)))].sort((a, b) => a.localeCompare(b)) },
   { name: 'type', title: 'Animal Type', options: animalTypes.map(({ type }) => type) },
   { name: 'subtype', title: 'Animal Subtype', options: [...new Set(animals.flatMap(animal => animal.subtype ? [animal.subtype] : []))].sort((a, b) => a.localeCompare(b)) },
 ];
@@ -379,7 +380,7 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
           <button data-close aria-label="Close"><Icon name="close" /></button>
         </div>
         <form>
-          {groups.map(group => group.name === 'type' || group.name === 'subtype' ? (
+          {groups.map(group => ['country', 'type', 'subtype'].includes(group.name) ? (
             <details class="filter-group">
               <summary>{group.title} <Icon name="chevron" /></summary>
               <fieldset data-group={group.name}>
