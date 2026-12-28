@@ -114,7 +114,7 @@ function selectPoint(point: string) {
   if (!route) return;
   const country = stop && route.level === 'international' ? route.children.find(child => child.title === stop.name) : undefined;
   const summaryRoute = stop ? country : route;
-  const profile = routeCard.querySelector<HTMLButtonElement>('[data-card-profile]')!;
+  const profiles = routeCard.querySelectorAll<HTMLButtonElement>('[data-card-profile]');
   const title = stop?.name ?? route.title;
   const facts = routeCard.querySelector<HTMLElement>('.route-card-facts')!;
   const preview = routeCard.querySelector<HTMLElement>('.route-card-preview')!;
@@ -124,11 +124,14 @@ function selectPoint(point: string) {
     ? route.title + ' · Stop ' + (currentStop + 1) + ' of ' + stops.length
     : 'Route overview';
   routeCard.querySelector('.travel-name')!.textContent = title;
-  profile.setAttribute('aria-label', 'Open full information for ' + title);
-  delete profile.dataset.routeInfo;
-  delete profile.dataset.stopProfile;
-  delete profile.dataset.profilePoint;
-  if (stop) profile.dataset.profilePoint = stopId(route.id, currentStop);
+  routeCard.querySelector('.route-card-minimised-title')!.textContent = title;
+  for (const profile of profiles) {
+    profile.setAttribute('aria-label', 'Open full information for ' + title);
+    delete profile.dataset.routeInfo;
+    delete profile.dataset.stopProfile;
+    delete profile.dataset.profilePoint;
+    if (stop) profile.dataset.profilePoint = stopId(route.id, currentStop);
+  }
   const showFacts = (values: Array<[string, string | undefined]>) => {
     facts.replaceChildren(...values.flatMap(([label, value]) => {
       if (!value) return [];
@@ -146,11 +149,11 @@ function selectPoint(point: string) {
   preview.textContent = summaryRoute?.description ?? stop?.detail ?? '';
   safety.hidden = !template?.dataset.summary;
   safety.querySelector('span')!.textContent = template?.dataset.summary ?? '';
-  if (summaryRoute) profile.dataset.routeInfo = summaryRoute.id;
+  if (summaryRoute) for (const profile of profiles) profile.dataset.routeInfo = summaryRoute.id;
   else if (stop) {
-    profile.dataset.stopProfile = stop.name;
+    for (const profile of profiles) profile.dataset.stopProfile = stop.name;
     void stopSummary(stop.name).then(summary => {
-      if (!summary || routeCard.hidden || profile.dataset.stopProfile !== stop.name) return;
+      if (!summary || routeCard.hidden || profiles[0].dataset.stopProfile !== stop.name) return;
       showFacts([['Vibe', summary.vibe], ['Travel expense', summary.expense]]);
       preview.textContent = summary.description;
     }).catch(() => {});
@@ -1289,6 +1292,12 @@ layout.addEventListener('click', event => {
     routeStops.hidden = true;
     routeBrowser.hidden = false;
     routeBrowser.querySelector<HTMLButtonElement>('.route-select[aria-pressed="true"]')?.focus();
+  }
+  if (data.minimise !== undefined) {
+    const card = button.closest<HTMLElement>('.route-card')!;
+    const minimised = card.classList.toggle('minimised');
+    button.setAttribute('aria-expanded', String(!minimised));
+    button.setAttribute('aria-label', minimised ? 'Show route card' : 'Minimise route card');
   }
   if (data.step) {
     const pin = stops[currentStop + Number(data.step)];

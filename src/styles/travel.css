@@ -729,12 +729,12 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   gap: 9px;
   padding: 14px 17px 10px;
 }
-.travel-layout .route-card-summary { display: flex; align-items: start; gap: 12px; min-width: 0; max-height: min(34svh, 260px); overflow-y: auto; }
+.travel-layout .route-card-summary { display: flex; align-items: start; gap: 12px; min-width: 0; }
 .route-card-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .route-card-summary:is(:hover, :focus-visible) .travel-name { text-decoration: underline; text-underline-offset: 3px; }
-.route-card-expand { display: grid; place-items: center; flex: none; width: 34px; height: 34px; margin-right: 6px; background: #24382e; color: #faf8f0; border-radius: 4px; }
-.route-card-expand svg { width: 19px; height: 19px; margin: 0; }
-.route-card-summary:is(:hover, :focus-visible) .route-card-expand { background: #3e5949; }
+.route-card .route-card-expand { display: grid; place-items: center; flex: none; width: 34px; height: 34px; margin-right: 6px; background: #24382e; color: #faf8f0; border-radius: 4px; }
+.route-card .route-card-expand svg { width: 19px; height: 19px; margin: 0; }
+.route-card .route-card-expand:is(:hover, :focus-visible) { background: #3e5949; }
 .route-card-facts, .route-card-preview, .route-card-safety { color: #40534a; font-size: 13px; line-height: 1.4; }
 .route-card-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 3px 12px; }
 .route-card-preview, .route-card-safety { display: block; }
@@ -761,6 +761,19 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 }
 .route-card-actions button:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
 .route-card-actions svg { width: 14px; height: 14px; margin: 0; }
+.route-card-head { display: flex; align-items: start; gap: 8px; min-width: 0; max-height: min(34svh, 260px); overflow-y: auto; }
+.route-card-head .route-card-summary { flex: 1; min-width: 0; }
+.route-card-minimised-title { display: none; }
+.route-card .route-card-minimise { display: grid; place-items: center; flex: none; width: 34px; height: 34px; background: #24382e; color: #faf8f0; border-radius: 4px; }
+.route-card .route-card-minimise:is(:hover, :focus-visible) { background: #3e5949; }
+.route-card .route-card-minimise svg { width: 19px; height: 19px; margin: 0; }
+.travel-layout .route-card.minimised { padding: 7px 12px; }
+.route-card.minimised .route-card-head { align-items: center; }
+.route-card.minimised .route-card-summary,
+.route-card.minimised .route-card-expand,
+.route-card.minimised .route-card-actions { display: none; }
+.route-card.minimised .route-card-minimise svg { transform: rotate(180deg); }
+.route-card.minimised .route-card-minimised-title { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px var(--body-font); color: #24382e; }
 .route-card [data-step] { flex: none; display: grid; place-items: center; width: 36px; height: 40px; }
 .route-card [data-step] svg { width: 20px; margin: 0; }
 .route-card [data-step]:enabled:hover { background: #d5e2d5; }
@@ -768,7 +781,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .travel-layout .route-card [data-route-onward] { color: #875125; }
 @media (max-width: 760px) {
   .map-slot:has(.travel-map.on-route) { height: max(510px, 62svh); }
-  .travel-layout .route-card-summary { max-height: min(30svh, 195px); }
+  .travel-layout .route-card-head { max-height: min(30svh, 195px); }
   .route-card-facts, .route-card-preview, .route-card-safety { font-size: 11px; }
   .route-card .travel-label { display: block; font-size: 9px; }
   .route-card .travel-name { font-size: 18px; }

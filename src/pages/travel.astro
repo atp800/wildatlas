@@ -229,17 +229,21 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
               <Icon name="arrow" />
             </button>
             <div class="map-card route-card" hidden>
-              <button class="route-card-summary" data-card-profile aria-haspopup="dialog">
-                <span data-route-photo hidden></span>
-                <span class="route-card-copy">
-                  <span class="travel-label"></span>
-                  <span class="travel-name"></span>
-                  <span class="route-card-preview"></span>
-                  <span class="route-card-facts"></span>
-                  <span class="route-card-safety" hidden><strong>General safety</strong> <span></span></span>
-                </span>
-                <span class="route-card-expand"><Icon name="expand" /></span>
-              </button>
+              <div class="route-card-head">
+                <button class="route-card-summary" data-card-profile aria-haspopup="dialog">
+                  <span data-route-photo hidden></span>
+                  <span class="route-card-copy">
+                    <span class="travel-label"></span>
+                    <span class="travel-name"></span>
+                    <span class="route-card-preview"></span>
+                    <span class="route-card-facts"></span>
+                    <span class="route-card-safety" hidden><strong>General safety</strong> <span></span></span>
+                  </span>
+                </button>
+                <span class="route-card-minimised-title"></span>
+                <button class="route-card-minimise" data-minimise aria-expanded="true" aria-label="Minimise route card"><Icon name="down" /></button>
+                <button class="route-card-expand" data-card-profile aria-haspopup="dialog" aria-label="Open full information"><Icon name="expand" /></button>
+              </div>
               <div class="route-card-actions">
                 <button data-route-onward hidden></button>
                 <button data-route-experience aria-haspopup="dialog" hidden>View experience <Icon name="up" /></button>
