@@ -5,7 +5,22 @@ const categories = [
     examples: [
       'Remember your light or dark mode setting.',
       'Keep items in your cart between visits.',
-      'Remember your cookie choices and keep checkout working.',
+      'Remember your cookie choices.',
+    ],
+  },
+  {
+    name: 'Affiliate tracking',
+    key: 'affiliate',
+    examples: [
+      'Record clicks on affiliate links so we get commission from partners like Ocean Bottle.',
+    ],
+  },
+  {
+    name: 'Marketing',
+    key: 'marketing',
+    examples: [
+      'Let us show ads to past visitors we think might be interested.',
+      'Use visits to help build an advertising audience.',
     ],
   },
   {
@@ -13,23 +28,7 @@ const categories = [
     key: 'analytics',
     examples: [
       'Count how many times each page is viewed.',
-      'Measure scrolling and clicks on links to other sites.',
-    ],
-  },
-  {
-    name: 'Marketing',
-    key: 'marketing',
-    examples: [
-      'Let us show Wild Atlas ads to past visitors if we enable Google Ads remarketing.',
-      'Use visits to shop or product pages to build an advertising audience.',
-    ],
-  },
-  {
-    name: 'Affiliate tracking',
-    key: 'affiliate',
-    examples: [
-      'Let Awin record clicks on links to partners such as Ocean Bottle.',
-      'Credit Wild Atlas with a commission on qualifying purchases.',
+      'Measure scrolling and clicks on links.',
     ],
   },
 ];
@@ -73,8 +72,8 @@ const categories = [
         ))}
       </div>
       <div class="consent-actions consent-expanded-actions">
-        <button type="button" data-consent-choice="reject" aria-label="Reject all optional tracking">Reject</button>
-        <button type="submit" class="consent-save">Save choices</button>
+        <button type="submit">Save choices</button>
+        <button type="submit" data-reject-marketing>Reject marketing</button>
         <button type="button" data-consent-choice="accept" aria-label="Accept all optional tracking">Accept</button>
       </div>
     </div>
@@ -151,7 +150,11 @@ const categories = [
   form.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(form);
-    commit({ analytics: data.has('analytics'), marketing: data.has('marketing'), affiliate: data.has('affiliate') });
+    commit({
+      analytics: data.has('analytics'),
+      marketing: data.has('marketing') && !event.submitter?.hasAttribute('data-reject-marketing'),
+      affiliate: data.has('affiliate'),
+    });
   });
   banner.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
@@ -223,8 +226,6 @@ const categories = [
 
   .consent-actions button { padding: 0.3rem 0.75rem; white-space: nowrap; }
   button:hover { background: var(--surface, #eaece7); }
-  .consent-actions .consent-save { background: var(--header-ink); color: var(--header-paper); }
-  .consent-actions .consent-save:hover { opacity: 0.85; }
   .consent-expand { display: grid; place-items: center; min-width: 36px; padding: 0; }
   .consent-arrow { width: 8px; height: 8px; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
   .consent-expand[aria-expanded="true"] .consent-arrow { transform: translateY(-2px) rotate(225deg); }
