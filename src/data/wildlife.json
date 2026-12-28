@@ -3260,6 +3260,30 @@
         "likelihood": null,
         "experience": null,
         "links": []
+      },
+      {
+        "location": "Parkgate, Dee Estuary",
+        "country": "United Kingdom",
+        "latitude": 53.29974,
+        "longitude": -3.08746,
+        "description": "Red foxes are widespread across the UK, including in towns and farmland. Parkgate has a public view of the saltmarsh, where the local RSPB group reports occasional foxes retreating towards the sea wall on high tides.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the promenade or the Old Baths car park. Stay off the saltmarsh and never feed or try to follow a fox."
       }
     ]
   },
@@ -27181,6 +27205,646 @@
         "bestMonths": [],
         "likelihood": null,
         "ethicsNote": "Follow the guide’s rules for lighting, avoid flash photography and keep your hands off the riverbank vegetation."
+      }
+    ]
+  },
+  {
+    "name": "Pine martens",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bears, otters and relatives",
+    "subtype": "Martens and weasels",
+    "sites": [
+      {
+        "location": "Contin Forest, Scottish Highlands",
+        "country": "United Kingdom",
+        "latitude": 57.57291,
+        "longitude": -4.58677,
+        "description": "Forestry and Land Scotland lists pine martens among the wildlife of these mixed Highland woods. They are mostly active after dark, so treat a sighting on the forest trails as a bonus.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Stay on the public trails, watch quietly and leave any suspected dens undisturbed. Never try to attract a pine marten with food."
+      },
+      {
+        "location": "Castlewellan Forest Park, County Down",
+        "country": "United Kingdom",
+        "latitude": 54.26257,
+        "longitude": -5.95841,
+        "description": "Ulster Wildlife records pine martens in this forest park. The public woodland trails give a sense of their habitat. A glimpse of a marten here is unusual, especially in daylight.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Stay on the public trails, watch quietly and leave any suspected dens undisturbed. Never try to attract a pine marten with food."
+      }
+    ]
+  },
+  {
+    "name": "Red squirrels",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Rodents",
+    "subtype": "Tree squirrels",
+    "sites": [
+      {
+        "location": "Brownsea Island, Dorset",
+        "country": "United Kingdom",
+        "latitude": 50.688,
+        "longitude": -1.962,
+        "description": "Brownsea is a stronghold for Britain’s native red squirrel. The National Trust recommends quieter times on the Woodland Walk, especially in spring and autumn. Visits depend on seasonal opening and ferry services.",
+        "possibleMonths": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [
+          3,
+          4,
+          5,
+          9,
+          10
+        ],
+        "likelihood": null,
+        "ethicsNote": "Watch from the paths and let squirrels forage undisturbed. Leave any feeding to the site managers."
+      },
+      {
+        "location": "Formby, Merseyside",
+        "country": "United Kingdom",
+        "latitude": 53.567,
+        "longitude": -3.09,
+        "description": "The pinewoods off Victoria Road sit within the Merseyside and West Lancashire red squirrel stronghold. Look into the canopy as well as along the woodland floor, where squirrels may come down to forage.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the paths and let squirrels forage undisturbed. Leave any feeding to the site managers."
+      },
+      {
+        "location": "Llyn Parc Mawr, Newborough Forest, Anglesey",
+        "country": "United Kingdom",
+        "latitude": 53.17683,
+        "longitude": -4.37545,
+        "description": "The Red Squirrel Discovery Trail starts at Llyn Parc Mawr. Scan the trees around the picnic area and follow the waymarked trail towards the lake.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the paths and let squirrels forage undisturbed. Leave any feeding to the site managers."
+      },
+      {
+        "location": "Castlewellan Forest Park, County Down",
+        "country": "United Kingdom",
+        "latitude": 54.26257,
+        "longitude": -5.95841,
+        "description": "Ulster Wildlife reports frequent red squirrel sightings in this forest park. Look in the canopy along public woodland trails. Grey squirrels also occur, and coat colour alone can be misleading.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the paths and let squirrels forage undisturbed. Leave any feeding to the site managers."
+      }
+    ]
+  },
+  {
+    "name": "Eastern grey squirrels",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Rodents",
+    "subtype": "Tree squirrels",
+    "sites": [
+      {
+        "location": "Castlewellan Forest Park, County Down",
+        "country": "United Kingdom",
+        "latitude": 54.26257,
+        "longitude": -5.95841,
+        "description": "Ulster Wildlife records eastern grey squirrels alongside native red squirrels in this forest park. The grey squirrel is introduced to the UK. Look for a larger build and a bushy tail edged with pale hairs rather than relying on coat colour alone.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the public trails and avoid feeding squirrels. Feeding can bring both species into contact at the same spot."
+      }
+    ]
+  },
+  {
+    "name": "European hedgehogs",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Hedgehogs",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "The Regent’s Park, London",
+        "country": "United Kingdom",
+        "latitude": 51.531,
+        "longitude": -0.154,
+        "description": "The Royal Parks monitors a wild hedgehog population here. Hedgehogs generally emerge after dark and spend much of winter hibernating, so a sighting during ordinary park opening hours is opportunistic. Check gate times and keep to areas open to visitors.",
+        "possibleMonths": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Give any hedgehog space. Avoid flash photography and leave sheltered areas and leaf piles undisturbed."
+      }
+    ]
+  },
+  {
+    "name": "European badgers",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bears, otters and relatives",
+    "subtype": "Badgers and wolverines",
+    "sites": [
+      {
+        "location": "Fingringhoe Wick, Essex",
+        "country": "United Kingdom",
+        "latitude": 51.835,
+        "longitude": 0.971,
+        "description": "Essex Wildlife Trust runs bookable, small-group evening watches from a hide during its April to October season. The badgers are wild and sightings vary. The pin marks the visitor area.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "The Trust puts out peanuts to encourage the badgers to visit the hide and limits groups to four. The feeding can affect their natural foraging routine. Follow the guide and leave feeding to staff.",
+        "ethics": "ethical-concerns"
+      }
+    ]
+  },
+  {
+    "name": "Stoats",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bears, otters and relatives",
+    "subtype": "Martens and weasels",
+    "sites": [
+      {
+        "location": "Lambert’s Castle, Dorset",
+        "country": "United Kingdom",
+        "latitude": 50.78713,
+        "longitude": -2.89509,
+        "description": "The National Trust lists stoats around the hillfort and its woodland edges. A stoat can be active by day. Look for a bounding animal with a long, black-tipped tail.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the public path. Leave cover and burrows undisturbed and give the animal room to move on."
+      },
+      {
+        "location": "Parkgate, Dee Estuary",
+        "country": "United Kingdom",
+        "latitude": 53.29974,
+        "longitude": -3.08746,
+        "description": "The local RSPB group reports occasional stoats moving towards the sea wall when high tides push wildlife off the saltmarsh. Watch from the promenade or the Old Baths car park. The tide and weather affect what you see.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Keep to the public viewing areas. Stay off the saltmarsh to avoid disturbing wildlife and being cut off by the tide."
+      }
+    ]
+  },
+  {
+    "name": "Least weasels",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bears, otters and relatives",
+    "subtype": "Martens and weasels",
+    "sites": [
+      {
+        "location": "Lambert’s Castle, Dorset",
+        "country": "United Kingdom",
+        "latitude": 50.78713,
+        "longitude": -2.89509,
+        "description": "The National Trust lists weasels among the mammals around the hillfort. Look for a fleeting, low-moving animal at the edge of the grass or scrub. A weasel has a much shorter tail than a stoat and lacks its black tip.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the public path. Leave cover and burrows undisturbed and give the animal room to move on."
+      },
+      {
+        "location": "Parkgate, Dee Estuary",
+        "country": "United Kingdom",
+        "latitude": 53.29974,
+        "longitude": -3.08746,
+        "description": "The local RSPB group reports occasional weasels near Parkgate’s sea wall during high tides. The promenade and Old Baths car park give a public view of the marsh edge.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Keep to the public viewing areas. Stay off the saltmarsh to avoid disturbing wildlife and being cut off by the tide."
+      }
+    ]
+  },
+  {
+    "name": "European adders",
+    "group": "Reptile",
+    "habitat": "Terrestrial",
+    "type": "Snakes",
+    "subtype": "Vipers",
+    "sites": [
+      {
+        "location": "RSPB Arne, Dorset",
+        "country": "United Kingdom",
+        "latitude": 50.689,
+        "longitude": -2.042,
+        "description": "Arne’s lowland heath supports adders. Mild, sunny spells in early to mid-spring are a good time to scan from the trail for a basking snake. Most adders have a dark zigzag along the back.",
+        "possibleMonths": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [
+          3,
+          4
+        ],
+        "likelihood": null,
+        "ethicsNote": "Leave basking adders plenty of space, keep dogs close and never try to handle one. Watch from the path and leave cover undisturbed."
+      },
+      {
+        "location": "Broxhead Common, Hampshire",
+        "country": "United Kingdom",
+        "latitude": 51.129,
+        "longitude": -0.858,
+        "description": "Amphibian and Reptile Conservation records adders on the common. Sunny, mild spring days offer a chance of seeing one warming up along the edge of the heath.",
+        "possibleMonths": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [
+          3,
+          4
+        ],
+        "likelihood": null,
+        "ethicsNote": "Leave basking adders plenty of space, keep dogs close and never try to handle one. Watch from the path and leave cover undisturbed."
+      }
+    ]
+  },
+  {
+    "name": "Barred grass snakes",
+    "group": "Reptile",
+    "habitat": "Semi-aquatic",
+    "type": "Snakes",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "RSPB Arne, Dorset",
+        "country": "United Kingdom",
+        "latitude": 50.689,
+        "longitude": -2.042,
+        "description": "Arne supports Britain’s native grass snake. A pale collar and dark bars along the sides can help identify one. They are strong swimmers and also move through dry ground between feeding areas.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the public paths. Leave logs, stones and survey refuges in place, and give any reptile space to retreat."
+      },
+      {
+        "location": "Broxhead Common, Hampshire",
+        "country": "United Kingdom",
+        "latitude": 51.129,
+        "longitude": -0.858,
+        "description": "Amphibian and Reptile Conservation records grass snakes in the heath, grassland and woodland mosaic. A sighting is usually brief, either along the edge of cover or as a snake moves between habitats.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the public paths. Leave logs, stones and survey refuges in place, and give any reptile space to retreat."
+      }
+    ]
+  },
+  {
+    "name": "Smooth snakes",
+    "group": "Reptile",
+    "habitat": "Terrestrial",
+    "type": "Snakes",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "RSPB Arne, Dorset",
+        "country": "United Kingdom",
+        "latitude": 50.689,
+        "longitude": -2.042,
+        "description": "The RSPB identifies Arne as a reserve for this rare heathland snake. It spends much of its time hidden, so a visit to its habitat offers little chance of a casual sighting. The pin marks the reserve entrance.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Stay on the public paths and leave any survey refuges, logs and stones in place. Do not seek out or handle this protected snake."
+      }
+    ]
+  },
+  {
+    "name": "Slow worms",
+    "group": "Reptile",
+    "habitat": "Terrestrial",
+    "type": "Lizards and tuatara",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "RSPB Arne, Dorset",
+        "country": "United Kingdom",
+        "latitude": 50.689,
+        "longitude": -2.042,
+        "description": "The heathland and woodland mosaic at Arne is home to slow worms. This shiny, legless lizard spends much of its time beneath cover, so a sighting from a path is a matter of luck.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the public paths. Leave logs, stones and survey refuges in place, and give any reptile space to retreat."
+      },
+      {
+        "location": "Broxhead Common, Hampshire",
+        "country": "United Kingdom",
+        "latitude": 51.129,
+        "longitude": -0.858,
+        "description": "Amphibian and Reptile Conservation records slow worms on this common. Look for a brief glimpse at the edge of grass or scrub. Like other lizards, slow worms have eyelids.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the public paths. Leave logs, stones and survey refuges in place, and give any reptile space to retreat."
+      }
+    ]
+  },
+  {
+    "name": "Common lizards",
+    "group": "Reptile",
+    "habitat": "Terrestrial",
+    "type": "Lizards and tuatara",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "RSPB Arne, Dorset",
+        "country": "United Kingdom",
+        "latitude": 50.689,
+        "longitude": -2.042,
+        "description": "Also called the viviparous lizard, this small reptile lives on the heath at Arne. A quiet pause on a mild, sunny day may reveal one warming up at the edge of vegetation.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the public paths. Leave logs, stones and survey refuges in place, and give any reptile space to retreat."
+      },
+      {
+        "location": "Broxhead Common, Hampshire",
+        "country": "United Kingdom",
+        "latitude": 51.129,
+        "longitude": -0.858,
+        "description": "Amphibian and Reptile Conservation records common lizards in the heath and grassland. Scan sunny edges from the path and watch for small lizards darting back into cover.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch from the public paths. Leave logs, stones and survey refuges in place, and give any reptile space to retreat."
+      }
+    ]
+  },
+  {
+    "name": "Sand lizards",
+    "group": "Reptile",
+    "habitat": "Terrestrial",
+    "type": "Lizards and tuatara",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "RSPB Arne, Dorset",
+        "country": "United Kingdom",
+        "latitude": 50.689,
+        "longitude": -2.042,
+        "description": "Arne is one of the remaining reserves for the sand lizard. Open, sandy patches are part of its heathland habitat. In spring, breeding males can develop bright green flanks.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Stay on marked trails and off bare sand, which can contain egg-laying sites. Watch from a distance and leave cover undisturbed."
+      },
+      {
+        "location": "Broxhead Common, Hampshire",
+        "country": "United Kingdom",
+        "latitude": 51.129,
+        "longitude": -0.858,
+        "description": "Sand lizards were reintroduced here in 1997 and Amphibian and Reptile Conservation reports regular breeding. Watch from the public paths for brief basking activity on warm days.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Avoid trampling open sand and do not look under cover or approach a basking lizard. The map pin marks the common, away from sensitive breeding spots."
       }
     ]
   }

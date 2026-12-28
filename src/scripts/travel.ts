@@ -1066,7 +1066,8 @@ surface.addEventListener('pointermove', event => {
   }
 });
 surface.addEventListener('pointerup', event => {
-  if (mapTap?.pointerId === event.pointerId && mode === 'route' && trail && selectedPoint) selectPoint('');
+  const clears = mode === 'wildlife' || (mode === 'route' && !!trail);
+  if (mapTap?.pointerId === event.pointerId && clears && selectedPoint) selectPoint('');
 });
 surface.addEventListener('lostpointercapture', event => {
   pointers.delete(event.pointerId);

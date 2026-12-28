@@ -81,6 +81,12 @@ fields apply across all sites.
 | `image` | Optional shared image path relative to `src/assets/travel/`. Use one suitable image across the animal’s locations. |
 | `sites` | Location records with their own coordinates, country, description, seasonal windows and viewing notes. |
 
+### Widespread animals
+
+- Use a country-level range note for animals found across much of a country. Describe the habitats where visitors might encounter them and any useful time-of-day guidance. UK red foxes are an example.
+- Add a map pin when there is a well-documented public viewing spot worth visiting. A country centroid gives visitors no useful destination.
+- When country-level range notes are supported, surface them through the Country filter. The current wildlife data uses site records with coordinates, so range notes without pins need separate support.
+
 ### Events and phenomena
 
 - Use the exact `type` value `Events and phenomena`. This group is shown first
@@ -105,11 +111,16 @@ fields apply across all sites.
 | --- | --- |
 | `location`, `country` | Name the specific site and use consistent Atlas country names. |
 | `latitude`, `longitude` | Signed decimal degrees. Verify the location on a map. |
-| `description` | What visitors may see, where to view it, and any local timing or access limits. Distinguish wild sightings from captive, rescued or rehabilitating animals. |
+| `description` | What visitors may see in the wild, where to view it, and any local timing or access limits. |
 | `possibleMonths`, `bestMonths` | Month numbers from 1 to 12. List the supported window in seasonal order, including across New Year. Every best month must also be possible. Use all 12 for year-round possibilities and `[]` for unspecified timing or an unverified peak. |
 | `likelihood` | Very Unlikely, Unlikely, Reasonable, Likely or Very Likely. Use `null` when unrated. The popup omits an unrated likelihood. |
 | `ethics`, `ethicsNote` | Optional flag and plain-language explanation. Include relevant viewing guidance, including at unflagged sites. |
 | `experience`, `links` | Optional known Travel experience ID and a list of `{ "label": "...", "url": "..." }` links. Relevant internal guides are welcome. Leave third-party links for the site owner to verify and add. |
+
+Only list locations where the wildlife experience involves free-ranging animals.
+Exclude any experience involving captivity, including zoos, captive-breeding
+facilities, and sanctuary or rehabilitation visits that feature animals held
+in enclosures. An ethics flag does not make a captive experience eligible.
 
 Use `ethical-concerns` for documented or credible concerns such as crowding,
 managed feeding, or practices that vary by operator. Use `unethical` where
