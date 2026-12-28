@@ -46,6 +46,7 @@ export const wildlifeSites = animals.flatMap(animal => animal.sites.map(site => 
     possibleSeason: formatMonths(site.possibleMonths),
     bestSeason: formatMonths(site.bestMonths),
     experience: experienceId && title ? { id: experienceId, title } : undefined,
+    links: ('links' in site ? site.links : undefined) ?? [],
     ethics,
     ethicsNote: 'ethicsNote' in site ? site.ethicsNote : undefined,
     ethicsStatus: ethics ? wildlifeEthics[ethics] : undefined,

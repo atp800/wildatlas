@@ -4098,6 +4098,30 @@
         "likelihood": null,
         "experience": null,
         "links": []
+      },
+      {
+        "location": "Cát Tiên National Park",
+        "country": "Vietnam",
+        "latitude": 11.42,
+        "longitude": 107.43,
+        "description": "The park runs guided sunrise outings for wild yellow-cheeked gibbons. Listen for their duets and scan the upper canopy. The wild walk is separate from visits to primates in care at Đảo Tiên.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use the official guide, keep quiet and avoid playback or attempts to lure gibbons down."
       }
     ]
   },
@@ -4146,6 +4170,30 @@
         "experience": null,
         "links": [],
         "ethics": "unethical"
+      },
+      {
+        "location": "Tutong River mangroves",
+        "country": "Brunei",
+        "latitude": 4.803,
+        "longitude": 114.654,
+        "description": "Guided river cruises look for wild proboscis monkeys in the trees of the Tutong mangroves. The pin is approximate and marks the Tutong river corridor. Sightings vary with the animals’ movements.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use a boat that slows to observe from the channel, keeps clear of banks and does not feed or pursue monkeys."
       }
     ]
   },
@@ -5007,6 +5055,348 @@
         "links": [],
         "ethics": "unethical",
         "ethicsNote": "Skip the captive ride. Choose access to the fort that does not use elephants."
+      },
+      {
+        "location": "Udawalawe National Park",
+        "country": "Sri Lanka",
+        "latitude": 6.438,
+        "longitude": 80.888,
+        "description": "Wild Asian elephants graze the open grasslands and browse around the reservoir. Herds are present in the park year-round. This is a jeep safari separate from the nearby Elephant Transit Home.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use a licensed jeep. Ask the driver to wait quietly, leave room for elephants to cross, and move on if vehicles crowd a herd."
+      },
+      {
+        "location": "Kaudulla National Park",
+        "country": "Sri Lanka",
+        "latitude": 8.161,
+        "longitude": 80.905,
+        "description": "Wild elephants move between Kaudulla, Minneriya and surrounding forest. The reservoir and its exposed grassland can attract herds in the dry season. Local sightings can shift quickly with water levels.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Jeep pressure is documented in the Minneriya–Kaudulla area. Do not join tight rings of vehicles or allow your driver to block a herd’s path.",
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Wasgamuwa National Park",
+        "country": "Sri Lanka",
+        "latitude": 7.717,
+        "longitude": 80.933,
+        "description": "Wild herds use the park’s dry-zone forest and open riverine areas near the Mahaweli. View from an authorized safari vehicle. Where herds are feeding or crossing changes with local conditions.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Stay in the vehicle and follow guide instructions. Let elephants set the distance and never feed them."
+      },
+      {
+        "location": "Gal Oya National Park, Senanayake Samudraya",
+        "country": "Sri Lanka",
+        "latitude": 7.217,
+        "longitude": 81.367,
+        "description": "Wild elephants are sometimes visible from guided boat safaris along the reservoir’s forested shores. They can swim between shore and islands, but swimming elephants are an occasional encounter.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Never follow, intercept or flank a swimming elephant. Use an authorized boat and watch from a distance."
+      },
+      {
+        "location": "Udawalawe Elephant Transit Home",
+        "country": "Sri Lanka",
+        "latitude": 6.427,
+        "longitude": 80.817,
+        "description": "The Department of Wildlife Conservation rehabilitates orphaned elephant calves for release. During public viewing sessions, visitors watch keepers give milk from behind a barrier. It is a rehabilitation visit with elephants in care.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch quietly from the platform and leave feeding to staff. The programme limits human contact to support eventual release."
+      },
+      {
+        "location": "Pinnawala Elephant Orphanage",
+        "country": "Sri Lanka",
+        "latitude": 7.301,
+        "longitude": 80.388,
+        "description": "A popular state-run facility with a captive herd and scheduled river-bathing sessions. Research documented overnight chaining, and the zoo department has since announced a phased move away from chains. This is a captive attraction.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "The history of restraint and scheduled bathing raise welfare concerns. For wild viewing try Udawalawe National Park, or for release-focused rehabilitation visit the Elephant Transit Home.",
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Khao Yai National Park",
+        "country": "Thailand",
+        "latitude": 14.439,
+        "longitude": 101.372,
+        "description": "Wild Asian elephants use the forest, grassland and areas crossed by park roads. Sightings can come from a vehicle or a ranger-led visit. Elephants may step into the road.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Give elephants the road, never surround them with vehicles and follow park rules and ranger instructions. Never approach an elephant on foot."
+      },
+      {
+        "location": "Elephant Nature Park, Mae Taeng",
+        "country": "Thailand",
+        "latitude": 19.2142,
+        "longitude": 98.857,
+        "description": "A rescue centre in Chiang Mai province with resident elephants in managed care. Its SkyWalk programme offers observation from elevated walkways. This pin marks the sanctuary in Mae Taeng, rather than the Chiang Mai booking office.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use the specifically advertised hands-off programme. World Animal Protection currently lists the venue as temporarily removed from its Elephant Friendly list pending a legal investigation.",
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Phuket Elephant Sanctuary, Pa Khlok",
+        "country": "Thailand",
+        "latitude": 8.022,
+        "longitude": 98.388,
+        "description": "A retirement sanctuary for previously captive elephants. Guided visits use trails and a canopy walkway. The sanctuary says it ended all visitor feeding from April 2026 and now offers observation-only visits.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Observe at the distance set by staff and choose the named Pa Khlok venue. Similar Phuket venue names can refer to different operators with different practices."
+      },
+      {
+        "location": "Following Giants, Koh Lanta",
+        "country": "Thailand",
+        "latitude": 7.495,
+        "longitude": 99.087,
+        "description": "This Koh Lanta venue moved from elephant rides to observation-only visits with support from World Animal Protection. Resident elephants are in human care. The Koh Lanta site is separate from the operator’s mainland Krabi site.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Choose the hands-off visit and give the elephants space. Riding, visitor bathing and hand-feeding are excluded from the advertised programme."
+      },
+      {
+        "location": "MandaLao Elephant Conservation, Ban Xieng Lom area",
+        "country": "Laos",
+        "latitude": 19.873,
+        "longitude": 102.235,
+        "description": "Small guided forest walks from a riverside property outside Luang Prabang observe rescued elephants in managed care. The operator now states that visitors do not ride, touch, bathe or hand-feed elephants. The pin marks the general village area.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "World Animal Protection’s review recorded hand-feeding over a barrier, which differs from the operator’s current policy. Confirm the booking is strictly observation-only.",
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Elephant Conservation Center, Nam Tien, Sayaboury",
+        "country": "Laos",
+        "latitude": 19.2334,
+        "longitude": 101.6534,
+        "description": "A conservation centre on the Nam Tien reservoir runs observation-led overnight visits, veterinary care and some reintroduction work. The elephants visitors observe are generally under managed care.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "The centre advertises no riding or forced visitor contact. A study conducted in 2020–22 documented overnight chaining of elephants in the study herd. Ask the centre about current restraint practices.",
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Elephant Valley Project, Mondulkiri",
+        "country": "Cambodia",
+        "latitude": 12.452,
+        "longitude": 107.178,
+        "description": "A Cambodian conservation project near Sen Monorom with guided walks to observe rescued elephants in forest. The operator works with local Bunong communities and advertises visits without riding or shows.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "World Animal Protection lists the project as meeting its elephant-friendly guidance. Follow the local guide and let the elephants control the distance."
+      },
+      {
+        "location": "Kuala Gandah National Elephant Conservation Centre",
+        "country": "Malaysia",
+        "latitude": 3.593,
+        "longitude": 102.142,
+        "description": "Malaysia’s wildlife department runs this elephant-management and translocation centre. The resident elephants seen by visitors are in managed care. The centre offers educational displays and advertises visitor feeding of young elephants.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Direct feeding is a welfare concern. Choose the educational and observation parts of the visit and skip contact or feeding sessions.",
+        "ethics": "ethical-concerns"
       }
     ]
   },
@@ -5015,7 +5405,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Rhinoceroses",
     "sites": [
       {
@@ -5064,7 +5454,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Rhinoceroses",
     "sites": [
       {
@@ -5114,7 +5504,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Rhinoceroses",
     "sites": [
       {
@@ -5163,7 +5553,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Rhinoceroses",
     "sites": [
       {
@@ -5186,7 +5576,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Semi-aquatic",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Hippos",
     "sites": [
       {
@@ -5235,7 +5625,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Semi-aquatic",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Hippos",
     "sites": [
       {
@@ -5258,7 +5648,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": null,
     "sites": [
       {
@@ -5320,7 +5710,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Zebras",
     "sites": [
       {
@@ -5370,7 +5760,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Zebras",
     "sites": [
       {
@@ -5406,7 +5796,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Zebras",
     "sites": [
       {
@@ -5442,7 +5832,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Antelopes",
     "sites": [
       {
@@ -5492,7 +5882,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Antelopes",
     "sites": [
       {
@@ -5515,7 +5905,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Bison and buffalo",
     "sites": [
       {
@@ -5564,7 +5954,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Bison and buffalo",
     "sites": [
       {
@@ -5600,7 +5990,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Bison and buffalo",
     "sites": [
       {
@@ -5649,7 +6039,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Bison and buffalo",
     "sites": [
       {
@@ -5686,7 +6076,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Sheep, goats and musk oxen",
     "sites": [
       {
@@ -5722,7 +6112,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Deer",
     "sites": [
       {
@@ -5771,7 +6161,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Deer",
     "sites": [
       {
@@ -5820,7 +6210,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Deer",
     "sites": [
       {
@@ -5856,7 +6246,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Deer",
     "sites": [
       {
@@ -5892,7 +6282,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Deer",
     "sites": [
       {
@@ -5928,7 +6318,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Deer",
     "sites": [
       {
@@ -5964,7 +6354,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Deer",
     "sites": [
       {
@@ -5988,7 +6378,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Sheep, goats and musk oxen",
     "sites": [
       {
@@ -6011,7 +6401,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Sheep, goats and musk oxen",
     "sites": [
       {
@@ -6060,7 +6450,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Sheep, goats and musk oxen",
     "sites": [
       {
@@ -6097,7 +6487,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Sheep, goats and musk oxen",
     "sites": [
       {
@@ -6120,7 +6510,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Antelopes",
     "sites": [
       {
@@ -6143,7 +6533,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Antelopes",
     "sites": [
       {
@@ -6193,7 +6583,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Antelopes",
     "sites": [
       {
@@ -6229,7 +6619,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Antelopes",
     "sites": [
       {
@@ -6266,7 +6656,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Antelopes",
     "sites": [
       {
@@ -6289,7 +6679,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Antelopes",
     "sites": [
       {
@@ -6312,7 +6702,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Antelopes",
     "sites": [
       {
@@ -6348,7 +6738,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Antelopes",
     "sites": [
       {
@@ -6384,7 +6774,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": null,
     "sites": [
       {
@@ -6420,7 +6810,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Camelids",
     "sites": [
       {
@@ -6443,7 +6833,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Camelids",
     "sites": [
       {
@@ -6479,7 +6869,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Camelids",
     "sites": [
       {
@@ -6515,7 +6905,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Tapirs",
     "sites": [
       {
@@ -6538,7 +6928,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Tapirs",
     "sites": [
       {
@@ -6575,7 +6965,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Tapirs",
     "sites": [
       {
@@ -6599,7 +6989,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Tapirs",
     "sites": [
       {
@@ -6622,7 +7012,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Even-toed hoofed mammals",
+    "type": "Hoofed mammals (even-toed)",
     "subtype": "Bison and buffalo",
     "sites": [
       {
@@ -6645,7 +7035,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Horses",
     "sites": [
       {
@@ -6681,7 +7071,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Horses",
     "sites": [
       {
@@ -6705,7 +7095,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Horses",
     "sites": [
       {
@@ -6729,7 +7119,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Odd-toed hoofed mammals",
+    "type": "Hoofed mammals (odd-toed)",
     "subtype": "Horses",
     "sites": [
       {
@@ -8084,8 +8474,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Pangolins",
-    "subtype": null,
+    "type": "Pangolins and aardvarks",
+    "subtype": "Pangolins",
     "sites": [
       {
         "location": "Tswalu Kalahari Reserve",
@@ -8118,8 +8508,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Pangolins",
-    "subtype": null,
+    "type": "Pangolins and aardvarks",
+    "subtype": "Pangolins",
     "sites": [
       {
         "location": "Pulau Ubin",
@@ -8209,7 +8599,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Aardvarks",
+    "type": "Pangolins and aardvarks",
     "subtype": null,
     "sites": [
       {
@@ -14941,8 +15331,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Quetzals",
-      "subtype": null,
+      "type": "Other birds",
+      "subtype": "Quetzals",
       "sites": [
         {
           "location": "San Gerardo de Dota, Los Santos Forest Reserve",
@@ -14987,8 +15377,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Quetzals",
-      "subtype": null,
+      "type": "Other birds",
+      "subtype": "Quetzals",
       "sites": [
         {
           "location": "Bellavista Cloud Forest Reserve, Tandayapa",
@@ -16120,7 +16510,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Ostriches",
       "sites": [
         {
@@ -16166,7 +16556,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Ostriches",
       "sites": [
         {
@@ -16200,7 +16590,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": null,
       "sites": [
         {
@@ -16234,7 +16624,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Cassowaries",
       "sites": [
         {
@@ -16281,7 +16671,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Cassowaries",
       "sites": [
         {
@@ -16303,7 +16693,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Cassowaries",
       "sites": [
         {
@@ -16325,7 +16715,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Rheas",
       "sites": [
         {
@@ -16359,7 +16749,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Rheas",
       "sites": [
         {
@@ -16393,7 +16783,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Kiwis",
       "sites": [
         {
@@ -16427,7 +16817,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Kiwis",
       "sites": [
         {
@@ -16461,7 +16851,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Kiwis",
       "sites": [
         {
@@ -16495,7 +16885,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Kiwis",
       "sites": [
         {
@@ -16517,7 +16907,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Ratites",
+      "type": "Flightless land birds",
       "subtype": "Kiwis",
       "sites": [
         {
@@ -16563,7 +16953,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Rails and crakes",
+      "type": "Flightless land birds",
       "subtype": null,
       "sites": [
         {
@@ -17132,8 +17522,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Roadrunners",
-      "subtype": null,
+      "type": "Other birds",
+      "subtype": "Roadrunners",
       "sites": [
         {
           "location": "Saguaro National Park, Arizona",
@@ -17166,8 +17556,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Roadrunners",
-      "subtype": null,
+      "type": "Other birds",
+      "subtype": "Roadrunners",
       "sites": [
         {
           "location": "Ría Lagartos region, Yucatán",
@@ -18532,7 +18922,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Monitor lizards",
       "sites": [
         {
@@ -18567,7 +18957,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Semi-aquatic",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Iguanas",
       "sites": [
         {
@@ -18625,7 +19015,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Iguanas",
       "sites": [
         {
@@ -18659,7 +19049,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Iguanas",
       "sites": [
         {
@@ -18681,7 +19071,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Iguanas",
       "sites": [
         {
@@ -18727,7 +19117,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Iguanas",
       "sites": [
         {
@@ -18749,7 +19139,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Iguanas",
       "sites": [
         {
@@ -18771,7 +19161,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Iguanas",
       "sites": [
         {
@@ -18793,7 +19183,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Agamas and dragons",
       "sites": [
         {
@@ -18839,7 +19229,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Agamas and dragons",
       "sites": [
         {
@@ -18873,7 +19263,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": null,
       "sites": [
         {
@@ -18907,7 +19297,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Semi-aquatic",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Monitor lizards",
       "sites": [
         {
@@ -18953,7 +19343,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Semi-aquatic",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Monitor lizards",
       "sites": [
         {
@@ -18987,7 +19377,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Monitor lizards",
       "sites": [
         {
@@ -19009,7 +19399,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Monitor lizards",
       "sites": [
         {
@@ -19043,7 +19433,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Monitor lizards",
       "sites": [
         {
@@ -19065,7 +19455,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Monitor lizards",
       "sites": [
         {
@@ -19099,7 +19489,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Chameleons",
       "sites": [
         {
@@ -19133,7 +19523,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Chameleons",
       "sites": [
         {
@@ -19167,7 +19557,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Chameleons",
       "sites": [
         {
@@ -19201,7 +19591,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Chameleons",
       "sites": [
         {
@@ -19235,7 +19625,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Chameleons",
       "sites": [
         {
@@ -19257,7 +19647,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Chameleons",
       "sites": [
         {
@@ -19291,7 +19681,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Chameleons",
       "sites": [
         {
@@ -19314,7 +19704,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Chameleons",
       "sites": [
         {
@@ -19336,7 +19726,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Geckos",
       "sites": [
         {
@@ -19370,7 +19760,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Geckos",
       "sites": [
         {
@@ -19392,7 +19782,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Geckos",
       "sites": [
         {
@@ -19426,7 +19816,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Geckos",
       "sites": [
         {
@@ -19460,7 +19850,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Geckos",
       "sites": [
         {
@@ -19482,7 +19872,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Geckos",
       "sites": [
         {
@@ -19504,7 +19894,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Geckos",
       "sites": [
         {
@@ -19526,7 +19916,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Geckos",
       "sites": [
         {
@@ -19549,7 +19939,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Geckos",
       "sites": [
         {
@@ -19571,7 +19961,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Basilisks",
       "sites": [
         {
@@ -19593,7 +19983,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Basilisks",
       "sites": [
         {
@@ -19627,7 +20017,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Lizards",
+      "type": "Lizards and tuatara",
       "subtype": "Basilisks",
       "sites": [
         {
@@ -19661,7 +20051,7 @@
       "image": null,
       "group": "Reptile",
       "habitat": "Terrestrial",
-      "type": "Tuatara",
+      "type": "Lizards and tuatara",
       "subtype": null,
       "sites": [
         {
@@ -25242,5 +25632,1556 @@
           "links": []
         }
       ]
-    }
+    },
+  {
+    "name": "Great wildebeest migration",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Lake Ndutu, southern Serengeti plains",
+        "country": "Tanzania",
+        "latitude": -3.004,
+        "longitude": 35.002,
+        "description": "Migratory blue wildebeest gather on the southern Serengeti and Ngorongoro short-grass plains to calve, often with zebras and gazelles nearby. February is usually a good time for newborn calves, but the herds follow the rains. Watch from authorized tracks with a guide who gives the animals room.",
+        "possibleMonths": [
+          12,
+          1,
+          2,
+          3
+        ],
+        "bestMonths": [
+          1,
+          2,
+          3
+        ],
+        "likelihood": null
+      },
+      {
+        "location": "Maasai Mara National Reserve",
+        "country": "Kenya",
+        "latitude": -1.49,
+        "longitude": 35.14,
+        "description": "Wildebeest and zebras reach the Mara from the Serengeti. Herd positions move with rain and grazing, and a river crossing can never be scheduled. Use designated tracks and avoid crowding herds at the riverbank.",
+        "possibleMonths": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Sardine run",
+    "group": "Fish",
+    "habitat": "Marine",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Port St Johns, Wild Coast",
+        "country": "South Africa",
+        "latitude": -31.63,
+        "longitude": 29.55,
+        "description": "South African sardines move along the east coast in shoals that may attract dolphins, sharks and diving seabirds. Port St Johns is a departure point for searching the Wild Coast. Currents and weather affect where shoals are visible, and some days produce no bait balls. Give feeding predators room and choose an operator that avoids crowding them.",
+        "possibleMonths": [
+          5,
+          6,
+          7
+        ],
+        "bestMonths": [
+          6,
+          7
+        ],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Monarch butterfly migration",
+    "group": "Invertebrate",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": "Butterflies",
+    "sites": [
+      {
+        "location": "El Rosario Monarch Butterfly Sanctuary",
+        "country": "Mexico",
+        "latitude": 19.59,
+        "longitude": -100.26,
+        "description": "Eastern North American monarchs overwinter in the oyamel fir forest. This is the winter destination of the migration, where butterflies can cluster on trees and become active on warmer days. The colony moves within the forest. Stay on open trails, follow local guides and avoid touching butterflies.",
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      },
+      {
+        "location": "Sierra Chincua Monarch Butterfly Sanctuary",
+        "country": "Mexico",
+        "latitude": 19.67,
+        "longitude": -100.29,
+        "description": "Another public sanctuary in the Monarch Butterfly Biosphere Reserve. Look for overwintering clusters rather than a predictable stream of butterflies in flight. Exact opening dates and access depend on local conditions. Keep to marked trails and give low-hanging clusters space.",
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Sea turtle nesting and hatching",
+    "group": "Reptile",
+    "habitat": "Marine",
+    "type": "Events and phenomena",
+    "subtype": "Sea turtles",
+    "sites": [
+      {
+        "location": "Mon Repos Conservation Park, Bundaberg",
+        "country": "Australia",
+        "latitude": -24.802,
+        "longitude": 152.444,
+        "description": "Loggerheads are the main nesting turtles, with flatback and green turtles also recorded. Ranger-led tours usually look for nesting from November to January and hatchlings from January to March, with some overlap. Beach access is restricted at night during the season. Follow ranger instructions on lights and keep clear of turtles and nests.",
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      },
+      {
+        "location": "Laganas Bay, Zakynthos",
+        "country": "Greece",
+        "latitude": 37.72,
+        "longitude": 20.87,
+        "description": "Loggerheads nest on beaches around Laganas Bay from late May through August, with hatchlings emerging later in summer. Access varies by beach and Sekania is closed to visitors. Respect beach restrictions and marked nests. Keep lights off and leave hatchlings to reach the sea by themselves.",
+        "possibleMonths": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      },
+      {
+        "location": "Selingan Island, Turtle Islands Park, Sabah",
+        "country": "Malaysia",
+        "latitude": 6.1745,
+        "longitude": 118.0605,
+        "description": "Green and hawksbill turtles nest in Sabah’s Turtle Islands Park. Selingan is the managed visitor island, with ranger-led night viewing when conditions allow. Sabah Parks reports a green turtle nesting peak around August to October and a different peak for hawksbills. Check offshore security advice before planning a visit. Ireland’s travel advisory explicitly advises against non-essential travel to Selingan.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Stay with park rangers after dark. Do not use flash, handle hatchlings or go onto closed beaches. Conservation staff manage any hatchling release."
+      }
+    ]
+  },
+  {
+    "name": "Whale migrations",
+    "group": "Mammal",
+    "habitat": "Marine",
+    "type": "Events and phenomena",
+    "subtype": "Baleen whales",
+    "sites": [
+      {
+        "location": "McGregor Point, Maui",
+        "country": "United States",
+        "latitude": 20.777,
+        "longitude": -156.516,
+        "description": "North Pacific humpbacks migrate to Hawaiian waters to breed and calve. The Maui coast offers shore-based viewing, with peak abundance typically from January through March. Watching from land gives the whales space, including mothers with calves.",
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bestMonths": [
+          1,
+          2,
+          3
+        ],
+        "likelihood": null
+      },
+      {
+        "location": "Point Reyes Lighthouse, California",
+        "country": "United States",
+        "latitude": 37.9956,
+        "longitude": -123.0232,
+        "description": "Grey whales pass the headlands on their migration. In general, they travel south from December to mid-February and north from mid-February through May. Look from the lighthouse area or other authorized coastal viewpoints. Fog and sea conditions can limit visibility.",
+        "possibleMonths": [
+          12,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      },
+      {
+        "location": "Beloi coast, Ataúro Island",
+        "country": "Timor-Leste",
+        "latitude": -8.221,
+        "longitude": 125.607,
+        "description": "Pygmy blue whales pass through deep Timorese waters during seasonal migrations. October to December is the main viewing window highlighted by Timor-Leste Tourism. Beloi is a shore-viewing base and whales may pass well offshore.",
+        "possibleMonths": [
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Prefer shore viewing. If going by boat, choose a crew that maintains its distance and does not intercept whales or put swimmers in their path."
+      }
+    ]
+  },
+  {
+    "name": "Salmon runs",
+    "group": "Fish",
+    "habitat": "Freshwater",
+    "type": "Events and phenomena",
+    "subtype": "Salmon",
+    "sites": [
+      {
+        "location": "Brooks River, Katmai National Park, Alaska",
+        "country": "United States",
+        "latitude": 58.55,
+        "longitude": -155.78,
+        "description": "Sockeye begin arriving in late June. July is a good time to see fish moving upriver, and by late summer red spawning fish can be seen in the river. Brown bears feed here too. Use designated viewing platforms and follow ranger instructions on bear safety.",
+        "possibleMonths": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "bestMonths": [
+          7,
+          9
+        ],
+        "likelihood": null
+      },
+      {
+        "location": "Tsútswecw Provincial Park, Adams River",
+        "country": "Canada",
+        "latitude": 50.91,
+        "longitude": -119.61,
+        "description": "Sockeye return to spawn in October. The dominant run comes every four years, so numbers vary substantially between years. Use the park viewing areas and keep out of spawning channels and off the gravel nests.",
+        "possibleMonths": [
+          10
+        ],
+        "bestMonths": [
+          10
+        ],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Christmas Island red crab migration",
+    "group": "Invertebrate",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": "Crabs",
+    "sites": [
+      {
+        "location": "Christmas Island National Park",
+        "country": "Australia",
+        "latitude": -10.49,
+        "longitude": 105.63,
+        "description": "The first significant wet-season rains trigger the crabs to leave the forest for the coast, usually in October or November but sometimes as late as January. Egg release follows a lunar and tidal cue. Check the park’s current forecast and road closures, give moving crabs space and never pick them up.",
+        "possibleMonths": [
+          10,
+          11,
+          12,
+          1
+        ],
+        "bestMonths": [
+          10,
+          11
+        ],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Synchronous firefly displays",
+    "group": "Invertebrate",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": "Fireflies",
+    "sites": [
+      {
+        "location": "Elkmont, Great Smoky Mountains National Park",
+        "country": "United States",
+        "latitude": 35.66,
+        "longitude": -83.59,
+        "description": "Male Photinus carolinus synchronise their flashes during a short breeding display, typically in late May or early June. The park announces the viewing window each spring and uses a lottery for vehicle access during the event. Avoid white lights and flash photography and stay on designated paths.",
+        "possibleMonths": [
+          5,
+          6
+        ],
+        "bestMonths": [
+          5,
+          6
+        ],
+        "likelihood": null
+      },
+      {
+        "location": "Congaree National Park, South Carolina",
+        "country": "United States",
+        "latitude": 33.83,
+        "longitude": -80.82,
+        "description": "Photuris frontalis produces a different pattern of synchronised flashes over roughly two weeks between mid-May and early June. Annual timing and evening access can change, so check the park announcement. Keep lights off during viewing and stay on marked trails.",
+        "possibleMonths": [
+          5,
+          6
+        ],
+        "bestMonths": [
+          5,
+          6
+        ],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Bioluminescent plankton",
+    "group": "Protist",
+    "habitat": "Marine",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Mosquito Bay, Vieques",
+        "country": "Puerto Rico",
+        "latitude": 18.102,
+        "longitude": -65.446,
+        "description": "Microscopic dinoflagellates flash when the water is disturbed. The bay can glow year-round, with better contrast on dark nights around the new moon. Brightness also varies with weather and water conditions. View with an authorized kayak guide and follow rules that protect water quality.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Flamingo congregations",
+    "group": "Bird",
+    "habitat": "Semi-aquatic",
+    "type": "Events and phenomena",
+    "subtype": "Flamingos",
+    "sites": [
+      {
+        "location": "Laguna de Fuente de Piedra, Andalusia",
+        "country": "Spain",
+        "latitude": 37.11,
+        "longitude": -4.78,
+        "description": "Greater flamingos gather at this saline lagoon. When water levels hold, birds may arrive from February and begin nesting in March. In dry years a breeding colony may fail to form or disperse early. Use public viewpoints and binoculars so birds can feed and nest undisturbed.",
+        "possibleMonths": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Penguin breeding colonies",
+    "group": "Bird",
+    "habitat": "Marine",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Boulders Penguin Colony, Simon’s Town",
+        "country": "South Africa",
+        "latitude": -34.2,
+        "longitude": 18.45,
+        "description": "The African penguin breeding season varies, with peak activity usually from March to May at Boulders. Observe from the boardwalk at Foxy Beach, give penguins room and never approach nests or chicks.",
+        "possibleMonths": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bestMonths": [
+          3,
+          4,
+          5
+        ],
+        "likelihood": null
+      },
+      {
+        "location": "Phillip Island Penguin Parade, Victoria",
+        "country": "Australia",
+        "latitude": -38.51,
+        "longitude": 145.15,
+        "description": "Little penguins usually breed from August to February. Adults return to shore after dusk, within sight of the designated visitor areas. Chicks and burrows may be out of view. Follow the park rules on photography and keep the penguins’ paths clear.",
+        "possibleMonths": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          1,
+          2
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Hammerhead shark aggregations",
+    "group": "Fish",
+    "habitat": "Marine",
+    "type": "Events and phenomena",
+    "subtype": "Hammerhead sharks",
+    "sites": [
+      {
+        "location": "Darwin and Wolf Islands, Galápagos",
+        "country": "Ecuador",
+        "latitude": 1.48,
+        "longitude": -91.83,
+        "description": "Scalloped hammerheads school around Darwin and Wolf. Surveys and visitor reports describe different seasonal peaks, so a fixed best month would overstate the evidence. These are remote, current-exposed dive sites. Keep your distance and avoid cutting through a school.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      },
+      {
+        "location": "Cocos Island National Park",
+        "country": "Costa Rica",
+        "latitude": 5.53,
+        "longitude": -87.06,
+        "description": "Scalloped hammerheads aggregate at offshore sites around Cocos Island, often during the day. Tagging studies recorded use in all seasons, with individuals leaving and returning. Numbers can vary on any dive. Follow park rules and give the sharks room to pass.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Manta ray aggregations",
+    "group": "Fish",
+    "habitat": "Marine",
+    "type": "Events and phenomena",
+    "subtype": "Manta rays",
+    "sites": [
+      {
+        "location": "Hanifaru Bay, Baa Atoll",
+        "country": "Maldives",
+        "latitude": 5.17,
+        "longitude": 73.15,
+        "description": "During the southwest monsoon, tides and currents can concentrate plankton and draw reef manta rays into the bay to feed together. Even in peak season the feeding conditions can change within hours. Enter only with an authorized guide, stay clear of feeding paths and never touch or chase rays.",
+        "possibleMonths": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "bestMonths": [
+          8,
+          9
+        ],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Coral spawning",
+    "group": "Invertebrate",
+    "habitat": "Marine",
+    "type": "Events and phenomena",
+    "subtype": "Corals",
+    "sites": [
+      {
+        "location": "Moore Reef, Great Barrier Reef",
+        "country": "Australia",
+        "latitude": -16.872,
+        "longitude": 146.21,
+        "description": "Many reef-building corals release egg and sperm bundles at night. On the Great Barrier Reef this usually happens on a few nights after a full moon from October to December, with timing varying by reef and species. Ask a licensed operator about the local forecast. Never touch or stand on coral.",
+        "possibleMonths": [
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      },
+      {
+        "location": "Florida Keys National Marine Sanctuary",
+        "country": "United States",
+        "latitude": 24.96,
+        "longitude": -80.45,
+        "description": "Many broadcast-spawning corals in the sanctuary reproduce around the August or September full moons. Some species, such as grooved brain coral, spawn earlier in spring. The pin marks the general reef area. Timing depends on the reef and species. Keep fins and equipment clear of coral.",
+        "possibleMonths": [
+          4,
+          5,
+          8,
+          9
+        ],
+        "bestMonths": [
+          8,
+          9
+        ],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Starling murmurations",
+    "group": "Bird",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Ham Wall and Avalon Marshes, Somerset",
+        "country": "United Kingdom",
+        "latitude": 51.156,
+        "longitude": -2.787,
+        "description": "Common starlings gather around dusk above the reedbeds before settling to roost. The flock can switch between Ham Wall and nearby reserves, and display size changes from night to night. Check the latest reserve report and stay on marked paths away from the roost.",
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      },
+      {
+        "location": "Brighton seafront, between the piers",
+        "country": "United Kingdom",
+        "latitude": 50.819,
+        "longitude": -0.141,
+        "description": "Common starlings gather near the seafront piers in winter. Watch from the promenade around dusk. Some evenings the birds settle quickly, while others bring a longer display. Keep to public areas and leave the roost undisturbed.",
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Giant cuttlefish breeding aggregation",
+    "group": "Invertebrate",
+    "habitat": "Marine",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Stony Point, Cuttlefish Coast Sanctuary Zone",
+        "country": "Australia",
+        "latitude": -32.989,
+        "longitude": 137.774,
+        "description": "Giant Australian cuttlefish gather over shallow reefs in the upper Spencer Gulf to court and lay eggs. The usual season runs from May to August, but the size and timing of the gathering can vary sharply between years. Check recent local conditions before visiting. Use the designated shore entry, keep clear of mating animals and avoid touching the reef or egg clusters.",
+        "possibleMonths": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Horseshoe crab spawning",
+    "group": "Invertebrate",
+    "habitat": "Marine",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Mispillion Harbor, DuPont Nature Center, Delaware",
+        "country": "United States",
+        "latitude": 38.9458,
+        "longitude": -75.3173,
+        "description": "Atlantic horseshoe crabs come ashore to spawn in Delaware Bay. Activity typically peaks around high tides near the new and full moons in May and June. The nature centre provides a public viewpoint over the harbour. Check opening hours and watch from designated areas so spawning crabs and feeding shorebirds have space.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "bestMonths": [
+          5,
+          6
+        ],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "California grunion runs",
+    "group": "Fish",
+    "habitat": "Marine",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Cabrillo Beach, San Pedro, California",
+        "country": "United States",
+        "latitude": 33.7116,
+        "longitude": -118.2831,
+        "description": "California grunion swim onto wet sand at night to spawn around high tides following new and full moons. The state’s predicted run schedule uses Cabrillo Beach as a reference, but fish may skip a night or use another stretch of beach. Check the current schedule and beach access. Keep lights low and leave the fish undisturbed.",
+        "possibleMonths": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "bestMonths": [
+          4,
+          5,
+          6
+        ],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Sandhill crane spring migration",
+    "group": "Bird",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": "Cranes",
+    "sites": [
+      {
+        "location": "Rowe Sanctuary, Platte River, Nebraska",
+        "country": "United States",
+        "latitude": 40.6702,
+        "longitude": -98.8838,
+        "description": "Migrating sandhill cranes stop in the central Platte River Valley to feed and roost before continuing north. Numbers are usually highest in mid to late March, with arrivals and departures varying by year. Dawn departures and evening returns are the main viewing opportunities. Use authorized viewing blinds or public viewpoints and keep away from river roosts.",
+        "possibleMonths": [
+          2,
+          3,
+          4
+        ],
+        "bestMonths": [
+          3
+        ],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Snow goose spring migration",
+    "group": "Bird",
+    "habitat": "Semi-aquatic",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Willow Point, Middle Creek Wildlife Management Area, Pennsylvania",
+        "country": "United States",
+        "latitude": 40.271,
+        "longitude": -76.252,
+        "description": "Northbound snow geese can gather on the reservoir in large flocks. They rely on open water and accessible food in nearby fields, so ice and snow can delay arrival or move the birds elsewhere. The Pennsylvania Game Commission publishes migration updates. Watch from Willow Point or other open viewing areas and respect seasonal closures.",
+        "possibleMonths": [
+          1,
+          2,
+          3
+        ],
+        "bestMonths": [
+          2,
+          3
+        ],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Cave bat emergences",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": "Free-tailed bat",
+    "sites": [
+      {
+        "location": "Natural Entrance, Carlsbad Caverns National Park, New Mexico",
+        "country": "United States",
+        "latitude": 32.177,
+        "longitude": -104.441,
+        "description": "Brazilian free-tailed bats emerge from the cavern around dusk to feed. August and September usually have the largest flights as young bats join the colony and migrating bats pass through. Watch from the park amphitheatre and follow ranger rules on lights and electronic devices. Weather can delay or cancel viewing.",
+        "possibleMonths": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [
+          8,
+          9
+        ],
+        "likelihood": null
+      },
+      {
+        "location": "Deer Cave, Gunung Mulu National Park, Sarawak",
+        "country": "Malaysia",
+        "latitude": 4.025,
+        "longitude": 114.823,
+        "description": "The evening exodus from Deer Cave is dominated by wrinkle-lipped free-tailed bats. Large streams may form as the bats fly out to feed, but the timing and scale vary and rainy evenings can disrupt the display. Use the park’s observation area, keep quiet and avoid shining lights at the cave mouth.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Straw-coloured fruit bat migration",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": "Fruit bats",
+    "sites": [
+      {
+        "location": "Kasanka National Park, Wasa area",
+        "country": "Zambia",
+        "latitude": -12.55,
+        "longitude": 30.22,
+        "description": "Migrating African straw-coloured fruit bats gather in Kasanka’s swamp forest and spread out at dusk to feed. The park’s usual visitor season for the gathering is October to December, and numbers and timing vary between years. The pin marks the park’s Wasa visitor area. Arrange viewing from an approved hide and keep out of the roost forest.",
+        "possibleMonths": [
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Autumn raptor migration",
+    "group": "Bird",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Sakhalvasho watchpoint, Batumi bottleneck",
+        "country": "Georgia",
+        "latitude": 41.684472,
+        "longitude": 41.73025,
+        "description": "Migrating birds of prey concentrate between the eastern Black Sea coast and the mountains. European honey-buzzards often pass in large numbers around late August and early September, with other species peaking later. Passage varies with winds and weather. Use the public watchpoint and give migration counters space to work.",
+        "possibleMonths": [
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [
+          9
+        ],
+        "likelihood": null
+      },
+      {
+        "location": "Shuamta watchpoint, Batumi bottleneck",
+        "country": "Georgia",
+        "latitude": 41.687,
+        "longitude": 41.779305,
+        "description": "The inland watchpoint covers migration over the hillier side of the Batumi bottleneck. Later September can bring strong passage of steppe buzzards and lesser spotted eagles, but the best station varies with flight conditions. Stay in the designated viewing area and avoid interrupting the count.",
+        "possibleMonths": [
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [
+          9
+        ],
+        "likelihood": null
+      }
+    ]
+  },
+  {
+    "name": "Bornean elephant",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Elephants",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Lower Kinabatangan Wildlife Sanctuary, Sukau",
+        "country": "Malaysia",
+        "latitude": 5.51,
+        "longitude": 118.287,
+        "description": "Bornean elephants, a subspecies of Asian elephant, sometimes feed near the Kinabatangan banks. Dawn and late-afternoon river trips from Sukau cover stretches of forest, but herds move and can be absent for extended periods.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Choose a boat that keeps its distance and does not follow, block or approach elephants on the bank or in the water."
+      }
+    ]
+  },
+  {
+    "name": "Sri Lankan sloth bear",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Bears, otters and relatives",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Wilpattu National Park",
+        "country": "Sri Lanka",
+        "latitude": 8.433,
+        "longitude": 80,
+        "description": "This endemic sloth bear subspecies inhabits the dry forest and can sometimes be seen from authorized safari tracks. Fruiting palu trees can draw bears into view, particularly around the start of the dry season. Sightings remain unpredictable.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          5,
+          6,
+          7
+        ],
+        "likelihood": null,
+        "ethicsNote": "Stay in your safari vehicle and ask drivers not to chase, block or gather around bears."
+      },
+      {
+        "location": "Yala National Park, Block 1",
+        "country": "Sri Lanka",
+        "latitude": 6.55,
+        "longitude": 81.5,
+        "description": "Sloth bears occur in Yala’s dry woodland and scrub. They sometimes feed on ripe palu fruit in daylight, especially around the early dry season. The park can close sectors seasonally, and bear sightings are much less predictable than elephant sightings.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          5,
+          6,
+          7
+        ],
+        "likelihood": null,
+        "ethicsNote": "Vehicle crowding can disturb wildlife in Block 1. Leave busy sightings rather than joining a cluster of jeeps.",
+        "ethics": "ethical-concerns"
+      }
+    ]
+  },
+  {
+    "name": "Sambar deer",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Hoofed mammals (even-toed)",
+    "subtype": "Deer",
+    "sites": [
+      {
+        "location": "Horton Plains National Park",
+        "country": "Sri Lanka",
+        "latitude": 6.8,
+        "longitude": 80.8,
+        "description": "Sambar graze the highland grasslands and use the forest edges at Horton Plains. Early walks can offer clear views before mist closes in. The deer here are wild.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use marked paths and do not approach or feed deer near the visitor facilities."
+      },
+      {
+        "location": "Khao Yai National Park",
+        "country": "Thailand",
+        "latitude": 14.439,
+        "longitude": 101.372,
+        "description": "Sambar feed near grasslands, forest edges and clearings. Park rangers list them as one of the animals seen on the official night safari. They can also be encountered in daylight.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use the park’s ranger-led service for night viewing. Avoid prolonged lights on individual animals and never feed deer around roads or campsites."
+      }
+    ]
+  },
+  {
+    "name": "Purple-faced langur",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Langurs and doucs",
+    "sites": [
+      {
+        "location": "Sinharaja Forest Reserve, Kudawa sector",
+        "country": "Sri Lanka",
+        "latitude": 6.44,
+        "longitude": 80.4165,
+        "description": "Sri Lanka’s endemic purple-faced langur lives in the Sinharaja canopy. A quiet guided walk in the Kudawa sector offers a chance to hear calls and find groups moving overhead.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Stay on official trails. Do not play calls, bait the monkeys or follow them off trail."
+      },
+      {
+        "location": "Horton Plains National Park",
+        "country": "Sri Lanka",
+        "latitude": 6.8,
+        "longitude": 80.8,
+        "description": "Horton Plains supports the montane purple-faced langur. Scan cloud-forest edges on the park trails. These canopy primates can be difficult to see when the mist comes in.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Give groups space, avoid playback and keep to authorized trails."
+      }
+    ]
+  },
+  {
+    "name": "Delacour’s langur",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Langurs and doucs",
+    "sites": [
+      {
+        "location": "Vân Long Wetland Nature Reserve, Ninh Bình",
+        "country": "Vietnam",
+        "latitude": 20.395,
+        "longitude": 105.845,
+        "description": "This Vietnamese endemic lives on the limestone cliffs above the wetlands. Public rowing-boat trips offer views of the cliffs, where binoculars can help find the black-and-white monkeys. The pin marks the general reserve.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Ask the boat guide to keep a quiet distance from cliff faces where animals are resting. Do not use playback or feed wildlife."
+      }
+    ]
+  },
+  {
+    "name": "Red-shanked douc",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Langurs and doucs",
+    "sites": [
+      {
+        "location": "Sơn Trà Peninsula, Đà Nẵng",
+        "country": "Vietnam",
+        "latitude": 16.118,
+        "longitude": 108.29,
+        "description": "Red-shanked doucs use the peninsula’s forest canopy. Look up from legal roadside stops or public paths with binoculars and a local guide. The pin marks the peninsula rather than a particular group or roost.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Do not offer food, use playback or pursue monkeys for photos. Follow current road and reserve access rules."
+      }
+    ]
+  },
+  {
+    "name": "Crested black macaque",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Primates",
+    "subtype": "Macaque",
+    "sites": [
+      {
+        "location": "Tangkoko Nature Reserve, North Sulawesi",
+        "country": "Indonesia",
+        "latitude": 1.56,
+        "longitude": 125.17,
+        "description": "Gregarious crested black macaques move through the lowland forest at Tangkoko. A local guide can help find groups on authorized trails. They often travel on the ground as well as in trees.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Keep food out of sight, give the group space to move, and refuse any baiting or posed close-up visits."
+      }
+    ]
+  },
+  {
+    "name": "Gaur",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Hoofed mammals (even-toed)",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Kui Buri National Park, wildlife viewing area",
+        "country": "Thailand",
+        "latitude": 12.139,
+        "longitude": 99.646,
+        "description": "Wild gaur come into view on grassland and forest edges in the park’s wildlife-viewing area. Authorized drives also look for elephants. Gaur movements vary, even when the viewing route is open.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use park-authorized transport and viewing areas. Leave escape routes clear and do not encourage drivers to follow animals off track."
+      },
+      {
+        "location": "Cát Tiên National Park",
+        "country": "Vietnam",
+        "latitude": 11.42,
+        "longitude": 107.43,
+        "description": "Gaur occur in the park and are a rare encounter on the official night safari routes through open parts of the forest. The pin marks the park area. Treat any sighting as a bonus.",
+        "possibleMonths": [
+          12,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use the park’s official guided route, stay in the vehicle and avoid asking guides to keep a spotlight on an animal."
+      }
+    ]
+  },
+  {
+    "name": "Sri Lanka blue magpie",
+    "group": "Bird",
+    "habitat": "Terrestrial",
+    "type": "Perching birds",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Sinharaja Forest Reserve, Kudawa sector",
+        "country": "Sri Lanka",
+        "latitude": 6.44,
+        "longitude": 80.4165,
+        "description": "Sinharaja is a stronghold for this Sri Lankan endemic. Look for family groups in the humid forest on guided trails. The blue body and chestnut head stand out when a bird crosses a gap.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Watch quietly from the trail and avoid playback or offering food for a photograph."
+      }
+    ]
+  },
+  {
+    "name": "Giant ibis",
+    "group": "Bird",
+    "habitat": "Semi-aquatic",
+    "type": "Wading birds",
+    "subtype": "Ibises",
+    "sites": [
+      {
+        "location": "Tmatboey community birding area, Kulen Promtep Wildlife Sanctuary",
+        "country": "Cambodia",
+        "latitude": 13.968,
+        "longitude": 104.883,
+        "description": "The community-assisted birding project at Tmatboey protects habitat for Cambodia’s national bird. A local guide can look for this scarce ibis around seasonal pools and open dry forest. The pin marks the village. Check current travel advice and stay on the community guide’s approved routes in this northern border province.",
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use community guides. Avoid approaching active nests or asking guides to disclose their precise locations."
+      }
+    ]
+  },
+  {
+    "name": "White-shouldered ibis",
+    "group": "Bird",
+    "habitat": "Semi-aquatic",
+    "type": "Wading birds",
+    "subtype": "Ibises",
+    "sites": [
+      {
+        "location": "Tmatboey community birding area, Kulen Promtep Wildlife Sanctuary",
+        "country": "Cambodia",
+        "latitude": 13.968,
+        "longitude": 104.883,
+        "description": "This rare ibis forages in the open dry forest and around seasonal pools. Tmatboey’s community guides work alongside local nest monitoring and can advise on low-disturbance viewing. Check regional travel advice before visiting this northern border province.",
+        "possibleMonths": [
+          11,
+          12,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use authorized community guides and stay away from nest and roost trees."
+      }
+    ]
+  },
+  {
+    "name": "Spot-billed pelican",
+    "group": "Bird",
+    "habitat": "Semi-aquatic",
+    "type": "Pelicans",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Prek Toal Core Area, Tonlé Sap",
+        "country": "Cambodia",
+        "latitude": 13.207,
+        "longitude": 103.607,
+        "description": "Spot-billed pelicans are among the large waterbirds that breed in Prek Toal’s flooded forest. Guided boat routes from the floating villages vary with water levels.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [
+          12,
+          1,
+          2,
+          3,
+          4
+        ],
+        "likelihood": null,
+        "ethicsNote": "Use the designated birding route, keep engines and voices low near colonies and do not approach nest trees."
+      }
+    ]
+  },
+  {
+    "name": "Smooth-coated otter",
+    "group": "Mammal",
+    "habitat": "Semi-aquatic",
+    "type": "Bears, otters and relatives",
+    "subtype": "Otters",
+    "sites": [
+      {
+        "location": "Sungei Buloh Wetland Reserve",
+        "country": "Singapore",
+        "latitude": 1.447,
+        "longitude": 103.728,
+        "description": "Wild family groups sometimes fish in the mangrove channels and cross between pools at the reserve. Watch from a walkway or hide and keep a gap if otters pass across a path.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Singapore’s parks agency advises giving otters space. Never corner, touch, follow closely or feed them."
+      }
+    ]
+  },
+  {
+    "name": "Mugger crocodile",
+    "group": "Reptile",
+    "habitat": "Semi-aquatic",
+    "type": "Crocodilians",
+    "subtype": "Crocodiles",
+    "sites": [
+      {
+        "location": "Yala National Park, Block 1",
+        "country": "Sri Lanka",
+        "latitude": 6.55,
+        "longitude": 81.5,
+        "description": "Mugger crocodiles inhabit freshwater pools and tanks in Yala. From a safari vehicle, scan sunlit banks for basking animals. Do not assume a lagoon crocodile is this species, since saltwater crocodiles also occur in Sri Lanka.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use established vehicle routes and watch from a safe distance. Never get out by the water to approach a crocodile."
+      }
+    ]
+  },
+  {
+    "name": "Sri Lanka’s great elephant gathering",
+    "group": "Mammal",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Minneriya National Park, reservoir grasslands",
+        "country": "Sri Lanka",
+        "latitude": 8.035,
+        "longitude": 80.904,
+        "description": "In the dry season, wild Asian elephants can converge on grass exposed as the Minneriya reservoir recedes. August and September have often been the strongest months, but managed water releases and rainfall alter the grassland and elephant numbers. Ask about recent conditions rather than expecting a fixed herd size.",
+        "possibleMonths": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [
+          8,
+          9
+        ],
+        "likelihood": null,
+        "ethicsNote": "Vehicle crowding and disturbance are documented. Use a driver who leaves clear routes between elephants, grassland and water and is willing to leave crowded sightings.",
+        "ethics": "ethical-concerns"
+      },
+      {
+        "location": "Kaudulla National Park, reservoir grasslands",
+        "country": "Sri Lanka",
+        "latitude": 8.161,
+        "longitude": 80.905,
+        "description": "Kaudulla also hosts seasonal concentrations of wild elephants from the wider Minneriya–Kaudulla landscape. Park-to-park movement and reservoir levels change the timing, so check current ranger observations before choosing a park.",
+        "possibleMonths": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Keep a generous distance, especially around calves, and avoid queues of jeeps that block access to water or forest.",
+        "ethics": "ethical-concerns"
+      }
+    ]
+  },
+  {
+    "name": "Sinharaja mixed-species bird flocks",
+    "group": "Bird",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Sinharaja Forest Reserve, Kudawa sector",
+        "country": "Sri Lanka",
+        "latitude": 6.44,
+        "longitude": 80.4165,
+        "description": "In Sinharaja, birds of many species travel and forage together through the forest. Listen for orange-billed babblers and Sri Lanka drongos, which often help lead the moving flocks. There is no fixed viewing point or calendar date.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Use a guide, stay on trails, keep noise down and let a flock move naturally without playback or pursuit."
+      }
+    ]
+  },
+  {
+    "name": "Prek Toal waterbird breeding colonies",
+    "group": "Bird",
+    "habitat": "Semi-aquatic",
+    "type": "Events and phenomena",
+    "subtype": null,
+    "sites": [
+      {
+        "location": "Prek Toal Core Area, Tonlé Sap",
+        "country": "Cambodia",
+        "latitude": 13.207,
+        "longitude": 103.607,
+        "description": "Spot-billed pelicans, storks, Oriental darters and other waterbirds breed in the flooded forest of this Ramsar site. The colony is typically busiest from December to April. Boat access shifts with the lake level, and a pin cannot identify an active colony.",
+        "possibleMonths": [
+          12,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Visit through the managed boat routes and observation areas. Leave nest trees and feeding flocks undisturbed."
+      }
+    ]
+  },
+  {
+    "name": "Mangrove firefly displays",
+    "group": "Invertebrate",
+    "habitat": "Terrestrial",
+    "type": "Events and phenomena",
+    "subtype": "Fireflies",
+    "sites": [
+      {
+        "location": "Iwahig River, Puerto Princesa, Palawan",
+        "country": "Philippines",
+        "latitude": 9.73336,
+        "longitude": 118.68339,
+        "description": "Community-run night boats look for colonies lighting up the riverbank vegetation along the Iwahig River. The displays depend on conditions on the night. The pin identifies the river tour area.",
+        "possibleMonths": [],
+        "bestMonths": [],
+        "likelihood": null,
+        "ethicsNote": "Follow the guide’s rules for lighting, avoid flash photography and keep your hands off the riverbank vegetation."
+      }
+    ]
+  }
 ]

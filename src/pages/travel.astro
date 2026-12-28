@@ -30,19 +30,21 @@ const sections = [
   { id: 'experiences', title: 'Experiences', items: activities, action: 'Explore the experiences' },
   { id: 'articles', title: 'Articles', items: articles, action: 'See more' },
 ];
-const typeIcons: Record<string, 'shark' | 'whale' | 'bird' | 'cat' | 'bear' | 'wolf' | 'monkey' | 'elephant' | 'zebra' | 'antelope'> = {
+const eventType = 'Events and phenomena';
+const typeIcons: Record<string, 'event' | 'shark' | 'whale' | 'bird' | 'cat' | 'bear' | 'wolf' | 'monkey' | 'elephant' | 'zebra' | 'antelope'> = {
+  [eventType]: 'event',
   Sharks: 'shark', 'Whales, dolphins and porpoises': 'whale', 'Wild cats': 'cat',
   'Bears, otters and relatives': 'bear', 'Wild dogs': 'wolf', Primates: 'monkey',
-  Elephants: 'elephant', 'Odd-toed hoofed mammals': 'zebra', 'Even-toed hoofed mammals': 'antelope',
+  Elephants: 'elephant', 'Hoofed mammals (odd-toed)': 'zebra', 'Hoofed mammals (even-toed)': 'antelope',
 };
 const animalTypes = [...new Set(animals.map(animal => animal.type).filter(Boolean))]
-  .sort((a, b) => a.localeCompare(b))
+  .sort((a, b) => Number(b === eventType) - Number(a === eventType) || a.localeCompare(b))
   .map(type => ({
     type,
     icon: typeIcons[type] ?? (animals.some(animal => animal.type === type && animal.group === 'Bird') ? 'bird' : 'wildlife'),
     animals: animals.filter(animal => animal.type === type).sort((a, b) => a.name.localeCompare(b.name)),
   }));
-const animalGroups = ['Mammal', 'Bird', 'Reptile', 'Amphibian', 'Fish', 'Invertebrate'];
+const animalGroups = ['Mammal', 'Bird', 'Reptile', 'Amphibian', 'Fish', 'Invertebrate', 'Protist'];
 const habitatTypes = ['Terrestrial', 'Marine', 'Freshwater', 'Semi-aquatic'];
 const groups = [
   { name: 'month', title: 'Month', options: months },
