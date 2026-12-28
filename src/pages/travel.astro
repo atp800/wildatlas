@@ -35,8 +35,8 @@ const typeIcons: Record<string, 'shark' | 'whale' | 'bird' | 'cat' | 'wildlife' 
   'Wild dogs': 'wolf', 'Other carnivores': 'raccoon', Otters: 'otter', Primates: 'monkey',
   Elephants: 'elephant', Rhinoceroses: 'rhino', Hippos: 'hippo', 'Giraffes and okapi': 'giraffe',
   Zebras: 'zebra', Wildebeest: 'goat', Buffalo: 'buffalo', Bison: 'bison', 'Musk oxen': 'bull',
-  Deer: 'deer', 'Wild sheep and goats': 'sheep', Antelopes: 'antelope', Pronghorn: 'reindeer',
-  'Wild camelids': 'camel', Tapirs: 'boar', 'Wild cattle': 'cow', 'Wild horses': 'horse',
+  Deer: 'deer', 'Sheep and goats': 'sheep', Antelopes: 'antelope', Pronghorn: 'reindeer',
+  Camelids: 'camel', Tapirs: 'boar', Cattle: 'cow', 'Wild horses': 'horse',
 };
 const animalTypes = [...new Set(animals.map(animal => animal.type).filter(Boolean))]
   .sort((a, b) => a.localeCompare(b))

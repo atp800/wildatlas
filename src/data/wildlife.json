@@ -5988,7 +5988,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild sheep and goats",
+    "type": "Sheep and goats",
     "subtype": "Ibex",
     "sites": [
       {
@@ -6011,7 +6011,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild sheep and goats",
+    "type": "Sheep and goats",
     "subtype": "Bighorn sheep",
     "sites": [
       {
@@ -6060,7 +6060,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild sheep and goats",
+    "type": "Sheep and goats",
     "subtype": "Mountain goat",
     "sites": [
       {
@@ -6097,7 +6097,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild sheep and goats",
+    "type": "Sheep and goats",
     "subtype": "Markhor",
     "sites": [
       {
@@ -6420,7 +6420,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild camelids",
+    "type": "Camelids",
     "subtype": "Wild camel",
     "sites": [
       {
@@ -6443,7 +6443,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild camelids",
+    "type": "Camelids",
     "subtype": "Guanaco",
     "sites": [
       {
@@ -6479,7 +6479,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild camelids",
+    "type": "Camelids",
     "subtype": "Vicuña",
     "sites": [
       {
@@ -6622,7 +6622,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild cattle",
+    "type": "Cattle",
     "subtype": "Yak",
     "sites": [
       {
@@ -14049,7 +14049,7 @@
     "image": null,
     "group": "Bird",
     "habitat": "Freshwater",
-    "type": "Wild ducks",
+    "type": "Ducks",
     "subtype": "Mandarin duck",
     "sites": [
       {
@@ -14083,7 +14083,7 @@
     "image": null,
     "group": "Bird",
     "habitat": "Freshwater",
-    "type": "Wild ducks",
+    "type": "Ducks",
     "subtype": "Wood duck",
     "sites": [
       {
@@ -14117,7 +14117,7 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Wild ducks",
+    "type": "Ducks",
     "subtype": "Common eider",
     "sites": [
       {
