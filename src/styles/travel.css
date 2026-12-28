@@ -774,7 +774,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .route-card.minimised .route-card-actions { display: none; }
 .route-card.minimised .route-card-minimise svg { transform: rotate(180deg); }
 .route-card.minimised .route-card-minimised-title { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px var(--body-font); color: #24382e; }
-.route-card [data-step] { flex: none; display: grid; place-items: center; width: 36px; height: 40px; }
+.travel-layout .route-card [data-step] { flex: none; display: grid; place-items: center; justify-content: center; width: 36px; height: 40px; }
 .route-card [data-step] svg { width: 20px; margin: 0; }
 .route-card [data-step]:enabled:hover { background: #d5e2d5; }
 .route-card [data-step]:disabled { opacity: .28; cursor: default; }
