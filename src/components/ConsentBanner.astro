@@ -73,7 +73,7 @@ const categories = [
       </div>
       <div class="consent-actions consent-expanded-actions">
         <button type="submit">Save choices</button>
-        <button type="submit" data-reject-marketing>Reject marketing</button>
+        <button type="button" data-consent-choice="analytics-affiliate">Reject marketing, allow affiliate/analytics</button>
         <button type="button" data-consent-choice="accept" aria-label="Accept all optional tracking">Accept</button>
       </div>
     </div>
@@ -144,15 +144,15 @@ const categories = [
     if (!(event.target instanceof Element)) return;
     const choice = event.target.closest<HTMLButtonElement>('[data-consent-choice]')?.dataset.consentChoice;
     if (!choice) return;
-    const allowed = choice === 'accept';
-    commit({ analytics: allowed, marketing: allowed, affiliate: allowed });
+    const analyticsAndAffiliate = choice === 'accept' || choice === 'analytics-affiliate';
+    commit({ analytics: analyticsAndAffiliate, marketing: choice === 'accept', affiliate: analyticsAndAffiliate });
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(form);
     commit({
       analytics: data.has('analytics'),
-      marketing: data.has('marketing') && !event.submitter?.hasAttribute('data-reject-marketing'),
+      marketing: data.has('marketing'),
       affiliate: data.has('affiliate'),
     });
   });
@@ -280,6 +280,7 @@ const categories = [
     bottom: 0;
     background: var(--header-paper);
   }
+  .consent-expanded-actions button { white-space: normal; }
 
   @media (max-width: 720px) {
     .consent-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
