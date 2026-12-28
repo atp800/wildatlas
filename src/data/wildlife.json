@@ -5,7 +5,7 @@
     "group": "Fish",
     "habitat": "Marine",
     "type": "Sharks",
-    "subtype": "Whale sharks",
+    "subtype": null,
     "sites": [
       {
         "location": "Donsol",
@@ -280,8 +280,8 @@
     "name": "Humpback whales",
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": null,
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Baleen whales",
     "sites": [
       {
         "location": "Maui, Hawaiʻi",
@@ -410,7 +410,7 @@
     "group": "Bird",
     "habitat": "Semi-aquatic",
     "type": "Seabirds",
-    "subtype": null,
+    "subtype": "Puffins",
     "sites": [
       {
         "location": "Eastern Egg Rock, Maine",
@@ -473,7 +473,7 @@
     "name": "Brown bears",
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Bears",
+    "type": "Bears, otters and relatives",
     "subtype": null,
     "sites": [
       {
@@ -1651,7 +1651,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Leopard",
+    "subtype": null,
     "sites": [
       {
         "location": "Rumbak Valley, Hemis National Park, Ladakh",
@@ -1759,7 +1759,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Other wild cats",
+    "subtype": "Clouded leopard",
     "sites": [
       {
         "location": "Kaeng Krachan National Park, Phetchaburi",
@@ -1819,7 +1819,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Other wild cats",
+    "subtype": "Clouded leopard",
     "sites": [
       {
         "location": "Deramakot Forest Reserve, Sabah, Borneo",
@@ -1881,7 +1881,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Jaguar",
+    "subtype": null,
     "sites": [
       {
         "location": "Porto Jofre, Encontro das Águas State Park, Pantanal",
@@ -2047,7 +2047,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Cheetah",
+    "subtype": null,
     "sites": [
       {
         "location": "Ndutu, southern Serengeti ecosystem",
@@ -2235,7 +2235,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Puma",
+    "subtype": null,
     "sites": [
       {
         "location": "Torres del Paine, Laguna Azul area",
@@ -2661,7 +2661,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Other wild cats",
+    "subtype": null,
     "sites": [
       {
         "location": "Cape Peninsula, Table Mountain National Park",
@@ -2746,7 +2746,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Other wild cats",
+    "subtype": null,
     "sites": [
       {
         "location": "Ngorongoro Crater",
@@ -2835,7 +2835,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Other wild cats",
+    "subtype": null,
     "sites": [
       {
         "location": "Fazenda San Francisco, Miranda, southern Pantanal",
@@ -2922,7 +2922,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Other wild cats",
+    "subtype": null,
     "sites": [
       {
         "location": "Sükhbaatar Province, eastern steppe",
@@ -2996,7 +2996,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild cats",
-    "subtype": "Other wild cats",
+    "subtype": null,
     "sites": [
       {
         "location": "Dakhla–Aousserd road, Oued Ed-Dahab",
@@ -3177,7 +3177,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild dogs",
-    "subtype": "African wild dog",
+    "subtype": null,
     "sites": [
       {
         "location": "Khwai Community Concession via Khwai village",
@@ -3337,7 +3337,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Wild dogs",
-    "subtype": "Maned wolf",
+    "subtype": null,
     "sites": [
       {
         "location": "Serra da Canastra National Park via São Roque de Minas",
@@ -3370,8 +3370,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Other carnivores",
-    "subtype": "Hyena",
+    "type": "Hyenas, mongooses and relatives",
+    "subtype": "Hyenas",
     "sites": [
       {
         "location": "Seronera, Serengeti National Park",
@@ -3404,8 +3404,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Other carnivores",
-    "subtype": "Hyena",
+    "type": "Hyenas, mongooses and relatives",
+    "subtype": "Hyenas",
     "sites": [
       {
         "location": "Velavadar Blackbuck National Park",
@@ -3438,8 +3438,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Other carnivores",
-    "subtype": "Wolverine",
+    "type": "Bears, otters and relatives",
+    "subtype": "Badgers and wolverines",
     "sites": [
       {
         "location": "Logan Pass, Glacier National Park",
@@ -3472,8 +3472,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Other carnivores",
-    "subtype": "Honey badger",
+    "type": "Bears, otters and relatives",
+    "subtype": "Badgers and wolverines",
     "sites": [
       {
         "location": "Nossob riverbed from Twee Rivieren, Kgalagadi Transfrontier Park",
@@ -3506,8 +3506,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Other carnivores",
-    "subtype": "Meerkat",
+    "type": "Hyenas, mongooses and relatives",
+    "subtype": null,
     "sites": [
       {
         "location": "Twee Rivieren, Kgalagadi Transfrontier Park",
@@ -3541,8 +3541,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Freshwater",
-    "type": "Otters",
-    "subtype": "Giant otter",
+    "type": "Bears, otters and relatives",
+    "subtype": "Otters",
     "sites": [
       {
         "location": "Lake Sandoval, Tambopata National Reserve",
@@ -3577,8 +3577,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Semi-aquatic",
-    "type": "Otters",
-    "subtype": "Eurasian otter",
+    "type": "Bears, otters and relatives",
+    "subtype": "Otters",
     "sites": [
       {
         "location": "Loch na Keal, Isle of Mull",
@@ -3611,8 +3611,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Otters",
-    "subtype": "Sea otter",
+    "type": "Bears, otters and relatives",
+    "subtype": "Otters",
     "sites": [
       {
         "location": "Elkhorn Slough, Moss Landing",
@@ -3658,8 +3658,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Other carnivores",
-    "subtype": "Raccoon",
+    "type": "Bears, otters and relatives",
+    "subtype": "Raccoons and coatis",
     "sites": [
       {
         "location": "Stanley Park, Vancouver",
@@ -3692,8 +3692,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Other carnivores",
-    "subtype": "Red panda",
+    "type": "Bears, otters and relatives",
+    "subtype": null,
     "sites": [
       {
         "location": "Singalila National Park via Manebhanjan",
@@ -3726,8 +3726,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Other carnivores",
-    "subtype": "Fossa",
+    "type": "Hyenas, mongooses and relatives",
+    "subtype": null,
     "sites": [
       {
         "location": "Kirindy Forest, Menabe",
@@ -3761,8 +3761,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Other carnivores",
-    "subtype": "Coati",
+    "type": "Bears, otters and relatives",
+    "subtype": "Raccoons and coatis",
     "sites": [
       {
         "location": "Sirena sector, Corcovado National Park",
@@ -3865,7 +3865,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Primates",
-    "subtype": null,
+    "subtype": "Chimpanzees and bonobos",
     "sites": [
       {
         "location": "Kibale National Park, Kanyanchu",
@@ -3911,7 +3911,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Primates",
-    "subtype": null,
+    "subtype": "Chimpanzees and bonobos",
     "sites": [
       {
         "location": "Malebo area, Mai-Ndombe",
@@ -4452,7 +4452,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Primates",
-    "subtype": "Spider monkey",
+    "subtype": null,
     "sites": [
       {
         "location": "Tikal National Park",
@@ -4498,7 +4498,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Primates",
-    "subtype": "Capuchin monkey",
+    "subtype": null,
     "sites": [
       {
         "location": "Corcovado National Park, Sirena",
@@ -4545,7 +4545,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Primates",
-    "subtype": "Tamarin",
+    "subtype": null,
     "sites": [
       {
         "location": "Silva Jardim, Rio de Janeiro",
@@ -4567,7 +4567,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Primates",
-    "subtype": "Marmoset",
+    "subtype": null,
     "sites": [
       {
         "location": "Sacha Lodge Reserve, Napo River",
@@ -4805,7 +4805,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Primates",
-    "subtype": "Slow loris",
+    "subtype": null,
     "sites": [
       {
         "location": "Danum Valley Conservation Area",
@@ -4925,7 +4925,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Elephants",
-    "subtype": "Asian elephant",
+    "subtype": null,
     "sites": [
       {
         "location": "Minneriya National Park",
@@ -5015,8 +5015,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Rhinoceroses",
-    "subtype": "White rhino",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Rhinoceroses",
     "sites": [
       {
         "location": "Hluhluwe–iMfolozi Park",
@@ -5064,8 +5064,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Rhinoceroses",
-    "subtype": "Black rhino",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Rhinoceroses",
     "sites": [
       {
         "location": "Etosha National Park, Okaukuejo",
@@ -5114,8 +5114,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Rhinoceroses",
-    "subtype": "Greater one-horned rhino",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Rhinoceroses",
     "sites": [
       {
         "location": "Kaziranga National Park, Kohora",
@@ -5163,8 +5163,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Rhinoceroses",
-    "subtype": "Javan rhino",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Rhinoceroses",
     "sites": [
       {
         "location": "Ujung Kulon National Park, Sumur gateway",
@@ -5186,8 +5186,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Semi-aquatic",
-    "type": "Hippos",
-    "subtype": "Common hippo",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Hippos",
     "sites": [
       {
         "location": "St Lucia Estuary, iSimangaliso Wetland Park",
@@ -5235,8 +5235,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Semi-aquatic",
-    "type": "Hippos",
-    "subtype": "Pygmy hippo",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Hippos",
     "sites": [
       {
         "location": "Tiwai Island Wildlife Sanctuary",
@@ -5258,8 +5258,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Giraffes and okapi",
-    "subtype": "Giraffe",
+    "type": "Even-toed hoofed mammals",
+    "subtype": null,
     "sites": [
       {
         "location": "Samburu National Reserve",
@@ -5320,8 +5320,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Zebras",
-    "subtype": "Plains zebra",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Zebras",
     "sites": [
       {
         "location": "Maasai Mara National Reserve",
@@ -5370,8 +5370,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Zebras",
-    "subtype": "Mountain zebra",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Zebras",
     "sites": [
       {
         "location": "Mountain Zebra National Park",
@@ -5406,8 +5406,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Zebras",
-    "subtype": "Grevy’s zebra",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Zebras",
     "sites": [
       {
         "location": "Samburu National Reserve",
@@ -5442,8 +5442,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wildebeest",
-    "subtype": "Blue wildebeest",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Antelopes",
     "sites": [
       {
         "location": "Lake Ndutu, southern Serengeti plains",
@@ -5492,8 +5492,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wildebeest",
-    "subtype": "Black wildebeest",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Antelopes",
     "sites": [
       {
         "location": "Mountain Zebra National Park",
@@ -5515,8 +5515,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Buffalo",
-    "subtype": "African buffalo",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Bison and buffalo",
     "sites": [
       {
         "location": "Chobe Riverfront, Kasane",
@@ -5564,8 +5564,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Buffalo",
-    "subtype": "Asian water buffalo",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Bison and buffalo",
     "sites": [
       {
         "location": "Kaziranga National Park, Kohora",
@@ -5600,8 +5600,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Bison",
-    "subtype": "American bison",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Bison and buffalo",
     "sites": [
       {
         "location": "Yellowstone National Park, Lamar Valley",
@@ -5649,8 +5649,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Bison",
-    "subtype": "European bison",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Bison and buffalo",
     "sites": [
       {
         "location": "Białowieża Forest, Białowieża",
@@ -5686,8 +5686,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Musk oxen",
-    "subtype": null,
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Sheep, goats and musk oxen",
     "sites": [
       {
         "location": "Dovrefjell, Kongsvoll",
@@ -5722,8 +5722,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Deer",
-    "subtype": "Moose",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Deer",
     "sites": [
       {
         "location": "Algonquin Provincial Park, Highway 60",
@@ -5771,8 +5771,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Deer",
-    "subtype": "Reindeer",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Deer",
     "sites": [
       {
         "location": "Longyearbyen, Svalbard",
@@ -5820,8 +5820,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Deer",
-    "subtype": "Red deer",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Deer",
     "sites": [
       {
         "location": "Richmond Park, London",
@@ -5856,8 +5856,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Deer",
-    "subtype": "Elk",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Deer",
     "sites": [
       {
         "location": "Yellowstone National Park, Mammoth Hot Springs",
@@ -5892,8 +5892,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Deer",
-    "subtype": "Roe deer",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Deer",
     "sites": [
       {
         "location": "New Forest, Lyndhurst",
@@ -5928,8 +5928,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Deer",
-    "subtype": "Fallow deer",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Deer",
     "sites": [
       {
         "location": "New Forest, Lyndhurst",
@@ -5964,8 +5964,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Deer",
-    "subtype": "Sika deer",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Deer",
     "sites": [
       {
         "location": "Nara Park",
@@ -5988,8 +5988,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Sheep and goats",
-    "subtype": "Ibex",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Sheep, goats and musk oxen",
     "sites": [
       {
         "location": "Gran Paradiso National Park, Valnontey",
@@ -6011,8 +6011,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Sheep and goats",
-    "subtype": "Bighorn sheep",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Sheep, goats and musk oxen",
     "sites": [
       {
         "location": "Rocky Mountain National Park, Sheep Lakes",
@@ -6060,8 +6060,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Sheep and goats",
-    "subtype": "Mountain goat",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Sheep, goats and musk oxen",
     "sites": [
       {
         "location": "Glacier National Park, Logan Pass",
@@ -6097,8 +6097,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Sheep and goats",
-    "subtype": "Markhor",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Sheep, goats and musk oxen",
     "sites": [
       {
         "location": "Chitral Gol National Park, Chitral",
@@ -6120,8 +6120,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Antelopes",
-    "subtype": "Saiga",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Antelopes",
     "sites": [
       {
         "location": "Korgalzhyn State Nature Reserve, Korgalzhyn",
@@ -6143,8 +6143,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Antelopes",
-    "subtype": "Springbok",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Antelopes",
     "sites": [
       {
         "location": "Kgalagadi Transfrontier Park, Twee Rivieren",
@@ -6193,8 +6193,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Antelopes",
-    "subtype": "Impala",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Antelopes",
     "sites": [
       {
         "location": "Kruger National Park, Lower Sabie",
@@ -6229,8 +6229,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Antelopes",
-    "subtype": "Oryx",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Antelopes",
     "sites": [
       {
         "location": "Kgalagadi Transfrontier Park, Twee Rivieren",
@@ -6266,8 +6266,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Antelopes",
-    "subtype": "Oryx",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Antelopes",
     "sites": [
       {
         "location": "Samburu National Reserve",
@@ -6289,8 +6289,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Antelopes",
-    "subtype": "Oryx",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Antelopes",
     "sites": [
       {
         "location": "Shaumari Wildlife Reserve",
@@ -6312,8 +6312,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Antelopes",
-    "subtype": "Kudu",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Antelopes",
     "sites": [
       {
         "location": "Kruger National Park, Lower Sabie",
@@ -6348,8 +6348,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Antelopes",
-    "subtype": "Eland",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Antelopes",
     "sites": [
       {
         "location": "Hell’s Gate National Park",
@@ -6384,7 +6384,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Pronghorn",
+    "type": "Even-toed hoofed mammals",
     "subtype": null,
     "sites": [
       {
@@ -6420,8 +6420,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Camelids",
-    "subtype": "Wild camel",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Camelids",
     "sites": [
       {
         "location": "Great Gobi A Strictly Protected Area, Bayantooroi",
@@ -6443,8 +6443,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Camelids",
-    "subtype": "Guanaco",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Camelids",
     "sites": [
       {
         "location": "Torres del Paine National Park, Laguna Amarga",
@@ -6479,8 +6479,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Camelids",
-    "subtype": "Vicuña",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Camelids",
     "sites": [
       {
         "location": "Chimborazo Fauna Production Reserve",
@@ -6515,8 +6515,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Tapirs",
-    "subtype": "Baird’s tapir",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Tapirs",
     "sites": [
       {
         "location": "Corcovado National Park, Sirena",
@@ -6538,8 +6538,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Tapirs",
-    "subtype": "Lowland tapir",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Tapirs",
     "sites": [
       {
         "location": "Northern Pantanal, Transpantaneira",
@@ -6575,8 +6575,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Tapirs",
-    "subtype": "Malayan tapir",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Tapirs",
     "sites": [
       {
         "location": "Taman Negara, Kuala Tahan",
@@ -6599,8 +6599,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Tapirs",
-    "subtype": "Mountain tapir",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Tapirs",
     "sites": [
       {
         "location": "Papallacta, eastern Andes",
@@ -6622,8 +6622,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Cattle",
-    "subtype": "Yak",
+    "type": "Even-toed hoofed mammals",
+    "subtype": "Bison and buffalo",
     "sites": [
       {
         "location": "Hoh Xil, Qinghai–Tibet Highway via Kunlun Pass",
@@ -6645,8 +6645,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild horses",
-    "subtype": "Przewalski’s horse",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Horses",
     "sites": [
       {
         "location": "Hustai National Park",
@@ -6681,8 +6681,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild horses",
-    "subtype": "Feral horse",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Horses",
     "sites": [
       {
         "location": "Onaqui Mountains, Simpson Springs",
@@ -6705,8 +6705,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild horses",
-    "subtype": "Feral horse",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Horses",
     "sites": [
       {
         "location": "Assateague Island National Seashore, Maryland",
@@ -6729,8 +6729,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wild horses",
-    "subtype": "Feral horse",
+    "type": "Odd-toed hoofed mammals",
+    "subtype": "Horses",
     "sites": [
       {
         "location": "Sable Island National Park Reserve",
@@ -6752,8 +6752,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Kangaroos",
-    "subtype": "Red kangaroo",
+    "type": "Marsupials",
+    "subtype": "Kangaroos",
     "sites": [
       {
         "location": "Mungo National Park, New South Wales",
@@ -6786,8 +6786,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Kangaroos",
-    "subtype": "Grey kangaroo",
+    "type": "Marsupials",
+    "subtype": "Kangaroos",
     "sites": [
       {
         "location": "Pebbly Beach, Murramarang National Park, New South Wales",
@@ -6869,8 +6869,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Kangaroos",
-    "subtype": "Grey kangaroo",
+    "type": "Marsupials",
+    "subtype": "Kangaroos",
     "sites": [
       {
         "location": "Stokes Bay, Kangaroo Island, South Australia",
@@ -6928,8 +6928,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wallabies",
-    "subtype": "Red-necked wallaby",
+    "type": "Marsupials",
+    "subtype": "Wallabies",
     "sites": [
       {
         "location": "Springlawn, Narawntapu National Park, Tasmania",
@@ -6974,8 +6974,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wallabies",
-    "subtype": "Agile wallaby",
+    "type": "Marsupials",
+    "subtype": "Wallabies",
     "sites": [
       {
         "location": "Casuarina Beach, Cape Hillsborough, Queensland",
@@ -6997,8 +6997,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wallabies",
-    "subtype": "Swamp wallaby",
+    "type": "Marsupials",
+    "subtype": "Wallabies",
     "sites": [
       {
         "location": "Churchill National Park, Victoria",
@@ -7031,8 +7031,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wallabies",
-    "subtype": "Tammar wallaby",
+    "type": "Marsupials",
+    "subtype": "Wallabies",
     "sites": [
       {
         "location": "D’Estrees Bay, Cape Gantheaume Conservation Park, Kangaroo Island, South Australia",
@@ -7065,8 +7065,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wallabies",
-    "subtype": "Rock-wallaby",
+    "type": "Marsupials",
+    "subtype": "Wallabies",
     "sites": [
       {
         "location": "Brachina Gorge, Ikara–Flinders Ranges National Park, South Australia",
@@ -7087,8 +7087,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wallabies",
-    "subtype": "Rock-wallaby",
+    "type": "Marsupials",
+    "subtype": "Wallabies",
     "sites": [
       {
         "location": "Simpsons Gap, Tjoritja / West MacDonnell National Park, Northern Territory",
@@ -7109,8 +7109,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wallabies",
-    "subtype": "Rock-wallaby",
+    "type": "Marsupials",
+    "subtype": "Wallabies",
     "sites": [
       {
         "location": "Geoffrey Bay, Magnetic Island, Queensland",
@@ -7132,8 +7132,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Tree kangaroos",
-    "subtype": "Lumholtz’s tree-kangaroo",
+    "type": "Marsupials",
+    "subtype": "Tree kangaroos",
     "sites": [
       {
         "location": "Malanda Falls Conservation Park, Queensland",
@@ -7178,8 +7178,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Tree kangaroos",
-    "subtype": "Bennett’s tree-kangaroo",
+    "type": "Marsupials",
+    "subtype": "Tree kangaroos",
     "sites": [
       {
         "location": "Jindalba, Daintree National Park, Queensland",
@@ -7200,7 +7200,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Koalas",
+    "type": "Marsupials",
     "subtype": null,
     "sites": [
       {
@@ -7272,8 +7272,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wombats",
-    "subtype": "Bare-nosed wombat",
+    "type": "Marsupials",
+    "subtype": "Wombats",
     "sites": [
       {
         "location": "Darlington, Maria Island National Park, Tasmania",
@@ -7331,8 +7331,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Wombats",
-    "subtype": "Hairy-nosed wombat",
+    "type": "Marsupials",
+    "subtype": "Wombats",
     "sites": [
       {
         "location": "Brookfield Conservation Park, South Australia",
@@ -7353,8 +7353,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Quokkas",
-    "subtype": null,
+    "type": "Marsupials",
+    "subtype": "Wallabies",
     "sites": [
       {
         "location": "Thomson Bay, Wadjemup / Rottnest Island, Western Australia",
@@ -7388,8 +7388,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Tasmanian devils",
-    "subtype": null,
+    "type": "Marsupials",
+    "subtype": "Carnivorous marsupials",
     "sites": [
       {
         "location": "Darlington, Maria Island National Park, Tasmania",
@@ -7435,8 +7435,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Numbats",
-    "subtype": null,
+    "type": "Marsupials",
+    "subtype": "Carnivorous marsupials",
     "sites": [
       {
         "location": "Dryandra Woodland National Park, Western Australia",
@@ -7469,8 +7469,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Quolls",
-    "subtype": "Eastern quoll",
+    "type": "Marsupials",
+    "subtype": "Carnivorous marsupials",
     "sites": [
       {
         "location": "North Bruny Island, Tasmania",
@@ -7515,8 +7515,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Quolls",
-    "subtype": "Spotted-tailed quoll",
+    "type": "Marsupials",
+    "subtype": "Carnivorous marsupials",
     "sites": [
       {
         "location": "Mountain Valley Private Nature Reserve, Loongana, Tasmania",
@@ -7563,8 +7563,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Gliding possums",
-    "subtype": "Sugar glider",
+    "type": "Marsupials",
+    "subtype": null,
     "sites": [
       {
         "location": "Dalrymple-Hay Nature Reserve, St Ives, New South Wales",
@@ -7598,7 +7598,7 @@
     "group": "Mammal",
     "habitat": "Semi-aquatic",
     "type": "Monotremes",
-    "subtype": "Platypus",
+    "subtype": null,
     "sites": [
       {
         "location": "Broken River, Eungella National Park, Queensland",
@@ -7728,7 +7728,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Monotremes",
-    "subtype": "Echidna",
+    "subtype": null,
     "sites": [
       {
         "location": "Rocky River, Flinders Chase National Park, Kangaroo Island, South Australia",
@@ -7809,7 +7809,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Semi-aquatic",
-    "type": "Capybaras",
+    "type": "Rodents",
     "subtype": null,
     "sites": [
       {
@@ -7855,8 +7855,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Anteaters",
-    "subtype": "Giant anteater",
+    "type": "Sloths, anteaters and armadillos",
+    "subtype": "Anteaters",
     "sites": [
       {
         "location": "Pousada Aguapé, southern Pantanal",
@@ -7889,8 +7889,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Anteaters",
-    "subtype": "Silky anteater",
+    "type": "Sloths, anteaters and armadillos",
+    "subtype": "Anteaters",
     "sites": [
       {
         "location": "Isla Damas mangroves, Quepos",
@@ -7923,8 +7923,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Anteaters",
-    "subtype": "Tamandua",
+    "type": "Sloths, anteaters and armadillos",
+    "subtype": "Anteaters",
     "sites": [
       {
         "location": "Corcovado National Park, Sirena",
@@ -7957,8 +7957,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Anteaters",
-    "subtype": "Tamandua",
+    "type": "Sloths, anteaters and armadillos",
+    "subtype": "Anteaters",
     "sites": [
       {
         "location": "Pousada Aguapé, southern Pantanal",
@@ -7979,8 +7979,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Sloths",
-    "subtype": "Two-toed sloth",
+    "type": "Sloths, anteaters and armadillos",
+    "subtype": "Sloths",
     "sites": [
       {
         "location": "Manuel Antonio National Park",
@@ -8025,8 +8025,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Sloths",
-    "subtype": "Three-toed sloth",
+    "type": "Sloths, anteaters and armadillos",
+    "subtype": "Sloths",
     "sites": [
       {
         "location": "Manuel Antonio National Park",
@@ -8085,7 +8085,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Pangolins",
-    "subtype": "Ground pangolin",
+    "subtype": null,
     "sites": [
       {
         "location": "Tswalu Kalahari Reserve",
@@ -8119,7 +8119,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Pangolins",
-    "subtype": "Sunda pangolin",
+    "subtype": null,
     "sites": [
       {
         "location": "Pulau Ubin",
@@ -8152,8 +8152,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Armadillos",
-    "subtype": "Six-banded armadillo",
+    "type": "Sloths, anteaters and armadillos",
+    "subtype": "Armadillos",
     "sites": [
       {
         "location": "Pousada Aguapé, southern Pantanal",
@@ -8187,8 +8187,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Armadillos",
-    "subtype": "Nine-banded armadillo",
+    "type": "Sloths, anteaters and armadillos",
+    "subtype": "Armadillos",
     "sites": [
       {
         "location": "Pousada Aguapé, southern Pantanal",
@@ -8256,7 +8256,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Pikas",
-    "subtype": "American pika",
+    "subtype": null,
     "sites": [
       {
         "location": "Rock Cut, Rocky Mountain National Park",
@@ -8302,7 +8302,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Pikas",
-    "subtype": "Northern pika",
+    "subtype": null,
     "sites": [
       {
         "location": "Lake Shikaribetsu, Hokkaido",
@@ -8323,8 +8323,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Marmots",
-    "subtype": "Olympic marmot",
+    "type": "Rodents",
+    "subtype": "Marmots",
     "sites": [
       {
         "location": "Hurricane Ridge, Olympic National Park",
@@ -8345,8 +8345,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Marmots",
-    "subtype": "Yellow-bellied marmot",
+    "type": "Rodents",
+    "subtype": "Marmots",
     "sites": [
       {
         "location": "Rock Cut, Rocky Mountain National Park",
@@ -8367,8 +8367,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Marmots",
-    "subtype": "Hoary marmot",
+    "type": "Rodents",
+    "subtype": "Marmots",
     "sites": [
       {
         "location": "Sunrise, Mount Rainier National Park",
@@ -8401,8 +8401,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Marmots",
-    "subtype": "Alpine marmot",
+    "type": "Rodents",
+    "subtype": "Marmots",
     "sites": [
       {
         "location": "Valnontey, Gran Paradiso National Park",
@@ -8436,8 +8436,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Semi-aquatic",
-    "type": "Beavers",
-    "subtype": "North American beaver",
+    "type": "Rodents",
+    "subtype": "Beavers",
     "sites": [
       {
         "location": "Beaver Pond Trail, Algonquin Provincial Park",
@@ -8470,8 +8470,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Semi-aquatic",
-    "type": "Beavers",
-    "subtype": "Eurasian beaver",
+    "type": "Rodents",
+    "subtype": "Beavers",
     "sites": [
       {
         "location": "River Otter, Otterton, Devon",
@@ -8516,8 +8516,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Porcupines",
-    "subtype": "Old World porcupine",
+    "type": "Rodents",
+    "subtype": "Porcupines",
     "sites": [
       {
         "location": "Marrick, near Kimberley",
@@ -8538,8 +8538,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Porcupines",
-    "subtype": "Old World porcupine",
+    "type": "Rodents",
+    "subtype": "Porcupines",
     "sites": [
       {
         "location": "Lam Ta Khong campsite, Khao Yai National Park",
@@ -8561,8 +8561,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Porcupines",
-    "subtype": "New World porcupine",
+    "type": "Rodents",
+    "subtype": "Porcupines",
     "sites": [
       {
         "location": "Les Graves trail, Forillon National Park",
@@ -8595,8 +8595,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Porcupines",
-    "subtype": "New World porcupine",
+    "type": "Rodents",
+    "subtype": "Porcupines",
     "sites": [
       {
         "location": "Monteverde cloud forest area",
@@ -8617,8 +8617,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Flying squirrels",
-    "subtype": "Siberian flying squirrel",
+    "type": "Rodents",
+    "subtype": "Flying squirrels",
     "sites": [
       {
         "location": "Tokachi region, Obihiro, Hokkaido",
@@ -8639,8 +8639,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Flying squirrels",
-    "subtype": "Giant flying squirrel",
+    "type": "Rodents",
+    "subtype": "Flying squirrels",
     "sites": [
       {
         "location": "Mount Takao, Hachiōji",
@@ -8661,8 +8661,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Terrestrial",
-    "type": "Flying squirrels",
-    "subtype": "Giant flying squirrel",
+    "type": "Rodents",
+    "subtype": "Flying squirrels",
     "sites": [
       {
         "location": "Rainforest Discovery Centre, Sepilok, Sabah",
@@ -8684,7 +8684,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Bats",
-    "subtype": "Flying fox",
+    "subtype": "Fruit bats",
     "sites": [
       {
         "location": "Bellbird Picnic Area, Yarra Bend Park, Melbourne",
@@ -8730,7 +8730,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Bats",
-    "subtype": "Flying fox",
+    "subtype": "Fruit bats",
     "sites": [
       {
         "location": "Tolga Bat Hospital, Atherton Tablelands, Queensland",
@@ -8752,7 +8752,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Bats",
-    "subtype": "Other fruit bat",
+    "subtype": "Fruit bats",
     "sites": [
       {
         "location": "Kasanka National Park, Wasa area",
@@ -8774,7 +8774,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Bats",
-    "subtype": "Vampire bat",
+    "subtype": null,
     "sites": [
       {
         "location": "Santa Rosa National Park, Guanacaste",
@@ -8796,7 +8796,7 @@
     "group": "Mammal",
     "habitat": "Terrestrial",
     "type": "Bats",
-    "subtype": "Tent-making bat",
+    "subtype": null,
     "sites": [
       {
         "location": "Tirimbina Biological Reserve, Sarapiquí",
@@ -8988,8 +8988,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": "Blue whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Baleen whales",
     "sites": [
       {
         "location": "Lajes do Pico, Azores",
@@ -9047,8 +9047,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": "Sperm whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Other toothed whales",
     "sites": [
       {
         "location": "Kaikōura, South Bay",
@@ -9105,8 +9105,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Dolphins",
-    "subtype": "Orca",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Skjervøy",
@@ -9176,8 +9176,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": "Grey whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Baleen whales",
     "sites": [
       {
         "location": "Laguna San Ignacio, Baja California Sur",
@@ -9223,8 +9223,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": "Right whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Baleen whales",
     "sites": [
       {
         "location": "Hermanus Cliff Path, Walker Bay",
@@ -9269,8 +9269,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": "Right whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Baleen whales",
     "sites": [
       {
         "location": "Race Point Beach, Cape Cod",
@@ -9303,8 +9303,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": "Beluga whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Other toothed whales",
     "sites": [
       {
         "location": "Churchill River estuary, Manitoba",
@@ -9361,8 +9361,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": "Narwhal",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Other toothed whales",
     "sites": [
       {
         "location": "Arctic Bay, Baffin Island",
@@ -9395,8 +9395,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": "Minke whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Baleen whales",
     "sites": [
       {
         "location": "Tobermory, Isle of Mull",
@@ -9441,8 +9441,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": "Fin whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Baleen whales",
     "sites": [
       {
         "location": "Lajes do Pico, Azores",
@@ -9487,8 +9487,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": "Sei whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Baleen whales",
     "sites": [
       {
         "location": "Cape Pembroke, East Falkland",
@@ -9533,8 +9533,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Whales",
-    "subtype": "Bowhead whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Baleen whales",
     "sites": [
       {
         "location": "Qeqertarsuaq, Disko Bay",
@@ -9555,8 +9555,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Dolphins",
-    "subtype": "Pilot whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Tarifa, Strait of Gibraltar",
@@ -9577,8 +9577,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Dolphins",
-    "subtype": "Pilot whale",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Puerto Colón, Tenerife",
@@ -9600,8 +9600,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Dolphins",
-    "subtype": "Bottlenose dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Chanonry Point, Moray Firth",
@@ -9672,8 +9672,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Dolphins",
-    "subtype": "Bottlenose dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Monkey Mia, Shark Bay",
@@ -9695,8 +9695,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Dolphins",
-    "subtype": "Spinner dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Kealakekua Bay, Nāpō‘opo‘o shore, Hawaiʻi",
@@ -9755,8 +9755,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Dolphins",
-    "subtype": "Common dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Ponta Delgada, São Miguel, Azores",
@@ -9789,8 +9789,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Dolphins",
-    "subtype": "Risso’s dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Ponta Delgada, São Miguel, Azores",
@@ -9835,8 +9835,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Dolphins",
-    "subtype": "Dusky dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Kaikōura, South Bay",
@@ -9857,8 +9857,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Dolphins",
-    "subtype": "Hector’s dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Akaroa Harbour, Banks Peninsula",
@@ -9891,8 +9891,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Dolphins",
-    "subtype": "Irrawaddy dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Satapada, Chilika Lagoon",
@@ -9926,8 +9926,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Freshwater",
-    "type": "Dolphins",
-    "subtype": "Irrawaddy dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Oceanic dolphins",
     "sites": [
       {
         "location": "Kampi dolphin pool, Kratié",
@@ -9949,8 +9949,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Freshwater",
-    "type": "River dolphins",
-    "subtype": "Amazon river dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "River dolphins",
     "sites": [
       {
         "location": "Puerto Nariño, Lake Tarapoto system",
@@ -9996,8 +9996,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Freshwater",
-    "type": "River dolphins",
-    "subtype": "Ganges river dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "River dolphins",
     "sites": [
       {
         "location": "Barari Ghat, Vikramshila Gangetic Dolphin Sanctuary",
@@ -10030,8 +10030,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Freshwater",
-    "type": "River dolphins",
-    "subtype": "Indus river dolphin",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "River dolphins",
     "sites": [
       {
         "location": "Sukkur, Indus riverfront",
@@ -10064,8 +10064,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Porpoises",
-    "subtype": "Harbour porpoise",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Porpoises",
     "sites": [
       {
         "location": "Strumble Head, Pembrokeshire",
@@ -10098,8 +10098,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Porpoises",
-    "subtype": "Dall’s porpoise",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Porpoises",
     "sites": [
       {
         "location": "Seward, Resurrection Bay",
@@ -10132,8 +10132,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Freshwater",
-    "type": "Porpoises",
-    "subtype": "Yangtze finless porpoise",
+    "type": "Whales, dolphins and porpoises",
+    "subtype": "Porpoises",
     "sites": [
       {
         "location": "Gulou riverfront, Nanjing",
@@ -10154,7 +10154,7 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Walruses",
+    "type": "Seals, sea lions and walruses",
     "subtype": null,
     "sites": [
       {
@@ -10189,7 +10189,7 @@
     "group": "Mammal",
     "habitat": "Marine",
     "type": "Manatees and dugongs",
-    "subtype": "Dugong",
+    "subtype": null,
     "sites": [
       {
         "location": "Monkey Mia, Shark Bay",
@@ -10398,8 +10398,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Seals",
-    "subtype": "Elephant seal",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "True seals",
     "sites": [
       {
         "location": "Piedras Blancas Elephant Seal Rookery, San Simeon, California",
@@ -10432,8 +10432,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Seals",
-    "subtype": "Elephant seal",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "True seals",
     "sites": [
       {
         "location": "Caleta Valdés, Península Valdés",
@@ -10490,8 +10490,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Seals",
-    "subtype": "Leopard seal",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "True seals",
     "sites": [
       {
         "location": "Pléneau Island and iceberg garden",
@@ -10524,8 +10524,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Seals",
-    "subtype": "Grey seal",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "True seals",
     "sites": [
       {
         "location": "Donna Nook, Lincolnshire",
@@ -10582,8 +10582,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Seals",
-    "subtype": "Harbour seal",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "True seals",
     "sites": [
       {
         "location": "Loch Fleet National Nature Reserve, Scotland",
@@ -10640,8 +10640,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Seals",
-    "subtype": "Harp seal",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "True seals",
     "sites": [
       {
         "location": "Twillingate Harbour, Newfoundland",
@@ -10674,8 +10674,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Seals",
-    "subtype": "Weddell seal",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "True seals",
     "sites": [
       {
         "location": "Half Moon Island, South Shetland Islands",
@@ -10720,8 +10720,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Seals",
-    "subtype": "Monk seal",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "True seals",
     "sites": [
       {
         "location": "Poʻipū Beach Park, Kauaʻi",
@@ -10754,8 +10754,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Seals",
-    "subtype": "Monk seal",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "True seals",
     "sites": [
       {
         "location": "Desertas Islands Nature Reserve, Madeira",
@@ -10788,8 +10788,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Sea lions",
-    "subtype": "California sea lion",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "Sea lions",
     "sites": [
       {
         "location": "Pier 39, San Francisco, California",
@@ -10835,8 +10835,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Sea lions",
-    "subtype": "Australian sea lion",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "Sea lions",
     "sites": [
       {
         "location": "Seal Bay Conservation Park, Kangaroo Island",
@@ -10883,8 +10883,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Sea lions",
-    "subtype": "Galápagos sea lion",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "Sea lions",
     "sites": [
       {
         "location": "La Lobería, San Cristóbal",
@@ -10929,8 +10929,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Sea lions",
-    "subtype": "New Zealand sea lion",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "Sea lions",
     "sites": [
       {
         "location": "Sandfly Bay, Otago Peninsula",
@@ -10963,8 +10963,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Fur seals",
-    "subtype": "Cape fur seal",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "Fur seals",
     "sites": [
       {
         "location": "Cape Cross Seal Reserve",
@@ -11035,8 +11035,8 @@
     "image": null,
     "group": "Mammal",
     "habitat": "Marine",
-    "type": "Fur seals",
-    "subtype": "New Zealand fur seal",
+    "type": "Seals, sea lions and walruses",
+    "subtype": "Fur seals",
     "sites": [
       {
         "location": "Ōhau Point Seal Colony, Kaikōura coast",
@@ -11105,8 +11105,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Eagles",
-    "subtype": "Bald eagle",
+    "type": "Birds of prey",
+    "subtype": "Eagles",
     "sites": [
       {
         "location": "Chilkat Bald Eagle Preserve, Alaska",
@@ -11139,8 +11139,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Eagles",
-    "subtype": "Golden eagle",
+    "type": "Birds of prey",
+    "subtype": "Eagles",
     "sites": [
       {
         "location": "Isle of Mull",
@@ -11185,8 +11185,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Eagles",
-    "subtype": "Harpy eagle",
+    "type": "Birds of prey",
+    "subtype": "Eagles",
     "sites": [
       {
         "location": "Darién region",
@@ -11220,8 +11220,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Eagles",
-    "subtype": "Philippine eagle",
+    "type": "Birds of prey",
+    "subtype": "Eagles",
     "sites": [
       {
         "location": "Mount Kitanglad Range Natural Park, Mindanao",
@@ -11255,8 +11255,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Eagles",
-    "subtype": "African fish eagle",
+    "type": "Birds of prey",
+    "subtype": "Eagles",
     "sites": [
       {
         "location": "Lake Naivasha",
@@ -11289,8 +11289,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Eagles",
-    "subtype": "Steller's sea eagle",
+    "type": "Birds of prey",
+    "subtype": "Eagles",
     "sites": [
       {
         "location": "Rausu, Shiretoko Peninsula, Hokkaido",
@@ -11324,8 +11324,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Eagles",
-    "subtype": "White-tailed eagle",
+    "type": "Birds of prey",
+    "subtype": "Eagles",
     "sites": [
       {
         "location": "Isle of Mull",
@@ -11370,8 +11370,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Eagles",
-    "subtype": "Martial eagle",
+    "type": "Birds of prey",
+    "subtype": "Eagles",
     "sites": [
       {
         "location": "Kruger National Park",
@@ -11404,8 +11404,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Falcons",
-    "subtype": "Peregrine falcon",
+    "type": "Birds of prey",
+    "subtype": "Falcons",
     "sites": [
       {
         "location": "Central London",
@@ -11438,8 +11438,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Falcons",
-    "subtype": "Gyrfalcon",
+    "type": "Birds of prey",
+    "subtype": "Falcons",
     "sites": [
       {
         "location": "Lake Mývatn and Laxá River",
@@ -11472,7 +11472,7 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Ospreys",
+    "type": "Birds of prey",
     "subtype": null,
     "sites": [
       {
@@ -11506,7 +11506,7 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Secretarybirds",
+    "type": "Birds of prey",
     "subtype": null,
     "sites": [
       {
@@ -11540,8 +11540,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Condors",
-    "subtype": "Andean condor",
+    "type": "Birds of prey",
+    "subtype": "Vultures and condors",
     "sites": [
       {
         "location": "Colca Canyon, Cruz del Cóndor",
@@ -11586,8 +11586,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Condors",
-    "subtype": "California condor",
+    "type": "Birds of prey",
+    "subtype": "Vultures and condors",
     "sites": [
       {
         "location": "Pinnacles National Park, California",
@@ -11632,8 +11632,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Vultures",
-    "subtype": "Bearded vulture",
+    "type": "Birds of prey",
+    "subtype": "Vultures and condors",
     "sites": [
       {
         "location": "Ordesa and Monte Perdido National Park, Pyrenees",
@@ -11666,8 +11666,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Vultures",
-    "subtype": "Griffon vulture",
+    "type": "Birds of prey",
+    "subtype": "Vultures and condors",
     "sites": [
       {
         "location": "Monfragüe National Park",
@@ -11700,8 +11700,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Vultures",
-    "subtype": "Egyptian vulture",
+    "type": "Birds of prey",
+    "subtype": "Vultures and condors",
     "sites": [
       {
         "location": "Monfragüe National Park",
@@ -11746,8 +11746,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Owls",
-    "subtype": "Snowy owl",
+    "type": "Birds of prey",
+    "subtype": "Owls",
     "sites": [
       {
         "location": "Amherst Island, Ontario",
@@ -11780,8 +11780,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Owls",
-    "subtype": "Eurasian eagle-owl",
+    "type": "Birds of prey",
+    "subtype": "Owls",
     "sites": [
       {
         "location": "Monfragüe National Park",
@@ -11814,8 +11814,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Owls",
-    "subtype": "Great grey owl",
+    "type": "Birds of prey",
+    "subtype": "Owls",
     "sites": [
       {
         "location": "Sax-Zim Bog, Minnesota",
@@ -11848,8 +11848,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Owls",
-    "subtype": "Burrowing owl",
+    "type": "Birds of prey",
+    "subtype": "Owls",
     "sites": [
       {
         "location": "Cape Coral, Florida",
@@ -11882,8 +11882,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Owls",
-    "subtype": "Barn owl",
+    "type": "Birds of prey",
+    "subtype": "Owls",
     "sites": [
       {
         "location": "Cley and Salthouse Marshes, Norfolk",
@@ -11916,8 +11916,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Kites",
-    "subtype": "Red kite",
+    "type": "Birds of prey",
+    "subtype": "Kites",
     "sites": [
       {
         "location": "Chilterns National Landscape",
@@ -11951,8 +11951,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Kites",
-    "subtype": "Black kite",
+    "type": "Birds of prey",
+    "subtype": "Kites",
     "sites": [
       {
         "location": "Strait of Gibraltar, Tarifa",
@@ -11985,8 +11985,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Kites",
-    "subtype": "Black-winged kite",
+    "type": "Birds of prey",
+    "subtype": "Kites",
     "sites": [
       {
         "location": "Madrigalejo wetlands, Extremadura",
@@ -12019,8 +12019,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Kites",
-    "subtype": "Swallow-tailed kite",
+    "type": "Birds of prey",
+    "subtype": "Kites",
     "sites": [
       {
         "location": "Everglades National Park, Florida",
@@ -12053,8 +12053,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Kites",
-    "subtype": "Brahminy kite",
+    "type": "Birds of prey",
+    "subtype": "Kites",
     "sites": [
       {
         "location": "Kilim Karst Geoforest Park, Langkawi",
@@ -12089,7 +12089,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "Emperor penguin",
+    "subtype": "Emperor and king penguins",
     "sites": [
       {
         "location": "Snow Hill Island, Weddell Sea",
@@ -12125,7 +12125,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "King penguin",
+    "subtype": "Emperor and king penguins",
     "sites": [
       {
         "location": "Volunteer Point, East Falkland",
@@ -12171,7 +12171,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "Gentoo penguin",
+    "subtype": "Brush-tailed penguins",
     "sites": [
       {
         "location": "Sea Lion Island",
@@ -12217,7 +12217,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "Adélie penguin",
+    "subtype": "Brush-tailed penguins",
     "sites": [
       {
         "location": "Paulet Island, Weddell Sea",
@@ -12251,7 +12251,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "Chinstrap penguin",
+    "subtype": "Brush-tailed penguins",
     "sites": [
       {
         "location": "Half Moon Island, South Shetland Islands",
@@ -12297,7 +12297,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "African penguin",
+    "subtype": "Banded penguins",
     "sites": [
       {
         "location": "Boulders Penguin Colony, Simon's Town",
@@ -12331,7 +12331,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "Galápagos penguin",
+    "subtype": "Banded penguins",
     "sites": [
       {
         "location": "Elizabeth Bay, Isabela, Galápagos",
@@ -12377,7 +12377,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "Little penguin",
+    "subtype": null,
     "sites": [
       {
         "location": "Phillip Island Penguin Parade, Victoria",
@@ -12423,7 +12423,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "Southern rockhopper penguin",
+    "subtype": "Crested penguins",
     "sites": [
       {
         "location": "Saunders Island",
@@ -12457,7 +12457,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "Northern rockhopper penguin",
+    "subtype": "Crested penguins",
     "sites": [
       {
         "location": "Tristan da Cunha",
@@ -12479,7 +12479,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "Macaroni penguin",
+    "subtype": "Crested penguins",
     "sites": [
       {
         "location": "Cooper Bay",
@@ -12501,7 +12501,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "Magellanic penguin",
+    "subtype": "Banded penguins",
     "sites": [
       {
         "location": "Punta Tombo, Chubut",
@@ -12547,7 +12547,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Penguins",
-    "subtype": "Yellow-eyed penguin",
+    "subtype": null,
     "sites": [
       {
         "location": "Otago Peninsula, Dunedin",
@@ -12580,8 +12580,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Puffins",
-    "subtype": "Tufted puffin",
+    "type": "Seabirds",
+    "subtype": "Puffins",
     "sites": [
       {
         "location": "Haystack Rock, Cannon Beach, Oregon",
@@ -12614,8 +12614,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Puffins",
-    "subtype": "Horned puffin",
+    "type": "Seabirds",
+    "subtype": "Puffins",
     "sites": [
       {
         "location": "Kenai Fjords National Park, Alaska",
@@ -12648,8 +12648,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Albatrosses",
-    "subtype": "Wandering albatross",
+    "type": "Seabirds",
+    "subtype": "Albatrosses",
     "sites": [
       {
         "location": "Bay of Isles and nearby waters",
@@ -12682,8 +12682,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Albatrosses",
-    "subtype": "Northern royal albatross",
+    "type": "Seabirds",
+    "subtype": "Albatrosses",
     "sites": [
       {
         "location": "Taiaroa Head / Pukekura, Otago Peninsula",
@@ -12704,8 +12704,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Albatrosses",
-    "subtype": "Black-browed albatross",
+    "type": "Seabirds",
+    "subtype": "Albatrosses",
     "sites": [
       {
         "location": "West Point Island",
@@ -12738,8 +12738,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Boobies",
-    "subtype": "Blue-footed booby",
+    "type": "Seabirds",
+    "subtype": "Boobies and gannets",
     "sites": [
       {
         "location": "North Seymour, Galápagos",
@@ -12772,8 +12772,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Boobies",
-    "subtype": "Red-footed booby",
+    "type": "Seabirds",
+    "subtype": "Boobies and gannets",
     "sites": [
       {
         "location": "Genovesa Island, Galápagos",
@@ -12830,8 +12830,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Boobies",
-    "subtype": "Nazca booby",
+    "type": "Seabirds",
+    "subtype": "Boobies and gannets",
     "sites": [
       {
         "location": "Punta Suárez, Española, Galápagos",
@@ -12864,8 +12864,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Gannets",
-    "subtype": "Northern gannet",
+    "type": "Seabirds",
+    "subtype": "Boobies and gannets",
     "sites": [
       {
         "location": "Bass Rock, Firth of Forth",
@@ -12898,8 +12898,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Gannets",
-    "subtype": "Australasian gannet",
+    "type": "Seabirds",
+    "subtype": "Boobies and gannets",
     "sites": [
       {
         "location": "Muriwai, Auckland",
@@ -12932,8 +12932,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Gannets",
-    "subtype": "Cape gannet",
+    "type": "Seabirds",
+    "subtype": "Boobies and gannets",
     "sites": [
       {
         "location": "Bird Island Nature Reserve, Lambert's Bay",
@@ -12954,8 +12954,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Frigatebirds",
-    "subtype": "Magnificent frigatebird",
+    "type": "Seabirds",
+    "subtype": "Frigatebirds",
     "sites": [
       {
         "location": "North Seymour, Galápagos",
@@ -13000,8 +13000,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Frigatebirds",
-    "subtype": "Great frigatebird",
+    "type": "Seabirds",
+    "subtype": "Frigatebirds",
     "sites": [
       {
         "location": "Genovesa Island, Galápagos",
@@ -13035,7 +13035,7 @@
     "group": "Bird",
     "habitat": "Semi-aquatic",
     "type": "Pelicans",
-    "subtype": "Great white pelican",
+    "subtype": null,
     "sites": [
       {
         "location": "Lake Nakuru National Park",
@@ -13069,7 +13069,7 @@
     "group": "Bird",
     "habitat": "Marine",
     "type": "Pelicans",
-    "subtype": "Brown pelican",
+    "subtype": null,
     "sites": [
       {
         "location": "San Diego coast, California",
@@ -13103,7 +13103,7 @@
     "group": "Bird",
     "habitat": "Semi-aquatic",
     "type": "Pelicans",
-    "subtype": "Australian pelican",
+    "subtype": null,
     "sites": [
       {
         "location": "Coorong National Park, South Australia",
@@ -13137,7 +13137,7 @@
     "group": "Bird",
     "habitat": "Semi-aquatic",
     "type": "Pelicans",
-    "subtype": "Dalmatian pelican",
+    "subtype": null,
     "sites": [
       {
         "location": "Lake Kerkini",
@@ -13172,7 +13172,7 @@
     "group": "Bird",
     "habitat": "Semi-aquatic",
     "type": "Pelicans",
-    "subtype": "American white pelican",
+    "subtype": null,
     "sites": [
       {
         "location": "Horicon Marsh, Wisconsin",
@@ -13205,8 +13205,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Flamingos",
-    "subtype": "Greater flamingo",
+    "type": "Wading birds",
+    "subtype": "Flamingos",
     "sites": [
       {
         "location": "Camargue Regional Natural Park",
@@ -13239,8 +13239,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Flamingos",
-    "subtype": "Lesser flamingo",
+    "type": "Wading birds",
+    "subtype": "Flamingos",
     "sites": [
       {
         "location": "Lake Bogoria",
@@ -13273,8 +13273,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Flamingos",
-    "subtype": "American flamingo",
+    "type": "Wading birds",
+    "subtype": "Flamingos",
     "sites": [
       {
         "location": "Ría Lagartos Biosphere Reserve, Yucatán",
@@ -13307,8 +13307,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Flamingos",
-    "subtype": "Chilean flamingo",
+    "type": "Wading birds",
+    "subtype": "Flamingos",
     "sites": [
       {
         "location": "Laguna Chaxa, Los Flamencos National Reserve",
@@ -13341,8 +13341,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Flamingos",
-    "subtype": "Andean flamingo",
+    "type": "Wading birds",
+    "subtype": "Flamingos",
     "sites": [
       {
         "location": "Laguna Colorada, Eduardo Avaroa Reserve",
@@ -13375,8 +13375,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Flamingos",
-    "subtype": "James's flamingo",
+    "type": "Wading birds",
+    "subtype": "Flamingos",
     "sites": [
       {
         "location": "Laguna Colorada, Eduardo Avaroa Reserve",
@@ -13409,7 +13409,7 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Shoebills",
+    "type": "Wading birds",
     "subtype": null,
     "sites": [
       {
@@ -13443,8 +13443,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Herons and egrets",
-    "subtype": "Great blue heron",
+    "type": "Wading birds",
+    "subtype": "Herons and egrets",
     "sites": [
       {
         "location": "Stanley Park, Vancouver, British Columbia",
@@ -13477,8 +13477,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Herons and egrets",
-    "subtype": "Great white egret",
+    "type": "Wading birds",
+    "subtype": "Herons and egrets",
     "sites": [
       {
         "location": "Ham Wall Nature Reserve, Somerset",
@@ -13523,8 +13523,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Spoonbills",
-    "subtype": "Eurasian spoonbill",
+    "type": "Wading birds",
+    "subtype": "Spoonbills",
     "sites": [
       {
         "location": "De Geul, Texel",
@@ -13557,8 +13557,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Spoonbills",
-    "subtype": "Roseate spoonbill",
+    "type": "Wading birds",
+    "subtype": "Spoonbills",
     "sites": [
       {
         "location": "Everglades National Park, Florida",
@@ -13591,8 +13591,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Spoonbills",
-    "subtype": "Royal spoonbill",
+    "type": "Wading birds",
+    "subtype": "Spoonbills",
     "sites": [
       {
         "location": "Ōkārito Lagoon, Westland",
@@ -13625,8 +13625,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Spoonbills",
-    "subtype": "African spoonbill",
+    "type": "Wading birds",
+    "subtype": "Spoonbills",
     "sites": [
       {
         "location": "Lake Nakuru National Park",
@@ -13659,8 +13659,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Cranes",
-    "subtype": "Red-crowned crane",
+    "type": "Wading birds",
+    "subtype": "Cranes",
     "sites": [
       {
         "location": "Tsurui-Ito Tancho Sanctuary, Hokkaido",
@@ -13706,8 +13706,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Terrestrial",
-    "type": "Cranes",
-    "subtype": "Sandhill crane",
+    "type": "Wading birds",
+    "subtype": "Cranes",
     "sites": [
       {
         "location": "Central Platte River Valley, Nebraska",
@@ -13740,8 +13740,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Cranes",
-    "subtype": "Whooping crane",
+    "type": "Wading birds",
+    "subtype": "Cranes",
     "sites": [
       {
         "location": "Aransas National Wildlife Refuge and nearby coastal waters, Texas",
@@ -13774,8 +13774,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Freshwater",
-    "type": "Grebes",
-    "subtype": "Great crested grebe",
+    "type": "Diving waterbirds",
+    "subtype": "Grebes",
     "sites": [
       {
         "location": "Rutland Water",
@@ -13808,8 +13808,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Freshwater",
-    "type": "Grebes",
-    "subtype": "Western grebe",
+    "type": "Diving waterbirds",
+    "subtype": "Grebes",
     "sites": [
       {
         "location": "Upper Klamath Lake, Oregon",
@@ -13842,8 +13842,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Freshwater",
-    "type": "Grebes",
-    "subtype": "Little grebe",
+    "type": "Diving waterbirds",
+    "subtype": "Grebes",
     "sites": [
       {
         "location": "Loch Spynie Nature Reserve, Moray",
@@ -13876,8 +13876,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Loons and divers",
-    "subtype": "Common loon (great northern diver)",
+    "type": "Diving waterbirds",
+    "subtype": "Loons and divers",
     "sites": [
       {
         "location": "Boundary Waters Canoe Area Wilderness, Minnesota",
@@ -13910,8 +13910,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Semi-aquatic",
-    "type": "Loons and divers",
-    "subtype": "Red-throated loon (red-throated diver)",
+    "type": "Diving waterbirds",
+    "subtype": "Loons and divers",
     "sites": [
       {
         "location": "Shetland Islands",
@@ -13944,8 +13944,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Freshwater",
-    "type": "Swans",
-    "subtype": "Mute swan",
+    "type": "Waterfowl",
+    "subtype": "Swans",
     "sites": [
       {
         "location": "Hyde Park, London",
@@ -13979,8 +13979,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Freshwater",
-    "type": "Swans",
-    "subtype": "Black swan",
+    "type": "Waterfowl",
+    "subtype": "Swans",
     "sites": [
       {
         "location": "Herdsman Lake, Perth, Western Australia",
@@ -14013,8 +14013,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Freshwater",
-    "type": "Swans",
-    "subtype": "Whooper swan",
+    "type": "Waterfowl",
+    "subtype": "Swans",
     "sites": [
       {
         "location": "WWT Martin Mere Wetland Centre, Lancashire",
@@ -14049,8 +14049,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Freshwater",
-    "type": "Ducks",
-    "subtype": "Mandarin duck",
+    "type": "Waterfowl",
+    "subtype": "Ducks",
     "sites": [
       {
         "location": "Richmond Park, London",
@@ -14083,8 +14083,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Freshwater",
-    "type": "Ducks",
-    "subtype": "Wood duck",
+    "type": "Waterfowl",
+    "subtype": "Ducks",
     "sites": [
       {
         "location": "Beaver Lake, Stanley Park, Vancouver",
@@ -14117,8 +14117,8 @@
     "image": null,
     "group": "Bird",
     "habitat": "Marine",
-    "type": "Ducks",
-    "subtype": "Common eider",
+    "type": "Waterfowl",
+    "subtype": "Ducks",
     "sites": [
       {
         "location": "Seahouses and Amble coast, Northumberland",
@@ -14278,7 +14278,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Parrots",
-      "subtype": "African parrots",
+      "subtype": null,
       "sites": [
         {
           "location": "Mabira Forest Reserve",
@@ -14514,7 +14514,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Parrots",
-      "subtype": "Australian parrots",
+      "subtype": null,
       "sites": [
         {
           "location": "Alice Springs region, Northern Territory",
@@ -14536,7 +14536,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Parrots",
-      "subtype": "Eclectus parrots",
+      "subtype": null,
       "sites": [
         {
           "location": "Kutini-Payamu (Iron Range) National Park, Cape York",
@@ -14570,7 +14570,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Parrots",
-      "subtype": "Parakeets",
+      "subtype": null,
       "sites": [
         {
           "location": "Richmond Park, London",
@@ -14604,7 +14604,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Parrots",
-      "subtype": "New Zealand parrots",
+      "subtype": null,
       "sites": [
         {
           "location": "Arthur's Pass National Park",
@@ -14637,8 +14637,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Toucans",
-      "subtype": "Toco toucan",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Toucans",
       "sites": [
         {
           "location": "Caiman Ecological Refuge, Miranda, Pantanal",
@@ -14671,8 +14671,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Toucans",
-      "subtype": "Keel-billed toucan",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Toucans",
       "sites": [
         {
           "location": "La Selva Biological Station, Sarapiquí",
@@ -14705,8 +14705,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Toucans",
-      "subtype": "Yellow-throated toucan",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Toucans",
       "sites": [
         {
           "location": "Osa Peninsula, Corcovado National Park",
@@ -14739,8 +14739,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Toucans",
-      "subtype": "Channel-billed toucan",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Toucans",
       "sites": [
         {
           "location": "Asa Wright Nature Centre, Trinidad",
@@ -14761,8 +14761,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Hornbills",
-      "subtype": "Great hornbill",
+      "type": "Hornbills and hoopoes",
+      "subtype": "Hornbills",
       "sites": [
         {
           "location": "Khao Yai National Park",
@@ -14795,8 +14795,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Hornbills",
-      "subtype": "Rhinoceros hornbill",
+      "type": "Hornbills and hoopoes",
+      "subtype": "Hornbills",
       "sites": [
         {
           "location": "Lower Kinabatangan Wildlife Sanctuary, Sabah",
@@ -14829,8 +14829,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Hornbills",
-      "subtype": "Southern ground hornbill",
+      "type": "Hornbills and hoopoes",
+      "subtype": "Hornbills",
       "sites": [
         {
           "location": "Kruger National Park",
@@ -14863,8 +14863,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Hornbills",
-      "subtype": "Oriental pied hornbill",
+      "type": "Hornbills and hoopoes",
+      "subtype": "Hornbills",
       "sites": [
         {
           "location": "Pulau Ubin",
@@ -14897,8 +14897,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Hornbills",
-      "subtype": "Wreathed hornbill",
+      "type": "Hornbills and hoopoes",
+      "subtype": "Hornbills",
       "sites": [
         {
           "location": "Khao Yai National Park",
@@ -14919,8 +14919,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Hornbills",
-      "subtype": "Helmeted hornbill",
+      "type": "Hornbills and hoopoes",
+      "subtype": "Hornbills",
       "sites": [
         {
           "location": "Danum Valley Conservation Area, Sabah",
@@ -14942,7 +14942,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Quetzals",
-      "subtype": "Resplendent quetzal",
+      "subtype": null,
       "sites": [
         {
           "location": "San Gerardo de Dota, Los Santos Forest Reserve",
@@ -14988,7 +14988,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Quetzals",
-      "subtype": "Golden-headed quetzal",
+      "subtype": null,
       "sites": [
         {
           "location": "Bellavista Cloud Forest Reserve, Tandayapa",
@@ -15009,8 +15009,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Birds-of-paradise",
-      "subtype": "Wilson's bird-of-paradise",
+      "type": "Perching birds",
+      "subtype": "Birds-of-paradise",
       "sites": [
         {
           "location": "Waigeo, Raja Ampat",
@@ -15043,8 +15043,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Birds-of-paradise",
-      "subtype": "Red bird-of-paradise",
+      "type": "Perching birds",
+      "subtype": "Birds-of-paradise",
       "sites": [
         {
           "location": "Gam, Raja Ampat",
@@ -15077,8 +15077,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Birds-of-paradise",
-      "subtype": "Greater bird-of-paradise",
+      "type": "Perching birds",
+      "subtype": "Birds-of-paradise",
       "sites": [
         {
           "location": "Kiunga region, Western Province",
@@ -15099,8 +15099,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Birds-of-paradise",
-      "subtype": "Raggiana bird-of-paradise",
+      "type": "Perching birds",
+      "subtype": "Birds-of-paradise",
       "sites": [
         {
           "location": "Varirata National Park, Central Province",
@@ -15121,8 +15121,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Birds-of-paradise",
-      "subtype": "Greater lophorina (superb bird-of-paradise)",
+      "type": "Perching birds",
+      "subtype": "Birds-of-paradise",
       "sites": [
         {
           "location": "Rondon Ridge, Mount Hagen",
@@ -15143,8 +15143,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Birds-of-paradise",
-      "subtype": "King bird-of-paradise",
+      "type": "Perching birds",
+      "subtype": "Birds-of-paradise",
       "sites": [
         {
           "location": "Kiunga region, Western Province",
@@ -15166,7 +15166,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Hummingbirds",
-      "subtype": "Ruby-throated hummingbird",
+      "subtype": null,
       "sites": [
         {
           "location": "Rockport–Fulton, Texas",
@@ -15200,7 +15200,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Hummingbirds",
-      "subtype": "Anna's hummingbird",
+      "subtype": null,
       "sites": [
         {
           "location": "Presidio of San Francisco, California",
@@ -15234,7 +15234,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Hummingbirds",
-      "subtype": "Sword-billed hummingbird",
+      "subtype": null,
       "sites": [
         {
           "location": "Guango Lodge, Papallacta",
@@ -15269,7 +15269,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Hummingbirds",
-      "subtype": "Violet sabrewing",
+      "subtype": null,
       "sites": [
         {
           "location": "Curi-Cancha Reserve, Monteverde",
@@ -15304,7 +15304,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Hummingbirds",
-      "subtype": "Bee hummingbird",
+      "subtype": null,
       "sites": [
         {
           "location": "Zapata Peninsula, Pálpite and Playa Larga",
@@ -15338,8 +15338,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Semi-aquatic",
-      "type": "Kingfishers",
-      "subtype": "Common kingfisher",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Kingfishers",
       "sites": [
         {
           "location": "Rye Meads Nature Reserve, Hertfordshire",
@@ -15372,8 +15372,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Kingfishers",
-      "subtype": "Laughing kookaburra",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Kingfishers",
       "sites": [
         {
           "location": "Royal National Park, New South Wales",
@@ -15406,8 +15406,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Semi-aquatic",
-      "type": "Kingfishers",
-      "subtype": "Collared kingfisher",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Kingfishers",
       "sites": [
         {
           "location": "Sungei Buloh Wetland Reserve",
@@ -15440,8 +15440,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Semi-aquatic",
-      "type": "Kingfishers",
-      "subtype": "Pied kingfisher",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Kingfishers",
       "sites": [
         {
           "location": "Lake Naivasha",
@@ -15474,8 +15474,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Semi-aquatic",
-      "type": "Kingfishers",
-      "subtype": "Stork-billed kingfisher",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Kingfishers",
       "sites": [
         {
           "location": "Sungei Buloh Wetland Reserve",
@@ -15508,8 +15508,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Semi-aquatic",
-      "type": "Kingfishers",
-      "subtype": "Giant kingfisher",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Kingfishers",
       "sites": [
         {
           "location": "Kruger National Park",
@@ -15542,8 +15542,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Semi-aquatic",
-      "type": "Kingfishers",
-      "subtype": "Belted kingfisher",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Kingfishers",
       "sites": [
         {
           "location": "Stanley Park, Vancouver, British Columbia",
@@ -15576,8 +15576,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Rollers",
-      "subtype": "Lilac-breasted roller",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Rollers",
       "sites": [
         {
           "location": "Kruger National Park",
@@ -15610,8 +15610,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Rollers",
-      "subtype": "European roller",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Rollers",
       "sites": [
         {
           "location": "La Serena and open steppe, Extremadura",
@@ -15644,8 +15644,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Bee-eaters",
-      "subtype": "European bee-eater",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Bee-eaters",
       "sites": [
         {
           "location": "Extremadura",
@@ -15678,8 +15678,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Bee-eaters",
-      "subtype": "Rainbow bee-eater",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Bee-eaters",
       "sites": [
         {
           "location": "Kakadu National Park, Northern Territory",
@@ -15700,8 +15700,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Bee-eaters",
-      "subtype": "Little bee-eater",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Bee-eaters",
       "sites": [
         {
           "location": "Chobe River, Chobe National Park",
@@ -15734,8 +15734,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Bee-eaters",
-      "subtype": "Southern carmine bee-eater",
+      "type": "Kingfishers, rollers and bee-eaters",
+      "subtype": "Bee-eaters",
       "sites": [
         {
           "location": "South Luangwa National Park",
@@ -15768,7 +15768,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Hoopoes",
+      "type": "Hornbills and hoopoes",
       "subtype": null,
       "sites": [
         {
@@ -15803,7 +15803,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Turacos",
-      "subtype": "Great blue turaco",
+      "subtype": null,
       "sites": [
         {
           "location": "Bigodi Wetland Sanctuary, Kibale region",
@@ -15837,7 +15837,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Turacos",
-      "subtype": "Purple-crested turaco",
+      "subtype": null,
       "sites": [
         {
           "location": "Skukuza and Sabie River, Kruger National Park",
@@ -15871,7 +15871,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Turacos",
-      "subtype": "White-cheeked turaco",
+      "subtype": null,
       "sites": [
         {
           "location": "Harenna Forest, Bale Mountains National Park",
@@ -15904,7 +15904,7 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Finches",
+      "type": "Perching birds",
       "subtype": null,
       "sites": [
         {
@@ -15938,8 +15938,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Peafowl",
-      "subtype": "Indian peafowl",
+      "type": "Gamebirds",
+      "subtype": "Peafowl",
       "sites": [
         {
           "location": "Ranthambore National Park, Rajasthan",
@@ -15984,8 +15984,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Peafowl",
-      "subtype": "Green peafowl",
+      "type": "Gamebirds",
+      "subtype": "Peafowl",
       "sites": [
         {
           "location": "Cát Tiên National Park",
@@ -16018,8 +16018,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Pheasants",
-      "subtype": "Common pheasant",
+      "type": "Gamebirds",
+      "subtype": "Pheasants",
       "sites": [
         {
           "location": "RSPB Minsmere Nature Reserve, Suffolk",
@@ -16052,8 +16052,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Pheasants",
-      "subtype": "Golden pheasant",
+      "type": "Gamebirds",
+      "subtype": "Pheasants",
       "sites": [
         {
           "location": "Tangjiahe National Nature Reserve, Sichuan",
@@ -16086,8 +16086,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Pheasants",
-      "subtype": "Himalayan monal",
+      "type": "Gamebirds",
+      "subtype": "Pheasants",
       "sites": [
         {
           "location": "Chopta, Kedarnath Wildlife Sanctuary, Uttarakhand",
@@ -16201,7 +16201,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Ratites",
-      "subtype": "Emus",
+      "subtype": null,
       "sites": [
         {
           "location": "Wilsons Promontory National Park, Victoria",
@@ -16610,8 +16610,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Grouse",
-      "subtype": "Capercaillie",
+      "type": "Gamebirds",
+      "subtype": "Grouse",
       "sites": [
         {
           "location": "Kuusamo and surrounding boreal forests",
@@ -16644,8 +16644,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Grouse",
-      "subtype": "Sage-grouse",
+      "type": "Gamebirds",
+      "subtype": "Grouse",
       "sites": [
         {
           "location": "Grand Teton National Park and Jackson Hole, Wyoming",
@@ -16678,8 +16678,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Grouse",
-      "subtype": "Sage-grouse",
+      "type": "Gamebirds",
+      "subtype": "Grouse",
       "sites": [
         {
           "location": "Waunita Watchable Wildlife Area, Gunnison Basin, Colorado",
@@ -16700,8 +16700,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Grouse",
-      "subtype": "Ptarmigan",
+      "type": "Gamebirds",
+      "subtype": "Grouse",
       "sites": [
         {
           "location": "Cairngorms National Park",
@@ -16746,8 +16746,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Grouse",
-      "subtype": "Ptarmigan",
+      "type": "Gamebirds",
+      "subtype": "Grouse",
       "sites": [
         {
           "location": "Denali National Park and Preserve, Alaska",
@@ -16780,8 +16780,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Grouse",
-      "subtype": "Ptarmigan",
+      "type": "Gamebirds",
+      "subtype": "Grouse",
       "sites": [
         {
           "location": "Rocky Mountain National Park, Colorado",
@@ -16814,8 +16814,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Grouse",
-      "subtype": "Ptarmigan",
+      "type": "Gamebirds",
+      "subtype": "Grouse",
       "sites": [
         {
           "location": "North York Moors National Park",
@@ -16848,8 +16848,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Grouse",
-      "subtype": "Black grouse",
+      "type": "Gamebirds",
+      "subtype": "Grouse",
       "sites": [
         {
           "location": "Cairngorms National Park",
@@ -16882,8 +16882,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Lyrebirds",
-      "subtype": "Superb lyrebird",
+      "type": "Perching birds",
+      "subtype": "Lyrebirds",
       "sites": [
         {
           "location": "Dandenong Ranges National Park, Victoria",
@@ -16928,8 +16928,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Lyrebirds",
-      "subtype": "Albert's lyrebird",
+      "type": "Perching birds",
+      "subtype": "Lyrebirds",
       "sites": [
         {
           "location": "Lamington National Park, Queensland",
@@ -16962,8 +16962,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Bowerbirds",
-      "subtype": "Satin bowerbird",
+      "type": "Perching birds",
+      "subtype": "Bowerbirds",
       "sites": [
         {
           "location": "Dorrigo National Park, New South Wales",
@@ -16996,8 +16996,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Bowerbirds",
-      "subtype": "Regent bowerbird",
+      "type": "Perching birds",
+      "subtype": "Bowerbirds",
       "sites": [
         {
           "location": "Lamington National Park, Queensland",
@@ -17030,8 +17030,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Bowerbirds",
-      "subtype": "Great bowerbird",
+      "type": "Perching birds",
+      "subtype": "Bowerbirds",
       "sites": [
         {
           "location": "Darwin region, Northern Territory",
@@ -17064,8 +17064,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Bowerbirds",
-      "subtype": "Spotted bowerbird",
+      "type": "Perching birds",
+      "subtype": "Bowerbirds",
       "sites": [
         {
           "location": "Bowra Wildlife Sanctuary, Cunnamulla, Queensland",
@@ -17098,8 +17098,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Bowerbirds",
-      "subtype": "Golden bowerbird",
+      "type": "Perching birds",
+      "subtype": "Bowerbirds",
       "sites": [
         {
           "location": "Mount Lewis National Park, Queensland",
@@ -17133,7 +17133,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Roadrunners",
-      "subtype": "Greater roadrunner",
+      "subtype": null,
       "sites": [
         {
           "location": "Saguaro National Park, Arizona",
@@ -17167,7 +17167,7 @@
       "group": "Bird",
       "habitat": "Terrestrial",
       "type": "Roadrunners",
-      "subtype": "Lesser roadrunner",
+      "subtype": null,
       "sites": [
         {
           "location": "Ría Lagartos region, Yucatán",
@@ -17188,8 +17188,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Woodpeckers",
-      "subtype": "Great spotted woodpecker",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Woodpeckers",
       "sites": [
         {
           "location": "Richmond Park, London",
@@ -17222,8 +17222,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Woodpeckers",
-      "subtype": "European green woodpecker",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Woodpeckers",
       "sites": [
         {
           "location": "Richmond Park, London",
@@ -17256,8 +17256,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Woodpeckers",
-      "subtype": "Black woodpecker",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Woodpeckers",
       "sites": [
         {
           "location": "Białowieża Forest",
@@ -17290,8 +17290,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Woodpeckers",
-      "subtype": "Pileated woodpecker",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Woodpeckers",
       "sites": [
         {
           "location": "Stanley Park, Vancouver, British Columbia",
@@ -17324,8 +17324,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Woodpeckers",
-      "subtype": "Acorn woodpecker",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Woodpeckers",
       "sites": [
         {
           "location": "Pinnacles National Park, California",
@@ -17358,8 +17358,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Woodpeckers",
-      "subtype": "Red-headed woodpecker",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Woodpeckers",
       "sites": [
         {
           "location": "Necedah National Wildlife Refuge, Wisconsin",
@@ -17380,8 +17380,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Woodpeckers",
-      "subtype": "Downy woodpecker",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Woodpeckers",
       "sites": [
         {
           "location": "Central Park, New York",
@@ -17414,8 +17414,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Woodpeckers",
-      "subtype": "Common flameback",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Woodpeckers",
       "sites": [
         {
           "location": "Sungei Buloh Wetland Reserve",
@@ -17448,8 +17448,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Woodpeckers",
-      "subtype": "Greater flameback",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Woodpeckers",
       "sites": [
         {
           "location": "Khao Yai National Park",
@@ -17470,8 +17470,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Woodpeckers",
-      "subtype": "Great slaty woodpecker",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Woodpeckers",
       "sites": [
         {
           "location": "Khao Yai National Park",
@@ -17492,8 +17492,8 @@
       "image": null,
       "group": "Bird",
       "habitat": "Terrestrial",
-      "type": "Woodpeckers",
-      "subtype": "Magellanic woodpecker",
+      "type": "Toucans and woodpeckers",
+      "subtype": "Woodpeckers",
       "sites": [
         {
           "location": "Tierra del Fuego National Park, Ushuaia",
@@ -18409,7 +18409,7 @@
       "group": "Reptile",
       "habitat": "Semi-aquatic",
       "type": "Crocodilians",
-      "subtype": "Gharials",
+      "subtype": null,
       "sites": [
         {
           "location": "National Chambal Sanctuary, Dholpur region",
@@ -18874,7 +18874,7 @@
       "group": "Reptile",
       "habitat": "Terrestrial",
       "type": "Lizards",
-      "subtype": "Gila monsters and beaded lizards",
+      "subtype": null,
       "sites": [
         {
           "location": "Saguaro National Park, Arizona",
@@ -20353,8 +20353,8 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Terrestrial",
-      "type": "Tree frogs",
-      "subtype": "Red-eyed tree frog",
+      "type": "Frogs and toads",
+      "subtype": "Tree frogs",
       "sites": [
         {
           "location": "Arenal Observatory Lodge & Trails",
@@ -20399,8 +20399,8 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Terrestrial",
-      "type": "Tree frogs",
-      "subtype": "Australian green tree frog",
+      "type": "Frogs and toads",
+      "subtype": "Tree frogs",
       "sites": [
         {
           "location": "Darwin",
@@ -20433,8 +20433,8 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Terrestrial",
-      "type": "Tree frogs",
-      "subtype": "Amazon milk frog",
+      "type": "Frogs and toads",
+      "subtype": "Tree frogs",
       "sites": [
         {
           "location": "Yasuní National Park",
@@ -20467,8 +20467,8 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Terrestrial",
-      "type": "Tree frogs",
-      "subtype": "Wallace's flying frog",
+      "type": "Frogs and toads",
+      "subtype": "Tree frogs",
       "sites": [
         {
           "location": "Danum Valley Conservation Area",
@@ -20489,7 +20489,7 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Terrestrial",
-      "type": "Poison dart frogs",
+      "type": "Frogs and toads",
       "subtype": null,
       "sites": [
         {
@@ -20535,7 +20535,7 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Terrestrial",
-      "type": "Glass frogs",
+      "type": "Frogs and toads",
       "subtype": null,
       "sites": [
         {
@@ -20569,7 +20569,7 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Terrestrial",
-      "type": "Mantellas",
+      "type": "Frogs and toads",
       "subtype": null,
       "sites": [
         {
@@ -20591,8 +20591,8 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Semi-aquatic",
-      "type": "Other frogs",
-      "subtype": "Goliath frog",
+      "type": "Frogs and toads",
+      "subtype": null,
       "sites": [
         {
           "location": "Mount Nlonako landscape",
@@ -20614,8 +20614,8 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Freshwater",
-      "type": "Aquatic frogs",
-      "subtype": "Titicaca water frog",
+      "type": "Frogs and toads",
+      "subtype": "Aquatic frogs",
       "sites": [
         {
           "location": "Lake Titicaca National Reserve, Puno region",
@@ -20650,8 +20650,8 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Freshwater",
-      "type": "Aquatic frogs",
-      "subtype": "Surinam toad",
+      "type": "Frogs and toads",
+      "subtype": "Aquatic frogs",
       "sites": [
         {
           "location": "Tambopata rainforest region",
@@ -20685,7 +20685,7 @@
       "group": "Amphibian",
       "habitat": "Freshwater",
       "type": "Salamanders",
-      "subtype": "Axolotl",
+      "subtype": null,
       "sites": [
         {
           "location": "Xochimilco wetlands",
@@ -20707,8 +20707,8 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Freshwater",
-      "type": "Giant salamanders",
-      "subtype": "Japanese giant salamander",
+      "type": "Salamanders",
+      "subtype": "Giant salamanders",
       "sites": [
         {
           "location": "Yubara Onsen, Maniwa",
@@ -20741,8 +20741,8 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Freshwater",
-      "type": "Giant salamanders",
-      "subtype": "Chinese giant salamander",
+      "type": "Salamanders",
+      "subtype": "Giant salamanders",
       "sites": [
         {
           "location": "Zhangjiajie Giant Salamander National Nature Reserve region",
@@ -20764,8 +20764,8 @@
       "image": null,
       "group": "Amphibian",
       "habitat": "Freshwater",
-      "type": "Giant salamanders",
-      "subtype": "Hellbender",
+      "type": "Salamanders",
+      "subtype": "Giant salamanders",
       "sites": [
         {
           "location": "Great Smoky Mountains National Park",
@@ -20800,7 +20800,7 @@
       "group": "Amphibian",
       "habitat": "Terrestrial",
       "type": "Salamanders",
-      "subtype": "Fire salamander",
+      "subtype": null,
       "sites": [
         {
           "location": "Burghausen forests",
@@ -20822,7 +20822,7 @@
       "group": "Amphibian",
       "habitat": "Terrestrial",
       "type": "Salamanders",
-      "subtype": "Alpine salamander",
+      "subtype": null,
       "sites": [
         {
           "location": "Triglav National Park",
@@ -20844,7 +20844,7 @@
       "group": "Amphibian",
       "habitat": "Terrestrial",
       "type": "Salamanders",
-      "subtype": "Spotted salamander",
+      "subtype": null,
       "sites": [
         {
           "location": "Clifton Institute, Warrenton",
@@ -20878,7 +20878,7 @@
       "group": "Amphibian",
       "habitat": "Terrestrial",
       "type": "Salamanders",
-      "subtype": "Eastern tiger salamander",
+      "subtype": null,
       "sites": [
         {
           "location": "Battelle Darby Creek Metro Park",
@@ -20900,7 +20900,7 @@
       "group": "Amphibian",
       "habitat": "Freshwater",
       "type": "Salamanders",
-      "subtype": "Olm",
+      "subtype": null,
       "sites": [
         {
           "location": "Postojna Cave Vivarium",
@@ -20922,7 +20922,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Sharks",
-      "subtype": "Great white sharks",
+      "subtype": null,
       "sites": [
         {
           "location": "Neptune Islands",
@@ -21122,7 +21122,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Sharks",
-      "subtype": "Tiger sharks",
+      "subtype": null,
       "sites": [
         {
           "location": "Tiger Beach, Little Bahama Bank",
@@ -21183,7 +21183,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Sharks",
-      "subtype": "Bull sharks",
+      "subtype": null,
       "sites": [
         {
           "location": "Playa del Carmen",
@@ -21244,7 +21244,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Sharks",
-      "subtype": "Basking sharks",
+      "subtype": null,
       "sites": [
         {
           "location": "Sea of the Hebrides",
@@ -21302,7 +21302,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Sharks",
-      "subtype": "Greenland sharks",
+      "subtype": null,
       "sites": [
         {
           "location": "Baie-Comeau, St Lawrence Estuary",
@@ -21324,7 +21324,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Sharks",
-      "subtype": "Lemon sharks",
+      "subtype": null,
       "sites": [
         {
           "location": "Jupiter, Florida",
@@ -21560,7 +21560,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Sharks",
-      "subtype": "Oceanic whitetip sharks",
+      "subtype": null,
       "sites": [
         {
           "location": "Cat Island",
@@ -21607,7 +21607,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Sharks",
-      "subtype": "Blue sharks",
+      "subtype": null,
       "sites": [
         {
           "location": "Pico and Faial, Azores",
@@ -21714,7 +21714,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Sharks",
-      "subtype": "Zebra sharks",
+      "subtype": null,
       "sites": [
         {
           "location": "Phi Phi Islands, Bida Nok and Bida Nai",
@@ -21748,7 +21748,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Sharks",
-      "subtype": "Thresher sharks",
+      "subtype": null,
       "sites": [
         {
           "location": "Kimud Shoal, Malapascua",
@@ -21782,7 +21782,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Sharks",
-      "subtype": "Port Jackson sharks",
+      "subtype": null,
       "sites": [
         {
           "location": "Cabbage Tree Bay, Manly",
@@ -22148,7 +22148,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Rays",
-      "subtype": "Cownose rays",
+      "subtype": null,
       "sites": [
         {
           "location": "Chesapeake Bay, Virginia and Maryland",
@@ -22450,7 +22450,7 @@
       "image": null,
       "group": "Fish",
       "habitat": "Marine",
-      "type": "Open-ocean fish",
+      "type": "Coastal and open-ocean fish",
       "subtype": "Sunfish",
       "sites": [
         {
@@ -22472,7 +22472,7 @@
       "image": null,
       "group": "Fish",
       "habitat": "Marine",
-      "type": "Open-ocean fish",
+      "type": "Coastal and open-ocean fish",
       "subtype": "Sunfish",
       "sites": [
         {
@@ -22496,7 +22496,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Reef fish",
-      "subtype": "Jacks and trevallies",
+      "subtype": null,
       "sites": [
         {
           "location": "Tubbataha Reefs Natural Park",
@@ -22530,7 +22530,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Reef fish",
-      "subtype": "Wrasses",
+      "subtype": null,
       "sites": [
         {
           "location": "Blue Corner, Palau",
@@ -23021,7 +23021,7 @@
       "group": "Fish",
       "habitat": "Marine",
       "type": "Reef fish",
-      "subtype": "Dragonets",
+      "subtype": null,
       "sites": [
         {
           "location": "Lembeh Strait",
@@ -23054,8 +23054,8 @@
       "image": null,
       "group": "Fish",
       "habitat": "Marine",
-      "type": "Open-ocean fish",
-      "subtype": "Flying fish",
+      "type": "Coastal and open-ocean fish",
+      "subtype": null,
       "sites": [
         {
           "location": "Barbados coastal waters",
@@ -23088,7 +23088,7 @@
       "image": null,
       "group": "Fish",
       "habitat": "Marine",
-      "type": "Open-ocean fish",
+      "type": "Coastal and open-ocean fish",
       "subtype": "Tuna",
       "sites": [
         {
@@ -23110,7 +23110,7 @@
       "image": null,
       "group": "Fish",
       "habitat": "Marine",
-      "type": "Open-ocean fish",
+      "type": "Coastal and open-ocean fish",
       "subtype": "Tuna",
       "sites": [
         {
@@ -23132,7 +23132,7 @@
       "image": null,
       "group": "Fish",
       "habitat": "Marine",
-      "type": "Open-ocean fish",
+      "type": "Coastal and open-ocean fish",
       "subtype": "Tuna",
       "sites": [
         {
@@ -23154,8 +23154,8 @@
       "image": null,
       "group": "Fish",
       "habitat": "Marine",
-      "type": "Coastal and estuarine fish",
-      "subtype": "Tarpon",
+      "type": "Coastal and open-ocean fish",
+      "subtype": null,
       "sites": [
         {
           "location": "Salt Pier, Bonaire",
@@ -23189,8 +23189,8 @@
       "image": null,
       "group": "Fish",
       "habitat": "Freshwater",
-      "type": "Freshwater fish",
-      "subtype": "Arapaima",
+      "type": "Freshwater and migratory fish",
+      "subtype": null,
       "sites": [
         {
           "location": "Rewa and Rupununi river region",
@@ -23223,7 +23223,7 @@
       "image": null,
       "group": "Fish",
       "habitat": "Freshwater",
-      "type": "Sturgeons",
+      "type": "Freshwater and migratory fish",
       "subtype": null,
       "sites": [
         {
@@ -23257,8 +23257,8 @@
       "image": null,
       "group": "Fish",
       "habitat": "Freshwater",
-      "type": "Salmon",
-      "subtype": "Pacific salmon",
+      "type": "Freshwater and migratory fish",
+      "subtype": "Salmon",
       "sites": [
         {
           "location": "Brooks River, Katmai National Park, Alaska",
@@ -23291,8 +23291,8 @@
       "image": null,
       "group": "Fish",
       "habitat": "Freshwater",
-      "type": "Salmon",
-      "subtype": "Pacific salmon",
+      "type": "Freshwater and migratory fish",
+      "subtype": "Salmon",
       "sites": [
         {
           "location": "Anan Creek, Tongass National Forest, Alaska",
@@ -23313,8 +23313,8 @@
       "image": null,
       "group": "Fish",
       "habitat": "Freshwater",
-      "type": "Salmon",
-      "subtype": "Pacific salmon",
+      "type": "Freshwater and migratory fish",
+      "subtype": "Salmon",
       "sites": [
         {
           "location": "Goldstream Provincial Park, Vancouver Island",
@@ -23335,8 +23335,8 @@
       "image": null,
       "group": "Fish",
       "habitat": "Freshwater",
-      "type": "Salmon",
-      "subtype": "Pacific salmon",
+      "type": "Freshwater and migratory fish",
+      "subtype": "Salmon",
       "sites": [
         {
           "location": "Issaquah Creek and Salmon Hatchery, Washington",
@@ -23369,8 +23369,8 @@
       "image": null,
       "group": "Fish",
       "habitat": "Freshwater",
-      "type": "Salmon",
-      "subtype": "Pacific salmon",
+      "type": "Freshwater and migratory fish",
+      "subtype": "Salmon",
       "sites": [
         {
           "location": "Bonneville Dam fish viewing windows, Columbia River",
@@ -23403,8 +23403,8 @@
       "image": null,
       "group": "Fish",
       "habitat": "Freshwater",
-      "type": "Salmon",
-      "subtype": "Atlantic salmon",
+      "type": "Freshwater and migratory fish",
+      "subtype": "Salmon",
       "sites": [
         {
           "location": "Pitlochry Dam and fish ladder, Scotland",
@@ -23572,7 +23572,7 @@
       "group": "Invertebrate",
       "habitat": "Marine",
       "type": "Crustaceans",
-      "subtype": "Mantis shrimp",
+      "subtype": null,
       "sites": [
         {
           "location": "Lembeh Strait",
@@ -23695,8 +23695,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Terrestrial",
-      "type": "Spiders",
-      "subtype": "Goliath birdeater",
+      "type": "Arachnids",
+      "subtype": "Spiders",
       "sites": [
         {
           "location": "Rewa rainforest",
@@ -23730,8 +23730,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Terrestrial",
-      "type": "Spiders",
-      "subtype": "Golden silk orb-weaver",
+      "type": "Arachnids",
+      "subtype": "Spiders",
       "sites": [
         {
           "location": "Gulf Islands National Seashore",
@@ -23764,8 +23764,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Terrestrial",
-      "type": "Spiders",
-      "subtype": "Tarantula",
+      "type": "Arachnids",
+      "subtype": "Spiders",
       "sites": [
         {
           "location": "Comanche National Grassland, La Junta",
@@ -23798,8 +23798,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Terrestrial",
-      "type": "Spiders",
-      "subtype": "Peacock spider",
+      "type": "Arachnids",
+      "subtype": "Spiders",
       "sites": [
         {
           "location": "Ku-ring-gai Chase National Park",
@@ -23832,7 +23832,7 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Terrestrial",
-      "type": "Scorpions",
+      "type": "Arachnids",
       "subtype": null,
       "sites": [
         {
@@ -23878,8 +23878,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Marine",
-      "type": "Jellyfish",
-      "subtype": "Moon jellyfish",
+      "type": "Jellyfish, corals and anemones",
+      "subtype": "Jellyfish",
       "sites": [
         {
           "location": "Monterey Bay",
@@ -23925,8 +23925,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Marine",
-      "type": "Jellyfish",
-      "subtype": "Golden jellyfish",
+      "type": "Jellyfish, corals and anemones",
+      "subtype": "Jellyfish",
       "sites": [
         {
           "location": "Jellyfish Lake (Ongeim'l Tketau), Eil Malk",
@@ -23960,8 +23960,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Marine",
-      "type": "Jellyfish",
-      "subtype": "Lion's mane jellyfish",
+      "type": "Jellyfish, corals and anemones",
+      "subtype": "Jellyfish",
       "sites": [
         {
           "location": "Firth of Clyde / Arran waters",
@@ -23994,8 +23994,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Marine",
-      "type": "Jellyfish",
-      "subtype": "Upside-down jellyfish",
+      "type": "Jellyfish, corals and anemones",
+      "subtype": "Jellyfish",
       "sites": [
         {
           "location": "Lower Florida Keys mangroves",
@@ -24041,7 +24041,7 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Marine",
-      "type": "Siphonophores",
+      "type": "Jellyfish, corals and anemones",
       "subtype": null,
       "sites": [
         {
@@ -24076,7 +24076,7 @@
       "group": "Invertebrate",
       "habitat": "Marine",
       "type": "Echinoderms",
-      "subtype": "Starfish",
+      "subtype": null,
       "sites": [
         {
           "location": "Wembury Marine Centre and rocky shore",
@@ -24122,7 +24122,7 @@
       "group": "Invertebrate",
       "habitat": "Marine",
       "type": "Echinoderms",
-      "subtype": "Sea cucumber",
+      "subtype": null,
       "sites": [
         {
           "location": "Heron Island",
@@ -24168,7 +24168,7 @@
       "group": "Invertebrate",
       "habitat": "Marine",
       "type": "Echinoderms",
-      "subtype": "Feather star",
+      "subtype": null,
       "sites": [
         {
           "location": "Lembeh Strait",
@@ -24213,7 +24213,7 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Marine",
-      "type": "Sea anemones",
+      "type": "Jellyfish, corals and anemones",
       "subtype": null,
       "sites": [
         {
@@ -24259,8 +24259,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Marine",
-      "type": "Corals",
-      "subtype": "Staghorn coral",
+      "type": "Jellyfish, corals and anemones",
+      "subtype": "Corals",
       "sites": [
         {
           "location": "Lady Elliot Island",
@@ -24305,8 +24305,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Marine",
-      "type": "Corals",
-      "subtype": "Brain coral",
+      "type": "Jellyfish, corals and anemones",
+      "subtype": "Corals",
       "sites": [
         {
           "location": "Hol Chan Marine Reserve",
@@ -24339,8 +24339,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Marine",
-      "type": "Corals",
-      "subtype": "Elkhorn coral",
+      "type": "Jellyfish, corals and anemones",
+      "subtype": "Corals",
       "sites": [
         {
           "location": "Buck Island Reef National Monument, St Croix",
@@ -24373,8 +24373,8 @@
       "image": null,
       "group": "Invertebrate",
       "habitat": "Marine",
-      "type": "Corals",
-      "subtype": "Soft coral",
+      "type": "Jellyfish, corals and anemones",
+      "subtype": "Corals",
       "sites": [
         {
           "location": "Rainbow Reef, Somosomo Strait",
@@ -25071,7 +25071,7 @@
       "group": "Invertebrate",
       "habitat": "Terrestrial",
       "type": "Insects",
-      "subtype": "Wētā",
+      "subtype": null,
       "sites": [
         {
           "location": "Tiritiri Matangi Island",

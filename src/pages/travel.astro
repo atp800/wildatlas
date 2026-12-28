@@ -30,29 +30,26 @@ const sections = [
   { id: 'experiences', title: 'Experiences', items: activities, action: 'Explore the experiences' },
   { id: 'articles', title: 'Articles', items: articles, action: 'See more' },
 ];
-const typeIcons: Record<string, 'shark' | 'whale' | 'bird' | 'cat' | 'wildlife' | 'bear' | 'wolf' | 'raccoon' | 'otter' | 'monkey' | 'elephant' | 'rhino' | 'hippo' | 'giraffe' | 'zebra' | 'goat' | 'buffalo' | 'bison' | 'bull' | 'deer' | 'sheep' | 'antelope' | 'reindeer' | 'camel' | 'boar' | 'cow' | 'horse'> = {
-  Sharks: 'shark', Whales: 'whale', Seabirds: 'bird', Bears: 'bear', 'Wild cats': 'cat',
-  'Wild dogs': 'wolf', 'Other carnivores': 'raccoon', Otters: 'otter', Primates: 'monkey',
-  Elephants: 'elephant', Rhinoceroses: 'rhino', Hippos: 'hippo', 'Giraffes and okapi': 'giraffe',
-  Zebras: 'zebra', Wildebeest: 'goat', Buffalo: 'buffalo', Bison: 'bison', 'Musk oxen': 'bull',
-  Deer: 'deer', 'Sheep and goats': 'sheep', Antelopes: 'antelope', Pronghorn: 'reindeer',
-  Camelids: 'camel', Tapirs: 'boar', Cattle: 'cow', 'Wild horses': 'horse',
+const typeIcons: Record<string, 'shark' | 'whale' | 'bird' | 'cat' | 'bear' | 'wolf' | 'monkey' | 'elephant' | 'zebra' | 'antelope'> = {
+  Sharks: 'shark', 'Whales, dolphins and porpoises': 'whale', 'Wild cats': 'cat',
+  'Bears, otters and relatives': 'bear', 'Wild dogs': 'wolf', Primates: 'monkey',
+  Elephants: 'elephant', 'Odd-toed hoofed mammals': 'zebra', 'Even-toed hoofed mammals': 'antelope',
 };
 const animalTypes = [...new Set(animals.map(animal => animal.type).filter(Boolean))]
   .sort((a, b) => a.localeCompare(b))
   .map(type => ({
     type,
-    icon: typeIcons[type] ?? 'wildlife',
+    icon: typeIcons[type] ?? (animals.some(animal => animal.type === type && animal.group === 'Bird') ? 'bird' : 'wildlife'),
     animals: animals.filter(animal => animal.type === type).sort((a, b) => a.name.localeCompare(b.name)),
   }));
 const animalGroups = ['Mammal', 'Bird', 'Reptile', 'Amphibian', 'Fish', 'Invertebrate'];
 const habitatTypes = ['Terrestrial', 'Marine', 'Freshwater', 'Semi-aquatic'];
 const groups = [
+  { name: 'month', title: 'Month', options: months },
   { name: 'group', title: 'Group', options: animalGroups.filter(group => animals.some(animal => animal.group === group)) },
   { name: 'habitat', title: 'Habitat', options: habitatTypes.filter(habitat => animals.some(animal => animal.habitat === habitat)) },
-  { name: 'type', title: 'Animal Type', options: [...new Set(animals.map(animal => animal.type).filter(Boolean))] },
-  { name: 'subtype', title: 'Animal Subtype', options: [...new Set(animals.map(animal => animal.subtype).filter(Boolean))] },
-  { name: 'month', title: 'Month', options: months },
+  { name: 'type', title: 'Animal Type', options: animalTypes.map(({ type }) => type) },
+  { name: 'subtype', title: 'Animal Subtype', options: [...new Set(animals.flatMap(animal => animal.subtype ? [animal.subtype] : []))].sort((a, b) => a.localeCompare(b)) },
 ];
 
 const position = (point: { longitude: number; latitude: number }) =>
@@ -380,8 +377,20 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
           <button data-close aria-label="Close"><Icon name="close" /></button>
         </div>
         <form>
-          {groups.map(group => (
-            <fieldset>
+          {groups.map(group => group.name === 'type' || group.name === 'subtype' ? (
+            <details class="filter-group">
+              <summary>{group.title} <Icon name="chevron" /></summary>
+              <fieldset data-group={group.name}>
+                {group.options.map(option => (
+                  <label>
+                    <input type="checkbox" name={group.name} value={option} />
+                    {option}
+                  </label>
+                ))}
+              </fieldset>
+            </details>
+          ) : (
+            <fieldset data-group={group.name}>
               <legend>{group.title}</legend>
               {group.name === 'month' && (
                 <div class="month-toggle" role="group" aria-label="Filter months by">

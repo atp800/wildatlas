@@ -549,7 +549,15 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 #wildlife-filters .dialog-heading, #route-filters .dialog-heading { z-index: 1; padding: 20px 5%; }
 #wildlife-filters form, #route-filters form { padding: 0 5%; }
 #wildlife-filters fieldset, #route-filters fieldset { border: 0; margin: 20px 0; padding: 0; display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
-#wildlife-filters fieldset:last-of-type, #route-filters fieldset { grid-template-columns: repeat(3, 1fr); }
+#wildlife-filters fieldset[data-group="month"], #route-filters fieldset { grid-template-columns: repeat(3, 1fr); }
+#wildlife-filters .filter-group { margin: 20px 0; }
+#wildlife-filters .filter-group > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font: 600 22px var(--body-font); }
+#wildlife-filters .filter-group > summary::-webkit-details-marker { display: none; }
+#wildlife-filters .filter-group > summary > svg { width: 16px; margin-left: auto; transition: transform .15s; }
+#wildlife-filters .filter-group[open] > summary > svg { transform: rotate(180deg); }
+#wildlife-filters .filter-group > fieldset { margin: 12px 0 0; }
+#wildlife-filters form > :is(fieldset, .filter-group):has(+ :is(fieldset, .filter-group)),
+#route-filters form > fieldset:has(+ fieldset) { border-bottom: 1px solid var(--rule); padding-bottom: 20px; }
 #wildlife-filters legend, #route-filters legend { margin-bottom: 10px; padding: 0; font: 600 22px var(--body-font); }
 #wildlife-filters label, #route-filters label { display: flex; gap: 9px; align-items: center; min-height: 32px; cursor: pointer; font-size: 14px; }
 #wildlife-filters input, #route-filters input { width: 17px; height: 17px; margin: 0; accent-color: var(--highlight); cursor: pointer; flex-shrink: 0; }
@@ -570,7 +578,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .filter-actions button[type="submit"] { margin: 0; }
 .filter-actions button[type="reset"] { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 500px) {
-  #wildlife-filters fieldset:last-of-type, #route-filters fieldset { grid-template-columns: repeat(2, 1fr); }
+  #wildlife-filters fieldset[data-group="month"], #route-filters fieldset { grid-template-columns: repeat(2, 1fr); }
   #wildlife-filters label, #route-filters label { font-size: 13px; }
   .travel-map .filter-trigger { top: calc(var(--edge) + 49px); }
 }

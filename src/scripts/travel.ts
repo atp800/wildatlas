@@ -1282,6 +1282,7 @@ layout.addEventListener('click', event => {
       renderWildlifeDetails(wildlifeDialog, site);
     }
     if (panel === filters) {
+      for (const group of filters.querySelectorAll<HTMLDetailsElement>('.filter-group')) group.open = false;
       form.reset();
       for (const input of form.querySelectorAll('input')) {
         if (applied.has(input.name)) input.checked = applied.getAll(input.name).includes(input.value);
