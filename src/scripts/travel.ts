@@ -1367,7 +1367,8 @@ layout.addEventListener('click', event => {
       }
     }
     panel.showModal();
-    panel.scrollTop = 0;
+    const scrollArea = panel.querySelector<HTMLElement>('.travel-cards') ?? panel;
+    scrollArea.scrollTop = 0;
   }
   if (data.close !== undefined) button.closest('dialog')?.close();
   if (data.locate) void locateExperience('experience-' + data.locate);

@@ -426,7 +426,7 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
         </form>
       </dialog>
       {sections.map(section => (
-        <dialog class="travel-dialog" id={section.id} aria-label={section.title}>
+        <dialog class="travel-dialog travel-list-dialog" id={section.id} aria-label={section.title}>
           <div class="dialog-heading">
             <h2>{section.title}</h2>
             <button data-close aria-label="Close"><Icon name="close" /></button>

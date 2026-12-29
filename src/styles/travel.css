@@ -298,6 +298,17 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 #expanded-map .map-back { top: var(--edge); left: var(--edge); font-size: 13px; font-weight: 500; height: var(--control); }
 #expanded-map .map-modes { top: calc(var(--edge) + var(--control) + 14px); }
 .travel-dialog { width: min(94vw, 1100px); max-height: 92dvh; }
+.travel-list-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.travel-list-dialog .dialog-heading { position: static; flex: none; }
+.travel-list-dialog .travel-cards {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
 .dialog-heading {
   position: sticky;
   top: 0;
