@@ -1,0 +1,146 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import ConsentActions from '../components/ConsentActions.astro';
+import ConsentOption from '../components/ConsentOption.astro';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title="Cookies and data usage | Wild Atlas"
+      description="See what data Wild Atlas uses and change your cookie choices."
+    />
+  </head>
+  <body>
+    <Nav />
+    <main class="cookie-choices">
+      <a class="back-link" href="/" data-cookie-back><span aria-hidden="true">←</span> Back</a>
+      <h1>Cookies and data usage</h1>
+      <p>Wild Atlas never sells your data. We use the services described below to run the site, fulfil orders and, if you choose, measure visits or referrals.</p>
+      <p>Optional tracking starts off. Your choices are saved in this browser, and you can change them here anytime.</p>
+      <noscript><p>Enable JavaScript to change your cookie choices on this page.</p></noscript>
+
+      <form data-consent-form>
+        <fieldset data-consent-fields disabled>
+          <legend class="sr-only">Cookie preferences</legend>
+
+          <section aria-labelledby="functional-title">
+            <div class="section-heading">
+              <h2 id="functional-title">Functional</h2>
+              <ConsentOption name="Functional" />
+            </div>
+            <p>Some data is needed to load pages, keep your settings and handle orders.</p>
+            <ul>
+              <li><strong>Browser storage.</strong> We save your light or dark mode choice, your consent choices, and items in your cart, including product details, prices and quantities. These stay in this browser until changed, removed or cleared. We also hold a Stripe checkout reference temporarily in your browser tab to check whether the order went through.</li>
+              <li><strong>Site delivery.</strong> Cloudflare hosts Wild Atlas and processes technical request data such as your IP address and the URL requested to deliver and protect the site.</li>
+              <li><strong>Orders.</strong> Stripe handles payment. We receive your email, order details and payment references. For physical orders we also receive the recipient’s name, shipping address and phone number. We store order records in Cloudflare D1, use Resend to send order emails, and pass delivery details to the fulfilment provider for your item, such as CJdropshipping or Inkthreadable.</li>
+            </ul>
+            <p class="example"><strong>Example</strong> When you return in the same browser, your cart can still contain the item you added. If you order it, we use your email to send the confirmation.</p>
+            <p class="provider-links"><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a> · <a href="https://stripe.com/privacy">Stripe privacy policy</a></p>
+          </section>
+
+          <section aria-labelledby="affiliate-title">
+            <div class="section-heading">
+              <h2 id="affiliate-title">Affiliate tracking</h2>
+              <ConsentOption name="Affiliate tracking" choice="affiliate" />
+            </div>
+            <p>Some links go through Awin so a partner shop can credit Wild Atlas with a commission on a qualifying purchase. Awin receives the publisher and shop IDs, the link destination and any label we add to identify where the link appeared.</p>
+            <p>If you allow Affiliate tracking and follow one of these links, Awin can use a click ID and a cookie to match the referral to a later purchase. The shop can send Awin transaction details such as an order reference and sale amount for that match. Cookie duration depends on the partner and tracking method. If you leave Affiliate tracking off, the link still opens the shop and tells Awin to skip its click cookie and withhold the click ID.</p>
+            <p class="example"><strong>Example</strong> You follow an Ocean Bottle link from our review and buy a bottle. Awin can use that referral to credit Wild Atlas with the sale.</p>
+            <p class="provider-links"><a href="https://www.awin.com/gb/legal/optout">Awin tracking and privacy information</a> · <a href="https://privacy.awin.com/">Awin cookie list</a></p>
+          </section>
+
+          <section aria-labelledby="marketing-title">
+            <div class="section-heading">
+              <h2 id="marketing-title">Marketing</h2>
+              <ConsentOption name="Marketing" choice="marketing" />
+            </div>
+            <p>When the Google tag loads with Analytics enabled, this choice tells Google whether advertising cookies, advertising data use and ad personalisation are allowed. A separate Google Ads destination is currently absent from the site’s published tag.</p>
+            <p>If we set up Google Ads remarketing, Google could use a browser or advertising identifier and activity such as visits to product pages to group interested visitors for ads. Automatic collection of customer contact details is disabled in our Google tag.</p>
+            <p class="example"><strong>Example</strong> If remarketing is enabled in future and you’ve allowed it, a visit to a Wild Atlas product page could help determine whether you see an ad for that product later.</p>
+            <p class="provider-links"><a href="https://policies.google.com/technologies/partner-sites">How Google uses data from partner sites</a></p>
+          </section>
+
+          <section aria-labelledby="analytics-title">
+            <div class="section-heading">
+              <h2 id="analytics-title">Analytics</h2>
+              <ConsentOption name="Analytics" choice="analytics" />
+            </div>
+            <p>With Analytics on, we use Google Analytics 4 to measure page views, visits, time spent engaging with pages, scrolling, and clicks on links out of the site. We also record clicks on our Instagram, TikTok and YouTube links.</p>
+            <p>Google can receive page and referring URLs, clicked link URLs, browser and device information, and approximate location. Google uses your IP address when collecting Analytics data and says GA4 does not log or store it. The <code>_ga</code> and <code>_ga_K0SDBE463E</code> cookies help Google distinguish browsers and sessions. Their default lifetime is up to two years, subject to browser limits. We leave the Stripe order confirmation page out of this tracking.</p>
+            <p class="example"><strong>Example</strong> We can see how often the Ocean Bottle review is opened and how often readers click through to another site.</p>
+            <p class="provider-links"><a href="https://support.google.com/analytics/answer/11593727">What GA4 collects</a> · <a href="https://support.google.com/analytics/answer/11397207">GA4 cookies</a></p>
+          </section>
+
+          <div class="page-actions"><ConsentActions noteId="page-marketing-choice" showRejectAll /></div>
+          <p class="consent-status" role="status" data-consent-status></p>
+        </fieldset>
+      </form>
+    </main>
+    <Footer onCookieChoicesPage />
+  </body>
+</html>
+
+<script>
+  document.querySelector('[data-cookie-back]')?.addEventListener('click', event => {
+    if (!(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!document.referrer || history.length < 2) return;
+    const previous = new URL(document.referrer);
+    if (previous.origin !== location.origin || previous.pathname === location.pathname) return;
+    event.preventDefault();
+    history.back();
+  });
+</script>
+
+<style>
+  .cookie-choices {
+    max-width: 52rem;
+    padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem);
+    color: var(--text, #23302a);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1, h2 {
+    font-family: var(--display-font);
+    line-height: 1.1;
+    color: var(--heading, #23302a);
+  }
+  h1 { font-size: clamp(2rem, 5vw, 3.35rem); margin: 0 0 1.1rem; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+    color: var(--muted, #595f59);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+  .back-link:hover { color: inherit; text-decoration: underline; }
+  h2 { font-size: clamp(1.35rem, 3.4vw, 1.85rem); margin: 0; }
+  p { margin: 0 0 0.75rem; }
+  fieldset { margin: 0; padding: 0; min-inline-size: 0; border: 0; }
+  fieldset:disabled button, fieldset:disabled input { opacity: 0.6; cursor: default; }
+  section { border-top: 1px solid var(--header-line); padding: 1.2rem 0; }
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    margin-bottom: 0.6rem;
+  }
+  ul { margin: 0.5rem 0 0.85rem; padding-inline-start: 1.3rem; }
+  li + li { margin-top: 0.45rem; }
+  .example {
+    border-inline-start: 2px solid var(--header-line);
+    margin-block: 1rem 0.7rem;
+    padding-inline-start: 0.75rem;
+  }
+  .example strong { display: block; }
+  .provider-links { font-size: 0.875rem; margin-bottom: 0; }
+  .page-actions { border-top: 1px solid var(--header-line); font-size: 0.875rem; }
+  .consent-status { min-height: 1.4em; margin: 0.25rem 0 0; text-align: end; }
+</style>

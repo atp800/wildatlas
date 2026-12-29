@@ -1,4 +1,7 @@
 ---
+import ConsentActions from './ConsentActions.astro';
+import ConsentOption from './ConsentOption.astro';
+
 const categories = [
   {
     name: 'Functional',
@@ -62,119 +65,14 @@ const categories = [
             <ul>
               {examples.map(example => <li>{example}</li>)}
             </ul>
-            {key ? (
-              <label class="consent-option">
-                <input type="checkbox" role="switch" name={key} aria-label={`Allow ${name.toLowerCase()}`} />
-                <span aria-hidden="true">Allow</span>
-              </label>
-            ) : <span class="consent-always">Always on</span>}
+            <div class="consent-category-option"><ConsentOption name={name} choice={key} /></div>
           </section>
         ))}
       </div>
-      <div class="consent-actions consent-expanded-actions">
-        <button type="submit">Save choices</button>
-        <button type="button" data-consent-choice="analytics-affiliate">Reject marketing, allow affiliate/analytics</button>
-        <button type="button" data-consent-choice="accept" aria-label="Accept all optional tracking">Accept</button>
-      </div>
+      <div class="consent-expanded-actions"><ConsentActions noteId="banner-marketing-choice" /></div>
     </div>
   </form>
 </aside>
-
-<script>
-  import {
-    applyAffiliateConsent, applyGoogleConsent, clearGoogleCookies,
-    onConsentStorageChange, readConsent, saveConsent,
-    type ConsentChoices,
-  } from '../lib/consent';
-
-  const banner = document.querySelector<HTMLElement>('[data-consent-banner]')!;
-  const form = banner.querySelector<HTMLFormElement>('[data-consent-form]')!;
-  const details = banner.querySelector<HTMLElement>('[data-consent-details]')!;
-  const expand = banner.querySelector<HTMLButtonElement>('[data-consent-expand]')!;
-  const settings = document.querySelector<HTMLButtonElement>('[data-consent-settings]')!;
-  const choices = ['analytics', 'marketing', 'affiliate'] as const;
-  let current = readConsent();
-  let returnFocus = false;
-
-  function showDetails(open: boolean) {
-    details.hidden = !open;
-    banner.toggleAttribute('data-expanded', open);
-    expand.setAttribute('aria-expanded', String(open));
-    expand.setAttribute('aria-label', `${open ? 'Collapse' : 'Expand'} cookie settings`);
-  }
-
-  function syncForm() {
-    for (const key of choices) {
-      const control = form.elements.namedItem(key) as HTMLInputElement;
-      control.checked = current?.[key] ?? false;
-    }
-  }
-
-  function apply(next: ConsentChoices | null, canReload: boolean) {
-    const withdrawsGoogleConsent = current?.analytics && (!next?.analytics || (current.marketing && !next.marketing));
-    current = next;
-    applyAffiliateConsent(next?.affiliate ?? false);
-    applyGoogleConsent(next);
-    if (next || withdrawsGoogleConsent) clearGoogleCookies(next);
-    if (canReload && withdrawsGoogleConsent) location.reload();
-  }
-
-  function close() {
-    banner.hidden = true;
-    showDetails(false);
-    if (returnFocus) settings.focus({ preventScroll: true });
-    returnFocus = false;
-  }
-
-  function commit(next: ConsentChoices) {
-    const saved = saveConsent(next);
-    close();
-    apply(next, saved);
-  }
-
-  expand.addEventListener('click', () => showDetails(details.hidden));
-  settings.addEventListener('click', () => {
-    syncForm();
-    returnFocus = true;
-    banner.hidden = false;
-    showDetails(true);
-    expand.focus();
-  });
-  form.addEventListener('click', event => {
-    if (!(event.target instanceof Element)) return;
-    const choice = event.target.closest<HTMLButtonElement>('[data-consent-choice]')?.dataset.consentChoice;
-    if (!choice) return;
-    const analyticsAndAffiliate = choice === 'accept' || choice === 'analytics-affiliate';
-    commit({ analytics: analyticsAndAffiliate, marketing: choice === 'accept', affiliate: analyticsAndAffiliate });
-  });
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(form);
-    commit({
-      analytics: data.has('analytics'),
-      marketing: data.has('marketing'),
-      affiliate: data.has('affiliate'),
-    });
-  });
-  banner.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    if (current) close();
-    else { showDetails(false); expand.focus(); }
-  });
-
-  apply(current, false);
-  syncForm();
-  banner.hidden = current !== null;
-  settings.hidden = false;
-  onConsentStorageChange(() => {
-    const saved = readConsent();
-    if (JSON.stringify(saved) === JSON.stringify(current)) return;
-    apply(saved, true);
-    syncForm();
-    if (saved) close();
-    else banner.hidden = false;
-  });
-</script>
 
 <style>
   .consent {
@@ -213,20 +111,8 @@ const categories = [
   .consent[data-expanded] .consent-quick { display: none; }
   .consent[data-expanded] .consent-expand { margin-inline-start: auto; }
 
-  button {
-    min-height: 36px;
-    border: 1px solid var(--border, #78847b);
-    border-radius: 0.35rem;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .consent-actions button { padding: 0.3rem 0.75rem; white-space: nowrap; }
-  button:hover { background: var(--surface, #eaece7); }
-  .consent-expand { display: grid; place-items: center; min-width: 36px; padding: 0; }
+  .consent-quick button { white-space: nowrap; }
+  .consent-bar .consent-expand { display: grid; place-items: center; min-width: 36px; padding: 0; }
   .consent-arrow { width: 8px; height: 8px; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
   .consent-expand[aria-expanded="true"] .consent-arrow { transform: translateY(-2px) rotate(225deg); }
 
@@ -246,41 +132,12 @@ const categories = [
   .consent-categories h3 { font: inherit; font-weight: 700; margin: 0 0 0.4rem; }
   .consent-categories ul { color: var(--muted, #49544e); margin: 0 0 0.65rem; padding-inline-start: 1rem; }
   .consent-categories li + li { margin-top: 0.2rem; }
-  .consent-always, .consent-option { margin-top: auto; min-height: 32px; display: flex; align-items: center; font-weight: 600; }
-  .consent-option { gap: 0.5rem; width: max-content; cursor: pointer; }
-  .consent-option input {
-    appearance: none;
-    display: grid;
-    place-items: center start;
-    box-sizing: border-box;
-    width: 2.2rem;
-    height: 1.25rem;
-    margin: 0;
-    padding: 0 2px;
-    border: 1px solid var(--border, #78847b);
-    border-radius: 1rem;
-    background: var(--surface, #eaece7);
-    cursor: inherit;
-  }
-  .consent-option input::before {
-    content: '';
-    display: block;
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 50%;
-    background: var(--header-ink);
-  }
-  .consent-option input:checked { background: var(--header-ink); }
-  .consent-option input:checked::before { background: var(--header-paper); transform: translateX(0.95rem); }
+  .consent-category-option { margin-top: auto; }
   .consent-expanded-actions {
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    padding-block: 0.5rem;
     position: sticky;
     bottom: 0;
     background: var(--header-paper);
   }
-  .consent-expanded-actions button { white-space: normal; }
 
   @media (max-width: 720px) {
     .consent-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -292,6 +149,5 @@ const categories = [
     .consent-intro { display: none; }
     .consent-bar, .consent-actions { gap: 0.35rem; }
     .consent-categories section { padding-inline: 0.45rem; }
-    .consent-expanded-actions button { padding-inline: 0.45rem; }
   }
 </style>

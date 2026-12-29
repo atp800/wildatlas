@@ -1,0 +1,50 @@
+---
+interface Props {
+  name: string;
+  choice?: string;
+}
+
+const { name, choice } = Astro.props;
+---
+
+{choice ? (
+  <label class="consent-option">
+    <input type="checkbox" role="switch" name={choice} aria-label={`Allow ${name.toLowerCase()}`} />
+    <span aria-hidden="true">Allow</span>
+  </label>
+) : <span class="consent-always">Always on</span>}
+
+<style>
+  .consent-option, .consent-always {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .consent-option { gap: 0.5rem; width: max-content; cursor: pointer; }
+  .consent-option input {
+    appearance: none;
+    display: grid;
+    place-items: center start;
+    box-sizing: border-box;
+    width: 2.2rem;
+    height: 1.25rem;
+    margin: 0;
+    padding: 0 2px;
+    border: 1px solid var(--border, #78847b);
+    border-radius: 1rem;
+    background: var(--surface, #eaece7);
+    cursor: inherit;
+  }
+  .consent-option input::before {
+    content: '';
+    display: block;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background: var(--header-ink);
+  }
+  .consent-option input:checked { background: var(--header-ink); }
+  .consent-option input:checked::before { background: var(--header-paper); transform: translateX(0.95rem); }
+</style>

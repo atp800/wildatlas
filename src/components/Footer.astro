@@ -1,6 +1,12 @@
 ---
 import ConsentBanner from './ConsentBanner.astro';
+import '../styles/consent-controls.css';
 
+interface Props {
+	onCookieChoicesPage?: boolean;
+}
+
+const { onCookieChoicesPage = false } = Astro.props;
 const today = new Date();
 ---
 
@@ -56,16 +62,45 @@ const today = new Date();
 		}
 		.theme-toggle[hidden] { display: none; }
 		.theme-toggle:hover { background: var(--surface, #e5e5e5); }
-		.cookie-settings {
-			margin-inline-start: 0.65rem;
-			border: 0;
+		.footer-links ul {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			align-items: center;
+			gap: 0.15rem 1rem;
+			margin: 0.4rem 0 0;
 			padding: 0;
-			background: transparent;
-			color: inherit;
-			font: inherit;
+			list-style: none;
+		}
+		.footer-links { color: var(--muted, #595f59); }
+		.footer-links a { color: inherit; text-decoration: none; }
+		.footer-links a:hover {
+			color: var(--text, #23302a);
 			text-decoration: underline;
 			text-underline-offset: 0.2em;
+		}
+		.footer-cookie-link { display: inline-flex; align-items: center; gap: 0.15rem; }
+		.footer-cookie-toggle {
+			display: inline-grid;
+			place-items: center;
+			width: 1.75rem;
+			height: 1.75rem;
+			padding: 0;
+			border: 0;
+			border-radius: 0.25rem;
+			background: transparent;
+			color: inherit;
 			cursor: pointer;
+		}
+		.footer-cookie-toggle[hidden] { display: none; }
+		.footer-cookie-toggle:hover { background: var(--surface, #e5e5e5); }
+		.footer-cookie-toggle::before {
+			content: '';
+			width: 0.4rem;
+			height: 0.4rem;
+			border: solid currentColor;
+			border-width: 1.5px 0 0 1.5px;
+			transform: translateY(2px) rotate(45deg);
 		}
 		.theme-track { width: 30px; height: 18px; border-radius: 12px; background: var(--border, #bbb); padding: 2px; box-sizing: border-box; }
 		.theme-track::after { content: ''; display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--text, #fff); }
@@ -83,7 +118,17 @@ const today = new Date();
 
 
 	&copy; {today.getFullYear()} Wild Atlas. All rights reserved.
-	<button class="cookie-settings" type="button" data-consent-settings hidden>Cookie settings</button>
+	<nav class="footer-links" aria-label="Site information">
+		<ul>
+			<li class="footer-cookie-link">
+				<a href="/cookie-choices/" aria-current={onCookieChoicesPage ? 'page' : undefined}>Cookies and data usage</a>
+				<button class="footer-cookie-toggle" type="button" data-consent-open aria-label="Open cookie choices panel" aria-controls="consent-details" aria-expanded="false" hidden></button>
+			</li>
+			<li><span role="link" aria-disabled="true">Delivery and returns</span></li>
+			<li><span role="link" aria-disabled="true">Contact</span></li>
+			<li><span role="link" aria-disabled="true">About</span></li>
+		</ul>
+	</nav>
 	<div class="social-links">
 		<a href="https://www.instagram.com/andreas.panay/" target="_blank">
 			<span class="sr-only">Instagram</span>
@@ -118,5 +163,9 @@ const today = new Date();
 	</button>
 </footer>
 <ConsentBanner />
+
+<script>
+	import '../lib/consent-controls';
+</script>
 
 

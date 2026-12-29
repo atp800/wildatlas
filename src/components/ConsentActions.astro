@@ -1,0 +1,49 @@
+---
+interface Props {
+  noteId: string;
+  showRejectAll?: boolean;
+}
+
+const { noteId, showRejectAll = false } = Astro.props;
+---
+
+<div class="consent-actions">
+  <p id={noteId}>“Reject marketing only” allows Analytics and Affiliate tracking.</p>
+  <div class:list={['consent-action-buttons', { 'with-reject-all': showRejectAll }]}>
+    <button type="submit">Save choices</button>
+    {showRejectAll && <button type="button" data-consent-choice="reject">Reject all</button>}
+    <button type="button" data-consent-choice="analytics-affiliate" aria-describedby={noteId}>Reject marketing only</button>
+    <button type="button" data-consent-choice="accept" aria-label="Accept all optional tracking">Accept</button>
+  </div>
+</div>
+
+<style>
+  .consent-actions { padding-block: 0.5rem; }
+  .consent-actions p {
+    margin: 0 0 0.4rem;
+    color: var(--muted, #49544e);
+    font-size: 0.8rem;
+    text-align: end;
+  }
+  .consent-action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  @media (max-width: 540px) {
+    .consent-action-buttons {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 0.35rem;
+    }
+    .consent-action-buttons.with-reject-all {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.9fr);
+    }
+    .consent-action-buttons button {
+      min-height: 52px;
+      padding-inline: 0.25rem;
+      line-height: 1.2;
+    }
+  }
+</style>

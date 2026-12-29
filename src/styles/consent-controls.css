@@ -1,0 +1,17 @@
+[data-consent-form] button {
+  min-height: 36px;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border, #78847b);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-consent-form] button:hover { background: var(--surface, #eaece7); }
+
+@media (max-width: 540px) {
+  [data-consent-form] button { padding-inline: 0.45rem; }
+}
