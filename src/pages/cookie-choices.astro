@@ -1,4 +1,5 @@
 ---
+import BackLink from '../components/BackLink.astro';
 import BaseHead from '../components/BaseHead.astro';
 import ConsentActions from '../components/ConsentActions.astro';
 import ConsentOption from '../components/ConsentOption.astro';
@@ -17,7 +18,7 @@ import Nav from '../components/Nav.astro';
   <body>
     <Nav />
     <main class="cookie-choices">
-      <a class="back-link" href="/" data-cookie-back><span aria-hidden="true">←</span> Back</a>
+      <div class="page-back"><BackLink /></div>
       <h1>Cookies and data usage</h1>
       <p>Wild Atlas never sells your data. We use the services described below to run the site, fulfil orders and, if you choose, measure visits or referrals.</p>
       <p>Optional tracking starts off. Your choices are saved in this browser, and you can change them here anytime.</p>
@@ -84,17 +85,6 @@ import Nav from '../components/Nav.astro';
   </body>
 </html>
 
-<script>
-  document.querySelector('[data-cookie-back]')?.addEventListener('click', event => {
-    if (!(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (!document.referrer || history.length < 2) return;
-    const previous = new URL(document.referrer);
-    if (previous.origin !== location.origin || previous.pathname === location.pathname) return;
-    event.preventDefault();
-    history.back();
-  });
-</script>
-
 <style>
   .cookie-choices {
     max-width: 52rem;
@@ -109,16 +99,7 @@ import Nav from '../components/Nav.astro';
     color: var(--heading, #23302a);
   }
   h1 { font-size: clamp(2rem, 5vw, 3.35rem); margin: 0 0 1.1rem; }
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-bottom: 0.75rem;
-    color: var(--muted, #595f59);
-    font-size: 0.875rem;
-    text-decoration: none;
-  }
-  .back-link:hover { color: inherit; text-decoration: underline; }
+  .page-back { margin-bottom: 0.75rem; }
   h2 { font-size: clamp(1.35rem, 3.4vw, 1.85rem); margin: 0; }
   p { margin: 0 0 0.75rem; }
   fieldset { margin: 0; padding: 0; min-inline-size: 0; border: 0; }

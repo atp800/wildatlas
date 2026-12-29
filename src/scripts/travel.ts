@@ -797,9 +797,8 @@ function showRouteStops(route: RouteNode) {
 }
 
 const svgNs = 'http://www.w3.org/2000/svg';
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const animationToggle = map.querySelector<HTMLInputElement>('[data-animate-routes]')!;
-let animateRoutes = !reduceMotion.matches;
+let animateRoutes = false;
 animationToggle.checked = animateRoutes;
 animationToggle.addEventListener('change', () => {
   animateRoutes = animationToggle.checked;

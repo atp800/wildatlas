@@ -1,0 +1,36 @@
+---
+interface Props {
+  fallback?: string;
+}
+
+const { fallback = '/' } = Astro.props;
+---
+
+<a class="back-link" href={fallback} data-back-link><span aria-hidden="true">←</span> Back</a>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-back-link]')) {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (history.length < 2) return;
+      event.preventDefault();
+      history.back();
+    });
+  }
+</script>
+
+<style>
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-bottom: 1px solid transparent;
+    color: var(--muted, #595f59);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+  .back-link:hover, .back-link:focus-visible {
+    color: inherit;
+    border-bottom-color: currentColor;
+  }
+</style>

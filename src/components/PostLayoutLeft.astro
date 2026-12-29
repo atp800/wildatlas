@@ -1,5 +1,6 @@
 ---
 // The frontmatter for BlogPostLayout component
+import BackLink from './BackLink.astro';
 import FormattedDate from './FormattedDate.astro';
 import Nav from '../components/Nav.astro';
 import { Picture } from 'astro:assets';
@@ -14,6 +15,7 @@ interface PostLayoutLeftProps {
   image?: ImageMetadata;
 }
 const { title, description, published_at, updated_at, image } = Astro.props as PostLayoutLeftProps;
+const category = Astro.url.pathname.split('/')[1];
 ---
 
 <style>
@@ -37,6 +39,12 @@ const { title, description, published_at, updated_at, image } = Astro.props as P
       align-items: center;
       width: 100%;
       text-align: center;
+  }
+  .article-back {
+    box-sizing: border-box;
+    align-self: stretch;
+    padding-inline: clamp(1rem, 3vw, 1.5rem);
+    margin-bottom: 0.75rem;
   }
   .text-content {
       margin-bottom: 1em;
@@ -161,6 +169,7 @@ const { title, description, published_at, updated_at, image } = Astro.props as P
 <Nav />
 
 <div class="centered-container">
+  <div class="article-back"><BackLink fallback={`/${category}/`} /></div>
   <div class="header-content">
     <div class="text-content">
       <div class="date">
