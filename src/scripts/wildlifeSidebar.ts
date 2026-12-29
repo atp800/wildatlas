@@ -93,7 +93,7 @@ export function fillAnimalSection(
     }
     const country = document.createElement('small');
     country.className = 'animal-country';
-    country.textContent = site.country;
+    country.textContent = site.countrywide ? 'Countrywide' : site.country;
     place.append(country);
 
     const months = document.createElement('small');

@@ -81,11 +81,20 @@ fields apply across all sites.
 | `image` | Optional shared image path relative to `src/assets/travel/`. Use one suitable image across the animal’s locations. |
 | `sites` | Location records with their own coordinates, country, description, seasonal windows and viewing notes. |
 
+### Photos and map pins
+
+Use a photo that clearly shows the animal or event. Add its path to the shared
+`image` field so the map can use it for each of the animal’s locations. You can
+omit the field when a suitable photo is unavailable. In that case, the map
+automatically uses the animal’s **type icon** on single-location pins. For
+example, a shark without a photo uses the Sharks icon. Grouped pins show their
+listing count. See the [wildlife symbol preview](../src/assets/travel/wildlife-symbols/preview.svg).
+
 ### Widespread animals
 
-- Use a country-level range note for animals found across much of a country. Describe the habitats where visitors might encounter them and any useful time-of-day guidance. UK red foxes are an example.
-- Add a map pin when there is a well-documented public viewing spot worth visiting. A country centroid gives visitors no useful destination.
-- When country-level range notes are supported, surface them through the Country filter. The current wildlife data uses site records with coordinates, so range notes without pins need separate support.
+- Use one countrywide listing per animal and country when the animal is widely viewable in suitable habitats. Set `countrywide` to `true` and use the country name in both `location` and `country`. Use approximate coordinates near the geographic centre of the country. The map uses them to position the pin and displays **Countrywide** in place of the coordinates.
+- Describe where within the country the animal occurs, including major range gaps and habitats visitors can look in. Include useful seasons or times of day when supported. For example, a UK red fox listing can mention towns and countryside, with dusk as a useful time to look. The central pin represents the overall range and is excluded from nearby wildlife results for route stops.
+- Keep documented local examples alongside the countrywide pin. Include strongholds, public viewpoints and places with distinct viewing conditions or ethics guidance. For a general park record, explain where visitors can look and that sightings are a matter of chance. A checklist alone does not establish a reliable viewpoint or a peak season. Use specific pins for species restricted to a small part of the country.
 
 ### Events and phenomena
 
@@ -111,11 +120,55 @@ fields apply across all sites.
 | --- | --- |
 | `location`, `country` | Name the specific site and use consistent Atlas country names. |
 | `latitude`, `longitude` | Signed decimal degrees. Verify the location on a map. |
+| `countrywide` | Optional. Set to `true` for a countrywide listing and use country-centre coordinates. |
 | `description` | What visitors may see in the wild, where to view it, and any local timing or access limits. |
 | `possibleMonths`, `bestMonths` | Month numbers from 1 to 12. List the supported window in seasonal order, including across New Year. Every best month must also be possible. Use all 12 for year-round possibilities and `[]` for unspecified timing or an unverified peak. |
-| `likelihood` | Very Unlikely, Unlikely, Reasonable, Likely or Very Likely. Use `null` when unrated. The popup omits an unrated likelihood. |
-| `ethics`, `ethicsNote` | Optional flag and plain-language explanation. Include relevant viewing guidance, including at unflagged sites. |
+| `likelihood` | Use one of the five ratings below, or `null` when unrated. |
+| `ethics`, `ethicsNote` | Optional badge and separate Ethics text. Include relevant viewing guidance, including at sites without a badge. |
 | `experience`, `links` | Optional known Travel experience ID and a list of `{ "label": "...", "url": "..." }` links. Relevant internal guides are welcome. Leave third-party links for the site owner to verify and add. |
+
+#### Description
+
+Start with what a visitor may see at this site, such as animals feeding,
+resting or migrating. Give a practical viewing reference such as a public
+trail, hide, headland or boat departure point. Include access details that
+affect the visit, such as a permit, a guide requirement or a seasonal closure.
+When a park record only confirms presence, describe viewing as opportunistic
+if sightings are occasional or the available evidence is limited. Explain
+what the pin represents when it marks a visitor area or an approximate
+location.
+
+Keep visitor information useful across seasons. For recurring restrictions
+such as monsoon closures, nesting periods or limited viewing days, explain
+the reason and remind visitors to check the dates with the local authority.
+Leave out one-off disruptions, reopening updates, annual schedules, prices
+and exact opening hours. Keep lasting access rules and wildlife protections.
+Use the month fields for the usual viewing season. A temporary closure
+does not change the animal’s seasonal pattern.
+
+#### Viewing months and likelihood
+
+- **Possible months** cover the documented viewing window. For a window that
+  crosses New Year, list the months in order, such as `[11, 12, 1, 2]` for
+  November through February.
+- **Best months** cover a supported peak within the possible months. For the
+  example above, use `[12, 1]` if December and January are the best months.
+  Empty month arrays display as **Unspecified**.
+- **Likelihood** accepts these exact values, from lowest to highest:
+  `Very Unlikely`, `Unlikely`, `Reasonable`, `Likely`, and `Very Likely`.
+  Rate the chance of a sighting at this location under the viewing conditions
+  described. When best months are provided, the popup shows **Likelihood in
+  Best Months**. Use `null` when the evidence only confirms presence or is
+  otherwise insufficient to rate a sighting. The popup omits the field in
+  that case.
+
+#### Ethics
+
+Put wildlife welfare information in `ethicsNote` so it appears under the
+separate **Ethics** heading below the description. Give specific guidance
+visitors can follow, such as leaving turtles a clear path to the surface or
+using a public hide to avoid disturbing resting birds. Set `ethics` when a
+warning badge is warranted.
 
 Only list locations where the wildlife experience involves free-ranging animals.
 Exclude any experience involving captivity, including zoos, captive-breeding
@@ -135,7 +188,7 @@ visitor practices. [Ethics definitions](../src/data/wildlifeEthics.ts)
 
 1. Verify species or event, pin, viewing season and visitor access. Start with the relevant park, wildlife authority, conservation programme or research. Cross-check seasonal and welfare claims when sources disagree or venue practices have changed.
 2. Keep unsupported peaks and likelihoods empty. Explain short windows and year-to-year variation in the text. Collect source URLs for review while keeping third-party wildlife links out of the published entries until the owner approves them.
-3. Run `npm run build`. The build checks route IDs and connections, transfer alignment, expense ranges, required stop profiles and known wildlife experience IDs. Review month arrays and taxonomy assignments when changing wildlife records.
+3. Run `node --test tests/wildlife.test.mjs` to check the wildlife data, then `npm run build`. The build checks route IDs and connections, transfer alignment, expense ranges, required stop profiles and known wildlife experience IDs. See the [wildlife audit](WILDLIFE_AUDIT.md) for the evidence collected so far and the limits of these checks.
 4. Preview `/travel/`. Check route selection, repeat visits, onward links and stop navigation. In Wildlife mode, try the Type, Subtype and month filters, and open the new location popup. Multiple choices within a filter match any selected value. Different filters combine, and the month toggle chooses which season array to search.
 
 The [wildlife loader](../src/data/wildlifeSites.ts) formats seasons and ethics.

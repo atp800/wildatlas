@@ -17,7 +17,8 @@ export function addWildlifePinSymbol(pin: HTMLButtonElement, type: string) {
   pin.append(symbol);
 }
 
-const locationLabel = (site: WildlifeSite) => site.location + ', ' + site.country;
+const locationLabel = (site: WildlifeSite) =>
+  site.countrywide ? site.country : site.location + ', ' + site.country;
 
 function setText(root: HTMLElement, selector: string, value: string) {
   root.querySelector<HTMLElement>(selector)!.textContent = value;
@@ -39,7 +40,7 @@ export function wildlifePin(site: WildlifeSite, dialogId: string) {
   button.dataset.open = dialogId;
   button.dataset.lat = String(site.latitude);
   button.dataset.lon = String(site.longitude);
-  button.setAttribute('aria-label', site.name + ', ' + locationLabel(site));
+  button.setAttribute('aria-label', site.name + ', ' + locationLabel(site) + (site.countrywide ? ', Countrywide' : ''));
   button.setAttribute('aria-pressed', 'false');
   button.setAttribute('aria-haspopup', 'dialog');
   if (site.images) {
@@ -59,7 +60,7 @@ export function renderWildlifeCard(card: HTMLButtonElement, site?: WildlifeSite)
   card.dataset.card = site.point;
   showImage(card.querySelector('img')!, site.images?.card);
   setText(card, '.travel-name', site.name);
-  setText(card, '[data-location]', locationLabel(site));
+  setText(card, '[data-location]', locationLabel(site) + (site.countrywide ? ' · Countrywide' : ''));
   setText(card, '[data-possible]', site.possibleSeason);
   setText(card, '[data-best]', site.bestSeason);
 }
@@ -67,7 +68,7 @@ export function renderWildlifeCard(card: HTMLButtonElement, site?: WildlifeSite)
 export function renderWildlifeDetails(dialog: HTMLDialogElement, site: WildlifeSite) {
   setText(dialog, 'h2', site.name);
   setText(dialog, '[data-location]', locationLabel(site));
-  setText(dialog, '.wildlife-coordinates', site.latitude + '°, ' + site.longitude + '°');
+  setText(dialog, '.wildlife-coordinates', site.countrywide ? 'Countrywide' : site.latitude + '°, ' + site.longitude + '°');
   const badge = dialog.querySelector<HTMLElement>('.wildlife-ethics-badge')!;
   badge.hidden = !site.ethics;
   badge.textContent = site.ethicsLabel ?? '';

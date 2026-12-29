@@ -36,6 +36,7 @@ export const wildlifeSites = animals.flatMap(animal => animal.sites.map(site => 
   }
   return {
     ...site,
+    countrywide: 'countrywide' in site && site.countrywide === true,
     name: animal.name,
     group: animal.group,
     habitat: animal.habitat,

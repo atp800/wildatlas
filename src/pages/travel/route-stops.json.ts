@@ -25,7 +25,7 @@ export const GET: APIRoute = () => {
 
       const country = route.country === 'The Philippines' ? 'Philippines' : route.country;
       const nearby = wildlifeSites
-        .filter(site => site.country === country)
+        .filter(site => site.country === country && !site.countrywide)
         .map(site => ({ site, km: distanceKm(point, site) }))
         .filter(({ km }) => km <= radiusKm)
         .sort((a, b) => a.km - b.km)

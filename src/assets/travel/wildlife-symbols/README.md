@@ -1,6 +1,6 @@
 # Wild Atlas — Wildlife map symbols
 
-55 original, unfilled outline symbols, one per animal category. The motifs are representative features, footprints or simple eyeless silhouettes, not anatomical illustrations.
+57 outline symbols, one per wildlife category including events and phenomena. The motifs are representative features, footprints or simple eyeless silhouettes, not anatomical illustrations.
 
 - icons/: individual 48 × 48 SVGs
 - manifest.json: exact category name → SVG path
