@@ -96,7 +96,9 @@ export function renderWildlifeDetails(dialog: HTMLDialogElement, site: WildlifeS
     items.append(item);
   }
   dialog.querySelector('dl')!.replaceChildren(items);
-  setText(dialog, '[data-description]', site.description);
+  const description = dialog.querySelector<HTMLElement>('[data-description]')!;
+  description.textContent = site.description;
+  description.hidden = !site.description;
   const note = dialog.querySelector<HTMLElement>('.wildlife-ethics-note')!;
   note.hidden = !site.ethicsNote;
   setText(note, 'p', site.ethicsNote ?? '');

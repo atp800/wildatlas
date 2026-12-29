@@ -458,6 +458,12 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
               <span class="travel-label">{item.location}</span>
               <h2>{item.title}</h2>
               <p>{item.description}</p>
+              {'ethicsNote' in item && (
+                <div class="wildlife-ethics-note">
+                  <h4>Ethics</h4>
+                  <p>{item.ethicsNote}</p>
+                </div>
+              )}
               <button class="travel-action" data-locate={item.id}>View on map <Icon name="route" /></button>
             </div>
           </div>

@@ -12,7 +12,8 @@ export const experiences = {
     title: 'Swim with whale sharks',
     location: 'Donsol, Philippines',
     image: shark,
-    description: 'Head into Donsol Bay with local spotters to look for whale sharks feeding on plankton. February to April is a good time to try. Choose a guide who keeps swimmers at a distance and stay aboard if other groups are already crowding the shark.',
+    description: 'Head into Donsol Bay with local spotters to look for whale sharks feeding on plankton. February to April is a good time to try.',
+    ethicsNote: 'Choose a guide who keeps swimmers at a distance and stay aboard if other groups are already crowding the shark.',
   },
   coron: {
     title: 'Island hopping in Palawan',
@@ -24,7 +25,8 @@ export const experiences = {
     title: 'Snorkel in Sogod Bay',
     location: 'Southern Leyte, Philippines',
     image: reef,
-    description: 'Explore the reefs of Southern Leyte with a local guide. Between November and May, whale sharks sometimes feed in the waters near Pintuyan. Look for a small group that follows the spotters and avoids feeding the sharks.',
+    description: 'Explore the reefs of Southern Leyte with a local guide. Between November and May, whale sharks sometimes feed in the waters near Pintuyan.',
+    ethicsNote: 'Look for a small group that follows the spotters and avoids feeding the sharks.',
   },
   elNido: {
     title: 'Sunset on the coast',
