@@ -138,13 +138,19 @@ if sightings are occasional or the available evidence is limited. Explain
 what the pin represents when it marks a visitor area or an approximate
 location.
 
-Keep visitor information useful across seasons. For recurring restrictions
-such as monsoon closures, nesting periods or limited viewing days, explain
-the reason and remind visitors to check the dates with the local authority.
-Leave out one-off disruptions, reopening updates, annual schedules, prices
-and exact opening hours. Keep lasting access rules and wildlife protections.
-Use the month fields for the usual viewing season. A temporary closure
-does not change the animal’s seasonal pattern.
+#### Evergreen information
+
+- Write wildlife listings so they stay useful from year to year. Keep lasting
+  access rules, wildlife protections and the usual viewing season.
+- For restrictions likely to recur, explain when or why they happen and remind
+  visitors to check with the relevant park or authority. For example, explain
+  that trails can close during the monsoon and ask readers to check seasonal
+  access before booking.
+- Omit one-off incidents and reopening notices, including any reminder specific
+  to that incident. Leave out details that need regular updates, such as exact
+  opening hours, annual schedules and prices.
+- Use the month fields for the usual viewing season. Keep temporary disruptions
+  out of those fields.
 
 #### Viewing months and likelihood
 
@@ -187,7 +193,7 @@ visitor practices. [Ethics definitions](../src/data/wildlifeEthics.ts)
 ## Research and preview
 
 1. Verify species or event, pin, viewing season and visitor access. Start with the relevant park, wildlife authority, conservation programme or research. Cross-check seasonal and welfare claims when sources disagree or venue practices have changed.
-2. Keep unsupported peaks and likelihoods empty. Explain short windows and year-to-year variation in the text. Collect source URLs for review while keeping third-party wildlife links out of the published entries until the owner approves them.
+2. Keep unsupported peaks and likelihoods empty. Explain short windows and year-to-year variation in the text. Apply the [evergreen information guidance](#evergreen-information) when reviewing access and visitor details. Collect source URLs for review while keeping third-party wildlife links out of the published entries until the owner approves them.
 3. Run `node --test tests/wildlife.test.mjs` to check the wildlife data, then `npm run build`. The build checks route IDs and connections, transfer alignment, expense ranges, required stop profiles and known wildlife experience IDs. See the [wildlife audit](WILDLIFE_AUDIT.md) for the evidence collected so far and the limits of these checks.
 4. Preview `/travel/`. Check route selection, repeat visits, onward links and stop navigation. In Wildlife mode, try the Type, Subtype and month filters, and open the new location popup. Multiple choices within a filter match any selected value. Different filters combine, and the month toggle chooses which season array to search.
 
