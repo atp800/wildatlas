@@ -37,7 +37,7 @@ const categories = [
 ];
 ---
 
-<aside class="consent" aria-labelledby="consent-title" data-consent-banner hidden>
+<aside class="consent" aria-labelledby="consent-title" data-consent-banner data-expanded hidden>
   <form class="consent-inner" data-consent-form>
     <div class="consent-bar">
       <h2 id="consent-title">Cookies</h2>
@@ -50,14 +50,14 @@ const categories = [
         class="consent-expand"
         type="button"
         data-consent-expand
-        aria-expanded="false"
+        aria-expanded="true"
         aria-controls="consent-details"
-        aria-label="Expand cookie settings"
+        aria-label="Collapse cookie settings"
       >
         <span class="consent-arrow" aria-hidden="true"></span>
       </button>
     </div>
-    <div id="consent-details" data-consent-details hidden>
+    <div id="consent-details" data-consent-details>
       <div class="consent-categories">
         {categories.map(({ name, key, examples }) => (
           <section>

@@ -104,6 +104,7 @@ for (const form of forms) {
 apply(current, false);
 forms.forEach(syncForm);
 banner.hidden = current !== null || fieldset !== null;
+if (!banner.hidden) showDetails(true);
 opener.hidden = false;
 if (fieldset) fieldset.disabled = false;
 onConsentStorageChange(() => {
