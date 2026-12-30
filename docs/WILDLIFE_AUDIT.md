@@ -6,6 +6,21 @@ not a live feed or a certification of every claim.
 
 ## What changed
 
+- Checked 501 US listings across 31 National Park Service units against
+  approved records marked present. The register gives the scientific name
+  and park-wide abundance category for each match. These categories describe
+  the park population and cannot predict a visitor's chances at a particular
+  stop. Of these, 443 were general park entries. For 27 more, the notes cover
+  specific viewing or access claims. The remaining 31 still need local checks
+  beyond the park record and visitor context.
+- Updated 462 listings, including 367 coordinate changes and 11 removals of
+  unsupported encounter ratings. Several species share the same planning pin.
+  For instance, the [Kenai Fjords visitor centre](https://www.nps.gov/kefj/planyourvisit/directions.htm)
+  marks a place to plan a boat trip to see [puffins](https://www.nps.gov/kefj/learn/nature/puffins.htm).
+  At [Snake Bight](https://www.nps.gov/places/snake-bight-hiking-trail.htm)
+  the pin marks the trailhead, with high-tide viewing at the far end.
+  The five Flamingo waterfront entries fall outside the simplified coastline.
+
 - All 336 active South African listings have a scoped review note. This pass
   covered 319 records, including the two exclusions below and one previously
   reviewed snake listing. It updated 165 active listings, including 50 pin
@@ -103,7 +118,8 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 806 active rows.
+- **Claim checked** identifies the scope of the follow-up review for 1,307 active rows.
+  Another 1,758 active rows still need a scoped follow-up.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a
