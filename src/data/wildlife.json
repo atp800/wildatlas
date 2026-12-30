@@ -2618,9 +2618,9 @@
       {
         "location": "Kaeng Krachan National Park, Phetchaburi",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Camera traps have recorded clouded leopards near Ban Krang, including a female with a cub. Direct sightings are exceptionally rare. December to March is generally drier for guided walks. Check seasonal closures before travelling.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Camera traps have recorded a clouded leopard with a cub in Kaeng Krachan. A direct sighting is exceptionally rare. The pin marks Ban Krang campsite. Check seasonal road access before travelling.",
         "possibleMonths": [
           1,
           2,
@@ -2643,9 +2643,9 @@
       {
         "location": "Khao Yai National Park, Dong Phayayen–Khao Yai Forest Complex",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Clouded leopards have been recorded in Khao Yai and the forest corridor to Thap Lan. Sightings on guided walks are exceptionally rare. November to February offers cooler walking conditions.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Clouded leopards have been recorded in the forest corridor linking Khao Yai and Thap Lan. Visitors very rarely see them. The pin marks the Khao Yai visitor centre.",
         "possibleMonths": [
           1,
           2,
@@ -6418,9 +6418,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.44,
-        "longitude": 101.37,
-        "description": "Listen for the morning duets of white-handed gibbons around the forest trails. Watch for long arms swinging across gaps between crowns. Their calls carry a long way, so hearing a pair is easier than seeing one.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Listen for gibbon calls around sunrise and watch for movement in the canopy. Both white-handed and pileated gibbons live here, along with hybrids, so identification can be tricky.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": null,
@@ -6430,9 +6430,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of lar gibbons are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of lar gibbons are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -6440,9 +6440,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of lar gibbons are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of lar gibbons are opportunistic. Boat trips on Cheow Lan Lake offer views of the forest edge. The pin marks the separate headquarters area near Khao Sok village. Confirm the meeting point with your guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -6450,9 +6450,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of lar gibbons are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of lar gibbons are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -6462,7 +6462,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of lar gibbons are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of lar gibbons are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -6472,7 +6472,7 @@
         "country": "Thailand",
         "latitude": 14.37454,
         "longitude": 99.14485,
-        "description": "Sightings of lar gibbons are opportunistic. The pin is at the visitor centre. The public waterfall trail provides access to forest edges and streams.",
+        "description": "Sightings of lar gibbons are opportunistic. From the visitor centre marked here, the waterfall trail follows the stream through forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7912,9 +7912,9 @@
       {
         "location": "Kui Buri National Park, wildlife viewing area",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Use the dedicated wildlife entrance for an afternoon drive with local guides. Elephants often emerge from the forest to feed in grassy clearings towards the end of the day.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Elephants often emerge from the forest to feed in grassy clearings late in the day. Join an afternoon drive at Huai Luek, about 16 km north of park headquarters.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": null,
@@ -8048,8 +8048,8 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
+        "latitude": 14.43934,
+        "longitude": 101.37231,
         "description": "Wild Asian elephants use the forest, grassland and areas crossed by park roads. Sightings can come from a vehicle or a ranger-led visit. Elephants may step into the road.",
         "possibleMonths": [
           1,
@@ -8152,9 +8152,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of Asian elephants are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of Asian elephants are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8162,9 +8162,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of Asian elephants are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of Asian elephants are opportunistic. Boat trips on Cheow Lan Lake offer views of the forest edge. The pin marks the separate headquarters area near Khao Sok village. Confirm the meeting point with your guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8174,7 +8174,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of Asian elephants are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of Asian elephants are opportunistic. Ask at sanctuary headquarters which observation towers are open. Watch the clearings by the river from a tower. The pin is a general sanctuary reference.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12407,9 +12407,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of Malayan tapirs are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Malayan tapirs are mainly active around dusk and at night, so daytime sightings are unusual. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12417,9 +12417,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of Malayan tapirs are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Malayan tapirs are mainly active around dusk and at night, so daytime sightings are unusual. The pin marks headquarters near Khao Sok village.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15578,7 +15578,7 @@
         "latitude": 14.424,
         "longitude": 101.387,
         "ethics": "ethical-concerns",
-        "description": "Porcupines occasionally wander between tents at night. Check seasonal campsite closures.",
+        "description": "Watch for porcupines passing through Lam Ta Khong campground after dark. Check seasonal camping arrangements before planning an overnight stay.",
         "ethicsNote": "Accessible food can draw them into repeated contact with campers. Store supplies securely and watch from a distance without tempting them closer.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -15589,9 +15589,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of Malayan porcupines are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Porcupines are active at night. Ask rangers about authorised evening viewing. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15599,9 +15599,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of Malayan porcupines are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Porcupines are active at night. Ask rangers about authorised evening viewing. The pin marks headquarters near Khao Sok village.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15609,9 +15609,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of Malayan porcupines are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "Porcupines are active at night. Ask rangers about authorised evening viewing. The pin marks park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15619,9 +15619,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of Malayan porcupines are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Porcupines are active at night. Ask rangers about authorised evening viewing. The pin marks Huai Luek, where guided drives take place in the afternoon. An encounter on a drive is a chance event.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15631,7 +15631,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of Malayan porcupines are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Porcupines are active at night. Ask rangers about authorised evening viewing. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15641,7 +15641,7 @@
         "country": "Thailand",
         "latitude": 12.12838,
         "longitude": 99.9544,
-        "description": "Sightings of Malayan porcupines are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "description": "Porcupines are active at night. Ask rangers about authorised evening viewing. The pin marks park headquarters. The coastal trails and freshwater marsh have separate access points.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15896,9 +15896,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of red giant flying squirrels are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "These squirrels are active at night. Where evening access is allowed, watch for a glide between treetops. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15906,9 +15906,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of red giant flying squirrels are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "These squirrels are active at night. Where evening access is allowed, watch for a glide between treetops. The pin marks the visitor centre. Check which forest trails need a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15916,9 +15916,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of red giant flying squirrels are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "These squirrels are active at night. Where evening access is allowed, watch for a glide between treetops. The pin marks headquarters near Khao Sok village.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15926,9 +15926,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of red giant flying squirrels are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "These squirrels are active at night. Where evening access is allowed, watch for a glide between treetops. The pin marks park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15936,9 +15936,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of red giant flying squirrels are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "These squirrels are active at night. Where evening access is allowed, watch for a glide between treetops. The pin marks Huai Luek, where guided drives take place in the afternoon. An encounter on a drive is a chance event.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15948,7 +15948,7 @@
         "country": "Thailand",
         "latitude": 14.37454,
         "longitude": 99.14485,
-        "description": "Sightings of red giant flying squirrels are opportunistic. The pin is at the visitor centre. The public waterfall trail provides access to forest edges and streams.",
+        "description": "These squirrels are active at night. Where evening access is allowed, watch for a glide between treetops. From the visitor centre marked here, the waterfall trail follows the stream through forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21251,9 +21251,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of peregrine falcons are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of peregrine falcons are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21261,9 +21261,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of peregrine falcons are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of peregrine falcons are opportunistic. The pin marks the visitor centre, one of the park’s suggested birdwatching stops. Ask about recent sightings before choosing a trail.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21271,9 +21271,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of peregrine falcons are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of peregrine falcons are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21281,9 +21281,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of peregrine falcons are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "Sightings of peregrine falcons are opportunistic. Ask at the marked park headquarters which elevation suits this bird. If heading for the Kew Mae Pan trail, check seasonal closures and local guide requirements.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21291,9 +21291,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of peregrine falcons are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of peregrine falcons are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21303,7 +21303,7 @@
         "country": "Thailand",
         "latitude": 12.12838,
         "longitude": 99.9544,
-        "description": "Sightings of peregrine falcons are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "description": "Sightings of peregrine falcons are opportunistic. The pin marks park headquarters. The coastal trails and freshwater marsh have separate access points.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21623,9 +21623,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of ospreys are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of ospreys are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21633,9 +21633,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of ospreys are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of ospreys are opportunistic. The pin marks the visitor centre, one of the park’s suggested birdwatching stops. Ask about recent sightings before choosing a trail.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21643,9 +21643,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of ospreys are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of ospreys are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21653,9 +21653,9 @@
       {
         "location": "Khao Sam Roi Yot National Park",
         "country": "Thailand",
-        "latitude": 12.12838,
-        "longitude": 99.9544,
-        "description": "Sightings of ospreys are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "latitude": 12.24436,
+        "longitude": 99.9328,
+        "description": "Sightings of ospreys are opportunistic. The pin marks the Bueng Bua boardwalk area. Scan the open water and reed edges of the freshwater marsh with binoculars. Check boardwalk access before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22628,9 +22628,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of brahminy kites are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of brahminy kites are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22638,9 +22638,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of brahminy kites are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of brahminy kites are opportunistic. The pin marks the visitor centre, one of the park’s suggested birdwatching stops. Ask about recent sightings before choosing a trail.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22648,9 +22648,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of brahminy kites are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of brahminy kites are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22660,7 +22660,7 @@
         "country": "Thailand",
         "latitude": 12.12838,
         "longitude": 99.9544,
-        "description": "Sightings of brahminy kites are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "description": "Sightings of brahminy kites are opportunistic. The pin marks park headquarters. The coastal trails and freshwater marsh have separate access points.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24899,9 +24899,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of great white egrets are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of great white egrets are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24909,9 +24909,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of great white egrets are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of great white egrets are opportunistic. The pin marks the visitor centre, one of the park’s suggested birdwatching stops. Ask about recent sightings before choosing a trail.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24919,9 +24919,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of great white egrets are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of great white egrets are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24929,9 +24929,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of great white egrets are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "Sightings of great white egrets are opportunistic. Ask at the marked park headquarters which elevation suits this bird. If heading for the Kew Mae Pan trail, check seasonal closures and local guide requirements.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24939,9 +24939,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of great white egrets are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of great white egrets are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24951,7 +24951,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of great white egrets are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of great white egrets are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24959,9 +24959,9 @@
       {
         "location": "Khao Sam Roi Yot National Park",
         "country": "Thailand",
-        "latitude": 12.12838,
-        "longitude": 99.9544,
-        "description": "Sightings of great white egrets are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "latitude": 12.24436,
+        "longitude": 99.9328,
+        "description": "Sightings of great white egrets are opportunistic. The pin marks the Bueng Bua boardwalk area. Scan the open water and reed edges of the freshwater marsh with binoculars. Check boardwalk access before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25692,9 +25692,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of little grebes are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of little grebes are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25702,9 +25702,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of little grebes are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of little grebes are opportunistic. The pin marks the visitor centre, one of the park’s suggested birdwatching stops. Ask about recent sightings before choosing a trail.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25712,9 +25712,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of little grebes are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of little grebes are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25722,9 +25722,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of little grebes are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "Sightings of little grebes are opportunistic. Ask at the marked park headquarters which elevation suits this bird. If heading for the Kew Mae Pan trail, check seasonal closures and local guide requirements.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25732,9 +25732,9 @@
       {
         "location": "Khao Sam Roi Yot National Park",
         "country": "Thailand",
-        "latitude": 12.12838,
-        "longitude": 99.9544,
-        "description": "Sightings of little grebes are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "latitude": 12.24436,
+        "longitude": 99.9328,
+        "description": "Sightings of little grebes are opportunistic. The pin marks the Bueng Bua boardwalk area. Scan the open water and reed edges of the freshwater marsh with binoculars. Check boardwalk access before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27554,9 +27554,9 @@
         {
           "location": "Khao Yai National Park",
           "country": "Thailand",
-          "latitude": 14.44,
-          "longitude": 101.37,
-          "description": "Great hornbills occur in the park's mature forest and are often heard before they are seen. Walk approved trails or watch the canopy from public roads.",
+          "latitude": 14.43934,
+          "longitude": 101.37231,
+          "description": "Look up into the canopy around park headquarters, where great hornbills are frequently seen. Listen for the sound of heavy wingbeats overhead.",
           "ethicsNote": "Never approach a sealed nest cavity or use playback.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
@@ -27580,9 +27580,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of great hornbills are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of great hornbills are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27590,9 +27590,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of great hornbills are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of great hornbills are opportunistic. Boat trips on Cheow Lan Lake offer views of the forest edge. The pin marks the separate headquarters area near Khao Sok village. Confirm the meeting point with your guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27600,9 +27600,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of great hornbills are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of great hornbills are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27612,7 +27612,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of great hornbills are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of great hornbills are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27622,7 +27622,7 @@
         "country": "Thailand",
         "latitude": 14.37454,
         "longitude": 99.14485,
-        "description": "Sightings of great hornbills are opportunistic. The pin is at the visitor centre. The public waterfall trail provides access to forest edges and streams.",
+        "description": "Sightings of great hornbills are opportunistic. From the visitor centre marked here, the waterfall trail follows the stream through forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27725,9 +27725,9 @@
         {
           "location": "Khao Yai National Park",
           "country": "Thailand",
-          "latitude": 14.44,
-          "longitude": 101.37,
-          "description": "This smaller hornbill lives in lowland and hill forests and is frequently encountered around suitable woodland edges.",
+          "latitude": 14.43934,
+          "longitude": 101.37231,
+          "description": "The oriental pied hornbill is the most common of Khao Yai’s four hornbills. Watch for the white edges of its black wings in flight.",
           "ethicsNote": "Observe from authorised trails without trying to lure or approach birds.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
@@ -27738,9 +27738,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of oriental pied hornbills are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of oriental pied hornbills are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27748,9 +27748,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of oriental pied hornbills are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of oriental pied hornbills are opportunistic. Boat trips on Cheow Lan Lake offer views of the forest edge. The pin marks the separate headquarters area near Khao Sok village. Confirm the meeting point with your guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27758,9 +27758,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of oriental pied hornbills are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of oriental pied hornbills are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27770,7 +27770,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of oriental pied hornbills are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of oriental pied hornbills are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27780,7 +27780,7 @@
         "country": "Thailand",
         "latitude": 12.12838,
         "longitude": 99.9544,
-        "description": "Sightings of oriental pied hornbills are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "description": "Sightings of oriental pied hornbills are opportunistic. The pin marks park headquarters. The coastal trails and freshwater marsh have separate access points.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27790,7 +27790,7 @@
         "country": "Thailand",
         "latitude": 14.37454,
         "longitude": 99.14485,
-        "description": "Sightings of oriental pied hornbills are opportunistic. The pin is at the visitor centre. The public waterfall trail provides access to forest edges and streams.",
+        "description": "Sightings of oriental pied hornbills are opportunistic. From the visitor centre marked here, the waterfall trail follows the stream through forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27808,8 +27808,8 @@
         {
           "location": "Khao Yai National Park",
           "country": "Thailand",
-          "latitude": 14.44,
-          "longitude": 101.37,
+          "latitude": 14.43934,
+          "longitude": 101.37231,
           "description": "Wreathed hornbills range widely through the canopy in search of fruit, sometimes flying overhead in groups.",
           "ethicsNote": "Watch from public routes and never approach sealed nest cavities or use playback.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -27821,9 +27821,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of wreathed hornbills are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of wreathed hornbills are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27831,9 +27831,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of wreathed hornbills are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of wreathed hornbills are opportunistic. Boat trips on Cheow Lan Lake offer views of the forest edge. The pin marks the separate headquarters area near Khao Sok village. Confirm the meeting point with your guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27841,9 +27841,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of wreathed hornbills are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of wreathed hornbills are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27853,7 +27853,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of wreathed hornbills are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of wreathed hornbills are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27884,9 +27884,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of helmeted hornbills are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "A male’s call can carry for kilometres through the forest. Listen from the trail and scan the canopy with binoculars. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27894,9 +27894,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of helmeted hornbills are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "A male’s call can carry for kilometres through the forest. Listen from the trail and scan the canopy with binoculars. The pin marks headquarters near Khao Sok village.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28528,9 +28528,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of common kingfishers are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of common kingfishers are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28538,9 +28538,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of common kingfishers are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of common kingfishers are opportunistic. The pin marks the visitor centre, one of the park’s suggested birdwatching stops. Ask about recent sightings before choosing a trail.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28548,9 +28548,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of common kingfishers are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of common kingfishers are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28558,9 +28558,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of common kingfishers are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "Sightings of common kingfishers are opportunistic. Ask at the marked park headquarters which elevation suits this bird. If heading for the Kew Mae Pan trail, check seasonal closures and local guide requirements.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28568,9 +28568,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of common kingfishers are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of common kingfishers are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28580,7 +28580,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of common kingfishers are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of common kingfishers are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28588,9 +28588,9 @@
       {
         "location": "Khao Sam Roi Yot National Park",
         "country": "Thailand",
-        "latitude": 12.12838,
-        "longitude": 99.9544,
-        "description": "Sightings of common kingfishers are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "latitude": 12.24436,
+        "longitude": 99.9328,
+        "description": "Sightings of common kingfishers are opportunistic. The pin marks the Bueng Bua boardwalk area. Scan the open water and reed edges of the freshwater marsh with binoculars. Check boardwalk access before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28600,7 +28600,7 @@
         "country": "Thailand",
         "latitude": 14.37454,
         "longitude": 99.14485,
-        "description": "Sightings of common kingfishers are opportunistic. The pin is at the visitor centre. The public waterfall trail provides access to forest edges and streams.",
+        "description": "Sightings of common kingfishers are opportunistic. From the visitor centre marked here, the waterfall trail follows the stream through forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28855,9 +28855,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of collared kingfishers are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of collared kingfishers are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28865,9 +28865,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of collared kingfishers are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of collared kingfishers are opportunistic. The pin marks the visitor centre, one of the park’s suggested birdwatching stops. Ask about recent sightings before choosing a trail.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28875,9 +28875,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of collared kingfishers are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of collared kingfishers are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28887,7 +28887,7 @@
         "country": "Thailand",
         "latitude": 12.12838,
         "longitude": 99.9544,
-        "description": "Sightings of collared kingfishers are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "description": "Sightings of collared kingfishers are opportunistic. The pin marks park headquarters. The coastal trails and freshwater marsh have separate access points.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28971,9 +28971,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of pied kingfishers are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of pied kingfishers are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28981,9 +28981,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of pied kingfishers are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of pied kingfishers are opportunistic. The pin marks the visitor centre, one of the park’s suggested birdwatching stops. Ask about recent sightings before choosing a trail.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28991,9 +28991,9 @@
       {
         "location": "Khao Sam Roi Yot National Park",
         "country": "Thailand",
-        "latitude": 12.12838,
-        "longitude": 99.9544,
-        "description": "Sightings of pied kingfishers are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "latitude": 12.24436,
+        "longitude": 99.9328,
+        "description": "Sightings of pied kingfishers are opportunistic. The pin marks the Bueng Bua boardwalk area. Scan the open water and reed edges of the freshwater marsh with binoculars. Check boardwalk access before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29037,9 +29037,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of stork-billed kingfishers are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of stork-billed kingfishers are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29047,9 +29047,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of stork-billed kingfishers are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of stork-billed kingfishers are opportunistic. The pin marks the visitor centre, one of the park’s suggested birdwatching stops. Ask about recent sightings before choosing a trail.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29057,9 +29057,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of stork-billed kingfishers are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of stork-billed kingfishers are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29067,9 +29067,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of stork-billed kingfishers are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "Sightings of stork-billed kingfishers are opportunistic. Ask at the marked park headquarters which elevation suits this bird. If heading for the Kew Mae Pan trail, check seasonal closures and local guide requirements.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29077,9 +29077,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of stork-billed kingfishers are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of stork-billed kingfishers are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29089,7 +29089,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of stork-billed kingfishers are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of stork-billed kingfishers are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29097,9 +29097,9 @@
       {
         "location": "Khao Sam Roi Yot National Park",
         "country": "Thailand",
-        "latitude": 12.12838,
-        "longitude": 99.9544,
-        "description": "Sightings of stork-billed kingfishers are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "latitude": 12.24436,
+        "longitude": 99.9328,
+        "description": "Sightings of stork-billed kingfishers are opportunistic. The pin marks the Bueng Bua boardwalk area. Scan the open water and reed edges of the freshwater marsh with binoculars. Check boardwalk access before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -30137,7 +30137,7 @@
           "country": "Thailand",
           "latitude": 15.6,
           "longitude": 99.28,
-          "description": "Green peafowl live in the sanctuary’s forest. Public access is limited. Ask rangers which trails are open and treat any sighting as a chance encounter. The pin is a general sanctuary reference.",
+          "description": "Green peafowl are regularly seen from observation towers overlooking riverside clearings. Ask at headquarters which towers are open. The pin is a general sanctuary reference.",
           "ethicsNote": "Keep away from nesting and roosting sites.",
           "possibleMonths": [],
           "bestMonths": [],
@@ -30148,9 +30148,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of green peafowl are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "Sightings of green peafowl are opportunistic. Ask at the marked park headquarters which elevation suits this bird. If heading for the Kew Mae Pan trail, check seasonal closures and local guide requirements.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32523,9 +32523,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of common flamebacks are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of common flamebacks are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32533,9 +32533,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of common flamebacks are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of common flamebacks are opportunistic. The pin marks the visitor centre, one of the park’s suggested birdwatching stops. Ask about recent sightings before choosing a trail.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32543,9 +32543,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of common flamebacks are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of common flamebacks are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32553,9 +32553,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of common flamebacks are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "Sightings of common flamebacks are opportunistic. Ask at the marked park headquarters which elevation suits this bird. If heading for the Kew Mae Pan trail, check seasonal closures and local guide requirements.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32563,9 +32563,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of common flamebacks are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of common flamebacks are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32575,7 +32575,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of common flamebacks are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of common flamebacks are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32585,7 +32585,7 @@
         "country": "Thailand",
         "latitude": 12.12838,
         "longitude": 99.9544,
-        "description": "Sightings of common flamebacks are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "description": "Sightings of common flamebacks are opportunistic. The pin marks park headquarters. The coastal trails and freshwater marsh have separate access points.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32595,7 +32595,7 @@
         "country": "Thailand",
         "latitude": 14.37454,
         "longitude": 99.14485,
-        "description": "Sightings of common flamebacks are opportunistic. The pin is at the visitor centre. The public waterfall trail provides access to forest edges and streams.",
+        "description": "Sightings of common flamebacks are opportunistic. From the visitor centre marked here, the waterfall trail follows the stream through forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32613,22 +32613,22 @@
         {
           "location": "Khao Yai National Park",
           "country": "Thailand",
-          "latitude": 14.44,
-          "longitude": 101.37,
+          "latitude": 14.43934,
+          "longitude": 101.37231,
           "description": "Greater flamebacks occur in the park's forest and wooded clearings.",
           "ethicsNote": "Look for their contrasting golden back and patterned head from authorised tracks with a guide; leave nesting and roost trees alone.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of greater flamebacks are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of greater flamebacks are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32636,9 +32636,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of greater flamebacks are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of greater flamebacks are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32646,9 +32646,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of greater flamebacks are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "Sightings of greater flamebacks are opportunistic. Ask at the marked park headquarters which elevation suits this bird. If heading for the Kew Mae Pan trail, check seasonal closures and local guide requirements.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32656,9 +32656,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of greater flamebacks are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of greater flamebacks are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32668,7 +32668,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of greater flamebacks are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of greater flamebacks are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32678,7 +32678,7 @@
         "country": "Thailand",
         "latitude": 12.12838,
         "longitude": 99.9544,
-        "description": "Sightings of greater flamebacks are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "description": "Sightings of greater flamebacks are opportunistic. The pin marks park headquarters. The coastal trails and freshwater marsh have separate access points.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32688,7 +32688,7 @@
         "country": "Thailand",
         "latitude": 14.37454,
         "longitude": 99.14485,
-        "description": "Sightings of greater flamebacks are opportunistic. The pin is at the visitor centre. The public waterfall trail provides access to forest edges and streams.",
+        "description": "Sightings of greater flamebacks are opportunistic. From the visitor centre marked here, the waterfall trail follows the stream through forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32706,22 +32706,22 @@
         {
           "location": "Khao Yai National Park",
           "country": "Thailand",
-          "latitude": 14.44,
-          "longitude": 101.37,
+          "latitude": 14.43934,
+          "longitude": 101.37231,
           "description": "This large, threatened woodpecker occurs in mature forest and can be very difficult to locate.",
           "ethicsNote": "Listen naturally from permitted trails, use an experienced guide and never lure birds with recorded calls or approach nesting trees.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Unlikely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of great slaty woodpeckers are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of great slaty woodpeckers are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32729,9 +32729,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of great slaty woodpeckers are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of great slaty woodpeckers are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32741,7 +32741,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of great slaty woodpeckers are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of great slaty woodpeckers are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32848,10 +32848,10 @@
         {
           "location": "Koh Tao",
           "country": "Thailand",
-          "latitude": 10.09,
-          "longitude": 99.84,
-          "description": "Both green and hawksbill turtles occur around Koh Tao’s reefs. A responsible dive or snorkel may encounter green turtles feeding or resting.",
-          "ethicsNote": "Never chase a turtle or block its route to the surface; avoid crowded encounters.",
+          "latitude": 10.0656,
+          "longitude": 99.8322,
+          "description": "Look for green turtles grazing on algae across the reef at Shark Bay on the south side of Koh Tao. They can be seen while snorkelling.",
+          "ethicsNote": "Give turtles space to feed and surface. Never chase or touch them, and keep fins clear of coral.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
           "likelihood": "Reasonable",
@@ -33006,13 +33006,13 @@
         {
           "location": "Koh Tao",
           "country": "Thailand",
-          "latitude": 10.09,
-          "longitude": 99.84,
-          "description": "Hawksbill turtles can be found feeding among reef crevices or resting beneath coral ledges. They are not guaranteed on any individual dive.",
-          "ethicsNote": "Observe without approaching the reef too closely, chasing the turtle or blocking its ascent.",
+          "latitude": 10.0656,
+          "longitude": 99.8322,
+          "description": "Divers have recorded hawksbills at Shark Bay, marked here, as well as White Rock and Hin Wong. Look for them feeding among reef crevices.",
+          "ethicsNote": "Give turtles space to feed and surface. Never chase or touch them, and keep fins clear of coral.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -34587,8 +34587,8 @@
           "country": "Thailand",
           "latitude": 13.731,
           "longitude": 100.541,
-          "description": "Large free-ranging Asian water monitors frequently patrol the lake margins and lawns. An unusually accessible urban wildlife encounter, possible throughout the year.",
-          "ethicsNote": "Do not feed the lizards, bait them with fish or approach their water exits; observe quietly from paths.",
+          "description": "Watch the lake from the surrounding paths. Asian water monitors often swim with just their heads above water or bask on the grassy banks.",
+          "ethicsNote": "Give lizards room to leave the water. Keep your distance and never offer food.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
           "likelihood": "Very Likely",
@@ -34624,9 +34624,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of Asian water monitors are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of Asian water monitors are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34634,9 +34634,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of Asian water monitors are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of Asian water monitors are opportunistic. The pin marks the visitor centre. Check which forest trails need a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34644,9 +34644,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of Asian water monitors are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of Asian water monitors are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34654,9 +34654,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of Asian water monitors are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of Asian water monitors are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34666,7 +34666,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of Asian water monitors are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of Asian water monitors are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34676,7 +34676,7 @@
         "country": "Thailand",
         "latitude": 14.37454,
         "longitude": 99.14485,
-        "description": "Sightings of Asian water monitors are opportunistic. The pin is at the visitor centre. The public waterfall trail provides access to forest edges and streams.",
+        "description": "Sightings of Asian water monitors are opportunistic. From the visitor centre marked here, the waterfall trail follows the stream through forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35198,25 +35198,25 @@
         {
           "location": "Khao Sok National Park",
           "country": "Thailand",
-          "latitude": 8.92,
-          "longitude": 98.53,
-          "description": "Tokay geckos occur in the rainforest and around buildings, where they may be heard calling after dark.",
+          "latitude": 8.91577,
+          "longitude": 98.52792,
+          "description": "Listen for the loud two-part call of tokay geckos after dark around Khao Sok village. They can be easier to hear than to spot on walls and at forest edges.",
           "ethicsNote": "Search for them with a local guide on permitted night walks or observe animals near accommodation without disturbing them. Never capture or handle geckos; the species is heavily traded.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Likely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
         {
           "location": "Kaeng Krachan National Park",
           "country": "Thailand",
-          "latitude": 12.79,
-          "longitude": 99.45,
+          "latitude": 12.79876,
+          "longitude": 99.45386,
           "description": "Large tokay geckos inhabit the forest and are sometimes visible around park buildings at night.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": [],
           "ethicsNote": "Observe from permitted public areas, minimise lighting and never reach into crevices or remove a gecko."
@@ -35224,9 +35224,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of tokay geckos are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Listen for the male’s repeated “to-kay” call after dark where evening access is permitted. The pin marks the visitor centre. Check which forest trails need a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35234,9 +35234,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of tokay geckos are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "Listen for the male’s repeated “to-kay” call after dark where evening access is permitted. The pin marks park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35244,9 +35244,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of tokay geckos are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Listen for the male’s repeated “to-kay” call after dark where evening access is permitted. The pin marks Huai Luek, where guided drives take place in the afternoon. An encounter on a drive is a chance event.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35256,7 +35256,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of tokay geckos are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Listen for the male’s repeated “to-kay” call after dark where evening access is permitted. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35266,7 +35266,7 @@
         "country": "Thailand",
         "latitude": 12.12838,
         "longitude": 99.9544,
-        "description": "Sightings of tokay geckos are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "description": "Listen for the male’s repeated “to-kay” call after dark where evening access is permitted. The pin marks park headquarters. The coastal trails and freshwater marsh have separate access points.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35276,7 +35276,7 @@
         "country": "Thailand",
         "latitude": 14.37454,
         "longitude": 99.14485,
-        "description": "Sightings of tokay geckos are opportunistic. The pin is at the visitor centre. The public waterfall trail provides access to forest edges and streams.",
+        "description": "Listen for the male’s repeated “to-kay” call after dark where evening access is permitted. From the visitor centre marked here, the waterfall trail follows the stream through forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35332,9 +35332,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of common house geckos are opportunistic. Look on outside walls near lights where evening access is permitted. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of common house geckos are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung. Look for geckos on lit walls where evening access is allowed.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35342,9 +35342,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of common house geckos are opportunistic. Look on outside walls near lights where evening access is permitted. Ask about access around the visitor centre before staying late. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of common house geckos are opportunistic. The pin marks the visitor centre. Check which forest trails need a guide. Look for geckos on lit walls where evening access is allowed.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35352,9 +35352,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of common house geckos are opportunistic. Look on outside walls near lights where evening access is permitted. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of common house geckos are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters. Look for geckos on lit walls where evening access is allowed.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35364,7 +35364,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of common house geckos are opportunistic. Look on outside walls near lights where evening access is permitted. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of common house geckos are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River. Look for geckos on lit walls where evening access is allowed.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35760,22 +35760,22 @@
         {
           "location": "Khao Yai National Park",
           "country": "Thailand",
-          "latitude": 14.44,
-          "longitude": 101.37,
+          "latitude": 14.43934,
+          "longitude": 101.37231,
           "description": "Reticulated pythons are among the three python species recorded in this extensive forest park. Encounters are sporadic even when visiting with a knowledgeable guide.",
           "ethicsNote": "Follow permitted park routes and never disturb resting snakes.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Unlikely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of reticulated pythons are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of reticulated pythons are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35783,9 +35783,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of reticulated pythons are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of reticulated pythons are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35793,9 +35793,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of reticulated pythons are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of reticulated pythons are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35805,7 +35805,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of reticulated pythons are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of reticulated pythons are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35815,7 +35815,7 @@
         "country": "Thailand",
         "latitude": 14.37454,
         "longitude": 99.14485,
-        "description": "Sightings of reticulated pythons are opportunistic. The pin is at the visitor centre. The public waterfall trail provides access to forest edges and streams.",
+        "description": "Sightings of reticulated pythons are opportunistic. From the visitor centre marked here, the waterfall trail follows the stream through forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35846,13 +35846,13 @@
         {
           "location": "Khao Yai National Park",
           "country": "Thailand",
-          "latitude": 14.44,
-          "longitude": 101.37,
+          "latitude": 14.43934,
+          "longitude": 101.37231,
           "description": "Burmese pythons are recorded in the park's forests, but are secretive and rarely encountered on ordinary visits.",
           "ethicsNote": "A guided visit provides an ethical opportunity to see a wild snake without disturbing it. Do not search beneath logs or ask guides to capture animals.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Unlikely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -35861,7 +35861,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of Burmese pythons are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of Burmese pythons are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36017,22 +36017,22 @@
         {
           "location": "Khao Yai National Park",
           "country": "Thailand",
-          "latitude": 14.44,
-          "longitude": 101.37,
+          "latitude": 14.43934,
+          "longitude": 101.37231,
           "description": "The northern king cobra (Ophiophagus hannah) is recorded in this forest park but is seldom seen. A natural encounter is a rare bonus on a guided visit, not an expected attraction.",
           "ethicsNote": "Keep well away, follow your guide's instructions and reject any staged display, handling or attempt to provoke a hooding response.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Very Unlikely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of northern king cobras are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of northern king cobras are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36040,9 +36040,9 @@
       {
         "location": "Doi Inthanon National Park",
         "country": "Thailand",
-        "latitude": 18.54,
-        "longitude": 98.52,
-        "description": "Sightings of northern king cobras are opportunistic. Public routes cover several elevations, from foothill forest and streams to cloud forest near the summit. The pin is a broad reference.",
+        "latitude": 18.5367,
+        "longitude": 98.5218,
+        "description": "Sightings of northern king cobras are opportunistic. The pin marks park headquarters. Ask about current trail access and which elevations to visit before heading up to the summit.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36050,9 +36050,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of northern king cobras are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of northern king cobras are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36062,7 +36062,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of northern king cobras are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of northern king cobras are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36072,7 +36072,7 @@
         "country": "Thailand",
         "latitude": 12.12838,
         "longitude": 99.9544,
-        "description": "Sightings of northern king cobras are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "description": "Sightings of northern king cobras are opportunistic. The pin marks park headquarters. The coastal trails and freshwater marsh have separate access points.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36082,7 +36082,7 @@
         "country": "Thailand",
         "latitude": 14.37454,
         "longitude": 99.14485,
-        "description": "Sightings of northern king cobras are opportunistic. The pin is at the visitor centre. The public waterfall trail provides access to forest edges and streams.",
+        "description": "Sightings of northern king cobras are opportunistic. From the visitor centre marked here, the waterfall trail follows the stream through forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36386,35 +36386,35 @@
         {
           "location": "Khao Yai National Park",
           "country": "Thailand",
-          "latitude": 14.44,
-          "longitude": 101.37,
+          "latitude": 14.43934,
+          "longitude": 101.37231,
           "description": "This green arboreal pit viper is recorded in Khao Yai, where its colour makes it difficult to distinguish from foliage. Guided forest excursions offer an occasional chance to spot one.",
           "ethicsNote": "Do not touch vegetation near a snake, reposition it or use flash repeatedly at close range.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Unlikely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
         {
           "location": "Doi Inthanon National Park",
           "country": "Thailand",
-          "latitude": 18.54,
-          "longitude": 98.52,
+          "latitude": 18.5367,
+          "longitude": 98.5218,
           "description": "The species is recorded in Doi Inthanon, although lower forested elevations are more suitable than its cold summit. A sighting is unpredictable, and it may be confused with other green pit vipers.",
           "ethicsNote": "Only use permitted trails and photograph from a safe distance without handling wildlife.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Unlikely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of white-lipped pit vipers are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of white-lipped pit vipers are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36422,9 +36422,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of white-lipped pit vipers are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of white-lipped pit vipers are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36434,7 +36434,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of white-lipped pit vipers are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of white-lipped pit vipers are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36876,9 +36876,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of Wallace's flying frogs are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of Wallace's flying frogs are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43291,8 +43291,8 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
+        "latitude": 14.43934,
+        "longitude": 101.37231,
         "description": "Sambar feed near grasslands, forest edges and clearings. Park rangers list them as one of the animals seen on the official night safari. They can also be encountered in daylight.",
         "possibleMonths": [
           1,
@@ -43385,9 +43385,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of sambar deer are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of sambar deer are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43395,9 +43395,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of sambar deer are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of sambar deer are opportunistic. Boat trips on Cheow Lan Lake offer views of the forest edge. The pin marks the separate headquarters area near Khao Sok village. Confirm the meeting point with your guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43405,9 +43405,9 @@
       {
         "location": "Kui Buri National Park",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Sightings of sambar deer are opportunistic. Public wildlife viewing operates from designated areas with local guides. The pin is an approximate visitor reference.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Sightings of sambar deer are opportunistic. The pin marks the Huai Luek wildlife viewing area. Local guides run afternoon drives here, about 16 km from park headquarters.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43417,7 +43417,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of sambar deer are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of sambar deer are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43600,9 +43600,9 @@
       {
         "location": "Kui Buri National Park, wildlife viewing area",
         "country": "Thailand",
-        "latitude": 12.139,
-        "longitude": 99.646,
-        "description": "Wild gaur come into view on grassland and forest edges in the park’s wildlife-viewing area. Authorized drives also look for elephants. Gaur movements vary, even when the viewing route is open.",
+        "latitude": 12.13884,
+        "longitude": 99.64644,
+        "description": "Look for gaur where the grassland meets the forest. The herds move between clearings. Join an afternoon drive at Huai Luek, about 16 km north of park headquarters.",
         "possibleMonths": [
           1,
           2,
@@ -43681,9 +43681,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of gaur are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of gaur are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43691,9 +43691,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of gaur are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of gaur are opportunistic. The pin marks the visitor centre. Check which forest trails need a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43701,9 +43701,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of gaur are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of gaur are opportunistic. Boat trips on Cheow Lan Lake offer views of the forest edge. The pin marks the separate headquarters area near Khao Sok village. Confirm the meeting point with your guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43713,7 +43713,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of gaur are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of gaur are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43857,9 +43857,9 @@
       {
         "location": "Khao Sam Roi Yot National Park",
         "country": "Thailand",
-        "latitude": 12.12838,
-        "longitude": 99.9544,
-        "description": "Sightings of spot-billed pelicans are opportunistic. The public wetland boardwalk, headland and limestone trails are separate visitor areas. The pin marks the park headquarters.",
+        "latitude": 12.24436,
+        "longitude": 99.9328,
+        "description": "Sightings of spot-billed pelicans are opportunistic. The pin marks the Bueng Bua boardwalk area. Scan the open water and reed edges of the freshwater marsh with binoculars. Check boardwalk access before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43920,9 +43920,9 @@
       {
         "location": "Kaeng Krachan National Park",
         "country": "Thailand",
-        "latitude": 12.799,
-        "longitude": 99.454,
-        "description": "Sightings of smooth-coated otters are opportunistic. Kaeng Krachan’s public routes reach different forest elevations. Check which road sections are open and whether a guide is required. The pin is a general visitor reference.",
+        "latitude": 12.79876,
+        "longitude": 99.45386,
+        "description": "Sightings of smooth-coated otters are opportunistic. The pin marks Ban Krang campsite. Check seasonal road closures before travelling into the forest towards Phanoen Thung.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43930,9 +43930,9 @@
       {
         "location": "Khao Yai National Park",
         "country": "Thailand",
-        "latitude": 14.439,
-        "longitude": 101.372,
-        "description": "Sightings of smooth-coated otters are opportunistic. Ask the visitor centre which signed trails or guided routes reach suitable forest, grassland or water. The pin is approximate.",
+        "latitude": 14.43934,
+        "longitude": 101.37231,
+        "description": "Sightings of smooth-coated otters are opportunistic. The pin marks the visitor centre. Check which forest trails need a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43940,9 +43940,9 @@
       {
         "location": "Khao Sok National Park",
         "country": "Thailand",
-        "latitude": 8.92,
-        "longitude": 98.53,
-        "description": "Sightings of smooth-coated otters are opportunistic. The headquarters trails and the Cheow Lan Lake boat area are separate visitor sectors. Check which documented route suits the species. The pin is a general visitor reference.",
+        "latitude": 8.91577,
+        "longitude": 98.52792,
+        "description": "Sightings of smooth-coated otters are opportunistic. The pin marks park headquarters near Khao Sok village. Trips on Cheow Lan Lake start in a separate part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -43952,7 +43952,7 @@
         "country": "Thailand",
         "latitude": 15.6,
         "longitude": 99.28,
-        "description": "Sightings of smooth-coated otters are opportunistic. Public access is limited to designated visitor areas, so check locally which trails are open. The pin is a broad reference.",
+        "description": "Sightings of smooth-coated otters are opportunistic. The pin gives a general location for the sanctuary. Ask at headquarters about access to the trails and observation towers near the Thap Salao River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null

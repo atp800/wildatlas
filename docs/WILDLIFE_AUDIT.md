@@ -6,6 +6,22 @@ not a live feed or a certification of every claim.
 
 ## What changed
 
+- Reviewed all 177 Thai listings. Matched 172 scientific names against park
+  checklists. The other five cover two turtles at Koh Tao, water monitors in
+  Bangkok, porcupines at Lam Ta Khong and the countrywide house gecko entry.
+  Updated 175 listings, including 130 coordinate changes. Many of these refine
+  a shared visitor centre or campsite position. The Huai Kha Khaeng pin remains
+  approximate. Both Koh Tao pins now mark Shark Bay, inside the original
+  regional observation searches.
+- Removed ten ratings where evidence for visitor encounter frequency was
+  limited. Kept the great hornbill rating at Khao Yai based on the park's
+  account of frequent sightings and reports of almost daily sightings around
+  headquarters. The register records access and species evidence separately
+  where their geographic scope differs. Exact viewing odds, year-round
+  availability and individual welfare claims still need local evidence.
+  See the [park bird guide](https://www.khaoyainationalpark.com/en/discover/fauna/birds)
+  and [Khao Yai visitor guide](https://www.thainationalparks.com/khao-yai-national-park).
+
 - Checked 501 US listings across 31 National Park Service units against
   approved records marked present. The register gives the scientific name
   and park-wide abundance category for each match. These categories describe
@@ -118,8 +134,8 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 1,307 active rows.
-  Another 1,758 active rows still need a scoped follow-up.
+- **Claim checked** identifies the scope of the follow-up review for 1,484 active rows.
+  Another 1,581 active rows still need a scoped follow-up.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a
