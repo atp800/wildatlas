@@ -1,10 +1,28 @@
 # Wildlife map review, 30 December 2026
 
-The [location register](wildlife-audit.csv) covers 3,065 active listings for 720 animals
-and events. The last 27 rows record exclusions. This is a snapshot of the review,
+The [location register](wildlife-audit.csv) covers 3,064 active listings for 720 animals
+and events. The last 28 rows record exclusions. This is a snapshot of the review,
 not a live feed or a certification of every claim.
 
 ## What changed
+
+- Reviewed 225 Australian listings. Updated 213 active entries, including
+  166 pin positions, and removed six encounter ratings. Most location changes
+  identify a public starting point shared by several species. Local guides
+  specifically describe platypus viewing on the Carnarvon Gorge Nature Trail
+  and koalas around the Noosa headland day-use area.
+  [Carnarvon Gorge](https://parks.qld.gov.au/parks/carnarvon-gorge/journeys/nature-trail)
+  and [Noosa](https://parks.qld.gov.au/parks/noosa/things-to-do).
+- Matched 182 Queensland entries by scientific name. The register records
+  the number of records and the last sighting date in the park checklist
+  snapshot. Records can include repeat observations of the same animal and
+  cover inaccessible areas. Visitor encounter rates require separate evidence.
+  [Queensland species data](https://wetlandinfo.detsi.qld.gov.au/wetlands/facts-maps/get-mapping-help/metadata/species/).
+- Excluded the eastern quoll at Green Patch. Booderee's breeding report
+  describes a fenced population at the botanic gardens. Earlier releases and
+  the regional observation search leave the status of free-ranging quolls at
+  Green Patch unresolved. The register preserves the original search and
+  the park's report. [Booderee conservation programme](https://booderee.gov.au/news/eastern-quolls-breeding-booderee/).
 
 - Reviewed all 177 Thai listings. Matched 172 scientific names against park
   checklists. The other five cover two turtles at Koh Tao, water monitors in
@@ -134,8 +152,8 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 1,484 active rows.
-  Another 1,581 active rows still need a scoped follow-up.
+- **Claim checked** identifies the scope of the follow-up review for 1,708 active rows.
+  Another 1,356 active rows still need a scoped follow-up, including 127 in Australia.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a
@@ -163,7 +181,8 @@ issue. The boxes extend approximately 7 km or 17 km north, south, east and west
 of each pin. They may cross borders, park boundaries and coastlines.
 
 - **GBIF regional** means the returned sample species matched the searched
-  binomial and the species facet had one key. Of 1,147 matches, 73 had records
+  binomial and the species facet had one key. Of the original 1,147 matches
+  (including the excluded Booderee quoll), 73 had records
   in only one year. The search checks species names only. Subspecies, wild
   status, observer identification, seasonal patterns and visitor access need
   separate checks. The results may include captive animals.

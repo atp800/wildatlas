@@ -467,9 +467,9 @@
       {
         "location": "Booderee National Park",
         "country": "Australia",
-        "latitude": -35.138,
-        "longitude": 150.722,
-        "description": "Parks Australia records this species at Booderee. Use designated woodland tracks or coastal viewpoints as appropriate. The pin marks the Green Patch visitor area.",
+        "latitude": -35.15194,
+        "longitude": 150.76142,
+        "description": "Scan the ocean for blows from the historic Cape St George lighthouse at the end of Stoney Creek Road. The northbound humpback migration usually passes in June and early July.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12618,7 +12618,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of red kangaroos are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of red kangaroos are opportunistic. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12677,7 +12677,7 @@
         "country": "Australia",
         "latitude": -41.149,
         "longitude": 146.603,
-        "description": "Forester kangaroos are Tasmania’s eastern greys. The lawns near the visitor centre are particularly good at dusk, when the much larger kangaroos graze alongside wallabies and pademelons. Watch from the edge of the grass.",
+        "description": "Forester kangaroos are Tasmania’s eastern grey kangaroos. Scan the grass near the Springlawn visitor centre at dusk, when they graze alongside wallabies and pademelons.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": "Very Likely",
@@ -12716,7 +12716,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of eastern grey kangaroos are opportunistic. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of eastern grey kangaroos are opportunistic. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12724,9 +12724,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of eastern grey kangaroos are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of eastern grey kangaroos are opportunistic. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12734,9 +12734,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of eastern grey kangaroos are opportunistic. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Sightings of eastern grey kangaroos are opportunistic. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12744,9 +12744,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of eastern grey kangaroos are opportunistic. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide. The pin is a general visitor reference.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of eastern grey kangaroos are opportunistic. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12756,7 +12756,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of eastern grey kangaroos are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of eastern grey kangaroos are opportunistic. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12840,7 +12840,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of western grey kangaroos are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of western grey kangaroos are opportunistic. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12860,7 +12860,7 @@
         "country": "Australia",
         "latitude": -41.149,
         "longitude": 146.603,
-        "description": "Bennett’s wallaby is the Tasmanian form of the red-necked wallaby. Look for the rusty wash across the shoulders of animals grazing close to the bush at dusk.",
+        "description": "Look along the bush edge at Springlawn around dusk. Bennett’s wallabies often graze here with the larger Forester kangaroos and smaller pademelons.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": "Very Likely",
@@ -12873,7 +12873,8 @@
         "country": "Australia",
         "latitude": -42.58,
         "longitude": 148.064,
-        "description": "Bennett’s wallabies feed around the grassy margins of Darlington. Look for the black nose and dark paws. Let them forage naturally and keep picnic scraps out of reach.",
+        "description": "Bennett’s wallabies graze around the grassy edges of Darlington. Look for their dark paws and black noses.",
+        "ethicsNote": "Stay at least two metres from wildlife, leave a clear path and never touch or feed the animals.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": "Very Likely",
@@ -12885,7 +12886,8 @@
         "country": "Australia",
         "latitude": -43.356,
         "longitude": 147.328,
-        "description": "Most Bennett’s wallabies here are brown, but a few are strikingly white. A white sighting takes luck. Search from the public tracks around the bay and respect private gardens, even when a wallaby is clearly visible inside.",
+        "description": "Most Bennett’s wallabies around Adventure Bay are brown. Look from public paths near the Fluted Cape entrance at dusk for the occasional white individual. The pin marks the wider bay area.",
+        "ethicsNote": "Respect private gardens and paddocks and give wallabies room to move away.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": "Reasonable",
@@ -12895,9 +12897,9 @@
       {
         "location": "Bunya Mountains National Park",
         "country": "Australia",
-        "latitude": -26.8583,
-        "longitude": 151.6061,
-        "description": "Sightings of red-necked wallabies are opportunistic. Use the public trails through rainforest and grassy openings around the visitor precincts. The marker is approximate.",
+        "latitude": -26.88052,
+        "longitude": 151.59722,
+        "description": "Look for red-necked wallabies grazing on the grassy openings around Dandabah. The pin marks the Dandabah camping area near the picnic grounds and rainforest walks.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12905,9 +12907,9 @@
       {
         "location": "Conondale National Park",
         "country": "Australia",
-        "latitude": -26.63944,
-        "longitude": 152.64972,
-        "description": "Sightings of red-necked wallabies are opportunistic. Booloumba Creek is a starting point for designated forest walks. Check road and creek crossings before travelling. The pin is a general visitor reference.",
+        "latitude": -26.64479,
+        "longitude": 152.64836,
+        "description": "Sightings of red-necked wallabies are opportunistic. The pin marks the Booloumba Creek day-use area. Access requires a high-clearance 4WD. Check creek crossings before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12915,9 +12917,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of red-necked wallabies are opportunistic. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Sightings of red-necked wallabies are opportunistic. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12959,9 +12961,9 @@
       {
         "location": "Dinden National Park",
         "country": "Australia",
-        "latitude": -16.97111,
-        "longitude": 145.63972,
-        "description": "Sightings of agile wallabies are opportunistic. Tracks from the Davies Creek area visit granite country, woodland and creek gullies. The marker is approximate.",
+        "latitude": -17.01708,
+        "longitude": 145.58514,
+        "description": "Sightings of agile wallabies are opportunistic. The pin marks the Upper Davies Creek camping area. Check road conditions and access before travelling. Rangers recommend a 4WD or high-clearance vehicle.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12969,9 +12971,9 @@
       {
         "location": "Conway National Park",
         "country": "Australia",
-        "latitude": -20.41371,
-        "longitude": 148.81636,
-        "description": "Sightings of agile wallabies are opportunistic. Public routes cross coastal forest and woodland. The pin is a broad reference for the park.",
+        "latitude": -20.28571,
+        "longitude": 148.78873,
+        "description": "Sightings of agile wallabies are opportunistic. The pin marks the Coral Beach track near Shute Harbour. The walk passes through coastal forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13007,16 +13009,16 @@
         "ethicsNote": "Keep picnic food sealed so animals continue browsing the surrounding vegetation.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Reasonable",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
       {
         "location": "Lamington National Park",
         "country": "Australia",
-        "latitude": -28.24,
-        "longitude": 153.14,
-        "description": "Sightings of swamp wallabies are opportunistic. Green Mountains and Binna Burra give visitors access to different stretches of rainforest, streams and forest edge. The marker is approximate.",
+        "latitude": -28.22978,
+        "longitude": 153.13259,
+        "description": "Sightings of swamp wallabies are opportunistic. Look for movement at the edge of thick undergrowth. The pin marks the Green Mountains camping area near O’Reilly’s. Binna Burra has a separate approach road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13024,9 +13026,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of swamp wallabies are opportunistic. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat. The pin is a general visitor reference.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of swamp wallabies are opportunistic. Look for movement at the edge of thick undergrowth. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13036,7 +13038,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of swamp wallabies are opportunistic. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of swamp wallabies are opportunistic. Look for movement at the edge of thick undergrowth. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13044,9 +13046,9 @@
       {
         "location": "Bunya Mountains National Park",
         "country": "Australia",
-        "latitude": -26.8583,
-        "longitude": 151.6061,
-        "description": "Sightings of swamp wallabies are opportunistic. Use the public trails through rainforest and grassy openings around the visitor precincts. The marker is approximate.",
+        "latitude": -26.88052,
+        "longitude": 151.59722,
+        "description": "Sightings of swamp wallabies are opportunistic. Look for movement at the edge of thick undergrowth. The pin marks the Dandabah camping area near the picnic grounds and rainforest walks.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13054,9 +13056,9 @@
       {
         "location": "Noosa National Park",
         "country": "Australia",
-        "latitude": -26.385,
-        "longitude": 153.102,
-        "description": "Sightings of swamp wallabies are opportunistic. The headland is a public starting point for coastal and forest walks. Park records cover several sections. The pin is a general visitor reference.",
+        "latitude": -26.38193,
+        "longitude": 153.09903,
+        "description": "Sightings of swamp wallabies are opportunistic. Look for movement at the edge of thick undergrowth. The pin marks the start of the headland walks. Park records also cover other sections of Noosa.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13064,9 +13066,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of swamp wallabies are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of swamp wallabies are opportunistic. Look for movement at the edge of thick undergrowth. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13074,9 +13076,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of swamp wallabies are opportunistic. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Sightings of swamp wallabies are opportunistic. Look for movement at the edge of thick undergrowth. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13084,9 +13086,9 @@
       {
         "location": "Paluma Range National Park",
         "country": "Australia",
-        "latitude": -19.09195,
-        "longitude": 146.30028,
-        "description": "Sightings of swamp wallabies are opportunistic. Check which signed public routes reach suitable forest or creek habitat. The park pin is approximate.",
+        "latitude": -18.98006,
+        "longitude": 146.25606,
+        "description": "Sightings of swamp wallabies are opportunistic. Look for movement at the edge of thick undergrowth. The pin marks the Big Crystal Creek camping area. The nearby picnic grounds overlook Paradise Waterhole.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13094,9 +13096,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of swamp wallabies are opportunistic. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide. The pin is a general visitor reference.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of swamp wallabies are opportunistic. Look for movement at the edge of thick undergrowth. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13364,9 +13366,9 @@
       {
         "location": "Lamington National Park",
         "country": "Australia",
-        "latitude": -28.24,
-        "longitude": 153.14,
-        "description": "Sightings of koalas are opportunistic. Green Mountains and Binna Burra give visitors access to different stretches of rainforest, streams and forest edge. The marker is approximate.",
+        "latitude": -28.22978,
+        "longitude": 153.13259,
+        "description": "Sightings of koalas are opportunistic. Scan the forks of eucalypts from the trail. The pin marks the Green Mountains camping area near O’Reilly’s. Binna Burra has a separate approach road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13374,9 +13376,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of koalas are opportunistic. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat. The pin is a general visitor reference.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of koalas are opportunistic. Scan the forks of eucalypts from the trail. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13386,7 +13388,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of koalas are opportunistic. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of koalas are opportunistic. Scan the forks of eucalypts from the trail. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13394,9 +13396,9 @@
       {
         "location": "Eungella National Park",
         "country": "Australia",
-        "latitude": -21.168,
-        "longitude": 148.505,
-        "description": "Sightings of koalas are opportunistic. Broken River is a good starting point for creek and rainforest trails. The pin is a visitor reference.",
+        "latitude": -21.16806,
+        "longitude": 148.50583,
+        "description": "Sightings of koalas are opportunistic. Scan the forks of eucalypts from the trail. The pin marks the Broken River picnic area, a starting point for walks beside the river and through rainforest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13404,9 +13406,9 @@
       {
         "location": "Noosa National Park",
         "country": "Australia",
-        "latitude": -26.385,
-        "longitude": 153.102,
-        "description": "Sightings of koalas are opportunistic. The headland is a public starting point for coastal and forest walks. Park records cover several sections. The pin is a general visitor reference.",
+        "latitude": -26.38193,
+        "longitude": 153.09903,
+        "description": "Rangers often spot koalas in the trees near the headland day-use area and along the walking tracks. Scan the forks of eucalypts. The pin marks the start of the headland walks. Park records also cover other sections of Noosa.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13414,9 +13416,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of koalas are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of koalas are opportunistic. Scan the forks of eucalypts from the trail. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13424,9 +13426,9 @@
       {
         "location": "Conondale National Park",
         "country": "Australia",
-        "latitude": -26.63944,
-        "longitude": 152.64972,
-        "description": "Sightings of koalas are opportunistic. Booloumba Creek is a starting point for designated forest walks. Check road and creek crossings before travelling. The pin is a general visitor reference.",
+        "latitude": -26.64479,
+        "longitude": 152.64836,
+        "description": "Sightings of koalas are opportunistic. Scan the forks of eucalypts from the trail. The pin marks the Booloumba Creek day-use area. Access requires a high-clearance 4WD. Check creek crossings before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13434,9 +13436,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of koalas are opportunistic. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Sightings of koalas are opportunistic. Scan the forks of eucalypts from the trail. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13457,8 +13459,8 @@
         "latitude": -42.58,
         "longitude": 148.064,
         "ethics": "ethical-concerns",
-        "description": "Bare-nosed wombats graze in the open around the convict settlement, often in daylight. Visitors have crowded and touched wombats for selfies, prompting an island wildlife pledge.",
-        "ethicsNote": "Keep several metres away and let them walk past freely.",
+        "description": "Bare-nosed wombats often graze in daylight on the open ground around Darlington’s historic buildings.",
+        "ethicsNote": "Stay at least two metres from wildlife, leave a clear path and never touch or feed the animals.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": "Very Likely",
@@ -13507,9 +13509,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of common wombats are opportunistic. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Girraween supports Australia’s northernmost common wombat population. Rangers say sightings are rare. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13599,7 +13601,7 @@
         "country": "Australia",
         "latitude": -42.58,
         "longitude": 148.064,
-        "description": "An overnight stay gives you a chance of seeing a devil around Darlington after the day visitors leave. These free-ranging animals were introduced as a safeguard against facial tumour disease.",
+        "description": "Tasmanian devils were introduced to Maria Island to protect a population from facial tumour disease. Overnight visitors may glimpse one around Darlington after dark.",
         "ethicsNote": "Secure rubbish, keep lights low and never use scraps to lure one closer.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -13610,11 +13612,11 @@
       {
         "location": "Mountain Valley Private Nature Reserve, Loongana, Tasmania",
         "country": "Australia",
-        "latitude": -41.411,
-        "longitude": 145.963,
+        "latitude": -41.411475,
+        "longitude": 145.973034,
         "ethics": "ethical-concerns",
-        "description": "Wild devils sometimes visit the cabins at night for food put out by the hosts. The reserve protects native habitat, but predictable feeding can change scavenging behaviour and bring animals together.",
-        "ethicsNote": "Watch from inside and never add bait of your own.",
+        "description": "Wild Tasmanian devils sometimes visit the cabins at night. Guests have reported meat being put out to attract wildlife.",
+        "ethicsNote": "Ask about feeding practices before booking. Food can draw animals into close contact. Watch from indoors and never put out bait.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": "Reasonable",
@@ -13624,9 +13626,9 @@
       {
         "location": "Cradle Mountain–Lake St Clair National Park",
         "country": "Australia",
-        "latitude": -41.636,
-        "longitude": 145.949,
-        "description": "Sightings of Tasmanian devils are opportunistic. Look for wild animals from public tracks. The pin is an approximate location reference.",
+        "latitude": -41.58347,
+        "longitude": 145.93688,
+        "description": "Sightings of Tasmanian devils are opportunistic. The pin marks the Cradle Mountain visitor centre. Ask about evening access to public tracks. Devils are most active after dark.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null,
@@ -13683,7 +13685,7 @@
         "country": "Australia",
         "latitude": -43.12,
         "longitude": 147.34,
-        "description": "On a guided night walk, check the boundary between pasture and woodland for a spotted animal with a plain tail. Eastern quolls can be sandy brown or almost black.",
+        "description": "On Bruny Island, look along the edges of woodland and pasture on a guided night outing. Eastern quolls have spotted bodies and plain tails. The pin is a general reference for North Bruny.",
         "ethicsNote": "Keep lights dim and stay on public land unless you have permission.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -13703,16 +13705,6 @@
         "experience": null,
         "links": [],
         "ethicsNote": "Keep torch beams off the animal’s face."
-      },
-      {
-        "location": "Booderee National Park",
-        "country": "Australia",
-        "latitude": -35.138,
-        "longitude": 150.722,
-        "description": "Parks Australia records this species at Booderee. Use designated woodland tracks or coastal viewpoints as appropriate. The pin marks the Green Patch visitor area.",
-        "possibleMonths": [],
-        "bestMonths": [],
-        "likelihood": null
       }
     ]
   },
@@ -13727,11 +13719,11 @@
       {
         "location": "Mountain Valley Private Nature Reserve, Loongana, Tasmania",
         "country": "Australia",
-        "latitude": -41.411,
-        "longitude": 145.963,
+        "latitude": -41.411475,
+        "longitude": 145.973034,
         "ethics": "ethical-concerns",
-        "description": "Spotted-tailed quolls sometimes come to the cabins after dark. The white markings continue onto the tail. Food provided for wildlife viewing can draw these normally solitary hunters into repeated contact with people and other animals.",
-        "ethicsNote": "Observe from indoors without offering extra food.",
+        "description": "Spotted-tailed quolls sometimes visit the cabins at night. Look for spots continuing along the tail. Guests have reported meat being put out to attract wildlife.",
+        "ethicsNote": "Ask about feeding practices before booking. Food can draw animals into close contact. Watch from indoors and never put out bait.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": "Reasonable",
@@ -13744,20 +13736,20 @@
         "latitude": -43.582,
         "longitude": 146.894,
         "ethics": "ethical-concerns",
-        "description": "Walkers occasionally encounter quolls around remote campsites on this multi-day track. The pin marks the eastern trailhead.",
-        "ethicsNote": "Some quolls have learnt to investigate campers’ supplies, so secure all food and pack out every scrap.",
+        "description": "A walker reported a spotted-tailed quoll at Granite Beach campsite on the multi-day South Coast Track. The pin marks Cockle Creek at the eastern end of the track.",
+        "ethicsNote": "Secure food at camp and pack out every scrap so wildlife cannot feed on it.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Unlikely",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
       {
         "location": "Cradle Mountain–Lake St Clair National Park",
         "country": "Australia",
-        "latitude": -41.636,
-        "longitude": 145.949,
-        "description": "Sightings of spotted-tailed quolls are opportunistic. Look for wild animals from public tracks. The pin is an approximate location reference.",
+        "latitude": -41.58347,
+        "longitude": 145.93688,
+        "description": "Sightings of spotted-tailed quolls are opportunistic. The pin marks the Cradle Mountain visitor centre. Ask rangers about recent sightings in the forest. Quolls can be difficult to spot in dense cover.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null,
@@ -13766,9 +13758,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of spotted-tailed quolls are opportunistic. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Sightings of spotted-tailed quolls are opportunistic. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13900,9 +13892,9 @@
       {
         "location": "Fern Glade Reserve, Burnie, Tasmania",
         "country": "Australia",
-        "latitude": -41.08,
-        "longitude": 145.921,
-        "description": "Pause at a quiet stretch of the Emu River and scan the surface beside overhanging vegetation.",
+        "latitude": -41.075069,
+        "longitude": 145.922059,
+        "description": "Follow the Fernglade Platypus Trail along the Emu River. Pause at quiet stretches and watch for a bill breaking the surface.",
         "ethicsNote": "Stay on the riverside path and avoid crowding a spot when another visitor finds a platypus.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -13913,9 +13905,9 @@
       {
         "location": "Heritage Park, Geeveston, Tasmania",
         "country": "Australia",
-        "latitude": -43.163,
-        "longitude": 146.926,
-        "description": "Follow the platypus walk beside the river and pause at the viewing points. Watch for small rings spreading across the quieter pools.",
+        "latitude": -43.163667,
+        "longitude": 146.923414,
+        "description": "Follow the platypus walk along the Kermandie River from Heritage Park. Look for rings spreading across quiet pools.",
         "ethicsNote": "Keep off the banks and avoid shining lights into the water.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -13926,10 +13918,10 @@
       {
         "location": "Mountain Valley Private Nature Reserve, Loongana, Tasmania",
         "country": "Australia",
-        "latitude": -41.411,
-        "longitude": 145.963,
+        "latitude": -41.411475,
+        "longitude": 145.973034,
         "description": "Guided dusk walks follow the Leven River to pools where wild platypuses forage.",
-        "ethicsNote": "This is a quiet riverside watch, separate from the reserve’s feeding of land mammals. Observe from the bank without entering the water.",
+        "ethicsNote": "Watch from the riverbank without entering the water or blocking a platypus’s route.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": "Reasonable",
@@ -13952,9 +13944,9 @@
       {
         "location": "Cradle Mountain–Lake St Clair National Park",
         "country": "Australia",
-        "latitude": -41.636,
-        "longitude": 145.949,
-        "description": "Sightings of platypuses are opportunistic. Look for wild animals from public tracks. The pin is an approximate location reference.",
+        "latitude": -41.58347,
+        "longitude": 145.93688,
+        "description": "Sightings of platypuses are opportunistic. The pin marks the Cradle Mountain visitor centre. Watch quietly for ripples in still pools along public walking tracks.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null,
@@ -13963,9 +13955,9 @@
       {
         "location": "Lamington National Park",
         "country": "Australia",
-        "latitude": -28.24,
-        "longitude": 153.14,
-        "description": "Sightings of platypuses are opportunistic. Green Mountains and Binna Burra give visitors access to different stretches of rainforest, streams and forest edge. The marker is approximate.",
+        "latitude": -28.22978,
+        "longitude": 153.13259,
+        "description": "Sightings of platypuses are opportunistic. Watch quietly for ripples in sheltered stretches of water. The pin marks the Green Mountains camping area near O’Reilly’s. Binna Burra has a separate approach road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13973,9 +13965,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of platypuses are opportunistic. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat. The pin is a general visitor reference.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of platypuses are opportunistic. Watch quietly for ripples in sheltered stretches of water. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13985,7 +13977,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of platypuses are opportunistic. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Platypuses are sometimes seen in Carnarvon Creek from the Nature Trail. Pause beside a quiet pool and watch for ripples. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -13993,9 +13985,9 @@
       {
         "location": "Conondale National Park",
         "country": "Australia",
-        "latitude": -26.63944,
-        "longitude": 152.64972,
-        "description": "Sightings of platypuses are opportunistic. Booloumba Creek is a starting point for designated forest walks. Check road and creek crossings before travelling. The pin is a general visitor reference.",
+        "latitude": -26.64479,
+        "longitude": 152.64836,
+        "description": "Sightings of platypuses are opportunistic. Watch quietly for ripples in sheltered stretches of water. The pin marks the Booloumba Creek day-use area. Access requires a high-clearance 4WD. Check creek crossings before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14003,9 +13995,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of platypuses are opportunistic. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Queensland’s wildlife guide identifies Girraween as a place to look for platypuses. Watch the creek quietly from the track. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14013,9 +14005,9 @@
       {
         "location": "Wooroonooran National Park",
         "country": "Australia",
-        "latitude": -17.441,
-        "longitude": 145.859,
-        "description": "Sightings of platypuses are opportunistic. Josephine Falls is one public starting point. Park wildlife records cover separate areas of lowland and upland rainforest. The pin is a general visitor reference.",
+        "latitude": -17.43801,
+        "longitude": 145.85903,
+        "description": "Sightings of platypuses are opportunistic. Watch quietly for ripples in sheltered stretches of water. The pin marks the start of the Josephine Falls walk. Records cover both lowland and upland parts of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14128,13 +14120,7 @@
           11,
           12
         ],
-        "bestMonths": [
-          11,
-          12,
-          1,
-          2,
-          3
-        ],
+        "bestMonths": [],
         "likelihood": "Unlikely",
         "experience": null,
         "links": []
@@ -14170,7 +14156,7 @@
         "country": "Australia",
         "latitude": -42.125,
         "longitude": 148.297,
-        "description": "Listen for leaf litter moving beside the coastal tracks in the warmer months. The local echidnas often have thick hair between their spines.",
+        "description": "Watch for echidnas foraging beside the coastal tracks in warmer weather. Tasmanian echidnas spend much of the winter inactive. The pin marks the park visitor centre.",
         "ethicsNote": "Give them space to cross the trail and keep away from any animal sheltering beneath a log.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -14181,9 +14167,9 @@
       {
         "location": "Cradle Mountain–Lake St Clair National Park",
         "country": "Australia",
-        "latitude": -41.636,
-        "longitude": 145.949,
-        "description": "Watch for an echidna searching for food beside the public walking tracks. The pin marks the wider park.",
+        "latitude": -41.58347,
+        "longitude": 145.93688,
+        "description": "Watch for an echidna searching for food beside the public walking tracks. The pin marks the Cradle Mountain visitor centre. Scan the ground beside the tracks for an echidna digging through leaf litter.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null,
@@ -14202,9 +14188,9 @@
       {
         "location": "Lamington National Park",
         "country": "Australia",
-        "latitude": -28.24,
-        "longitude": 153.14,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. Green Mountains and Binna Burra give visitors access to different stretches of rainforest, streams and forest edge. The marker is approximate.",
+        "latitude": -28.22978,
+        "longitude": 153.13259,
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin marks the Green Mountains camping area near O’Reilly’s. Binna Burra has a separate approach road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14212,9 +14198,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14224,7 +14210,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14232,9 +14218,9 @@
       {
         "location": "Bunya Mountains National Park",
         "country": "Australia",
-        "latitude": -26.8583,
-        "longitude": 151.6061,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. Use the public trails through rainforest and grassy openings around the visitor precincts. The marker is approximate.",
+        "latitude": -26.88052,
+        "longitude": 151.59722,
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin marks the Dandabah camping area near the picnic grounds and rainforest walks.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14242,9 +14228,9 @@
       {
         "location": "Noosa National Park",
         "country": "Australia",
-        "latitude": -26.385,
-        "longitude": 153.102,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The headland is a public starting point for coastal and forest walks. Park records cover several sections.",
+        "latitude": -26.38193,
+        "longitude": 153.09903,
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin marks the start of the headland walks. Park records also cover other sections of Noosa.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14252,9 +14238,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14262,9 +14248,9 @@
       {
         "location": "Conondale National Park",
         "country": "Australia",
-        "latitude": -26.63944,
-        "longitude": 152.64972,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. Booloumba Creek is a starting point for designated forest walks. Check road and creek crossings before travelling.",
+        "latitude": -26.64479,
+        "longitude": 152.64836,
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin marks the Booloumba Creek day-use area. Access requires a high-clearance 4WD. Check creek crossings before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14272,9 +14258,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14282,9 +14268,9 @@
       {
         "location": "Magnetic Island National Park",
         "country": "Australia",
-        "latitude": -19.1421,
-        "longitude": 146.8315,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. Public tracks link woodland, rocky slopes and coastal viewpoints. The pin is an island reference.",
+        "latitude": -19.17616,
+        "longitude": 146.84247,
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin marks the start of the Hawkings Point walk at Picnic Bay. The track climbs through woodland to a coastal lookout.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14292,9 +14278,9 @@
       {
         "location": "Paluma Range National Park",
         "country": "Australia",
-        "latitude": -19.09195,
-        "longitude": 146.30028,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. Check which signed public routes reach suitable forest or creek habitat. The park pin is approximate.",
+        "latitude": -18.98006,
+        "longitude": 146.25606,
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin marks the Big Crystal Creek camping area. The nearby picnic grounds overlook Paradise Waterhole.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14302,9 +14288,9 @@
       {
         "location": "Dinden National Park",
         "country": "Australia",
-        "latitude": -16.97111,
-        "longitude": 145.63972,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. Tracks from the Davies Creek area visit granite country, woodland and creek gullies. The marker is approximate.",
+        "latitude": -17.01708,
+        "longitude": 145.58514,
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin marks the Upper Davies Creek camping area. Check road conditions and access before travelling. Rangers recommend a 4WD or high-clearance vehicle.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14312,9 +14298,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14324,7 +14310,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of short-beaked echidnas are opportunistic. Watch for movement in leaf litter beside the track. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -16005,9 +15991,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of grey-headed flying foxes are opportunistic. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat. The pin is a general visitor reference.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of grey-headed flying foxes are opportunistic. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -16015,9 +16001,9 @@
       {
         "location": "Eungella National Park",
         "country": "Australia",
-        "latitude": -21.168,
-        "longitude": 148.505,
-        "description": "Sightings of grey-headed flying foxes are opportunistic. Broken River is a good starting point for creek and rainforest trails. The pin is a visitor reference.",
+        "latitude": -21.16806,
+        "longitude": 148.50583,
+        "description": "Sightings of grey-headed flying foxes are opportunistic. The pin marks the Broken River picnic area, a starting point for walks beside the river and through rainforest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -16025,9 +16011,9 @@
       {
         "location": "Noosa National Park",
         "country": "Australia",
-        "latitude": -26.385,
-        "longitude": 153.102,
-        "description": "Sightings of grey-headed flying foxes are opportunistic. The headland is a public starting point for coastal and forest walks. Park records cover several sections. The pin is a general visitor reference.",
+        "latitude": -26.38193,
+        "longitude": 153.09903,
+        "description": "Sightings of grey-headed flying foxes are opportunistic. The pin marks the start of the headland walks. Park records also cover other sections of Noosa.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -16045,9 +16031,9 @@
       {
         "location": "Wooroonooran National Park",
         "country": "Australia",
-        "latitude": -17.441,
-        "longitude": 145.859,
-        "description": "Sightings of spectacled flying foxes are opportunistic. Josephine Falls is one public starting point. Park wildlife records cover separate areas of lowland and upland rainforest. The pin is a general visitor reference.",
+        "latitude": -17.43801,
+        "longitude": 145.85903,
+        "description": "Sightings of spectacled flying foxes are opportunistic. The pin marks the start of the Josephine Falls walk. Records cover both lowland and upland parts of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -16991,9 +16977,9 @@
       {
         "location": "Booderee National Park",
         "country": "Australia",
-        "latitude": -35.138,
-        "longitude": 150.722,
-        "description": "Parks Australia records this species at Booderee. Use designated woodland tracks or coastal viewpoints as appropriate. The pin marks the Green Patch visitor area.",
+        "latitude": -35.15194,
+        "longitude": 150.76142,
+        "description": "Southern right whales sometimes pass the coast at Booderee. Scan the ocean from the historic Cape St George lighthouse in early winter.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21231,9 +21217,9 @@
       {
         "location": "Lamington National Park",
         "country": "Australia",
-        "latitude": -28.24,
-        "longitude": 153.14,
-        "description": "Sightings of peregrine falcons are opportunistic. Green Mountains and Binna Burra give visitors access to different stretches of rainforest, streams and forest edge. The marker is approximate.",
+        "latitude": -28.22978,
+        "longitude": 153.13259,
+        "description": "Sightings of peregrine falcons are opportunistic. The pin marks the Green Mountains camping area near O’Reilly’s. Binna Burra has a separate approach road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21241,9 +21227,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of peregrine falcons are opportunistic. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat. The pin is a general visitor reference.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of peregrine falcons are opportunistic. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21593,9 +21579,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of ospreys are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -26.25444,
+        "longitude": 153.00091,
+        "description": "Sightings of ospreys are opportunistic. The pin marks Elanda Point on Lake Cootharaba. Scan the lake from shore or plan a paddle towards the Upper Noosa River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21603,9 +21589,9 @@
       {
         "location": "Cape Hillsborough National Park",
         "country": "Australia",
-        "latitude": -20.91094,
-        "longitude": 149.03304,
-        "description": "Sightings of ospreys are opportunistic. Public trails reach woodland and coastal viewpoints. Check tidal access for foreshore sections. The pin is a general visitor reference.",
+        "latitude": -20.9221,
+        "longitude": 149.0459,
+        "description": "Sightings of ospreys are opportunistic. The pin is near the beach picnic area. Check tides before walking along the foreshore.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21613,9 +21599,9 @@
       {
         "location": "Magnetic Island National Park",
         "country": "Australia",
-        "latitude": -19.1421,
-        "longitude": 146.8315,
-        "description": "Sightings of ospreys are opportunistic. Public tracks link woodland, rocky slopes and coastal viewpoints. The pin is an island reference.",
+        "latitude": -19.17616,
+        "longitude": 146.84247,
+        "description": "Sightings of ospreys are opportunistic. The pin marks the start of the Hawkings Point walk at Picnic Bay. The track climbs through woodland to a coastal lookout.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22381,9 +22367,9 @@
       {
         "location": "Cape Hillsborough National Park",
         "country": "Australia",
-        "latitude": -20.91094,
-        "longitude": 149.03304,
-        "description": "Sightings of black kites are opportunistic. Public trails reach woodland and coastal viewpoints. Check tidal access for foreshore sections. The pin is a general visitor reference.",
+        "latitude": -20.9221,
+        "longitude": 149.0459,
+        "description": "Sightings of black kites are opportunistic. The pin is near the beach picnic area. Check tides before walking along the foreshore.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22391,9 +22377,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of black kites are opportunistic. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide. The pin is a general visitor reference.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of black kites are opportunistic. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22598,9 +22584,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of brahminy kites are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -26.25444,
+        "longitude": 153.00091,
+        "description": "Sightings of brahminy kites are opportunistic. The pin marks Elanda Point on Lake Cootharaba. Scan the lake from shore or plan a paddle towards the Upper Noosa River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22608,9 +22594,9 @@
       {
         "location": "Cape Hillsborough National Park",
         "country": "Australia",
-        "latitude": -20.91094,
-        "longitude": 149.03304,
-        "description": "Sightings of brahminy kites are opportunistic. Public trails reach woodland and coastal viewpoints. Check tidal access for foreshore sections. The pin is a general visitor reference.",
+        "latitude": -20.9221,
+        "longitude": 149.0459,
+        "description": "Sightings of brahminy kites are opportunistic. The pin is near the beach picnic area. Check tides before walking along the foreshore.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22618,9 +22604,9 @@
       {
         "location": "Magnetic Island National Park",
         "country": "Australia",
-        "latitude": -19.1421,
-        "longitude": 146.8315,
-        "description": "Sightings of brahminy kites are opportunistic. Public tracks link woodland, rocky slopes and coastal viewpoints. The pin is an island reference.",
+        "latitude": -19.17616,
+        "longitude": 146.84247,
+        "description": "Sightings of brahminy kites are opportunistic. The pin marks the start of the Hawkings Point walk at Picnic Bay. The track climbs through woodland to a coastal lookout.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -23437,9 +23423,9 @@
       {
         "location": "Booderee National Park",
         "country": "Australia",
-        "latitude": -35.138,
-        "longitude": 150.722,
-        "description": "Scan suitable public forest, wetland or coastal routes. Offshore seabirds are best watched from headlands with binoculars. The marker is a park reference.",
+        "latitude": -35.12606,
+        "longitude": 150.75511,
+        "description": "Watch for black-browed albatrosses gliding offshore in winter. The pin marks the Murrays Beach end of the Munyunga waraga dhugan walk. Scan the sea from the headland.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -23682,9 +23668,9 @@
       {
         "location": "Booderee National Park",
         "country": "Australia",
-        "latitude": -35.138,
-        "longitude": 150.722,
-        "description": "Scan suitable public forest, wetland or coastal routes. Offshore seabirds are best watched from headlands with binoculars. The marker is a park reference.",
+        "latitude": -35.15194,
+        "longitude": 150.76142,
+        "description": "Watch for white gannets folding their wings and plunging into the sea. Winter is a good time to look from the coast. The pin marks the Cape St George lighthouse lookout.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24029,9 +24015,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of Australian pelicans are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -26.25444,
+        "longitude": 153.00091,
+        "description": "Sightings of Australian pelicans are opportunistic. The pin marks Elanda Point on Lake Cootharaba. Scan the lake from shore or plan a paddle towards the Upper Noosa River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24041,7 +24027,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of Australian pelicans are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of Australian pelicans are opportunistic. Check water levels and road conditions before visiting Lakes Wyara and Numalla. The round trip from the park office is about 85 km. The pin is a general park reference.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24879,9 +24865,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of great white egrets are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -26.25444,
+        "longitude": 153.00091,
+        "description": "Sightings of great white egrets are opportunistic. The pin marks Elanda Point on Lake Cootharaba. Scan the lake from shore or plan a paddle towards the Upper Noosa River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24891,7 +24877,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of great white egrets are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of great white egrets are opportunistic. Check water levels and road conditions before visiting Lakes Wyara and Numalla. The round trip from the park office is about 85 km. The pin is a general park reference.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25107,9 +25093,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of royal spoonbills are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -26.25444,
+        "longitude": 153.00091,
+        "description": "Sightings of royal spoonbills are opportunistic. Look for a broad black bill sweeping through the shallows. The pin marks Elanda Point on Lake Cootharaba. Scan the lake from shore or plan a paddle towards the Upper Noosa River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25119,7 +25105,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of royal spoonbills are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of royal spoonbills are opportunistic. Look for a broad black bill sweeping through the shallows. Check water levels and road conditions before visiting Lakes Wyara and Numalla. The round trip from the park office is about 85 km. The pin is a general park reference.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26106,7 +26092,7 @@
         "country": "Australia",
         "latitude": -35.138,
         "longitude": 150.722,
-        "description": "Scan suitable public forest, wetland or coastal routes. Offshore seabirds are best watched from headlands with binoculars. The marker is a park reference.",
+        "description": "Look for black swans on sheltered water. White wing tips show clearly in flight. The pin marks Green Patch for orientation. Ask park staff about recent sightings.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26114,9 +26100,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of black swans are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -26.25444,
+        "longitude": 153.00091,
+        "description": "Sightings of black swans are opportunistic. Look for the white wing tips that show in flight. The pin marks Elanda Point on Lake Cootharaba. Scan the lake from shore or plan a paddle towards the Upper Noosa River.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26126,7 +26112,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of black swans are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of black swans are opportunistic. Look for the white wing tips that show in flight. Check water levels and road conditions before visiting Lakes Wyara and Numalla. The round trip from the park office is about 85 km. The pin is a general park reference.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26631,7 +26617,7 @@
         "countrywide": true,
         "latitude": -25.61011,
         "longitude": 134.35481,
-        "description": "Rainbow lorikeets are widespread in eastern Australia and have established populations in some other regions. Look for noisy flocks in flowering trees in parks, gardens and woodland edges.",
+        "description": "Rainbow lorikeets are widespread in eastern Australia. An introduced population also lives around Perth. Look for noisy flocks moving between flowering trees in parks and woodland.",
         "possibleMonths": [
           1,
           2,
@@ -26681,7 +26667,7 @@
         "country": "Australia",
         "latitude": -35.138,
         "longitude": 150.722,
-        "description": "Look for rainbow lorikeets feeding in flowering trees along forest tracks. Listen for noisy flocks passing overhead. The marker is a park reference.",
+        "description": "Listen for rainbow lorikeets in the flowering trees around Green Patch. Watch for noisy flocks moving between the treetops.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26689,9 +26675,9 @@
       {
         "location": "Lamington National Park",
         "country": "Australia",
-        "latitude": -28.24,
-        "longitude": 153.14,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. Green Mountains and Binna Burra give visitors access to different stretches of rainforest, streams and forest edge. The marker is approximate.",
+        "latitude": -28.22978,
+        "longitude": 153.13259,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the Green Mountains camping area near O’Reilly’s. Binna Burra has a separate approach road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26699,9 +26685,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26711,7 +26697,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26719,9 +26705,9 @@
       {
         "location": "Eungella National Park",
         "country": "Australia",
-        "latitude": -21.168,
-        "longitude": 148.505,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. Broken River is a good starting point for creek and rainforest trails. The pin is a visitor reference.",
+        "latitude": -21.16806,
+        "longitude": 148.50583,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the Broken River picnic area, a starting point for walks beside the river and through rainforest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26729,9 +26715,9 @@
       {
         "location": "Noosa National Park",
         "country": "Australia",
-        "latitude": -26.385,
-        "longitude": 153.102,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The headland is a public starting point for coastal and forest walks. Park records cover several sections.",
+        "latitude": -26.38193,
+        "longitude": 153.09903,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the start of the headland walks. Park records also cover other sections of Noosa.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26739,9 +26725,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26749,9 +26735,9 @@
       {
         "location": "Conondale National Park",
         "country": "Australia",
-        "latitude": -26.63944,
-        "longitude": 152.64972,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. Booloumba Creek is a starting point for designated forest walks. Check road and creek crossings before travelling.",
+        "latitude": -26.64479,
+        "longitude": 152.64836,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the Booloumba Creek day-use area. Access requires a high-clearance 4WD. Check creek crossings before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26759,9 +26745,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26769,9 +26755,9 @@
       {
         "location": "Wooroonooran National Park",
         "country": "Australia",
-        "latitude": -17.441,
-        "longitude": 145.859,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. Josephine Falls is one public starting point. Park wildlife records cover separate areas of lowland and upland rainforest.",
+        "latitude": -17.43801,
+        "longitude": 145.85903,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the start of the Josephine Falls walk. Records cover both lowland and upland parts of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26779,9 +26765,9 @@
       {
         "location": "Paluma Range National Park",
         "country": "Australia",
-        "latitude": -19.09195,
-        "longitude": 146.30028,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. Check which signed public routes reach suitable forest or creek habitat. The park pin is approximate.",
+        "latitude": -18.98006,
+        "longitude": 146.25606,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the Big Crystal Creek camping area. The nearby picnic grounds overlook Paradise Waterhole.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26789,9 +26775,9 @@
       {
         "location": "Dinden National Park",
         "country": "Australia",
-        "latitude": -16.97111,
-        "longitude": 145.63972,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. Tracks from the Davies Creek area visit granite country, woodland and creek gullies. The marker is approximate.",
+        "latitude": -17.01708,
+        "longitude": 145.58514,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the Upper Davies Creek camping area. Check road conditions and access before travelling. Rangers recommend a 4WD or high-clearance vehicle.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26799,9 +26785,9 @@
       {
         "location": "Blackdown Tableland National Park",
         "country": "Australia",
-        "latitude": -23.82111,
-        "longitude": 149.10084,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. Designated tracks and lookout routes cover plateau woodland and gorges. The marker is approximate.",
+        "latitude": -23.74755,
+        "longitude": 149.10918,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the Horseshoe Lookout area. Start at the Yaddamen Dina picnic grounds for a short plateau walk.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26809,9 +26795,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26819,9 +26805,9 @@
       {
         "location": "Kutini-Payamu (Iron Range) National Park",
         "country": "Australia",
-        "latitude": -12.76,
-        "longitude": 143.31,
-        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The park has separate rainforest and coastal access points. Check seasonal access and road conditions before travelling.",
+        "latitude": -12.71361,
+        "longitude": 143.28694,
+        "description": "Sightings of rainbow lorikeets are opportunistic. Listen for noisy flocks around flowering trees. The pin marks the Rainforest camping area. Check wet-season road access before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26913,9 +26899,9 @@
       {
         "location": "Lamington National Park",
         "country": "Australia",
-        "latitude": -28.24,
-        "longitude": 153.14,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. Green Mountains and Binna Burra give visitors access to different stretches of rainforest, streams and forest edge. The marker is approximate.",
+        "latitude": -28.22978,
+        "longitude": 153.13259,
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks the Green Mountains camping area near O’Reilly’s. Binna Burra has a separate approach road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26923,9 +26909,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26935,7 +26921,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26943,9 +26929,9 @@
       {
         "location": "Bunya Mountains National Park",
         "country": "Australia",
-        "latitude": -26.8583,
-        "longitude": 151.6061,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. Use the public trails through rainforest and grassy openings around the visitor precincts. The marker is approximate.",
+        "latitude": -26.88052,
+        "longitude": 151.59722,
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks the Dandabah camping area near the picnic grounds and rainforest walks.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26953,9 +26939,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26963,9 +26949,9 @@
       {
         "location": "Conondale National Park",
         "country": "Australia",
-        "latitude": -26.63944,
-        "longitude": 152.64972,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. Booloumba Creek is a starting point for designated forest walks. Check road and creek crossings before travelling.",
+        "latitude": -26.64479,
+        "longitude": 152.64836,
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks the Booloumba Creek day-use area. Access requires a high-clearance 4WD. Check creek crossings before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26973,9 +26959,9 @@
       {
         "location": "Magnetic Island National Park",
         "country": "Australia",
-        "latitude": -19.1421,
-        "longitude": 146.8315,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. Public tracks link woodland, rocky slopes and coastal viewpoints. The pin is an island reference.",
+        "latitude": -19.17616,
+        "longitude": 146.84247,
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks the start of the Hawkings Point walk at Picnic Bay. The track climbs through woodland to a coastal lookout.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26983,9 +26969,9 @@
       {
         "location": "Wooroonooran National Park",
         "country": "Australia",
-        "latitude": -17.441,
-        "longitude": 145.859,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. Josephine Falls is one public starting point. Park wildlife records cover separate areas of lowland and upland rainforest.",
+        "latitude": -17.43801,
+        "longitude": 145.85903,
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks the start of the Josephine Falls walk. Records cover both lowland and upland parts of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -26993,9 +26979,9 @@
       {
         "location": "Paluma Range National Park",
         "country": "Australia",
-        "latitude": -19.09195,
-        "longitude": 146.30028,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. Check which signed public routes reach suitable forest or creek habitat. The park pin is approximate.",
+        "latitude": -18.98006,
+        "longitude": 146.25606,
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks the Big Crystal Creek camping area. The nearby picnic grounds overlook Paradise Waterhole.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27003,9 +26989,9 @@
       {
         "location": "Dinden National Park",
         "country": "Australia",
-        "latitude": -16.97111,
-        "longitude": 145.63972,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. Tracks from the Davies Creek area visit granite country, woodland and creek gullies. The marker is approximate.",
+        "latitude": -17.01708,
+        "longitude": 145.58514,
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks the Upper Davies Creek camping area. Check road conditions and access before travelling. Rangers recommend a 4WD or high-clearance vehicle.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27013,9 +26999,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27023,9 +27009,9 @@
       {
         "location": "Conway National Park",
         "country": "Australia",
-        "latitude": -20.41371,
-        "longitude": 148.81636,
-        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. Public routes cross coastal forest and woodland. The pin is a broad reference for the park.",
+        "latitude": -20.28571,
+        "longitude": 148.78873,
+        "description": "Sightings of sulphur-crested cockatoos are opportunistic. Scan the treetops for white birds with a yellow crest. The pin marks the Coral Beach track near Shute Harbour. The walk passes through coastal forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27094,9 +27080,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of galahs are opportunistic. Watch for pink-and-grey flocks feeding on the ground in open areas. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of galahs are opportunistic. Watch for pink-and-grey flocks feeding on the ground in open areas. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27104,9 +27090,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of galahs are opportunistic. Watch for pink-and-grey flocks feeding on the ground in open areas. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Sightings of galahs are opportunistic. Watch for pink-and-grey flocks feeding on the ground in open areas. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27114,9 +27100,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of galahs are opportunistic. Watch for pink-and-grey flocks feeding on the ground in open areas. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of galahs are opportunistic. Watch for pink-and-grey flocks feeding on the ground in open areas. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27126,7 +27112,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of galahs are opportunistic. Watch for pink-and-grey flocks feeding on the ground in open areas. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of galahs are opportunistic. Watch for pink-and-grey flocks feeding on the ground in open areas. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27144,13 +27130,13 @@
         {
           "location": "Kutini-Payamu (Iron Range) National Park, Cape York",
           "country": "Australia",
-          "latitude": -12.78,
-          "longitude": 143.31,
-          "description": "Palm cockatoos occur in the park's rainforest and woodland. Use permitted tracks and respect access conditions and Indigenous land management.",
-          "ethicsNote": "Never approach nests or try to provoke drumming displays.",
+          "latitude": -12.63194,
+          "longitude": 143.42694,
+          "description": "Watch for palm cockatoos around Chilli Beach camping area, marked here, or along the Old Coen Track in the rainforest. Check wet-season road access before setting out.",
+          "ethicsNote": "Follow Traditional Owner access guidance. Leave nesting hollows undisturbed and never try to provoke drumming displays.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -27215,7 +27201,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of pink cockatoos are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of pink cockatoos are opportunistic. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27248,7 +27234,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of cockatiels are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of cockatiels are opportunistic. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27291,7 +27277,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of budgerigars are opportunistic. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of budgerigars are opportunistic. Watch for flocks of small green and yellow parrots with dark barring. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27301,7 +27287,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of budgerigars are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of budgerigars are opportunistic. Watch for flocks of small green and yellow parrots with dark barring. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27319,12 +27305,13 @@
         {
           "location": "Kutini-Payamu (Iron Range) National Park, Cape York",
           "country": "Australia",
-          "latitude": -12.78,
-          "longitude": 143.31,
-          "description": "The Papuan eclectus inhabits rainforest in northern Cape York. Males are predominantly green and females strikingly red and blue. Watch naturally from approved forest tracks without approaching nesting hollows.",
+          "latitude": -12.71361,
+          "longitude": 143.28694,
+          "description": "The Old Coen Track starts at the Rainforest camping area. Watch the canopy for green males or red and blue females. Check wet-season road conditions before travelling.",
+          "ethicsNote": "Stay on permitted tracks and keep well away from nesting hollows.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -28621,7 +28608,7 @@
         "countrywide": true,
         "latitude": -25.61011,
         "longitude": 134.35481,
-        "description": "Laughing kookaburras are widespread in eastern Australia, with introduced populations elsewhere. Listen for their loud calls in woodland and parks, especially around dawn and dusk.",
+        "description": "Laughing kookaburras are native to eastern Australia and have been introduced to Tasmania and the far south-west of Western Australia. Listen for their laughing calls in woodland and parks.",
         "possibleMonths": [
           1,
           2,
@@ -28671,7 +28658,7 @@
         "country": "Australia",
         "latitude": -35.138,
         "longitude": 150.722,
-        "description": "Listen for the rolling laugh of a kookaburra and look for birds perched on branches above clearings. The marker is a park reference.",
+        "description": "Listen for laughing kookaburras in the woodland around Green Patch. Look for a large pale head with a dark stripe through the eye.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28679,9 +28666,9 @@
       {
         "location": "Lamington National Park",
         "country": "Australia",
-        "latitude": -28.24,
-        "longitude": 153.14,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. Green Mountains and Binna Burra give visitors access to different stretches of rainforest, streams and forest edge. The marker is approximate.",
+        "latitude": -28.22978,
+        "longitude": 153.13259,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the Green Mountains camping area near O’Reilly’s. Binna Burra has a separate approach road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28689,9 +28676,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28701,7 +28688,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28709,9 +28696,9 @@
       {
         "location": "Eungella National Park",
         "country": "Australia",
-        "latitude": -21.168,
-        "longitude": 148.505,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. Broken River is a good starting point for creek and rainforest trails. The pin is a visitor reference.",
+        "latitude": -21.16806,
+        "longitude": 148.50583,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the Broken River picnic area, a starting point for walks beside the river and through rainforest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28719,9 +28706,9 @@
       {
         "location": "Bunya Mountains National Park",
         "country": "Australia",
-        "latitude": -26.8583,
-        "longitude": 151.6061,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. Use the public trails through rainforest and grassy openings around the visitor precincts. The marker is approximate.",
+        "latitude": -26.88052,
+        "longitude": 151.59722,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the Dandabah camping area near the picnic grounds and rainforest walks.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28729,9 +28716,9 @@
       {
         "location": "Noosa National Park",
         "country": "Australia",
-        "latitude": -26.385,
-        "longitude": 153.102,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The headland is a public starting point for coastal and forest walks. Park records cover several sections.",
+        "latitude": -26.38193,
+        "longitude": 153.09903,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the start of the headland walks. Park records also cover other sections of Noosa.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28739,9 +28726,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28749,9 +28736,9 @@
       {
         "location": "Conondale National Park",
         "country": "Australia",
-        "latitude": -26.63944,
-        "longitude": 152.64972,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. Booloumba Creek is a starting point for designated forest walks. Check road and creek crossings before travelling.",
+        "latitude": -26.64479,
+        "longitude": 152.64836,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the Booloumba Creek day-use area. Access requires a high-clearance 4WD. Check creek crossings before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28759,9 +28746,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28769,9 +28756,9 @@
       {
         "location": "Magnetic Island National Park",
         "country": "Australia",
-        "latitude": -19.1421,
-        "longitude": 146.8315,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. Public tracks link woodland, rocky slopes and coastal viewpoints. The pin is an island reference.",
+        "latitude": -19.17616,
+        "longitude": 146.84247,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the start of the Hawkings Point walk at Picnic Bay. The track climbs through woodland to a coastal lookout.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28779,9 +28766,9 @@
       {
         "location": "Paluma Range National Park",
         "country": "Australia",
-        "latitude": -19.09195,
-        "longitude": 146.30028,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. Check which signed public routes reach suitable forest or creek habitat. The park pin is approximate.",
+        "latitude": -18.98006,
+        "longitude": 146.25606,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the Big Crystal Creek camping area. The nearby picnic grounds overlook Paradise Waterhole.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28789,9 +28776,9 @@
       {
         "location": "Dinden National Park",
         "country": "Australia",
-        "latitude": -16.97111,
-        "longitude": 145.63972,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. Tracks from the Davies Creek area visit granite country, woodland and creek gullies. The marker is approximate.",
+        "latitude": -17.01708,
+        "longitude": 145.58514,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the Upper Davies Creek camping area. Check road conditions and access before travelling. Rangers recommend a 4WD or high-clearance vehicle.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28799,9 +28786,9 @@
       {
         "location": "Blackdown Tableland National Park",
         "country": "Australia",
-        "latitude": -23.82111,
-        "longitude": 149.10084,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. Designated tracks and lookout routes cover plateau woodland and gorges. The marker is approximate.",
+        "latitude": -23.74755,
+        "longitude": 149.10918,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the Horseshoe Lookout area. Start at the Yaddamen Dina picnic grounds for a short plateau walk.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28809,9 +28796,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of laughing kookaburras are opportunistic. Look for birds watching the ground from a low branch. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29654,7 +29641,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29662,9 +29649,9 @@
       {
         "location": "Noosa National Park",
         "country": "Australia",
-        "latitude": -26.385,
-        "longitude": 153.102,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. The headland is a public starting point for coastal and forest walks. Park records cover several sections. The pin is a general visitor reference.",
+        "latitude": -26.38193,
+        "longitude": 153.09903,
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin marks the start of the headland walks. Park records also cover other sections of Noosa.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29672,9 +29659,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29682,9 +29669,9 @@
       {
         "location": "Cape Hillsborough National Park",
         "country": "Australia",
-        "latitude": -20.91094,
-        "longitude": 149.03304,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. Public trails reach woodland and coastal viewpoints. Check tidal access for foreshore sections. The pin is a general visitor reference.",
+        "latitude": -20.9221,
+        "longitude": 149.0459,
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin is near the beach picnic area. Check tides before walking along the foreshore.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29692,9 +29679,9 @@
       {
         "location": "Magnetic Island National Park",
         "country": "Australia",
-        "latitude": -19.1421,
-        "longitude": 146.8315,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. Public tracks link woodland, rocky slopes and coastal viewpoints. The pin is an island reference.",
+        "latitude": -19.17616,
+        "longitude": 146.84247,
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin marks the start of the Hawkings Point walk at Picnic Bay. The track climbs through woodland to a coastal lookout.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29702,9 +29689,9 @@
       {
         "location": "Wooroonooran National Park",
         "country": "Australia",
-        "latitude": -17.441,
-        "longitude": 145.859,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. Josephine Falls is one public starting point. Park wildlife records cover separate areas of lowland and upland rainforest. The pin is a general visitor reference.",
+        "latitude": -17.43801,
+        "longitude": 145.85903,
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin marks the start of the Josephine Falls walk. Records cover both lowland and upland parts of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29712,9 +29699,9 @@
       {
         "location": "Paluma Range National Park",
         "country": "Australia",
-        "latitude": -19.09195,
-        "longitude": 146.30028,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. Check which signed public routes reach suitable forest or creek habitat. The park pin is approximate.",
+        "latitude": -18.98006,
+        "longitude": 146.25606,
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin marks the Big Crystal Creek camping area. The nearby picnic grounds overlook Paradise Waterhole.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29722,9 +29709,9 @@
       {
         "location": "Dinden National Park",
         "country": "Australia",
-        "latitude": -16.97111,
-        "longitude": 145.63972,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. Tracks from the Davies Creek area visit granite country, woodland and creek gullies. The marker is approximate.",
+        "latitude": -17.01708,
+        "longitude": 145.58514,
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin marks the Upper Davies Creek camping area. Check road conditions and access before travelling. Rangers recommend a 4WD or high-clearance vehicle.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29732,9 +29719,9 @@
       {
         "location": "Blackdown Tableland National Park",
         "country": "Australia",
-        "latitude": -23.82111,
-        "longitude": 149.10084,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. Designated tracks and lookout routes cover plateau woodland and gorges. The marker is approximate.",
+        "latitude": -23.74755,
+        "longitude": 149.10918,
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin marks the Horseshoe Lookout area. Start at the Yaddamen Dina picnic grounds for a short plateau walk.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29742,9 +29729,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide. The pin is a general visitor reference.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29754,7 +29741,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29762,9 +29749,9 @@
       {
         "location": "Conway National Park",
         "country": "Australia",
-        "latitude": -20.41371,
-        "longitude": 148.81636,
-        "description": "Sightings of rainbow bee-eaters are opportunistic. Public routes cross coastal forest and woodland. The pin is a broad reference for the park.",
+        "latitude": -20.28571,
+        "longitude": 148.78873,
+        "description": "Sightings of rainbow bee-eaters are opportunistic. Watch for long tail streamers as birds fly across open woodland. The pin marks the Coral Beach track near Shute Harbour. The walk passes through coastal forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -30523,7 +30510,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of emus are opportunistic. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of emus are opportunistic. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -30531,9 +30518,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of emus are opportunistic. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide. The pin is a general visitor reference.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of emus are opportunistic. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -30543,7 +30530,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of emus are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of emus are opportunistic. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -31361,9 +31348,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of superb lyrebirds are opportunistic. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Sightings of superb lyrebirds are opportunistic. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -31381,22 +31368,22 @@
         {
           "location": "Lamington National Park, Queensland",
           "country": "Australia",
-          "latitude": -28.24,
-          "longitude": 153.14,
-          "description": "The restricted-range Albert's lyrebird inhabits the park's subtropical rainforest, and can be encountered along rainforest tracks. Winter calls are easier to detect than the birds themselves.",
+          "latitude": -28.22978,
+          "longitude": 153.13259,
+          "description": "Listen for male Albert’s lyrebirds mimicking other birds in winter. They can be difficult to see in the undergrowth. The pin marks the Green Mountains camping area near O’Reilly’s.",
           "ethicsNote": "Walk quietly and never use playback or approach display areas.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [6, 7, 8],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
         {
           "location": "Springbrook National Park, Queensland",
           "country": "Australia",
-          "latitude": -28.2,
-          "longitude": 153.27,
-          "description": "The park protects rainforest habitat for Albert's lyrebirds. Their elaborate composite songs are especially noticeable in winter, though seeing them is difficult.",
+          "latitude": -28.18939,
+          "longitude": 153.26856,
+          "description": "Listen for male Albert’s lyrebirds mimicking other birds in winter. They can be difficult to see in the undergrowth. The pin marks Gwongorella picnic area near Purling Brook Falls.",
           "ethicsNote": "Stay on authorised trails and leave nests and display grounds undisturbed.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [6, 7, 8],
@@ -31430,13 +31417,13 @@
         {
           "location": "Lamington National Park, Queensland",
           "country": "Australia",
-          "latitude": -28.24,
-          "longitude": 153.14,
-          "description": "Satin bowerbirds occur in rainforest edges and clearings.",
+          "latitude": -28.22978,
+          "longitude": 153.13259,
+          "description": "Look for satin bowerbirds along the rainforest edge in the Green Mountains section. The pin marks the camping area near O’Reilly’s.",
           "ethicsNote": "Observe from designated tracks while birds forage naturally, avoiding managed feeding areas and never approaching or handling a bower.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Likely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -31445,7 +31432,7 @@
         "country": "Australia",
         "latitude": -35.138,
         "longitude": 150.722,
-        "description": "Scan suitable public forest, wetland or coastal routes. Offshore seabirds are best watched from headlands with binoculars. The marker is a park reference.",
+        "description": "Check the ground and low branches in sheltered woodland for satin bowerbirds. The pin marks Green Patch, one starting point for woodland walks.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -31453,9 +31440,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of satin bowerbirds are opportunistic. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat. The pin is a general visitor reference.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of satin bowerbirds are opportunistic. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -31463,9 +31450,9 @@
       {
         "location": "Bunya Mountains National Park",
         "country": "Australia",
-        "latitude": -26.8583,
-        "longitude": 151.6061,
-        "description": "Sightings of satin bowerbirds are opportunistic. Use the public trails through rainforest and grassy openings around the visitor precincts. The marker is approximate.",
+        "latitude": -26.88052,
+        "longitude": 151.59722,
+        "description": "Rangers suggest looking for satin bowerbirds around the Dandabah picnic grounds. The pin marks the Dandabah camping area near the picnic grounds and rainforest walks.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -31473,9 +31460,9 @@
       {
         "location": "Conondale National Park",
         "country": "Australia",
-        "latitude": -26.63944,
-        "longitude": 152.64972,
-        "description": "Sightings of satin bowerbirds are opportunistic. Booloumba Creek is a starting point for designated forest walks. Check road and creek crossings before travelling. The pin is a general visitor reference.",
+        "latitude": -26.64479,
+        "longitude": 152.64836,
+        "description": "Sightings of satin bowerbirds are opportunistic. The pin marks the Booloumba Creek day-use area. Access requires a high-clearance 4WD. Check creek crossings before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -31483,9 +31470,9 @@
       {
         "location": "Girraween National Park",
         "country": "Australia",
-        "latitude": -28.85733,
-        "longitude": 151.95421,
-        "description": "Sightings of satin bowerbirds are opportunistic. Public walking tracks cross granite outcrops, woodland and creek gullies. The park-level pin is approximate.",
+        "latitude": -28.83206,
+        "longitude": 151.9386,
+        "description": "Sightings of satin bowerbirds are opportunistic. Start at the Bald Rock Creek day-use area for walks through woodland and along the creek.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -31503,10 +31490,10 @@
         {
           "location": "Lamington National Park, Queensland",
           "country": "Australia",
-          "latitude": -28.24,
-          "longitude": 153.14,
-          "description": "Regent bowerbirds are frequently seen foraging for fruit and insects in Lamington's rainforest.",
-          "ethicsNote": "The nearby visitor area has organised feeding of other wild birds, so prefer natural forest observation and do not join hand-feeding or attempt to lure bowerbirds.",
+          "latitude": -28.22978,
+          "longitude": 153.13259,
+          "description": "Watch for regent bowerbirds searching rainforest trees for fruit and insects. Adult males have striking gold and black plumage. The pin marks the Green Mountains camping area.",
+          "ethicsNote": "Watch birds feeding naturally in the forest. Avoid hand-feeding and give bowers plenty of space.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
           "likelihood": "Likely",
@@ -31529,9 +31516,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of regent bowerbirds are opportunistic. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat. The pin is a general visitor reference.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of regent bowerbirds are opportunistic. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -31539,9 +31526,9 @@
       {
         "location": "Bunya Mountains National Park",
         "country": "Australia",
-        "latitude": -26.8583,
-        "longitude": 151.6061,
-        "description": "Sightings of regent bowerbirds are opportunistic. Use the public trails through rainforest and grassy openings around the visitor precincts. The marker is approximate.",
+        "latitude": -26.88052,
+        "longitude": 151.59722,
+        "description": "Sightings of regent bowerbirds are opportunistic. The pin marks the Dandabah camping area near the picnic grounds and rainforest walks.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -31585,9 +31572,9 @@
       {
         "location": "Paluma Range National Park",
         "country": "Australia",
-        "latitude": -19.09195,
-        "longitude": 146.30028,
-        "description": "Sightings of great bowerbirds are opportunistic. Check which signed public routes reach suitable forest or creek habitat. The park pin is approximate.",
+        "latitude": -18.98006,
+        "longitude": 146.25606,
+        "description": "Sightings of great bowerbirds are opportunistic. The pin marks the Big Crystal Creek camping area. The nearby picnic grounds overlook Paradise Waterhole.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -31595,9 +31582,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of great bowerbirds are opportunistic. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide. The pin is a general visitor reference.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of great bowerbirds are opportunistic. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -31643,7 +31630,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of spotted bowerbirds are opportunistic. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of spotted bowerbirds are opportunistic. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34465,7 +34452,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of frilled-neck lizards are opportunistic. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of frilled-neck lizards are opportunistic. Scan tree trunks for a lizard camouflaged against the bark. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34473,9 +34460,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of frilled-neck lizards are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of frilled-neck lizards are opportunistic. Scan tree trunks for a lizard camouflaged against the bark. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34483,9 +34470,9 @@
       {
         "location": "Dinden National Park",
         "country": "Australia",
-        "latitude": -16.97111,
-        "longitude": 145.63972,
-        "description": "Sightings of frilled-neck lizards are opportunistic. Tracks from the Davies Creek area visit granite country, woodland and creek gullies. The marker is approximate.",
+        "latitude": -17.01708,
+        "longitude": 145.58514,
+        "description": "Sightings of frilled-neck lizards are opportunistic. Scan tree trunks for a lizard camouflaged against the bark. The pin marks the Upper Davies Creek camping area. Check road conditions and access before travelling. Rangers recommend a 4WD or high-clearance vehicle.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34493,9 +34480,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of frilled-neck lizards are opportunistic. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide. The pin is a general visitor reference.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of frilled-neck lizards are opportunistic. Scan tree trunks for a lizard camouflaged against the bark. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34838,9 +34825,9 @@
       {
         "location": "Lamington National Park",
         "country": "Australia",
-        "latitude": -28.24,
-        "longitude": 153.14,
-        "description": "Sightings of lace monitors are opportunistic. Green Mountains and Binna Burra give visitors access to different stretches of rainforest, streams and forest edge. The marker is approximate.",
+        "latitude": -28.22978,
+        "longitude": 153.13259,
+        "description": "Sightings of lace monitors are opportunistic. The pin marks the Green Mountains camping area near O’Reilly’s. Binna Burra has a separate approach road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34848,9 +34835,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of lace monitors are opportunistic. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat. The pin is a general visitor reference.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of lace monitors are opportunistic. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34858,9 +34845,9 @@
       {
         "location": "Eungella National Park",
         "country": "Australia",
-        "latitude": -21.168,
-        "longitude": 148.505,
-        "description": "Sightings of lace monitors are opportunistic. Broken River is a good starting point for creek and rainforest trails. The pin is a visitor reference.",
+        "latitude": -21.16806,
+        "longitude": 148.50583,
+        "description": "Sightings of lace monitors are opportunistic. The pin marks the Broken River picnic area, a starting point for walks beside the river and through rainforest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34868,9 +34855,9 @@
       {
         "location": "Bunya Mountains National Park",
         "country": "Australia",
-        "latitude": -26.8583,
-        "longitude": 151.6061,
-        "description": "Sightings of lace monitors are opportunistic. Use the public trails through rainforest and grassy openings around the visitor precincts. The marker is approximate.",
+        "latitude": -26.88052,
+        "longitude": 151.59722,
+        "description": "Sightings of lace monitors are opportunistic. The pin marks the Dandabah camping area near the picnic grounds and rainforest walks.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34878,9 +34865,9 @@
       {
         "location": "Noosa National Park",
         "country": "Australia",
-        "latitude": -26.385,
-        "longitude": 153.102,
-        "description": "Sightings of lace monitors are opportunistic. The headland is a public starting point for coastal and forest walks. Park records cover several sections. The pin is a general visitor reference.",
+        "latitude": -26.38193,
+        "longitude": 153.09903,
+        "description": "Sightings of lace monitors are opportunistic. The pin marks the start of the headland walks. Park records also cover other sections of Noosa.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34888,9 +34875,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of lace monitors are opportunistic. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of lace monitors are opportunistic. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34898,9 +34885,9 @@
       {
         "location": "Conondale National Park",
         "country": "Australia",
-        "latitude": -26.63944,
-        "longitude": 152.64972,
-        "description": "Sightings of lace monitors are opportunistic. Booloumba Creek is a starting point for designated forest walks. Check road and creek crossings before travelling. The pin is a general visitor reference.",
+        "latitude": -26.64479,
+        "longitude": 152.64836,
+        "description": "Sightings of lace monitors are opportunistic. The pin marks the Booloumba Creek day-use area. Access requires a high-clearance 4WD. Check creek crossings before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34908,9 +34895,9 @@
       {
         "location": "Dinden National Park",
         "country": "Australia",
-        "latitude": -16.97111,
-        "longitude": 145.63972,
-        "description": "Sightings of lace monitors are opportunistic. Tracks from the Davies Creek area visit granite country, woodland and creek gullies. The marker is approximate.",
+        "latitude": -17.01708,
+        "longitude": 145.58514,
+        "description": "Sightings of lace monitors are opportunistic. The pin marks the Upper Davies Creek camping area. Check road conditions and access before travelling. Rangers recommend a 4WD or high-clearance vehicle.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34918,9 +34905,9 @@
       {
         "location": "Blackdown Tableland National Park",
         "country": "Australia",
-        "latitude": -23.82111,
-        "longitude": 149.10084,
-        "description": "Sightings of lace monitors are opportunistic. Designated tracks and lookout routes cover plateau woodland and gorges. The marker is approximate.",
+        "latitude": -23.74755,
+        "longitude": 149.10918,
+        "description": "Sightings of lace monitors are opportunistic. The pin marks the Horseshoe Lookout area. Start at the Yaddamen Dina picnic grounds for a short plateau walk.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -34928,9 +34915,9 @@
       {
         "location": "Conway National Park",
         "country": "Australia",
-        "latitude": -20.41371,
-        "longitude": 148.81636,
-        "description": "Sightings of lace monitors are opportunistic. Public routes cross coastal forest and woodland. The pin is a broad reference for the park.",
+        "latitude": -20.28571,
+        "longitude": 148.78873,
+        "description": "Sightings of lace monitors are opportunistic. The pin marks the Coral Beach track near Shute Harbour. The walk passes through coastal forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35925,9 +35912,9 @@
         {
           "location": "Kutini-Payamu (Iron Range) National Park",
           "country": "Australia",
-          "latitude": -12.76,
-          "longitude": 143.31,
-          "description": "The rainforest of eastern Cape York is the Australian stronghold of the southern green tree python (Morelia viridis). Even experienced wildlife guides can struggle to see its exceptional camouflage. Road access is often restricted during the wet season; check park conditions before travelling.",
+          "latitude": -12.71361,
+          "longitude": 143.28694,
+          "description": "Green tree pythons can be hard to spot against the rainforest foliage. The pin marks the Rainforest camping area. Check road conditions before travelling, especially in the wet season.",
           "ethicsNote": "Visit with an authorised local guide, respect Traditional Owner access rules, and do not handle snakes or share precise animal locations.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
@@ -36622,7 +36609,7 @@
         "countrywide": true,
         "latitude": -25.61011,
         "longitude": 134.35481,
-        "description": "Green tree frogs occur across northern Australia and much of Queensland and New South Wales. They use trees and gardens as well as wetlands. Listen after dark, especially after rain. They are absent from much of the dry interior and the far south.",
+        "description": "Green tree frogs occur across northern Australia, much of Queensland and New South Wales, and parts of north-eastern South Australia. Listen after rain in gardens and woodland.",
         "ethicsNote": "Observe frogs where they are. Avoid handling them or moving water, soil or vegetation between wetlands.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -36657,9 +36644,9 @@
       {
         "location": "Lamington National Park",
         "country": "Australia",
-        "latitude": -28.24,
-        "longitude": 153.14,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. Green Mountains and Binna Burra give visitors access to different stretches of rainforest, streams and forest edge. The marker is approximate.",
+        "latitude": -28.22978,
+        "longitude": 153.13259,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the Green Mountains camping area near O’Reilly’s. Binna Burra has a separate approach road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36667,9 +36654,9 @@
       {
         "location": "Springbrook National Park",
         "country": "Australia",
-        "latitude": -28.2,
-        "longitude": 153.27,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The park has multiple visitor sections with forest, creek gullies and open edges. Choose a public trail that suits the habitat. The pin is a general visitor reference.",
+        "latitude": -28.18939,
+        "longitude": 153.26856,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks Gwongorella picnic area near Purling Brook Falls. Springbrook has several separate visitor areas.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36679,7 +36666,7 @@
         "country": "Australia",
         "latitude": -25.06045,
         "longitude": 148.2354,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin is near the Carnarvon Gorge visitor area. The park’s creek corridors, woodland and sandstone plateau are reached by different routes.",
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the Carnarvon Gorge visitor centre. The park also covers more distant plateau and woodland habitats.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36687,9 +36674,9 @@
       {
         "location": "Eungella National Park",
         "country": "Australia",
-        "latitude": -21.168,
-        "longitude": 148.505,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. Broken River is a good starting point for creek and rainforest trails. The pin is a visitor reference.",
+        "latitude": -21.16806,
+        "longitude": 148.50583,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the Broken River picnic area, a starting point for walks beside the river and through rainforest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36697,9 +36684,9 @@
       {
         "location": "Noosa National Park",
         "country": "Australia",
-        "latitude": -26.385,
-        "longitude": 153.102,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The headland is a public starting point for coastal and forest walks. Park records cover several sections. The pin is a general visitor reference.",
+        "latitude": -26.38193,
+        "longitude": 153.09903,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the start of the headland walks. Park records also cover other sections of Noosa.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36707,9 +36694,9 @@
       {
         "location": "Great Sandy National Park",
         "country": "Australia",
-        "latitude": -26.0808,
-        "longitude": 153.0578,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin is a general reference for Cooloola. Check whether a beach, wetland, woodland or inland route is appropriate.",
+        "latitude": -25.97388,
+        "longitude": 153.07294,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the Seary’s Creek boardwalk in Cooloola. Great Sandy also covers K’gari, which has separate access.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36717,9 +36704,9 @@
       {
         "location": "Conondale National Park",
         "country": "Australia",
-        "latitude": -26.63944,
-        "longitude": 152.64972,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. Booloumba Creek is a starting point for designated forest walks. Check road and creek crossings before travelling. The pin is a general visitor reference.",
+        "latitude": -26.64479,
+        "longitude": 152.64836,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the Booloumba Creek day-use area. Access requires a high-clearance 4WD. Check creek crossings before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36727,9 +36714,9 @@
       {
         "location": "Cape Hillsborough National Park",
         "country": "Australia",
-        "latitude": -20.91094,
-        "longitude": 149.03304,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. Public trails reach woodland and coastal viewpoints. Check tidal access for foreshore sections. The pin is a general visitor reference.",
+        "latitude": -20.9221,
+        "longitude": 149.0459,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin is near the beach picnic area. Check tides before walking along the foreshore.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36737,9 +36724,9 @@
       {
         "location": "Magnetic Island National Park",
         "country": "Australia",
-        "latitude": -19.1421,
-        "longitude": 146.8315,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. Public tracks link woodland, rocky slopes and coastal viewpoints. The pin is an island reference.",
+        "latitude": -19.17616,
+        "longitude": 146.84247,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the start of the Hawkings Point walk at Picnic Bay. The track climbs through woodland to a coastal lookout.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36747,9 +36734,9 @@
       {
         "location": "Wooroonooran National Park",
         "country": "Australia",
-        "latitude": -17.441,
-        "longitude": 145.859,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. Josephine Falls is one public starting point. Park wildlife records cover separate areas of lowland and upland rainforest. The pin is a general visitor reference.",
+        "latitude": -17.43801,
+        "longitude": 145.85903,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the start of the Josephine Falls walk. Records cover both lowland and upland parts of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36757,9 +36744,9 @@
       {
         "location": "Paluma Range National Park",
         "country": "Australia",
-        "latitude": -19.09195,
-        "longitude": 146.30028,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. Check which signed public routes reach suitable forest or creek habitat. The park pin is approximate.",
+        "latitude": -18.98006,
+        "longitude": 146.25606,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the Big Crystal Creek camping area. The nearby picnic grounds overlook Paradise Waterhole.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36767,9 +36754,9 @@
       {
         "location": "Dinden National Park",
         "country": "Australia",
-        "latitude": -16.97111,
-        "longitude": 145.63972,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. Tracks from the Davies Creek area visit granite country, woodland and creek gullies. The marker is approximate.",
+        "latitude": -17.01708,
+        "longitude": 145.58514,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the Upper Davies Creek camping area. Check road conditions and access before travelling. Rangers recommend a 4WD or high-clearance vehicle.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36777,9 +36764,9 @@
       {
         "location": "Undara Volcanic National Park",
         "country": "Australia",
-        "latitude": -18.2846,
-        "longitude": 144.6309,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. Open woodland and lava country are reached on signed tracks. Access to the lava tubes requires a guide. The pin is a general visitor reference.",
+        "latitude": -18.21904,
+        "longitude": 144.66594,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the Kalkani Crater car park. You can walk the rim independently. Lava tube visits require a guide.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36789,7 +36776,7 @@
         "country": "Australia",
         "latitude": -28.7874,
         "longitude": 144.5537,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. Dry woodland, lakes and seasonal wetlands are reached by different routes. Check road conditions, especially after rain. The park pin is approximate.",
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin is a general park reference. Check road conditions before travelling, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36797,9 +36784,9 @@
       {
         "location": "Conway National Park",
         "country": "Australia",
-        "latitude": -20.41371,
-        "longitude": 148.81636,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. Public routes cross coastal forest and woodland. The pin is a broad reference for the park.",
+        "latitude": -20.28571,
+        "longitude": 148.78873,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the Coral Beach track near Shute Harbour. The walk passes through coastal forest.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -36807,9 +36794,9 @@
       {
         "location": "Kutini-Payamu (Iron Range) National Park",
         "country": "Australia",
-        "latitude": -12.76,
-        "longitude": 143.31,
-        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The park has separate rainforest and coastal access points. Check seasonal access and road conditions before travelling. The pin is a general visitor reference.",
+        "latitude": -12.71361,
+        "longitude": 143.28694,
+        "description": "Sightings of Australian green tree frogs are opportunistic. Listen for a low croaking call after rain where evening access is allowed. The pin marks the Rainforest camping area. Check wet-season road access before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
