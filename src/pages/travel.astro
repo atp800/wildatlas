@@ -8,6 +8,7 @@ import RouteList from '../components/RouteList.astro';
 import RouteProfile from '../components/RouteProfile.astro';
 import Icon from '../components/TravelIcon.astro';
 import { SITE_TITLE } from '../consts';
+import { isPublishedArticle } from '../lib/indexing.mjs';
 import { experiences, months, routes, stopId, stopPlaces, places, percentPosition, routePath, worldLabels } from '../data/travel';
 import { animals } from '../data/wildlifeSites';
 import { wildlifeSymbolHref } from '../data/wildlifeSymbols';
@@ -16,7 +17,7 @@ import detailedCoastline from '../assets/travel/world.svg?url';
 import '../styles/travel.css';
 
 const posts = (await getCollection('articles', post =>
-  post.id.startsWith('travel/') && post.data.status === 'live' && !!post.data.published_at
+  post.id.startsWith('travel/') && isPublishedArticle(post.data)
 )).sort((a, b) => b.data.published_at!.getTime() - a.data.published_at!.getTime());
 
 const articles = posts.map(({ id, data }) => ({

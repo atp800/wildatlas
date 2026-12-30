@@ -5,16 +5,19 @@
 import '../styles/global.css';
 import ThemeInit from './ThemeInit.astro';
 import type { ImageMetadata } from 'astro';
+import { isIndexablePath } from '../lib/indexing.mjs';
 
 interface Props {
 	title: string;
 	description: string;
 	image?: string | ImageMetadata; // 1. Allow string OR ImageMetadata
+	noIndex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = '../assets/general/homepage-image.jpg' } = Astro.props;
+const { title, description, image = '../assets/general/homepage-image.jpg', noIndex = false } = Astro.props;
+const preventIndexing = noIndex || !isIndexablePath(Astro.url.pathname);
 
 const imageSrc = typeof image === 'string' ? image : image.src;
 ---
@@ -45,6 +48,7 @@ const imageSrc = typeof image === 'string' ? image : image.src;
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
+{preventIndexing && <meta name="robots" content="noindex, follow" />}
 
 <!-- Page colours and typography are owned by global.css. -->
 

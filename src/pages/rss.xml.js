@@ -1,6 +1,7 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from '../consts';
+import { isPublishedArticle } from '../lib/indexing.mjs';
 
 function createFeedItem(post) {
   // Catch invalid dates before processing
@@ -25,7 +26,7 @@ export async function GET(context) {
   
   const allPosts = articlesRaw
     ? articlesRaw
-        .filter(post => post.data.status !== 'draft') // Filter out drafts natively
+        .filter(post => isPublishedArticle(post.data))
         .map(post => createFeedItem(post))
         .filter(item => item !== null) // Remove any null items from mapping
     :[];

@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import { SITE_TITLE } from '../consts';
 import { getCollection } from 'astro:content';
+import { isPublishedArticle } from '../lib/indexing.mjs';
 
 // Import all of your distinct layout components
 import GridLayout from '../components/GridLayout.astro';
@@ -30,7 +31,7 @@ const posts = allPosts
     // In recent Astro versions, use `post.id` to read the file path (e.g., 'eco/post.md')
     // If you are using legacy collections, this might be `post.slug`
     const identifier = post.id || post.slug; 
-	return identifier.startsWith(`${category}/`) && post.data.published_at != null;
+	return identifier.startsWith(`${category}/`) && isPublishedArticle(post.data);
   })
   .sort((a, b) => {
     const dateA = new Date(a.data.published_at).valueOf();

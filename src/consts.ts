@@ -3,4 +3,4 @@
 
 export const SITE_TITLE = 'Wild Atlas';
 export const SITE_DESCRIPTION = 'Explore the wild with Wild Atlas: backpacking routes, wildlife encounters, travel guides, conservation, outdoor clothing and more sustainable essentials.';
-export const SITE_URL = 'https://www.wildatlas.org';
+export const SITE_URL = 'https://wildatlas.org';

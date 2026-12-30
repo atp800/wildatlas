@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import PostLayoutLeft from '../components/PostLayoutLeft.astro';
+import { isPublishedArticle } from '../lib/indexing.mjs';
 
 type Props = CollectionEntry<'articles'>['data'];
 
@@ -13,7 +14,7 @@ const { title, description, published_at, updated_at, image } = Astro.props;
   <head>
     <!-- <ClientRouter /> -->
     
-    <BaseHead title={title} description={description} />
+    <BaseHead title={title} description={description} noIndex={!isPublishedArticle(Astro.props)} />
   </head>
   <body>
     <PostLayoutLeft
