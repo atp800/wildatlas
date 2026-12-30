@@ -1,10 +1,19 @@
-# Wildlife map review, 29 December 2026
+# Wildlife map review, 30 December 2026
 
 The [location register](wildlife-audit.csv) covers 3,066 active listings for 720 animals
 and events. The last 25 rows record exclusions. This is a snapshot of the review,
 not a live feed or a certification of every claim.
 
 ## What changed
+
+- Reviewed the 1,411 listings that previously had search leads alone. Of these,
+  1,147 have regional species matches and 264 have targeted references. Some
+  references explain uncertainty or cover only part of a listing.
+- Moved the superb lyrebird example from the Otways to
+  [Tarra-Bulga National Park](https://www.parks.vic.gov.au/places-to-see/parks/tarra-bulga-national-park/).
+  Updated the [Adams River sockeye viewing window](https://www.shuswaptourism.ca/witness-the-sockeye-salmon-run-at-tsutswecw-provincial-park/)
+  and removed unsupported timing or likelihood estimates, including for
+  Japanese spider crabs in Suruga Bay and flying fish off São Miguel.
 
 - Kept 22 countrywide listings alongside the named examples. The register distinguishes
   the 91 local examples restored from the earlier map from the 99 kept alongside the
@@ -37,7 +46,7 @@ listing**. There is one row per animal and site, so several species can share a 
 or a source. Month numbers run from January (1) through December (12). Empty timing
 and rating fields mean unspecified. Multiple URLs in a cell are separated by ` | `.
 
-- **Presence match** records 1,123 matches to park or regional lists and 209 to
+- **Presence match** includes 1,123 matches to park or regional lists and 209 to
   SafariBookings wildlife guides. The lists comprise 502 US National Park Service,
   267 South African National Parks, 182 Queensland and 172 Thai National Parks
   matches. Thai National Parks is an independent guide. Matches use common or
@@ -46,9 +55,8 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 187 rows.
-  It includes 146 checks of published accounts at the site or in the surrounding
-  area. A locality record can be an observation, a research study or a visitor
+- **Claim checked** identifies the scope of the follow-up review for 451 rows.
+  A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a
   variant occurs near a location term. **Month ranges in matched pages** records
@@ -66,12 +74,33 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
   boat route or viewpoint. Coastlines, river borders and overseas territories
   can give different names or no land match.
 
+## Regional observation checks
+
+The [GBIF occurrence search](https://techdocs.gbif.org/en/openapi/v1/occurrence)
+links in the register reproduce live queries. Results can change. The search
+used human observations marked present in 2016–2026 with no flagged geospatial
+issue. The boxes extend approximately 7 km or 17 km north, south, east and west
+of each pin. They may cross borders, park boundaries and coastlines.
+
+- **GBIF regional** means the returned sample species matched the searched
+  binomial and the species facet had one key. Of 1,147 matches, 73 had records
+  in only one year. The search checks species names only. Subspecies, wild
+  status, observer identification, seasonal patterns and visitor access need
+  separate checks. The results may include captive animals.
+- **GBIF no records** (153), **GBIF check taxonomy** (74) and **GBIF context
+  only** (28) retain the query in **Search lead only**. Use **Further references**
+  and **Claim checked** for the separate research. An empty result cannot rule
+  out a species. A related taxon or individual animal cannot establish a
+  particular migration, gathering or other event.
+- Nine listings used targeted references alone, including the replacement
+  lyrebird pin. The old Otways query does not describe the new location.
+
 ## Outstanding checks
 
-1. Prioritise the 1,411 active rows where **Presence URL** and **Further references**
-   are both empty. These have search leads only. Confirm the species or event at the
-   named place, including any recent taxonomic changes. Check that visitors
-   can observe free-ranging animals from a permitted public area.
+1. Prioritise records with uncertain identifications or only regional evidence.
+   Examples include flying fish off São Miguel and saltwater crocodiles at Yala.
+   Confirm local species or event records and public access. For GBIF matches,
+   check the underlying observations against independent local sources.
 2. Verify the precise map reference, access conditions, operating season and
    restrictions against the local authority. Record recurring restrictions and
    operator practices. Omit one-off disruptions from the map.

@@ -1668,7 +1668,7 @@
         "country": "India",
         "latitude": 26.635,
         "longitude": 89.28,
-        "description": "The park’s tall-grass floodplain is explored on approved safaris. Book through the park authority and confirm which viewing areas are open.",
+        "description": "Jaldapara lies within the historical range of Bengal tigers. India’s 2022 tiger survey photographed none in the park, despite extensive camera trapping. Treat this as a historical record when planning a wildlife trip.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -17482,7 +17482,7 @@
         "country": "Chile",
         "latitude": -18.47378,
         "longitude": -70.32201,
-        "description": "The International Whaling Commission lists Arica as a northern Chilean departure area for offshore wildlife trips that can encounter these species.",
+        "description": "The International Whaling Commission lists long-finned pilot whales among the species seen on boat trips from Arica. The pin marks the port.",
         "possibleMonths": [
           1,
           2,
@@ -18352,7 +18352,7 @@
         "country": "Chile",
         "latitude": -18.47378,
         "longitude": -70.32201,
-        "description": "The International Whaling Commission lists Arica as a northern Chilean departure area for offshore wildlife trips that can encounter these species.",
+        "description": "Look for the pale scarring on adult Risso’s dolphins during offshore trips from Arica. The pin marks the port.",
         "possibleMonths": [
           1,
           2,
@@ -31338,15 +31338,15 @@
           "links": []
         },
         {
-          "location": "Great Otway National Park, Victoria",
+          "location": "Tarra-Bulga National Park, Victoria",
           "country": "Australia",
-          "latitude": -38.66,
-          "longitude": 143.55,
-          "description": "Superb lyrebirds inhabit the tall wet forests of the Otway Ranges. Winter song makes them easier to detect, but seeing one remains variable.",
+          "latitude": -38.429565,
+          "longitude": 146.566166,
+          "description": "Listen for superb lyrebirds mimicking other birds in the damp forest near Balook. Winter is the best time to look for them scratching through leaf litter beside the walking tracks. The pin marks the visitor centre.",
           "ethicsNote": "Stay on marked routes and avoid imitating calls or following birds into cover.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [6, 7, 8],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -33685,11 +33685,12 @@
           "links": []
         },
       {
-        "location": "Yala National Park",
+        "location": "Kumana National Park",
         "country": "Sri Lanka",
-        "latitude": 6.55,
-        "longitude": 81.5,
-        "description": "Sightings of saltwater crocodiles are opportunistic. Guided drives in designated blocks pass dry woodland and freshwater pools. The pin is an approximate location reference.",
+        "latitude": 6.513,
+        "longitude": 81.688,
+        "description": "Sri Lanka’s Ministry of Environment lists saltwater crocodiles in Kumana. Ask your safari guide which permitted routes overlook the mangrove wetlands. Enter via Okanda. The pin is an approximate park reference.",
+        "ethicsNote": "Stay in the safari vehicle near waterways and keep clear of the water\u2019s edge.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35458,7 +35459,7 @@
           "longitude": 75.85,
           "description": "The reserve’s reptile inventory includes leopard geckos, a nocturnal species of rocky, dry terrain. Normal daytime safaris are unlikely to encounter one. This broad reserve marker is not a verified public viewing locality or a dedicated gecko-viewing site.",
           "ethicsNote": "Ask the authorities about permitted nature walks and never lift rocks, dig or collect animals.",
-          "possibleMonths": [3, 4, 5, 6, 7, 8, 9, 10],
+          "possibleMonths": [],
           "bestMonths": [],
           "likelihood": "Very Unlikely",
           "experience": null,
@@ -39717,9 +39718,9 @@
           "country": "Portugal",
           "latitude": 37.73,
           "longitude": -25.67,
-          "description": "Flying fish are occasionally visible gliding above the surface during whale-watching trips. Species are difficult to distinguish from a moving boat, so this is a family-level entry.",
+          "description": "Whale-watching crews have reported flying fish off São Miguel. From a boat, scan just above the waves for fish gliding with their fins spread. Sightings are opportunistic.",
           "ethicsNote": "Watch from responsible vessels without deliberately pursuing fish.",
-          "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+          "possibleMonths": [],
           "bestMonths": [],
           "likelihood": null,
           "experience": null,
@@ -40352,10 +40353,10 @@
           "country": "Japan",
           "latitude": 35.03,
           "longitude": 138.77,
-          "description": "The enormous Japanese spider crab (Macrocheira kaempferi) is primarily a deep-water species. Rare wild dive sightings have been documented around Shishihama, and adults move into shallower water during the January to March breeding period, often still below recreational dive limits. This is an exceptional rather than reliable encounter.",
+          "description": "Japanese spider crabs live in deep water in Suruga Bay. Most of their habitat lies beyond recreational diving depths. A regional record gives little indication of where or when a diver might see one.",
           "ethicsNote": "Stay within certified dive limits and avoid any capture, handling or staged display.",
-          "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "bestMonths": [1, 2, 3],
+          "possibleMonths": [],
+          "bestMonths": [],
           "likelihood": "Very Unlikely",
           "experience": null,
           "links": []
@@ -40379,7 +40380,7 @@
           "ethicsNote": "Remain on the boardwalk, keep quiet and never enter burrow areas or catch the crabs.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Very Likely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -40392,7 +40393,7 @@
           "ethicsNote": "Avoid stepping onto the mudflats or disturbing their burrows.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Very Likely",
+          "likelihood": null,
           "experience": null,
           "links": []
         }
@@ -40591,11 +40592,11 @@
           "latitude": 3.67,
           "longitude": -59.29,
           "ethics": "ethical-concerns",
-          "description": "Wilderness excursions from Yupukari into the Kanuku Mountains include visits to Goliath birdeater habitat. Only accept non-invasive viewing of naturally visible animals and do not permit guides to provoke or extract a spider. The marker indicates the excursion gateway, not a burrow.",
-          "ethicsNote": "There are ethical concerns because some excursions describe coaxing spiders out of their burrows for photographs.",
+          "description": "Yupukari is a starting point for excursions into Goliath birdeater habitat in the Kanuku Mountains. The pin marks the village.",
+          "ethicsNote": "Some tours coax spiders out of their burrows for photographs. Ask guides to leave burrows undisturbed and watch only spiders that emerge on their own.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         }
@@ -40685,10 +40686,11 @@
           "country": "Australia",
           "latitude": -33.65,
           "longitude": 151.21,
-          "description": "The colourful flying peacock spider (Maratus volans) is recorded in this bushland north of Sydney. These tiny jumping spiders are particularly rewarding to search for during the spring courtship season, when adult males display vibrant abdominal patterns. Scan low vegetation and leaf litter patiently without collecting spiders, clearing habitat or staging mating displays.",
-          "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "bestMonths": [9, 10, 11],
-          "likelihood": "Reasonable",
+          "description": "Flying peacock spiders (Maratus volans) have been recorded in this park north of Sydney. Look closely at low vegetation and leaf litter for the tiny jumping spiders.",
+          "ethicsNote": "Leave vegetation and leaf litter in place. Don’t collect spiders or stage courtship displays.",
+          "possibleMonths": [],
+          "bestMonths": [],
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -40782,11 +40784,11 @@
           "country": "United Kingdom",
           "latitude": 56.42,
           "longitude": -5.48,
-          "description": "Sheltered west Scottish waters are known for moon jellyfish aggregations, sometimes forming dense groups as the sea warms or cools. Look from shore, pontoons or a boat during the warmer part of the year.",
+          "description": "Moon jellyfish have been photographed near Oban. Look for the four circular marks inside the translucent bell. Numbers can vary considerably between visits.",
           "ethicsNote": "Keep animals in the water and avoid touching or collecting them.",
-          "possibleMonths": [4, 5, 6, 7, 8, 9, 10],
-          "bestMonths": [6, 7, 8, 9],
-          "likelihood": "Likely",
+          "possibleMonths": [],
+          "bestMonths": [],
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -41298,7 +41300,7 @@
           "ethicsNote": "Stay clear of coral-covered pinnacles and avoid contact.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Very Likely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -41720,7 +41722,7 @@
           "ethicsNote": "Favour quiet low-wake boats, no flash photography and no touching of trees or insects.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Very Likely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -41792,11 +41794,11 @@
           "latitude": 35.99,
           "longitude": 137.99,
           "ethics": "ethical-concerns",
-          "description": "A renowned early-summer display in managed riverside habitat, usually associated with a mid-June festival. Historical releases of fireflies from other regions for tourism have raised concerns about genetic impacts on native populations.",
-          "ethicsNote": "Observe without flash or handling; avoid supporting further releases.",
+          "description": "Look for fireflies along the river on June evenings. Check the festival dates and local viewing arrangements before travelling.",
+          "ethicsNote": "Past releases of fireflies from other regions have affected the local population’s genetics. Avoid supporting further releases and watch without flash or handling.",
           "possibleMonths": [6],
           "bestMonths": [],
-          "likelihood": "Very Likely",
+          "likelihood": null,
           "experience": null,
           "links": []
         }
@@ -42397,7 +42399,8 @@
         "country": "United States",
         "latitude": 20.777,
         "longitude": -156.516,
-        "description": "North Pacific humpbacks migrate to Hawaiian waters to breed and calve. The Maui coast offers shore-based viewing, with peak abundance typically from January through March. Watching from land gives the whales space, including mothers with calves.",
+        "description": "North Pacific humpbacks migrate to Hawaiian waters to breed and calve. The Maui coast offers shore-based viewing, with peak abundance typically from January through March.",
+        "ethicsNote": "Watch from shore to give whales space, particularly mothers with calves.",
         "possibleMonths": [
           11,
           12,
@@ -42479,12 +42482,10 @@
         "country": "Canada",
         "latitude": 50.91,
         "longitude": -119.61,
-        "description": "Sockeye return to spawn in October. The dominant run comes every four years, so numbers vary substantially between years.",
+        "description": "Sockeye salmon return to spawn in autumn. Look from the park’s viewing areas from early October into mid-November. A larger run usually comes every fourth year.",
         "ethicsNote": "Use the park viewing areas and keep out of spawning channels and off the gravel nests.",
-        "possibleMonths": [
-          10
-        ],
-        "bestMonths": [],
+        "possibleMonths": [10, 11],
+        "bestMonths": [10],
         "likelihood": null
       },
       {
