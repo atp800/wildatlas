@@ -6,6 +6,20 @@ not a live feed or a certification of every claim.
 
 ## What changed
 
+- Reviewed the remaining 127 Australian listings. All 397 active Australian
+  entries now have a note describing the evidence checked. This pass updated
+  80 entries, moved 27 pins and cleared 13 encounter ratings where the sources
+  left visitor odds uncertain. Some records establish only regional presence
+  or access. The original regional search boxes still contain the revised pins.
+- Moved the Head of Bight and Jurabi pins to visitor facilities. Extended
+  the Bare Sand Island flatback nesting window to May–October and added
+  year-round manta viewing at Lady Elliot Island. The island guide places
+  peak manta numbers from mid-May to mid-August. Tour dates can cover a
+  shorter period than the wildlife season.
+  [Head of Bight](https://headofbight.com.au/whale-watching),
+  [Austurtle](https://austurtle.org.au/BSIBrochure7.pdf#page=1) and
+  [Lady Elliot Island](https://ladyelliot.com.au/wp-content/uploads/2026/03/MantaRaysFactSheet-2026.pdf#page=2).
+
 - Reviewed 225 Australian listings. Updated 213 active entries, including
   166 pin positions, and removed six encounter ratings. Most location changes
   identify a public starting point shared by several species. Local guides
@@ -152,8 +166,8 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 1,708 active rows.
-  Another 1,356 active rows still need a scoped follow-up, including 127 in Australia.
+- **Claim checked** identifies the scope of the follow-up review for 1,835 active rows.
+  Another 1,229 active rows still need a scoped follow-up.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a
