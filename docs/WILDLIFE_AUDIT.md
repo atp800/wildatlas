@@ -1,10 +1,33 @@
 # Wildlife map review, 30 December 2026
 
-The [location register](wildlife-audit.csv) covers 3,067 active listings for 720 animals
-and events. The last 25 rows record exclusions. This is a snapshot of the review,
+The [location register](wildlife-audit.csv) covers 3,065 active listings for 720 animals
+and events. The last 27 rows record exclusions. This is a snapshot of the review,
 not a live feed or a certification of every claim.
 
 ## What changed
+
+- All 336 active South African listings have a scoped review note. This pass
+  covered 319 records, including the two exclusions below and one previously
+  reviewed snake listing. It updated 165 active listings, including 50 pin
+  positions. For reserve-wide records, a gate or camp pin helps visitors plan
+  access. Sightings near the pin can remain unconfirmed.
+- Added [Madikwe's accommodation requirement](https://www.tourismnorthwest.co.za/madikwe-concessionaires.html),
+  [Postberg's seasonal access](https://www.sanparks.org/parks/west-coast/explore/fauna-flora/mammals)
+  and [Protea Banks hammerhead survey findings](https://sharkrayareas.org/portfolio-item/greater-protea-banks-isra/).
+  Removed 36 encounter ratings where the sources gave insufficient information
+  to estimate a visitor's chances under the stated conditions.
+- Reviewed 238 South African listings across ten national parks. Compared the
+  park checklists with visitor routes, camp locations and wildlife guidance.
+  Some checks establish only the access point for a park-wide record.
+- Removed two plains zebra pins. The populations were removed from
+  [Mountain Zebra National Park](https://speciesstatus.sanbi.org/assessment/last-assessment/2029/)
+  and [Karoo National Park](https://www.sanparks.org/wp-content/uploads/2021/06/karoo-plan.pdf#page=20).
+  Both parks retain Cape mountain zebra pins. The exclusion rows preserve the
+  older checklist links and the sources documenting removal.
+- Corrected the visitor reference for Augrabies Falls. The park's GPS page
+  gives a reception point far west of the falls. The
+  [SANParks site inventory](https://www.sanparks.org/wp-content/uploads/2021/09/invitation-to-bid-7.pdf#page=57)
+  and [rest camp map](https://mapcarta.com/N2477895956) agree on the camp area.
 
 - Checked the other 36 Sri Lankan listings after the crocodile review. All 39
   active Sri Lankan rows now describe the scope of their sources. Updated 23
@@ -71,16 +94,16 @@ listing**. There is one row per animal and site, so several species can share a 
 or a source. Month numbers run from January (1) through December (12). Empty timing
 and rating fields mean unspecified. Multiple URLs in a cell are separated by ` | `.
 
-- **Presence match** includes 1,123 matches to park or regional lists and 209 to
+- **Presence match** includes 1,121 active matches to park or regional lists and 209 to
   SafariBookings wildlife guides. The lists comprise 502 US National Park Service,
-  267 South African National Parks, 182 Queensland and 172 Thai National Parks
+  265 South African National Parks, 182 Queensland and 172 Thai National Parks
   matches. Thai National Parks is an independent guide. Matches use common or
   scientific names. A park record may be historical or cover a much larger area
   than visitors can access.
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 490 rows.
+- **Claim checked** identifies the scope of the follow-up review for 806 active rows.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a

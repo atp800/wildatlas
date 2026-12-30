@@ -906,9 +906,9 @@
       {
         "location": "Satara, Kruger National Park",
         "country": "South Africa",
-        "latitude": -24.394,
-        "longitude": 31.778,
-        "description": "Drive the grassland roads around Satara as soon as the gates open. Lions often rest on or beside the roads. Thinner vegetation improves visibility from May to September.",
+        "latitude": -24.39778,
+        "longitude": 31.77778,
+        "description": "The open country around Satara is known for lion sightings. From the camp marked here, take a drive when the gates open and scan the grass beside the roads. Dry winter conditions can improve visibility.",
         "possibleMonths": [
           1,
           2,
@@ -923,14 +923,8 @@
           11,
           12
         ],
-        "bestMonths": [
-          5,
-          6,
-          7,
-          8,
-          9
-        ],
-        "likelihood": "Likely",
+        "bestMonths": [],
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -1036,9 +1030,9 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
-        "description": "Sightings of African lions are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
+        "latitude": -26.47389,
+        "longitude": 20.61333,
+        "description": "From Twee Rivieren, follow the roads along the dry Auob or Nossob riverbed. Sparse vegetation makes it easier to scan for African lions. Ask at reception about guided morning or sunset drives.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1058,7 +1052,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of African lions are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of African lions vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1206,9 +1200,9 @@
       {
         "location": "Hluhluwe–iMfolozi Park",
         "country": "South Africa",
-        "latitude": -28.22,
-        "longitude": 31.95,
-        "description": "Sightings of African lions are opportunistic. Game drives cover the park’s public routes. Ask park staff or guides which parts suit this species. The pin is an approximate location reference.",
+        "latitude": -28.25054,
+        "longitude": 31.99002,
+        "description": "Look for lions on designated game drives. The pin marks Nyalazi Gate. Check seasonal gate hours before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1288,7 +1282,7 @@
         "country": "South Africa",
         "latitude": -25.254917,
         "longitude": 27.210917,
-        "description": "Sightings of African lions are opportunistic. Take a game drive on designated routes and ask the park team which areas are suitable for viewing. The pin is an approximate location reference.",
+        "description": "Sightings of African lions are opportunistic. The pin marks Manyane Gate, one of several entrances. Check which roads and viewing hides are open before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1298,7 +1292,7 @@
         "country": "South Africa",
         "latitude": -24.828361,
         "longitude": 26.183441,
-        "description": "Sightings of African lions are opportunistic. Visitors generally join a guided drive through their lodge. Confirm access and the correct gate before travelling. The pin is an approximate location reference.",
+        "description": "Sightings of African lions are opportunistic. Madikwe requires a confirmed stay and does not admit day visitors. Arrange game drives and confirm the entrance gate with your lodge. The pin marks the wider reserve.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2003,7 +1997,8 @@
         "country": "South Africa",
         "latitude": -25.12,
         "longitude": 31.915,
-        "description": "Follow the H4-1 between Skukuza and Lower Sabie. Check large branches and shaded ground along the river, particularly from May to September. Stop only where other vehicles can pass safely.",
+        "description": "Follow the H4-1 between Skukuza and Lower Sabie. Scan large branches and shaded ground along the Sabie River for resting leopards. The pin marks the Lower Sabie end of the drive.",
+        "ethicsNote": "Keep the road clear for other vehicles and give any leopard room to cross.",
         "possibleMonths": [
           1,
           2,
@@ -2018,14 +2013,8 @@
           11,
           12
         ],
-        "bestMonths": [
-          5,
-          6,
-          7,
-          8,
-          9
-        ],
-        "likelihood": "Reasonable",
+        "bestMonths": [],
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -2159,7 +2148,7 @@
         "country": "South Africa",
         "latitude": -33.445,
         "longitude": 25.745,
-        "description": "Sightings of African leopards are opportunistic. The park has several distinct sections. Check which public routes reach suitable habitat before setting out. The pin is an approximate location reference.",
+        "description": "Leopards live in several sections of Addo but are rarely seen on drives. The pin marks Main Camp, where staff can advise on the public routes.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2167,9 +2156,9 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
-        "description": "Sightings of African leopards are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
+        "latitude": -26.47389,
+        "longitude": 20.61333,
+        "description": "From Twee Rivieren, follow the roads along the dry Auob or Nossob riverbed. Sparse vegetation makes it easier to scan for African leopards. Ask at reception about guided morning or sunset drives.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2179,7 +2168,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of African leopards are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2197,9 +2186,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of African leopards are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Leopards are rarely seen at Augrabies. Allow several hours to explore the gravel game-viewing road through the desert beyond the falls. The pin marks the rest camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2277,9 +2266,9 @@
       {
         "location": "Hluhluwe–iMfolozi Park",
         "country": "South Africa",
-        "latitude": -28.22,
-        "longitude": 31.95,
-        "description": "Sightings of African leopards are opportunistic. Game drives cover the park’s public routes. Ask park staff or guides which parts suit this species. The pin is an approximate location reference.",
+        "latitude": -28.25054,
+        "longitude": 31.99002,
+        "description": "Look for leopards on designated game drives. The pin marks Nyalazi Gate. Check seasonal gate hours before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2349,7 +2338,7 @@
         "country": "South Africa",
         "latitude": -25.254917,
         "longitude": 27.210917,
-        "description": "Sightings of African leopards are opportunistic. Take a game drive on designated routes and ask the park team which areas are suitable for viewing. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are opportunistic. The pin marks Manyane Gate, one of several entrances. Check which roads and viewing hides are open before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2359,7 +2348,7 @@
         "country": "South Africa",
         "latitude": -24.828361,
         "longitude": 26.183441,
-        "description": "Sightings of African leopards are opportunistic. Visitors generally join a guided drive through their lodge. Confirm access and the correct gate before travelling. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are opportunistic. Madikwe requires a confirmed stay and does not admit day visitors. Arrange game drives and confirm the entrance gate with your lodge. The pin marks the wider reserve.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -3073,9 +3062,9 @@
       {
         "location": "Kgalagadi Transfrontier Park, Twee Rivieren",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
-        "description": "After the summer rains, springbok gather in the Auob and Nossob riverbeds. In March and April, scan the lower dune slopes overlooking the herds from the public roads.",
+        "latitude": -26.47389,
+        "longitude": 20.61333,
+        "description": "From Twee Rivieren, follow the dry Auob or Nossob riverbed. Look for cheetahs on the lower dune slopes overlooking grazing herds.",
         "possibleMonths": [
           1,
           2,
@@ -3090,11 +3079,8 @@
           11,
           12
         ],
-        "bestMonths": [
-          3,
-          4
-        ],
-        "likelihood": "Reasonable",
+        "bestMonths": [],
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -3163,7 +3149,7 @@
         "country": "South Africa",
         "latitude": -24.995,
         "longitude": 31.592,
-        "description": "Sightings of cheetahs are opportunistic. Public game drives cross savanna, woodland and river corridors. Ask at a camp about suitable routes. The pin is an approximate location reference.",
+        "description": "The open country around Satara is one area to look for cheetahs. The pin marks Skukuza farther south, so plan your route and allow time to return before the gates close.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -3173,7 +3159,8 @@
         "country": "South Africa",
         "latitude": -32.224,
         "longitude": 25.48,
-        "description": "Sightings of cheetahs are opportunistic. Game-viewing roads cover open plains and rocky uplands in the Karoo. The pin is an approximate location reference.",
+        "description": "A guided tracking trip starts by vehicle. If the guide locates a collared cheetah, the group may continue on foot. Check participation requirements with the park before booking.",
+        "ethicsNote": "Follow the guide’s instructions and let the cheetah move away freely.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -3183,7 +3170,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of cheetahs are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of cheetahs vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -3263,7 +3250,7 @@
         "country": "South Africa",
         "latitude": -25.254917,
         "longitude": 27.210917,
-        "description": "Sightings of cheetahs are opportunistic. Take a game drive on designated routes and ask the park team which areas are suitable for viewing. The pin is an approximate location reference.",
+        "description": "Sightings of cheetahs are opportunistic. The pin marks Manyane Gate, one of several entrances. Check which roads and viewing hides are open before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4089,7 +4076,7 @@
           12
         ],
         "bestMonths": [],
-        "likelihood": "Unlikely",
+        "likelihood": null,
         "experience": null,
         "links": [],
         "ethicsNote": "Avoid sharing precise sighting locations."
@@ -4099,7 +4086,7 @@
         "country": "South Africa",
         "latitude": -25.767,
         "longitude": 20,
-        "description": "Check shaded ground beneath trees and around waterholes in the Auob Valley. March to May is good for wildlife in the riverbed, though caracal sightings remain uncommon throughout the year.",
+        "description": "Look for caracals from the game road along the Auob riverbed. Check shaded ground under trees and around waterholes. A sighting is a matter of chance.",
         "possibleMonths": [
           1,
           2,
@@ -4115,7 +4102,7 @@
           12
         ],
         "bestMonths": [],
-        "likelihood": "Unlikely",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -4207,9 +4194,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of caracals are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of caracals are opportunistic. Allow several hours for the gravel game-viewing road from the rest camp. The drive explores desert terrain away from the waterfall.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4219,7 +4206,7 @@
         "country": "South Africa",
         "latitude": -33.193861,
         "longitude": 18.125861,
-        "description": "Sightings of caracals are opportunistic. The park has coastal shrubland and lagoon habitat, with seasonal access to some sections. The pin marks Geelbek, a visitor area beside the lagoon.",
+        "description": "Sightings of caracals are opportunistic. The pin marks Geelbek. The separate Postberg section normally opens for the flower season in August and September. Check access dates before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4259,7 +4246,7 @@
         "country": "South Africa",
         "latitude": -30.16619,
         "longitude": 17.79806,
-        "description": "The park authority records both animals in Namaqua. Use public routes through the hills and shrubland. The pin marks the Skilpad entrance.",
+        "description": "The park records caracals among its mammals. The pin marks the Skilpad entrance. Ask about open routes through the hills and shrubland before setting out.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4849,7 +4836,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of African wild dogs are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of African wild dogs vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4939,7 +4926,7 @@
         "country": "South Africa",
         "latitude": -24.828361,
         "longitude": 26.183441,
-        "description": "Sightings of African wild dogs are opportunistic. Visitors generally join a guided drive through their lodge. Confirm access and the correct gate before travelling. The pin is an approximate location reference.",
+        "description": "Sightings of African wild dogs are opportunistic. Madikwe requires a confirmed stay and does not admit day visitors. Arrange game drives and confirm the entrance gate with your lodge. The pin marks the wider reserve.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -5304,8 +5291,8 @@
       {
         "location": "Satara, Kruger National Park",
         "country": "South Africa",
-        "latitude": -24.394,
-        "longitude": 31.778,
+        "latitude": -24.39778,
+        "longitude": 31.77778,
         "description": "Spotted hyenas occur in the open country around Satara. Listen for their calls from camp after dark and scan the roadside grassland from the vehicle on an early drive.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -5318,7 +5305,7 @@
         "country": "South Africa",
         "latitude": -33.445,
         "longitude": 25.745,
-        "description": "Sightings of spotted hyenas are opportunistic. The park has several distinct sections. Check which public routes reach suitable habitat before setting out. The pin is an approximate location reference.",
+        "description": "Spotted hyenas were reintroduced to Addo. Ask at Main Camp about guided drives and the areas they cover. A sighting is a matter of chance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -5326,9 +5313,9 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
-        "description": "Sightings of spotted hyenas are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
+        "latitude": -26.47389,
+        "longitude": 20.61333,
+        "description": "From Twee Rivieren, follow the roads along the dry Auob or Nossob riverbed. Sparse vegetation makes it easier to scan for spotted hyenas. Ask at reception about guided morning or sunset drives.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -5338,7 +5325,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of spotted hyenas are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of spotted hyenas vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -5534,8 +5521,8 @@
       {
         "location": "Nossob riverbed from Twee Rivieren, Kgalagadi Transfrontier Park",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "SANParks lists the honey badger among Kgalagadi’s distinctive mammals. From Twee Rivieren, look along the dry riverbeds on designated roads for a low, silver-backed animal digging for prey.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -5546,8 +5533,8 @@
       {
         "location": "Satara area, Kruger National Park",
         "country": "South Africa",
-        "latitude": -24.394,
-        "longitude": 31.778,
+        "latitude": -24.39778,
+        "longitude": 31.77778,
         "description": "Honey badgers occur in Kruger and can be hard to see in long grass.",
         "ethicsNote": "Look for one from a park-run drive around Satara and keep food and rubbish secured at camp.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -5599,9 +5586,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of honey badgers are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of honey badgers are opportunistic. Allow several hours for the gravel game-viewing road from the rest camp. The drive explores desert terrain away from the waterfall.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -5611,7 +5598,7 @@
         "country": "South Africa",
         "latitude": -33.193861,
         "longitude": 18.125861,
-        "description": "Sightings of honey badgers are opportunistic. The park has coastal shrubland and lagoon habitat, with seasonal access to some sections. The pin marks Geelbek, a visitor area beside the lagoon.",
+        "description": "Sightings of honey badgers are opportunistic. The pin marks Geelbek. The separate Postberg section normally opens for the flower season in August and September. Check access dates before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -5649,8 +5636,8 @@
       {
         "location": "Twee Rivieren, Kgalagadi Transfrontier Park",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Meerkats are among Kgalagadi’s more prominent mammals. Scan open sandy ground from the southern park roads for a group foraging or a sentinel standing upright.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -6839,8 +6826,8 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Sightings of chacma baboons are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -6891,7 +6878,7 @@
         "country": "South Africa",
         "latitude": -32.22,
         "longitude": 24.54056,
-        "description": "Sightings of chacma baboons are opportunistic. The game-viewing area and Nqweba Dam offer different habitats. Check access at the gate. The pin is an approximate location reference.",
+        "description": "The Driekoppe trail explores an area where you may encounter chacma baboon. The pin marks the game-viewing gate. Ask about access to Driekoppe before setting out.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -6899,9 +6886,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of chacma baboons are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of chacma baboons are opportunistic. Allow several hours for the gravel game-viewing road from the rest camp. The drive explores desert terrain away from the waterfall.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -6921,7 +6908,7 @@
         "country": "South Africa",
         "latitude": -30.16619,
         "longitude": 17.79806,
-        "description": "The park authority records both animals in Namaqua. Use public routes through the hills and shrubland. The pin marks the Skilpad entrance.",
+        "description": "The park records chacma baboons among its mammals. The pin marks the Skilpad entrance. Ask about open routes through the hills and shrubland before setting out.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7527,7 +7514,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of African savannah elephants are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of African savannah elephant vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7685,9 +7672,9 @@
       {
         "location": "Hluhluwe–iMfolozi Park",
         "country": "South Africa",
-        "latitude": -28.22,
-        "longitude": 31.95,
-        "description": "Sightings of African savannah elephants are opportunistic. Game drives cover the park’s public routes. Ask park staff or guides which parts suit this species. The pin is an approximate location reference.",
+        "latitude": -28.25054,
+        "longitude": 31.99002,
+        "description": "Look for African savannah elephants on designated game drives. The pin marks Nyalazi Gate. Check seasonal gate hours before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7777,7 +7764,7 @@
         "country": "South Africa",
         "latitude": -25.254917,
         "longitude": 27.210917,
-        "description": "Sightings of African savannah elephants are opportunistic. Take a game drive on designated routes and ask the park team which areas are suitable for viewing. The pin is an approximate location reference.",
+        "description": "Sightings of African savannah elephants are opportunistic. The pin marks Manyane Gate, one of several entrances. Check which roads and viewing hides are open before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7787,7 +7774,7 @@
         "country": "South Africa",
         "latitude": -24.828361,
         "longitude": 26.183441,
-        "description": "Sightings of African savannah elephants are opportunistic. Visitors generally join a guided drive through their lodge. Confirm access and the correct gate before travelling. The pin is an approximate location reference.",
+        "description": "Sightings of African savannah elephants are opportunistic. Madikwe requires a confirmed stay and does not admit day visitors. Arrange game drives and confirm the entrance gate with your lodge. The pin marks the wider reserve.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8205,9 +8192,9 @@
       {
         "location": "Hluhluwe–iMfolozi Park",
         "country": "South Africa",
-        "latitude": -28.22,
-        "longitude": 31.95,
-        "description": "Search the open grassland in the iMfolozi section. White rhinos graze with their broad mouths close to the ground and often travel in small groups.",
+        "latitude": -28.25054,
+        "longitude": 31.99002,
+        "description": "Search the open grassland in the iMfolozi section. White rhinos graze with their broad mouths close to the ground and often travel in small groups. The pin marks Nyalazi Gate. Check seasonal gate hours before planning your drive.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": null,
@@ -8296,7 +8283,7 @@
         "country": "South Africa",
         "latitude": -25.254917,
         "longitude": 27.210917,
-        "description": "Sightings of white rhinos are opportunistic. Take a game drive on designated routes and ask the park team which areas are suitable for viewing. The pin is an approximate location reference.",
+        "description": "Sightings of white rhinos are opportunistic. The pin marks Manyane Gate, one of several entrances. Check which roads and viewing hides are open before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8338,9 +8325,9 @@
       {
         "location": "Hluhluwe–iMfolozi Park",
         "country": "South Africa",
-        "latitude": -28.22,
-        "longitude": 31.95,
-        "description": "Scan the edges of thorn thickets for a solitary browser feeding on twigs. Black rhinos are much easier to overlook here than their grazing white relatives.",
+        "latitude": -28.25054,
+        "longitude": 31.99002,
+        "description": "Scan the edges of thorn thickets for a solitary browser feeding on twigs. Black rhinos are much easier to overlook here than their grazing white relatives. The pin marks Nyalazi Gate. Check seasonal gate hours before planning your drive.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": null,
@@ -8476,7 +8463,7 @@
         "country": "South Africa",
         "latitude": -25.254917,
         "longitude": 27.210917,
-        "description": "Sightings of black rhinos are opportunistic. Take a game drive on designated routes and ask the park team which areas are suitable for viewing. The pin is an approximate location reference.",
+        "description": "Sightings of black rhinos are opportunistic. The pin marks Manyane Gate, one of several entrances. Check which roads and viewing hides are open before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8677,7 +8664,7 @@
         "country": "South Africa",
         "latitude": -33.445,
         "longitude": 25.745,
-        "description": "Sightings of hippos are opportunistic. The park has several distinct sections. Check which public routes reach suitable habitat before setting out. The pin is an approximate location reference.",
+        "description": "Hippos use the Sundays River between Kabouga and Darlington. The pin marks Main Camp, well away from this stretch. Check access separately before travelling. The Bedrogfontein 4×4 trail runs one way from Kabouga to Darlington.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8817,7 +8804,7 @@
         "country": "South Africa",
         "latitude": -25.254917,
         "longitude": 27.210917,
-        "description": "Sightings of hippos are opportunistic. Take a game drive on designated routes and ask the park team which areas are suitable for viewing. The pin is an approximate location reference.",
+        "description": "Sightings of hippos are opportunistic. The pin marks Manyane Gate, one of several entrances. Check which roads and viewing hides are open before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8970,9 +8957,9 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
-        "description": "Sightings of giraffes are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
+        "latitude": -26.47389,
+        "longitude": 20.61333,
+        "description": "Look for giraffes in the thornveld near Mata-Mata. The pin marks the Twee Rivieren entrance, much farther south. Allow time for the drive up the Auob valley and check gate times.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8982,7 +8969,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of giraffes are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of giraffe vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9010,9 +8997,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of giraffes are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of giraffes are opportunistic. Allow several hours for the gravel game-viewing road from the rest camp. The drive explores desert terrain away from the waterfall.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9132,7 +9119,7 @@
         "country": "South Africa",
         "latitude": -25.254917,
         "longitude": 27.210917,
-        "description": "Sightings of giraffes are opportunistic. Take a game drive on designated routes and ask the park team which areas are suitable for viewing. The pin is an approximate location reference.",
+        "description": "Sightings of giraffes are opportunistic. The pin marks Manyane Gate, one of several entrances. Check which roads and viewing hides are open before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9282,17 +9269,7 @@
         "country": "South Africa",
         "latitude": -33.445,
         "longitude": 25.745,
-        "description": "Sightings of plains zebras are opportunistic. The park has several distinct sections. Check which public routes reach suitable habitat before setting out. The pin is an approximate location reference.",
-        "possibleMonths": [],
-        "bestMonths": [],
-        "likelihood": null
-      },
-      {
-        "location": "Mountain Zebra National Park",
-        "country": "South Africa",
-        "latitude": -32.224,
-        "longitude": 25.48,
-        "description": "Sightings of plains zebras are opportunistic. Game-viewing roads cover open plains and rocky uplands in the Karoo. The pin is an approximate location reference.",
+        "description": "Addo’s plains zebras are also known as Burchell’s zebras. Watch for individuals with very faint stripes on the rump. The pin marks Main Camp, where you can pick up a game-drive map.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9302,7 +9279,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of plains zebras are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of plains zebra vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9432,7 +9409,7 @@
         "country": "South Africa",
         "latitude": -25.254917,
         "longitude": 27.210917,
-        "description": "Sightings of plains zebras are opportunistic. Take a game drive on designated routes and ask the park team which areas are suitable for viewing. The pin is an approximate location reference.",
+        "description": "Sightings of plains zebras are opportunistic. The pin marks Manyane Gate, one of several entrances. Check which roads and viewing hides are open before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9466,16 +9443,6 @@
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
-      },
-      {
-        "location": "Karoo National Park",
-        "country": "South Africa",
-        "latitude": -32.33243,
-        "longitude": 22.49223,
-        "description": "Sightings of plains zebras are opportunistic. Public drives visit dry plains, rocky slopes and a range of elevations. The pin is a visitor reference.",
-        "possibleMonths": [],
-        "bestMonths": [],
-        "likelihood": null
       }
     ]
   },
@@ -9503,9 +9470,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.59,
-        "longitude": 20.34,
-        "description": "Hartmann’s mountain zebras move across rocky slopes away from the waterfall viewpoints. Take the game-viewing roads and scan the ridges as well as the valley floor.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Look for Hartmann’s mountain zebras on the rocky slopes and valley floor along the game-viewing road. The pin marks the rest camp near the falls.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": null,
@@ -9518,7 +9485,7 @@
         "country": "South Africa",
         "latitude": -33.445,
         "longitude": 25.745,
-        "description": "Sightings of mountain zebras are opportunistic. The park has several distinct sections. Check which public routes reach suitable habitat before setting out. The pin is an approximate location reference.",
+        "description": "Small populations of Cape mountain zebras live in the Zuurberg and Darlington sections. Ask about access to those sections before travelling. The pin marks Main Camp, where the zebras on the usual game drive are plains zebras.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9528,7 +9495,7 @@
         "country": "South Africa",
         "latitude": -32.22,
         "longitude": 24.54056,
-        "description": "Sightings of mountain zebras are opportunistic. The game-viewing area and Nqweba Dam offer different habitats. Check access at the gate. The pin is an approximate location reference.",
+        "description": "The Driekoppe trail explores an area where you may encounter Cape mountain zebras. The pin marks the game-viewing gate. Ask about access to Driekoppe before setting out.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9538,7 +9505,7 @@
         "country": "South Africa",
         "latitude": -33.193861,
         "longitude": 18.125861,
-        "description": "Sightings of mountain zebras are opportunistic. The park has coastal shrubland and lagoon habitat, with seasonal access to some sections. The pin marks Geelbek, a visitor area beside the lagoon.",
+        "description": "Sightings of mountain zebras are opportunistic. The pin marks Geelbek. The separate Postberg section normally opens for the flower season in August and September. Check access dates before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9558,7 +9525,7 @@
         "country": "South Africa",
         "latitude": -32.33243,
         "longitude": 22.49223,
-        "description": "Sightings of mountain zebras are opportunistic. Public drives visit dry plains, rocky slopes and a range of elevations. The pin is a visitor reference.",
+        "description": "The Lammertjiesleegte drive crosses open plains where you can scan for Cape mountain zebras. The pin marks the rest camp. Ask about road conditions before taking the longer loops.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9568,7 +9535,7 @@
         "country": "South Africa",
         "latitude": -32.24108,
         "longitude": 20.09569,
-        "description": "SANParks reintroduced these mammals to the park. Drive designated routes through the open plains and rocky escarpment country. The pin marks the Roodewerf visitor office.",
+        "description": "SANParks reintroduced Cape mountain zebras to Tankwa Karoo. Scan the open ground from designated roads. The pin marks reception at Roodewerf. Check road conditions and fuel availability before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9682,8 +9649,8 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Sightings of blue wildebeest are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -9694,7 +9661,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of blue wildebeest are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of blue wildebeest vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9817,7 +9784,7 @@
         "country": "South Africa",
         "latitude": -32.22,
         "longitude": 24.54056,
-        "description": "Sightings of black wildebeest are opportunistic. The game-viewing area and Nqweba Dam offer different habitats. Check access at the gate. The pin is an approximate location reference.",
+        "description": "The Driekoppe trail crosses low ground where you can look for black wildebeest. The pin marks the game-viewing gate. Ask about access to Driekoppe before setting out.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9886,7 +9853,7 @@
         "country": "South Africa",
         "latitude": -32.224,
         "longitude": 25.48,
-        "description": "Sightings of African buffalo are opportunistic. Game-viewing roads cover open plains and rocky uplands in the Karoo. The pin is an approximate location reference.",
+        "description": "Look for buffalo among acacia thickets in the wooded valleys. Scan gaps in the vegetation from the game-viewing roads. The pin marks the rest camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10044,9 +10011,9 @@
       {
         "location": "Hluhluwe–iMfolozi Park",
         "country": "South Africa",
-        "latitude": -28.22,
-        "longitude": 31.95,
-        "description": "Sightings of African buffalo are opportunistic. Game drives cover the park’s public routes. Ask park staff or guides which parts suit this species. The pin is an approximate location reference.",
+        "latitude": -28.25054,
+        "longitude": 31.99002,
+        "description": "Look for buffalo on designated game drives. The pin marks Nyalazi Gate. Check seasonal gate hours before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10126,7 +10093,7 @@
         "country": "South Africa",
         "latitude": -25.254917,
         "longitude": 27.210917,
-        "description": "Sightings of African buffalo are opportunistic. Take a game drive on designated routes and ask the park team which areas are suitable for viewing. The pin is an approximate location reference.",
+        "description": "Sightings of African buffalo are opportunistic. The pin marks Manyane Gate, one of several entrances. Check which roads and viewing hides are open before planning your drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10136,7 +10103,7 @@
         "country": "South Africa",
         "latitude": -24.828361,
         "longitude": 26.183441,
-        "description": "Sightings of African buffalo are opportunistic. Visitors generally join a guided drive through their lodge. Confirm access and the correct gate before travelling. The pin is an approximate location reference.",
+        "description": "Sightings of African buffalo are opportunistic. Madikwe requires a confirmed stay and does not admit day visitors. Arrange game drives and confirm the entrance gate with your lodge. The pin marks the wider reserve.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11244,8 +11211,8 @@
       {
         "location": "Kgalagadi Transfrontier Park, Twee Rivieren",
         "country": "South Africa",
-        "latitude": -26.47,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Watch the dry Auob and Nossob riverbeds for grazing herds. A springbok may suddenly leap stiff-legged into the air, arching its back and flashing a white crest.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -11286,7 +11253,7 @@
         "country": "South Africa",
         "latitude": -33.445,
         "longitude": 25.745,
-        "description": "Sightings of springbok are opportunistic. The park has several distinct sections. Check which public routes reach suitable habitat before setting out. The pin is an approximate location reference.",
+        "description": "Look for springbok in the dry Karoo landscape around Darlington Dam. The pin marks Main Camp. Plan access to Darlington separately, especially if taking the one-way Bedrogfontein 4×4 trail from Kabouga.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11316,7 +11283,7 @@
         "country": "South Africa",
         "latitude": -32.22,
         "longitude": 24.54056,
-        "description": "Sightings of springbok are opportunistic. The game-viewing area and Nqweba Dam offer different habitats. Check access at the gate. The pin is an approximate location reference.",
+        "description": "The Driekoppe trail crosses low ground where you can look for springbok. The pin marks the game-viewing gate. Ask about access to Driekoppe before setting out.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11324,9 +11291,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of springbok are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of springbok are opportunistic. Allow several hours for the gravel game-viewing road from the rest camp. The drive explores desert terrain away from the waterfall.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11336,7 +11303,7 @@
         "country": "South Africa",
         "latitude": -33.193861,
         "longitude": 18.125861,
-        "description": "Sightings of springbok are opportunistic. The park has coastal shrubland and lagoon habitat, with seasonal access to some sections. The pin marks Geelbek, a visitor area beside the lagoon.",
+        "description": "Sightings of springbok are opportunistic. The pin marks Geelbek. The separate Postberg section normally opens for the flower season in August and September. Check access dates before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11376,7 +11343,7 @@
         "country": "South Africa",
         "latitude": -32.33243,
         "longitude": 22.49223,
-        "description": "Sightings of springbok are opportunistic. Public drives visit dry plains, rocky slopes and a range of elevations. The pin is a visitor reference.",
+        "description": "The Lammertjiesleegte drive crosses open plains where you can scan for springbok. The pin marks the rest camp. Ask about road conditions before taking the longer loops.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11386,7 +11353,7 @@
         "country": "South Africa",
         "latitude": -32.24108,
         "longitude": 20.09569,
-        "description": "SANParks reintroduced these mammals to the park. Drive designated routes through the open plains and rocky escarpment country. The pin marks the Roodewerf visitor office.",
+        "description": "SANParks reintroduced springbok to Tankwa Karoo. Scan the open ground from designated roads. The pin marks reception at Roodewerf. Check road conditions and fuel availability before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11432,7 +11399,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of impala are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of impala vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11550,8 +11517,8 @@
       {
         "location": "Kgalagadi Transfrontier Park, Twee Rivieren",
         "country": "South Africa",
-        "latitude": -26.47,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Look for long straight horns silhouetted on the dune crests. These southern African oryx also graze the dry riverbeds and can go long periods without drinking.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -11579,7 +11546,7 @@
         "country": "South Africa",
         "latitude": -33.445,
         "longitude": 25.745,
-        "description": "Sightings of gemsbok are opportunistic. The park has several distinct sections. Check which public routes reach suitable habitat before setting out. The pin is an approximate location reference.",
+        "description": "Look for gemsbok in the dry Karoo landscape around Darlington Dam. The pin marks Main Camp. Plan access to Darlington separately, especially if taking the one-way Bedrogfontein 4×4 trail from Kabouga.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11637,9 +11604,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of gemsbok are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of gemsbok are opportunistic. Allow several hours for the gravel game-viewing road from the rest camp. The drive explores desert terrain away from the waterfall.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11689,7 +11656,7 @@
         "country": "South Africa",
         "latitude": -32.24108,
         "longitude": 20.09569,
-        "description": "SANParks reintroduced these mammals to the park. Drive designated routes through the open plains and rocky escarpment country. The pin marks the Roodewerf visitor office.",
+        "description": "SANParks reintroduced gemsbok to Tankwa Karoo. Scan the open ground from designated roads. The pin marks reception at Roodewerf. Check road conditions and fuel availability before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11799,8 +11766,8 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Sightings of greater kudu are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -11811,7 +11778,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of greater kudu are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of greater kudu vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11841,7 +11808,7 @@
         "country": "South Africa",
         "latitude": -32.22,
         "longitude": 24.54056,
-        "description": "Sightings of greater kudu are opportunistic. The game-viewing area and Nqweba Dam offer different habitats. Check access at the gate. The pin is an approximate location reference.",
+        "description": "The Driekoppe trail explores an area where you may encounter greater kudu. The pin marks the game-viewing gate. Ask about access to Driekoppe before setting out.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11849,9 +11816,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of greater kudu are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of greater kudu are opportunistic. Allow several hours for the gravel game-viewing road from the rest camp. The drive explores desert terrain away from the waterfall.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11901,7 +11868,7 @@
         "country": "South Africa",
         "latitude": -32.33243,
         "longitude": 22.49223,
-        "description": "Sightings of greater kudu are opportunistic. Public drives visit dry plains, rocky slopes and a range of elevations. The pin is a visitor reference.",
+        "description": "The Lammertjiesleegte drive crosses open plains where you can scan for greater kudu. The pin marks the rest camp. Ask about road conditions before taking the longer loops.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11965,8 +11932,8 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Sightings of common eland are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -11977,7 +11944,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of common eland are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Sightings of common eland vary as wildlife moves across the borders with Botswana and Zimbabwe. Check the route at the entrance marked here. The western section has separate road access and Kongoni Loop requires a 4×4.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12015,9 +11982,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of common eland are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of common eland are opportunistic. Allow several hours for the gravel game-viewing road from the rest camp. The drive explores desert terrain away from the waterfall.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12027,7 +11994,7 @@
         "country": "South Africa",
         "latitude": -33.193861,
         "longitude": 18.125861,
-        "description": "Sightings of common eland are opportunistic. The park has coastal shrubland and lagoon habitat, with seasonal access to some sections. The pin marks Geelbek, a visitor area beside the lagoon.",
+        "description": "Sightings of common eland are opportunistic. The pin marks Geelbek. The separate Postberg section normally opens for the flower season in August and September. Check access dates before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12137,7 +12104,7 @@
         "country": "South Africa",
         "latitude": -32.33243,
         "longitude": 22.49223,
-        "description": "Sightings of common eland are opportunistic. Public drives visit dry plains, rocky slopes and a range of elevations. The pin is a visitor reference.",
+        "description": "The Lammertjiesleegte drive crosses open plains where you can scan for common eland. The pin marks the rest camp. Ask about road conditions before taking the longer loops.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12147,7 +12114,7 @@
         "country": "South Africa",
         "latitude": -32.24108,
         "longitude": 20.09569,
-        "description": "SANParks reintroduced these mammals to the park. Drive designated routes through the open plains and rocky escarpment country. The pin marks the Roodewerf visitor office.",
+        "description": "SANParks reintroduced common eland to Tankwa Karoo. Scan the open ground from designated roads. The pin marks reception at Roodewerf. Check road conditions and fuel availability before travelling.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14684,8 +14651,8 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Sightings of Temminck’s ground pangolins are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -14816,7 +14783,7 @@
         "ethicsNote": "Never block the route back to a burrow.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [6, 7, 8],
-        "likelihood": "Reasonable",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -14829,7 +14796,7 @@
         "ethicsNote": "Keep back from occupied burrows and let the animal continue feeding at its own pace.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [6, 7, 8],
-        "likelihood": "Reasonable",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -14841,7 +14808,7 @@
         "description": "Guided night drives search the open veld for aardvarks working between termite colonies. Watch for a hunched back and heavy tail.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Reasonable",
+        "likelihood": null,
         "experience": null,
         "links": [],
         "ethicsNote": "Choose a drive that uses brief, indirect lighting and moves on if the animal changes course."
@@ -14869,8 +14836,8 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Sightings of aardvarks are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -14881,7 +14848,7 @@
         "country": "South Africa",
         "latitude": -32.224,
         "longitude": 25.48,
-        "description": "Sightings of aardvarks are opportunistic. Game-viewing roads cover open plains and rocky uplands in the Karoo. The pin is an approximate location reference.",
+        "description": "Ask at the rest camp about a guided night drive. Aardvarks are among the animals occasionally seen after dark.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -14929,9 +14896,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of aardvarks are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of aardvarks are opportunistic. Allow several hours for the gravel game-viewing road from the rest camp. The drive explores desert terrain away from the waterfall.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15498,7 +15465,7 @@
         "ethicsNote": "Stop well back and let them move off without keeping them in a spotlight.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Reasonable",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -15525,8 +15492,8 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Sightings of Cape porcupines are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -15537,7 +15504,7 @@
         "country": "South Africa",
         "latitude": -32.224,
         "longitude": 25.48,
-        "description": "Sightings of Cape porcupines are opportunistic. Game-viewing roads cover open plains and rocky uplands in the Karoo. The pin is an approximate location reference.",
+        "description": "Ask at the rest camp about a guided night drive. Porcupines are among the animals occasionally seen after dark.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -15575,9 +15542,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of Cape porcupines are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of Cape porcupines are opportunistic. Allow several hours for the gravel game-viewing road from the rest camp. The drive explores desert terrain away from the waterfall.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -16360,7 +16327,7 @@
         "ethicsNote": "Keep to marked paths and leave them room to retreat between rocks.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Very Likely",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -16370,24 +16337,24 @@
         "latitude": -34.422,
         "longitude": 19.244,
         "ethics": "ethical-concerns",
-        "description": "Dassies rest on the rocks along the cliff path. The municipality has reported people feeding them here for tourist tips.",
-        "ethicsNote": "Handouts can alter their diet and draw them into close contact with visitors. Watch from the path and decline paid feeding encounters.",
+        "description": "Look for rock hyraxes, locally called dassies, resting on the rocks beside the cliff path at Gearing’s Point.",
+        "ethicsNote": "The municipality has reported people feeding dassies here for tips. Watch from the path and decline feeding demonstrations.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Very Likely",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.59,
-        "longitude": 20.34,
-        "description": "Scan the granite slabs around the waterfall viewpoints as the rocks warm in the morning. A whole group can vanish into narrow cracks within seconds.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Look for rock hyraxes on sunlit granite around the falls. Scan the cracks and ledges from the walkways. The pin marks the rest camp.",
         "ethicsNote": "Stay on the walkways and leave food in closed bags.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Very Likely",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -16988,7 +16955,7 @@
         "description": "Watch for broad backs and V-shaped blows from the cliff path. Mothers sometimes rest exceptionally close to shore, making this a good place to leave boats out of the encounter.",
         "possibleMonths": [6, 7, 8, 9, 10, 11],
         "bestMonths": [8, 9],
-        "likelihood": "Very Likely",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -19991,11 +19958,11 @@
         "country": "South Africa",
         "latitude": -33.908,
         "longitude": 18.419,
-        "description": "Wild fur seals use a dedicated floating platform for resting and socialising, coming and going freely.",
+        "description": "Look for Cape fur seals resting on platforms near the Clock Tower and the Two Oceans Aquarium. Wild seals swim in and out of the harbour, so the platforms can be empty.",
         "ethicsNote": "Watch quietly from the public waterfront and never feed or touch them.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Very Likely",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -20695,7 +20662,7 @@
         "country": "South Africa",
         "latitude": -24.995,
         "longitude": 31.592,
-        "description": "Sightings of African fish eagles are opportunistic. Public game drives cross savanna, woodland and river corridors. Ask at a camp about suitable routes. The pin is an approximate location reference.",
+        "description": "The park birding guide highlights Matjulu Dam near Berg-en-Dal for African fish eagles. Scan the trees along the water’s edge. The pin marks Skukuza in a different part of the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -20715,7 +20682,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of African fish eagles are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Maloutswa Hide overlooks a seasonal pan in the western section. Ask about water levels before looking for African fish eagle. From the main gate marked here, the western section requires a separate drive outside the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -20735,7 +20702,7 @@
         "country": "South Africa",
         "latitude": -32.22,
         "longitude": 24.54056,
-        "description": "Sightings of African fish eagles are opportunistic. The game-viewing area and Nqweba Dam offer different habitats. Check access at the gate. The pin is an approximate location reference.",
+        "description": "Look for African fish eagle around Nqweba Dam when it holds water. At the game-viewing gate marked here, check whether the hide on the eastern shore is accessible.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -20743,9 +20710,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of African fish eagles are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of African fish eagles are opportunistic. The pin marks the rest camp. The Orange River corridor, rocky hills and open country along the game drive support different birds.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -20885,7 +20852,7 @@
         "ethicsNote": "Sightings are never assured; stay in authorised viewing areas and do not approach nesting birds.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Unlikely",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -20898,7 +20865,7 @@
         "ethicsNote": "Leave nests and resting birds undisturbed.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Unlikely",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -20917,7 +20884,7 @@
         "country": "South Africa",
         "latitude": -32.224,
         "longitude": 25.48,
-        "description": "Sightings of martial eagles are opportunistic. Game-viewing roads cover open plains and rocky uplands in the Karoo. The pin is an approximate location reference.",
+        "description": "Scan above the mountains in the southern part of the park for soaring martial eagles. The pin marks reception, where you can check the route map.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -20937,7 +20904,7 @@
         "country": "South Africa",
         "latitude": -29.1724167,
         "longitude": 24.350322,
-        "description": "Sightings of martial eagles are opportunistic. Public game drives cross savanna and camel thorn woodland. The pin is an approximate location reference.",
+        "description": "Sightings of martial eagle are possible on the park’s game drives. The pin marks the Mosu office. Check road access before driving towards Lilydale, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -20947,7 +20914,7 @@
         "country": "South Africa",
         "latitude": -24.53085,
         "longitude": 27.49784,
-        "description": "Sightings of martial eagles are opportunistic. Public drives cover lower bushveld and mountain slopes in the Waterberg. The pin is an approximate location reference.",
+        "description": "Look for martial eagle riding rising air along the Waterberg cliffs. The pin marks the entrance. Check mountain road conditions after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -20965,9 +20932,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of martial eagles are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of martial eagles are opportunistic. The pin marks the rest camp. The Orange River corridor, rocky hills and open country along the game drive support different birds.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21170,8 +21137,8 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Sightings of peregrine falcons are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -21202,7 +21169,7 @@
         "country": "South Africa",
         "latitude": -29.1724167,
         "longitude": 24.350322,
-        "description": "Sightings of peregrine falcons are opportunistic. Public game drives cross savanna and camel thorn woodland. The pin is an approximate location reference.",
+        "description": "Sightings of peregrine falcon are possible on the park’s game drives. The pin marks the Mosu office. Check road access before driving towards Lilydale, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21212,7 +21179,7 @@
         "country": "South Africa",
         "latitude": -24.53085,
         "longitude": 27.49784,
-        "description": "Sightings of peregrine falcons are opportunistic. Public drives cover lower bushveld and mountain slopes in the Waterberg. The pin is an approximate location reference.",
+        "description": "Look for peregrine falcon riding rising air along the Waterberg cliffs. The pin marks the entrance. Check mountain road conditions after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21230,9 +21197,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of peregrine falcons are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of peregrine falcons are opportunistic. The pin marks the rest camp. The Orange River corridor, rocky hills and open country along the game drive support different birds.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21721,7 +21688,7 @@
         "ethicsNote": "Stay on established roads and allow the birds to continue foraging naturally.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Reasonable",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -21740,7 +21707,7 @@
         "country": "South Africa",
         "latitude": -29.1724167,
         "longitude": 24.350322,
-        "description": "Sightings of secretarybirds are opportunistic. Public game drives cross savanna and camel thorn woodland. The pin is an approximate location reference.",
+        "description": "Sightings of secretarybird are possible on the park’s game drives. The pin marks the Mosu office. Check road access before driving towards Lilydale, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22277,8 +22244,8 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Sightings of barn owls are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -22299,7 +22266,7 @@
         "country": "South Africa",
         "latitude": -29.1724167,
         "longitude": 24.350322,
-        "description": "Sightings of barn owls are opportunistic. Public game drives cross savanna and camel thorn woodland. The pin is an approximate location reference.",
+        "description": "Sightings of barn owl are possible on the park’s game drives. The pin marks the Mosu office. Check road access before driving towards Lilydale, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22327,9 +22294,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of barn owls are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of barn owls are opportunistic. The pin marks the rest camp. The Orange River corridor, rocky hills and open country along the game drive support different birds.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22458,7 +22425,7 @@
         "ethicsNote": "Keep your distance and do not try to attract birds with prey.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Reasonable",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -22485,8 +22452,8 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Sightings of black-winged kites are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -22517,7 +22484,7 @@
         "country": "South Africa",
         "latitude": -29.1724167,
         "longitude": 24.350322,
-        "description": "Sightings of black-winged kites are opportunistic. Public game drives cross savanna and camel thorn woodland. The pin is an approximate location reference.",
+        "description": "Sightings of black-winged kite are possible on the park’s game drives. The pin marks the Mosu office. Check road access before driving towards Lilydale, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22545,9 +22512,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of black-winged kites are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of black-winged kites are opportunistic. The pin marks the rest camp. The Orange River corridor, rocky hills and open country along the game drive support different birds.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -22962,7 +22929,7 @@
         "country": "South Africa",
         "latitude": -34.37,
         "longitude": 18.89,
-        "description": "A resident African penguin colony is visible from raised boardwalks.",
+        "description": "Follow the boardwalk at Stony Point to watch African penguins moving between their burrows and the shore. Check reserve opening arrangements before visiting.",
         "ethicsNote": "Watch birds moving between shore and burrows without entering the colony or obstructing their access to water.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -24268,7 +24235,7 @@
         "country": "South Africa",
         "latitude": -33.193861,
         "longitude": 18.125861,
-        "description": "Use public bird hides overlooking the lagoon. Tides and the distribution of suitable feeding areas affect where flamingos gather.",
+        "description": "Look for greater flamingos from the hides around Langebaan Lagoon. At Geelbek, try the incoming tide from low water. Flocks move as feeding areas change.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -24313,7 +24280,7 @@
         "country": "South Africa",
         "latitude": -33.193861,
         "longitude": 18.125861,
-        "description": "Use public bird hides overlooking the lagoon. Tides and the distribution of suitable feeding areas affect where flamingos gather.",
+        "description": "Look for lesser flamingos from the hides around Langebaan Lagoon. At Geelbek, try the incoming tide from low water. Flocks move as feeding areas change.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25214,7 +25181,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of African spoonbills are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Maloutswa Hide overlooks a seasonal pan in the western section. Ask about water levels before looking for African spoonbill. From the main gate marked here, the western section requires a separate drive outside the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25234,7 +25201,7 @@
         "country": "South Africa",
         "latitude": -32.22,
         "longitude": 24.54056,
-        "description": "Sightings of African spoonbills are opportunistic. The game-viewing area and Nqweba Dam offer different habitats. Check access at the gate. The pin is an approximate location reference.",
+        "description": "Look for African spoonbill around Nqweba Dam when it holds water. At the game-viewing gate marked here, check whether the hide on the eastern shore is accessible.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25683,7 +25650,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of little grebes are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Maloutswa Hide overlooks a seasonal pan in the western section. Ask about water levels before looking for little grebe. From the main gate marked here, the western section requires a separate drive outside the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25703,7 +25670,7 @@
         "country": "South Africa",
         "latitude": -32.22,
         "longitude": 24.54056,
-        "description": "Sightings of little grebes are opportunistic. The game-viewing area and Nqweba Dam offer different habitats. Check access at the gate. The pin is an approximate location reference.",
+        "description": "Look for little grebe around Nqweba Dam when it holds water. At the game-viewing gate marked here, check whether the hide on the eastern shore is accessible.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -25711,9 +25678,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of little grebes are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of little grebes are opportunistic. The pin marks the rest camp. The Orange River corridor, rocky hills and open country along the game drive support different birds.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -27711,7 +27678,7 @@
           "ethicsNote": "Stay on authorised roads and never disturb the birds or their large nesting cavities.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -28972,7 +28939,7 @@
         "country": "South Africa",
         "latitude": -22.24316,
         "longitude": 29.40024,
-        "description": "Sightings of pied kingfishers are opportunistic. The park has separate visitor sections with dry woodland and Limpopo floodplain habitats. The pin is an approximate location reference.",
+        "description": "Maloutswa Hide overlooks a seasonal pan in the western section. Ask about water levels before looking for pied kingfisher. From the main gate marked here, the western section requires a separate drive outside the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28982,7 +28949,7 @@
         "country": "South Africa",
         "latitude": -32.22,
         "longitude": 24.54056,
-        "description": "Sightings of pied kingfishers are opportunistic. The game-viewing area and Nqweba Dam offer different habitats. Check access at the gate. The pin is an approximate location reference.",
+        "description": "Look for pied kingfisher around Nqweba Dam when it holds water. At the game-viewing gate marked here, check whether the hide on the eastern shore is accessible.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -28990,9 +28957,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of pied kingfishers are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of pied kingfishers are opportunistic. The pin marks the rest camp. The Orange River corridor, rocky hills and open country along the game drive support different birds.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29152,7 +29119,7 @@
           "ethicsNote": "Look from public hides and safari roads near water, never approaching nest burrows or leaving authorised routes.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -29472,11 +29439,11 @@
           "country": "South Africa",
           "latitude": -24,
           "longitude": 31.5,
-          "description": "This colourful resident roller perches prominently above open savanna, watching for insects.",
+          "description": "Look for a lilac-breasted roller perched above open savanna. A burst of bright blue in the wings can help you follow it as it flies down after insects.",
           "ethicsNote": "Observe on regular game drives and never use insects or playback to provoke flight.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Very Likely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -29506,8 +29473,8 @@
       {
         "location": "Kgalagadi Transfrontier Park (South African side)",
         "country": "South Africa",
-        "latitude": -26.472,
-        "longitude": 20.61,
+        "latitude": -26.47389,
+        "longitude": 20.61333,
         "description": "Sightings of lilac-breasted rollers are opportunistic. Game-viewing roads from Twee Rivieren follow dry river valleys through the Kalahari. The pin is an approximate location reference.",
         "possibleMonths": [],
         "bestMonths": [],
@@ -29538,7 +29505,7 @@
         "country": "South Africa",
         "latitude": -29.1724167,
         "longitude": 24.350322,
-        "description": "Sightings of lilac-breasted rollers are opportunistic. Public game drives cross savanna and camel thorn woodland. The pin is an approximate location reference.",
+        "description": "Sightings of lilac-breasted roller are possible on the park’s game drives. The pin marks the Mosu office. Check road access before driving towards Lilydale, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -29830,7 +29797,7 @@
           "ethicsNote": "Watch quietly from authorised routes, without playback or approaching burrows.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -29971,7 +29938,7 @@
           "ethicsNote": "Observe naturally from paths and public roads, leaving roosts and nesting trees undisturbed.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -30362,7 +30329,7 @@
           "ethicsNote": "Spot them foraging from the park's roads and designated viewing areas; do not approach or disturb breeding birds.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Likely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -30411,7 +30378,7 @@
         "country": "South Africa",
         "latitude": -29.1724167,
         "longitude": 24.350322,
-        "description": "Sightings of common ostriches are opportunistic. Public game drives cross savanna and camel thorn woodland. The pin is an approximate location reference.",
+        "description": "Sightings of common ostrich are possible on the park’s game drives. The pin marks the Mosu office. Check road access before driving towards Lilydale, especially after rain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -30431,7 +30398,7 @@
         "country": "South Africa",
         "latitude": -32.22,
         "longitude": 24.54056,
-        "description": "Sightings of common ostriches are opportunistic. The game-viewing area and Nqweba Dam offer different habitats. Check access at the gate. The pin is an approximate location reference.",
+        "description": "The Driekoppe trail crosses low ground where you can look for common ostrich. The pin marks the game-viewing gate. Ask about access to Driekoppe before setting out.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -30439,9 +30406,9 @@
       {
         "location": "Augrabies Falls National Park",
         "country": "South Africa",
-        "latitude": -28.491944,
-        "longitude": 19.953056,
-        "description": "Sightings of common ostriches are opportunistic. Rocky desert terrain and the Orange River are reached by different visitor routes. The pin is an approximate location reference.",
+        "latitude": -28.593231,
+        "longitude": 20.337785,
+        "description": "Sightings of common ostriches are opportunistic. The pin marks the rest camp. The Orange River corridor, rocky hills and open country along the game drive support different birds.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -32972,11 +32939,17 @@
           "country": "South Africa",
           "latitude": -27.45,
           "longitude": 32.8,
-          "description": "Leatherbacks nest on the protected northern KwaZulu-Natal coast alongside loggerheads, but are much less frequently encountered.",
+          "description": "Leatherbacks nest on the Maputaland coast during the southern summer. Guided night visits usually run from November to February, with some tours continuing into March. Confirm dates and the meeting point with a permitted operator.",
           "ethicsNote": "Book a permitted turtle-monitoring or guided viewing excursion in the summer nesting season, follow beach-access restrictions and never interfere with nesting.",
-          "possibleMonths": [11, 12, 1, 2],
-          "bestMonths": [12, 1],
-          "likelihood": "Unlikely",
+          "possibleMonths": [
+            11,
+            12,
+            1,
+            2,
+            3
+          ],
+          "bestMonths": [],
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -33092,11 +33065,17 @@
           "country": "South Africa",
           "latitude": -27.45,
           "longitude": 32.8,
-          "description": "Loggerheads nest on this protected stretch of coast in the austral summer. Licensed night tours allow observation from a controlled distance; sightings depend on nesting activity and tides.",
+          "description": "Loggerheads nest on the Maputaland coast during the southern summer. Guided night visits usually run from November to February, with some tours continuing into March. Confirm dates and the meeting point with a permitted operator.",
           "ethicsNote": "Keep beaches dark and never touch adults or hatchlings.",
-          "possibleMonths": [11, 12, 1, 2, 3],
-          "bestMonths": [12, 1],
-          "likelihood": "Likely",
+          "possibleMonths": [
+            11,
+            12,
+            1,
+            2,
+            3
+          ],
+          "bestMonths": [],
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -33430,10 +33409,10 @@
           "country": "South Africa",
           "latitude": -33.45,
           "longitude": 25.75,
-          "description": "Leopard tortoises inhabit the park’s scrub and grassy areas and are sometimes seen beside safari roads, especially in warmer months when they are active.",
+          "description": "Look for the patterned shells of leopard tortoises in grass and low scrub beside the park roads. Sightings are a matter of chance.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "bestMonths": [10, 11, 12, 1, 2, 3],
-          "likelihood": "Reasonable",
+          "bestMonths": [],
+          "likelihood": null,
           "experience": null,
           "links": [],
           "ethicsNote": "Observe from the vehicle or designated viewing areas, drive carefully and never move or feed tortoises."
@@ -33443,11 +33422,11 @@
           "country": "South Africa",
           "latitude": -24.99,
           "longitude": 31.59,
-          "description": "This conspicuously patterned tortoise occurs in savannah and woodland. Warm-season safari drives may reveal individuals crossing roads or foraging, but sightings are incidental.",
+          "description": "Look for leopard tortoises crossing game roads or foraging beside them. Their high, patterned shells can be hard to spot in long grass.",
           "ethicsNote": "Keep to park roads and do not handle tortoises or leave your vehicle to approach them.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "bestMonths": [10, 11, 12, 1, 2, 3],
-          "likelihood": "Reasonable",
+          "bestMonths": [],
+          "likelihood": null,
           "experience": null,
           "links": []
         }
@@ -34749,11 +34728,11 @@
           "country": "South Africa",
           "latitude": -24.99,
           "longitude": 31.59,
-          "description": "Rock monitors inhabit savannah, woodland and rocky outcrops, often away from water. They may be encountered during warm-weather game drives, but are not a dependable safari sighting.",
+          "description": "Rock monitors use woodland and rocky ground. Look for a large, heavy-bodied lizard beside the game roads. Sightings are incidental.",
           "ethicsNote": "Observe from designated routes without feeding or pursuing the animals.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "bestMonths": [10, 11, 12, 1, 2, 3],
-          "likelihood": "Reasonable",
+          "bestMonths": [],
+          "likelihood": null,
           "experience": null,
           "links": []
         }
@@ -35194,11 +35173,11 @@
           "country": "South Africa",
           "latitude": -24.99,
           "longitude": 31.59,
-          "description": "Flap-necked chameleons occur in bush and wooded savannah. They are often more visible on authorised night drives when pale sleeping animals stand out on branches.",
+          "description": "Look closely at branches beside the road for flap-necked chameleons. On a guided night drive, a sleeping chameleon can appear pale against the leaves.",
           "ethicsNote": "Avoid prolonged spotlighting, handling or bringing reptiles into the vehicle for photographs.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         }
@@ -35922,10 +35901,10 @@
           "latitude": -24,
           "longitude": 31.5,
           "description": "Often called a rock python in older safari literature, the southern African python is a distinct species. Although present in Kruger, it is difficult to spot.",
-          "ethicsNote": "Warm-season safaris offer occasional sightings, particularly around water; observe from vehicles or with authorised guides and never approach a snake.",
+          "ethicsNote": "Watch from the vehicle or follow your guide’s instructions. Give snakes room to move away.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "bestMonths": [10, 11, 12, 1, 2, 3],
-          "likelihood": "Unlikely",
+          "bestMonths": [],
+          "likelihood": null,
           "experience": null,
           "links": []
         }
@@ -36178,11 +36157,11 @@
           "country": "South Africa",
           "latitude": -24,
           "longitude": 31.5,
-          "description": "The black mamba inhabits woodland and savannah in Kruger. It is generally elusive despite its size, and encounters on safari are far less frequent than those with larger mammals. Sightings are more plausible during the warmer months.",
+          "description": "Black mambas inhabit woodland and savanna in Kruger. A sighting from a game drive is a matter of chance.",
           "ethicsNote": "Stay in the vehicle or strictly follow an authorised guide, allowing the snake plenty of space.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "bestMonths": [10, 11, 12, 1, 2, 3],
-          "likelihood": "Unlikely",
+          "bestMonths": [],
+          "likelihood": null,
           "experience": null,
           "links": []
         }
@@ -36359,11 +36338,11 @@
           "country": "South Africa",
           "latitude": -24,
           "longitude": 31.5,
-          "description": "Despite being widespread in Kruger, this exceptionally well-camouflaged viper is rarely seen by visitors. Warm-season safaris offer a better chance of an accidental encounter.",
+          "description": "A puff adder’s markings blend in with leaf litter and dry grass. A snake lying still at the roadside can be very hard to spot.",
           "ethicsNote": "Observe from a vehicle or follow your guide's instructions, and never approach or disturb a resting adder.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "bestMonths": [10, 11, 12, 1, 2, 3],
-          "likelihood": "Unlikely",
+          "bestMonths": [],
+          "likelihood": null,
           "experience": null,
           "links": []
         }
@@ -37451,11 +37430,11 @@
           "latitude": -34.16,
           "longitude": 22.14,
           "ethics": "ethical-concerns",
-          "description": "White sharks still occur but the historical aggregation has diminished and encounters are unpredictable.",
+          "description": "Researchers have tagged wild white sharks in Mossel Bay. Their use of the bay varies, so a trip to the historical gathering area may pass without a sighting.",
           "ethicsNote": "Cage operators may use attractants; check recent species-specific sightings and favour research-led practices.",
-          "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+          "possibleMonths": [],
           "bestMonths": [],
-          "likelihood": "Unlikely",
+          "likelihood": null,
           "experience": null,
           "links": []
         }
@@ -37550,11 +37529,16 @@
           "country": "South Africa",
           "latitude": -30.85,
           "longitude": 30.5,
-          "description": "Scalloped hammerheads seasonally school offshore.",
+          "description": "Divers sometimes encounter schools of scalloped hammerheads over the offshore reef. Surveys at Protea Banks recorded a seasonal increase from October to January, with the largest average counts in January.",
           "ethicsNote": "Choose natural reef dives instead of baited pelagic dives and do not pursue schools.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "bestMonths": [9, 10, 11, 12, 1],
-          "likelihood": "Likely",
+          "bestMonths": [
+            10,
+            11,
+            12,
+            1
+          ],
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -37729,11 +37713,21 @@
           "latitude": -30.85,
           "longitude": 30.5,
           "ethics": "ethical-concerns",
-          "description": "Bull sharks are frequently recorded on offshore reefs, especially from summer into winter.",
+          "description": "Bull sharks, known locally as Zambezi sharks, visit the offshore reefs at Protea Banks. Divers report encounters most often from November to July. Conditions and sightings vary between dives.",
           "ethicsNote": "Prefer natural reef observation; baited dives are also common.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "bestMonths": [12, 1, 2, 3, 4, 5, 6, 7],
-          "likelihood": "Likely",
+          "bestMonths": [
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "likelihood": null,
           "experience": null,
           "links": []
         }
