@@ -3,7 +3,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { SITE_TITLE } from '../consts';
 import { getCollection } from 'astro:content';
 
 // Import all of your distinct layout components
@@ -13,13 +13,13 @@ import SmallGridLayout from '../components/SmallGridLayout.astro';
 // 1. Define the categories, their UI titles, and which layout they should use
 export async function getStaticPaths() {
   return[
-    { params: { category: 'nature' }, props: { title: 'Nature', Layout: GridLayout } },
-    { params: { category: 'eco' }, props: { title: 'Eco', Layout: SmallGridLayout } },
+    { params: { category: 'nature' }, props: { title: 'Nature', description: 'Explore wildlife, biodiversity, conservation and the natural world through Wild Atlas articles.', Layout: GridLayout } },
+    { params: { category: 'eco' }, props: { title: 'Eco', description: 'Explore sustainable living, ethical consumption and product reviews from Wild Atlas.', Layout: SmallGridLayout } },
   ];
 }
 
 const { category } = Astro.params;
-const { title, Layout } = Astro.props;
+const { title, description, Layout } = Astro.props;
 
 // 2. Fetch the unified "articles" collection
 const allPosts = await getCollection('articles');
@@ -43,7 +43,7 @@ const posts = allPosts
 <html lang="en">
 <head>	
 	<!-- <ClientRouter />	 -->
-	<BaseHead title={`${title} | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />	
+	<BaseHead title={`${title} | ${SITE_TITLE}`} description={description} />
 	<style>
 		main {
 			display: flex;
@@ -53,6 +53,9 @@ const posts = allPosts
 			margin: 0 auto;
 			padding-inline: 1em;
 			padding-bottom: 3em;
+		}
+		@media (max-width: 720px) {
+			main { width: 100%; }
 		}
 	</style>
 </head>

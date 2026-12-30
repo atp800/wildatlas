@@ -47,6 +47,10 @@ const category = Astro.url.pathname.split('/')[1];
     margin-bottom: 0.75rem;
   }
   .text-content {
+      width: 100%;
+      max-width: 85%;
+      min-width: 0;
+      overflow-wrap: anywhere;
       margin-bottom: 1em;
   }
   .hero-image {
@@ -77,28 +81,29 @@ const category = Astro.url.pathname.split('/')[1];
   }
   .prose {
       font-family: var(--body-font);
-      font-size: 20px;
+      font-size: clamp(1rem, 3.8vw, 1.25rem);
       color: var(--text, #444);
-      max-width: 85%;
+      width: 85%;
+      min-width: 0;
   }
   .title h1 {
       font-family: var(--display-font);
-      font-size: 60px;
+      font-size: clamp(2rem, 6.25vw, 3.75rem);
       color: var(--text, #444);
-      word-wrap: break-word; /* Prevents text from spilling out */
+      overflow-wrap: anywhere;
       margin: 0;
       margin-top: 10px;
   }
   .description{
       font-family: var(--body-font);
-      font-size: 20px;
+      font-size: clamp(1rem, 3.8vw, 1.25rem);
       color: var(--text, #444);
       font-style: italic;
   }
   .date,
   .last-updated-on {
       font-family: var(--body-font);
-      font-size: 20px;
+      font-size: clamp(1rem, 3.8vw, 1.25rem);
       color: var(--muted, #999);
   }
   .last-updated-on {
@@ -135,17 +140,17 @@ const category = Astro.url.pathname.split('/')[1];
         text-align: left;
         max-width: 85%;
         margin: auto; /* Ensures the entire header is centered */
+        gap: 30px;
     }
     .text-content,
     .hero-image {
-        flex-grow: 1;
-        flex-shrink: 0;
-        flex-basis: 50%; /* Start by taking up half the container's width */
+        flex: 1 1 0;
+        min-width: 0;
     }
     .text-content {
         order: 1; /* Ensures text content comes first */
         margin-bottom: 0;
-        margin-right: 15px;
+        max-width: none;
     }
     .hero-image {
         order: 2; /* Ensures image comes second */
@@ -154,7 +159,6 @@ const category = Astro.url.pathname.split('/')[1];
         justify-content: center; /* Center the image within the div */
         display: flex;
         overflow: hidden;   
-        margin-left: 15px;       
     }
     .hero-image img {
         width: 100%; /* Ensures the image is not larger than its container */

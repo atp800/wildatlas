@@ -49,8 +49,7 @@ const pageText2 =
 	.image-container picture {
 		display: flex;
 		justify-content: center;
-		width: 50%; /* This is where you control the size of the image relative to the page */
-		min-width: 300px; /* Stops it getting too small on mobile */
+		width: min(100%, max(50%, 300px));
 	}
 </style>
 

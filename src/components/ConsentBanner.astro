@@ -38,6 +38,7 @@ const categories = [
 ---
 
 <aside class="consent" aria-labelledby="consent-title" data-consent-banner data-expanded hidden>
+  <div data-nosnippet>
   <form class="consent-inner" data-consent-form>
     <div class="consent-bar">
       <h2 id="consent-title">Cookies</h2>
@@ -72,6 +73,7 @@ const categories = [
       <div class="consent-expanded-actions"><ConsentActions noteId="banner-marketing-choice" /></div>
     </div>
   </form>
+  </div>
 </aside>
 
 <style>
@@ -85,8 +87,12 @@ const categories = [
     box-shadow: 0 -5px 25px rgb(0 0 0 / 14%);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     font: 0.875rem/1.45 var(--body-font);
+    box-sizing: border-box;
+    max-height: 85vh;
     max-height: 85dvh;
-    overflow: auto;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
   }
 
   [hidden] { display: none; }
@@ -143,6 +149,26 @@ const categories = [
     .consent-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .consent-categories section:nth-child(odd) { border-inline-start: 0; }
     .consent-categories section:nth-child(n + 3) { border-top: 1px solid var(--header-line); }
+  }
+
+  /* Keep most of the page visible on phones, including in landscape. */
+  @media (max-width: 720px), (max-height: 500px) and (pointer: coarse) {
+    .consent {
+      max-height: 45vh;
+      max-height: 45dvh;
+      scroll-padding-top: 3rem;
+    }
+    .consent-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--header-paper);
+    }
+    .consent-intro { display: none; }
+    .consent[data-expanded] .consent-quick { display: flex; }
+    .consent[data-expanded] .consent-expand { margin-inline-start: 0; }
+    /* The options and detailed actions scroll together below the quick choices. */
+    .consent-expanded-actions { position: static; }
   }
 
   @media (max-width: 540px) {

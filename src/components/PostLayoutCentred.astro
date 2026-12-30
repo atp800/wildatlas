@@ -49,6 +49,9 @@ const { title, description, published_at, updated_at, image } = Astro.props as P
       text-align: center;
   }
   .text-content {
+      width: 85%;
+      min-width: 0;
+      overflow-wrap: anywhere;
       margin-bottom: 1em;
   }
   .hero-image {
@@ -79,28 +82,29 @@ const { title, description, published_at, updated_at, image } = Astro.props as P
   }
   .prose {
       font-family: var(--body-font);
-      font-size: 20px;
+      font-size: clamp(1rem, 3.8vw, 1.25rem);
       color: var(--text, #444);
-      max-width: 85%;
+      width: 85%;
+      min-width: 0;
   }
   .title h1 {
       font-family: var(--display-font);
-      font-size: 60px;
+      font-size: clamp(2rem, 6.25vw, 3.75rem);
       color: var(--text, #444);
-      word-wrap: break-word; /* Prevents text from spilling out */
+      overflow-wrap: anywhere;
       margin: 0;
       margin-top: 10px;
   }
   .description{
       font-family: var(--body-font);
-      font-size: 20px;
+      font-size: clamp(1rem, 3.8vw, 1.25rem);
       color: var(--text, #444);
       font-style: italic;
   }
   .date,
   .last-updated-on {
       font-family: var(--body-font);
-      font-size: 20px;
+      font-size: clamp(1rem, 3.8vw, 1.25rem);
       color: var(--muted, #999);
   }
   .last-updated-on {

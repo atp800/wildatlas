@@ -23,7 +23,7 @@ const livePosts = posts.filter(post => post.data.status === 'live');
     }
     .grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr); /* 3 columns in large screens */
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         grid-gap: 3rem;
         list-style: none;
         padding: 0;
@@ -53,6 +53,7 @@ const livePosts = posts.filter(post => post.data.status === 'live');
         font-family: var(--body-font);
         font-size: 1.8rem;
         font-weight: 500;
+        overflow-wrap: anywhere;
         z-index: 1;
     }
     .post-description {
@@ -116,7 +117,7 @@ const livePosts = posts.filter(post => post.data.status === 'live');
     /* Responsive grid columns */
     @media (max-width: 1200px) {
         .grid {
-            grid-template-columns: repeat(3, 1fr); /* 2 columns in medium screens */
+            grid-template-columns: repeat(3, minmax(0, 1fr));
         }
         .post-title {
             font-size: 1.5rem;
@@ -135,18 +136,17 @@ const livePosts = posts.filter(post => post.data.status === 'live');
     }
     @media (max-width: 600px) {
         .grid {
-            grid-template-columns: repeat(2, 1fr); /* 1 column in small screens */
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
         }
         .post-description {
             font-size: 1.1rem;
         }
     }
     @media (max-width: 400px) {
-        .grid {
-            grid-template-columns: repeat(2, 1fr); /* 1 column in small screens */
-        }
         .post-title {
             font-size: 1.1rem;
+            width: 90%;
         }
         .post-description {
             font-size: 0.9rem;

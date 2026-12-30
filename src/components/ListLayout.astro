@@ -166,7 +166,9 @@ const livePosts = posts.filter(post => post.data.status === 'live');
         justify-content: center;
         /* width: calc(100% - 100px - 1em); */
         max-width: 700px;
-        width: 100%
+        width: 100%;
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
     .post-title {
         font-family: var(--body-font);
@@ -265,12 +267,13 @@ const livePosts = posts.filter(post => post.data.status === 'live');
             text-align: center; /* Center-align the text */
             width: 100%; /* Full width */
             padding: 0 10px; /* Add some padding on the sides */
+            box-sizing: border-box;
         }
         .post-title,
         .post-description,
         .post-date {
             width: 100%; /* Full width to align with the content */
-            margin-right: 1em; /* Reset any right margin that might be causing the shift */
+            margin-right: 0;
             margin-left: 0;
         }
 
