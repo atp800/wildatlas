@@ -1,11 +1,36 @@
 # Wildlife map review, 30 December 2026
 
-The [location register](wildlife-audit.csv) covers 3,066 active listings for 720 animals
+The [location register](wildlife-audit.csv) covers 3,067 active listings for 720 animals
 and events. The last 25 rows record exclusions. This is a snapshot of the review,
 not a live feed or a certification of every claim.
 
 ## What changed
 
+- Checked the other 36 Sri Lankan listings after the crocodile review. All 39
+  active Sri Lankan rows now describe the scope of their sources. Updated 23
+  listings. At Yala, Horton Plains and Gal Oya the descriptions explain which
+  pins mark visitor access or the dam area. The three **GBIF regional (previous
+  pin)** rows retain the original Yala search boxes for historical comparison.
+- The [Sri Lanka Tourism Development Authority](https://sltda.gov.lk/storage/common_media/Final%20Report%20VM%20Sri%20Lanka%20-%20Final%20Dec%202025%20-%20Vol%201.pdf#page=48)
+  describes movement into Kaudulla from September to December. The
+  [biodiversity survey](https://env.gov.lk/web/images/downloads/environment_planning/publications/biodiversity_baseline_survey_reports/bds_dfr_consolidated_final_amended.pdf#page=236)
+  documents March and April sperm whale gatherings off Kandakuliya. At
+  Trincomalee, [field observations](https://onlinelibrary.wiley.com/doi/10.1155/2014/819263)
+  span several months, so the description gives the timing of large groups
+  while the general sighting window remains unspecified.
+
+- Reviewed all 22 existing crocodile listings and added the mugger crocodile at
+  Kumana. The [Ramsar inventory](https://rsis.ramsar.org/sites/default/files/rsiswp_search/exports/Ramsar-Sites-annotated-summary-Sri-Lanka.pdf#page=3)
+  covers the wider wetland cluster. A [safari account](https://blog.brendanreevesphotography.com/kumana-national-park-photography-safari-from-arugam-bay/)
+  places muggers at lakes inside the park. Yala Block 1 retains its mugger
+  listing. The [IUCN account](https://portals.iucn.org/library/efiles/documents/NS-2004-001.pdf#page=185)
+  traces older Yala saltwater records to Kumana and discusses occasional
+  movement during floods. A regular Block 1 saltwater viewing site remains unconfirmed.
+
+- Rechecked three listings against more specific sources. Moved the Sri Lankan
+  saltwater crocodile example to Kumana, where the Ministry of Environment lists
+  the species. Added a local flying fish report from São Miguel and recorded
+  the zero detections in Jaldapara's 2022 tiger camera-trap survey.
 - Reviewed the 1,411 listings that previously had search leads alone. Of these,
   1,147 have regional species matches and 264 have targeted references. Some
   references explain uncertainty or cover only part of a listing.
@@ -55,7 +80,7 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 451 rows.
+- **Claim checked** identifies the scope of the follow-up review for 490 rows.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a
@@ -87,18 +112,18 @@ of each pin. They may cross borders, park boundaries and coastlines.
   in only one year. The search checks species names only. Subspecies, wild
   status, observer identification, seasonal patterns and visitor access need
   separate checks. The results may include captive animals.
-- **GBIF no records** (153), **GBIF check taxonomy** (74) and **GBIF context
+- **GBIF no records** (152), **GBIF check taxonomy** (74) and **GBIF context
   only** (28) retain the query in **Search lead only**. Use **Further references**
   and **Claim checked** for the separate research. An empty result cannot rule
   out a species. A related taxon or individual animal cannot establish a
   particular migration, gathering or other event.
-- Nine listings used targeted references alone, including the replacement
-  lyrebird pin. The old Otways query does not describe the new location.
+- Eleven listings in this follow-up used targeted references alone, including
+  both Kumana crocodile pins. Regional queries retain their original search
+  boxes where the visitor pin was refined within the same area.
 
 ## Outstanding checks
 
 1. Prioritise records with uncertain identifications or only regional evidence.
-   Examples include flying fish off São Miguel and saltwater crocodiles at Yala.
    Confirm local species or event records and public access. For GBIF matches,
    check the underlying observations against independent local sources.
 2. Verify the precise map reference, access conditions, operating season and
