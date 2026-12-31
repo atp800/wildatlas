@@ -6,6 +6,17 @@ not a live feed or a certification of every claim.
 
 ## What changed
 
+- Checked 238 listings across 61 locations, including the remaining 188
+  SafariBookings matches and 50 other listings in Kenya and Tanzania.
+  The map changed for 209 listings, including 59 pin moves. Gates, camps
+  and viewpoints give visitors a reference point. A park-wide record does
+  not establish how often an animal appears at that point.
+- Flagged rare sightings in 21 descriptions. Cleared ten encounter ratings
+  and two peak windows where the evidence was too limited. For example,
+  a serval sighting at Musiara Marsh establishes presence, while the
+  [Lake Bogoria management plan](https://lakebogoria.org/wp-content/uploads/2025/10/LBNR-Mngt-Plan-2021-min.pdf)
+  documents large fluctuations in flamingo numbers. Neither gives reliable
+  odds for an individual visit.
 - Reviewed the remaining 127 Australian listings. All 397 active Australian
   entries now have a note describing the evidence checked. This pass updated
   80 entries, moved 27 pins and cleared 13 encounter ratings where the sources
@@ -166,8 +177,8 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 1,835 active rows.
-  Another 1,229 active rows still need a scoped follow-up.
+- **Claim checked** identifies the scope of the follow-up review for 2,073 active rows.
+  Another 991 active rows still need a scoped follow-up.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a

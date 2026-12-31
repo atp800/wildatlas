@@ -878,7 +878,7 @@
         "country": "Kenya",
         "latitude": -1.401,
         "longitude": 35.308,
-        "description": "Several lion prides live in Naboisho, where the conservancy limits the number of vehicles at each sighting. July to October offers good viewing, though the prides remain after the migration.",
+        "description": "Naboisho supports several lion prides. The conservancy limits the number of vehicles at a sighting, so you may have to wait for a closer view.",
         "possibleMonths": [
           1,
           2,
@@ -893,12 +893,7 @@
           11,
           12
         ],
-        "bestMonths": [
-          7,
-          8,
-          9,
-          10
-        ],
+        "bestMonths": [],
         "likelihood": "Likely",
         "experience": null,
         "links": []
@@ -1072,7 +1067,7 @@
         "country": "Tanzania",
         "latitude": -3.17,
         "longitude": 35.57,
-        "description": "Sightings of African lions are opportunistic. Game drives on the crater floor cross short grassland and pass lakes and marshes. The pin is an approximate location reference.",
+        "description": "Scan the grass and the shade beneath trees for resting lions. On the crater floor, game drives pass short grassland, marshes and pools. The grass is usually shorter from June to October. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1082,7 +1077,7 @@
         "country": "Tanzania",
         "latitude": -3.73778,
         "longitude": 35.97093,
-        "description": "Sightings of African lions are opportunistic. The Tarangire River and nearby woodland are reached on a park game drive. The pin is an approximate location reference.",
+        "description": "Scan the grass and the shade beneath trees for resting lions. During the dry season, look along the Tarangire River as other water sources shrink. The pin marks the main gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1092,7 +1087,7 @@
         "country": "Tanzania",
         "latitude": -3.37,
         "longitude": 35.85,
-        "description": "Sightings of African lions are opportunistic. Game drives pass groundwater forest and the low-lying areas near the lake. The pin is an approximate location reference.",
+        "description": "Sightings of African lions are occasional. The northern drive passes through groundwater forest before reaching more open ground near the lake. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1100,9 +1095,9 @@
       {
         "location": "Mikumi National Park",
         "country": "Tanzania",
-        "latitude": -7.2826,
-        "longitude": 37.1576,
-        "description": "Sightings of African lions are opportunistic. The Mkata floodplain has both open grassland and wooded edges along game-viewing routes. The pin is an approximate location reference.",
+        "latitude": -7.34756,
+        "longitude": 37.1347,
+        "description": "Sightings of African lions are occasional. Scan the Mkata floodplain and its wooded margins on a game drive. In the dry season, pay particular attention to the remaining water sources. The pin marks the main entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1110,9 +1105,9 @@
       {
         "location": "Ruaha National Park",
         "country": "Tanzania",
-        "latitude": -7.74685,
-        "longitude": 34.9652,
-        "description": "Sightings of African lions are opportunistic. Public game drives cross dry woodland and the Great Ruaha River corridor. The pin is an approximate location reference.",
+        "latitude": -7.68571,
+        "longitude": 34.92446,
+        "description": "Sightings of African lions are occasional. In the dry season, follow the game-drive routes along the Great Ruaha River. The pin marks Msembe airstrip.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1122,7 +1117,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of African lions are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Sightings of African lions are occasional. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1132,7 +1127,7 @@
         "country": "Kenya",
         "latitude": -1.46,
         "longitude": 35.172,
-        "description": "Sightings of African lions are opportunistic. Game drives cover the park’s public routes. Ask park staff or guides which parts suit this species. The pin is an approximate location reference.",
+        "description": "Scan the grass and the shade beneath trees for resting lions. Scan the open grasslands from the reserve’s game tracks. The movement of grazing herds varies with rainfall. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1142,7 +1137,7 @@
         "country": "Kenya",
         "latitude": -3.36318,
         "longitude": 38.59529,
-        "description": "Sightings of African lions are opportunistic. Game drives from the Voi side visit dry bushland and water sources. The pin is an approximate location reference.",
+        "description": "Scan the grass and the shade beneath trees for resting lions. Game drives from Voi pass through dry bushland. Look around water sources during the dry season. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1152,7 +1147,7 @@
         "country": "Kenya",
         "latitude": -2.71,
         "longitude": 38.19,
-        "description": "Sightings of African lions are opportunistic. View wildlife from public game-drive routes and designated hides. Ask about current access at the gate. The pin is an approximate location reference.",
+        "description": "Sightings of African lions are occasional. Ask at the entrance which game tracks and hides are accessible. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1160,9 +1155,9 @@
       {
         "location": "Moremi Game Reserve",
         "country": "Botswana",
-        "latitude": -19.166,
-        "longitude": 23.75,
-        "description": "Sightings of African lions are opportunistic. Moremi borders the Okavango’s seasonal floodplains and permanent channels. Road and boat access depend on water levels. The pin is an approximate location reference.",
+        "latitude": -19.17266,
+        "longitude": 23.75138,
+        "description": "Sightings of African lions are occasional. In the north, game drives follow the edge of the Khwai floodplain. Check which tracks are passable as water levels change. The pin marks the North Gate campsite at Khwai.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1172,7 +1167,7 @@
         "country": "Zambia",
         "latitude": -13.099,
         "longitude": 31.786,
-        "description": "Sightings of African lions are opportunistic. Game drives from Mfuwe visit riverine woodland, oxbow lagoons and open grassland. The pin is an approximate location reference.",
+        "description": "Scan the grass and the shade beneath trees for resting lions. From Mfuwe, look along the Luangwa River and its oxbow lagoons, especially as the dry season progresses. The pin marks the Mfuwe entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1180,9 +1175,9 @@
       {
         "location": "Lower Zambezi National Park",
         "country": "Zambia",
-        "latitude": -15.43,
-        "longitude": 29.68,
-        "description": "Sightings of African lions are opportunistic. Riverside game drives and guided boat trips cover the floodplain and the river channel. The pin is an approximate location reference.",
+        "latitude": -15.70157,
+        "longitude": 29.33417,
+        "description": "Scan the grass and the shade beneath trees for resting lions. Explore the floodplain by vehicle or take a guided boat trip to see the riverbanks. The pin marks Chongwe Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1192,7 +1187,7 @@
         "country": "Zimbabwe",
         "latitude": -15.72012,
         "longitude": 29.36641,
-        "description": "Sightings of African lions are opportunistic. Game viewing focuses on the Zambezi floodplain. Use public routes or an authorised guide. The pin marks the Nyamepi camping area on the Zimbabwean bank.",
+        "description": "Scan the grass and the shade beneath trees for resting lions. Look along the Zambezi floodplain in the dry season. Check road conditions before travelling after heavy rain. The pin marks Nyamepi campsite on the Zimbabwean bank.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1210,9 +1205,9 @@
       {
         "location": "Nairobi National Park",
         "country": "Kenya",
-        "latitude": -1.36,
-        "longitude": 36.83,
-        "description": "Sightings of African lions are opportunistic. Game drives cover open grassland and the park’s river edge. The pin is an approximate location reference.",
+        "latitude": -1.34144,
+        "longitude": 36.79145,
+        "description": "Sightings of African lions are occasional. Game drives cross open grassland and patches of scrub along the park’s rivers. The pin marks the main gate on Lang’ata Road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1222,7 +1217,7 @@
         "country": "Uganda",
         "latitude": 2.285,
         "longitude": 31.57,
-        "description": "Sightings of African lions are opportunistic. Game drives and guided Nile boat trips cover different habitats. Paraa is a starting point for trips into the park. The pin is an approximate location reference.",
+        "description": "Scan the grass and the shade beneath trees for resting lions. From Paraa, take a game drive on the savanna north of the Victoria Nile. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1232,7 +1227,7 @@
         "country": "Uganda",
         "latitude": 3.73996,
         "longitude": 33.72345,
-        "description": "Sightings of African lions are opportunistic. The Apoka visitor area gives access to game drives through open savanna and the Narus Valley. The pin is an approximate location reference.",
+        "description": "Sightings of African lions are occasional. From Apoka, head towards the Narus Valley, where water draws wildlife during the dry season. The pin marks Apoka.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1242,7 +1237,7 @@
         "country": "Rwanda",
         "latitude": -1.58479,
         "longitude": 30.63883,
-        "description": "Sightings of African lions are opportunistic. The main visitor entrance gives access to a network of game-drive routes through savanna and wetlands. The pin is an approximate location reference.",
+        "description": "Sightings of African lions are occasional. Plan a drive from the southern entrance through woodland to the open Kilala plains in the north. Allow time for the return journey or arrange to leave via the northern gate. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1252,7 +1247,7 @@
         "country": "Malawi",
         "latitude": -15.90951,
         "longitude": 34.7428,
-        "description": "Sightings of African lions are opportunistic. Guided drives use the reserve’s public visitor routes along the Shire River and through woodland. The pin is an approximate location reference.",
+        "description": "Scan the grass and the shade beneath trees for resting lions. Guided drives take in woodland and the banks of the Shire River. The pin marks the reserve entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1260,9 +1255,9 @@
       {
         "location": "Liwonde National Park",
         "country": "Malawi",
-        "latitude": -14.8272,
-        "longitude": 35.3173,
-        "description": "Sightings of African lions are opportunistic. Guided drives and boat trips explore different parts of the Shire River and adjacent woodland. The pin is an approximate location reference.",
+        "latitude": -15.03852,
+        "longitude": 35.25422,
+        "description": "Sightings of African lions are occasional. A guided drive through woodland and a boat trip on the Shire River offer different views of the river margins. The pin marks the main entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1302,7 +1297,7 @@
         "country": "Botswana",
         "latitude": -19.93675,
         "longitude": 24.77655,
-        "description": "Sightings of African lions are opportunistic. South Camp is a base for game drives around the pans. Rainfall changes the distribution of grazing animals and road conditions. The pin is an approximate location reference.",
+        "description": "Sightings of African lions are occasional. Summer rains can bring grazing herds onto the pans from December to March. Check track conditions before setting out. The pin marks South Camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1312,7 +1307,7 @@
         "country": "Botswana",
         "latitude": -18.56501,
         "longitude": 24.06364,
-        "description": "Sightings of African lions are opportunistic. The Savuti sector has its own inland game-drive routes. Check how water levels affect access. The pin is an approximate location reference.",
+        "description": "Sightings of African lions are occasional. Inland Savuti offers game drives around the marsh. Water levels and grazing can change considerably between visits. The pin marks Savuti campsite.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -1320,9 +1315,9 @@
       {
         "location": "Gonarezhou National Park",
         "country": "Zimbabwe",
-        "latitude": -21.3,
-        "longitude": 31.93333,
-        "description": "Sightings of African lions are opportunistic. The Chipinda Pools area is a starting point for guided routes through lowveld woodland and along rivers. The pin is an approximate location reference.",
+        "latitude": -21.28693,
+        "longitude": 31.91399,
+        "description": "Sightings of African lions are occasional. Chipinda Pools is a starting point for drives through lowveld woodland along the Runde River. The pin marks Chipinda Pools.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2053,8 +2048,8 @@
       {
         "location": "Moremi Game Reserve, Khwai River",
         "country": "Botswana",
-        "latitude": -19.166,
-        "longitude": 23.75,
+        "latitude": -19.17266,
+        "longitude": 23.75138,
         "description": "Search the woodland along the Khwai floodplain from July to October. Impala staring towards the same patch of cover can indicate a nearby predator.",
         "possibleMonths": [
           1,
@@ -2198,7 +2193,7 @@
         "country": "Tanzania",
         "latitude": -3.73778,
         "longitude": 35.97093,
-        "description": "Sightings of African leopards are opportunistic. The Tarangire River and nearby woodland are reached on a park game drive. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are rare. During the dry season, look along the Tarangire River as other water sources shrink. The pin marks the main gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2208,7 +2203,7 @@
         "country": "Tanzania",
         "latitude": -3.37,
         "longitude": 35.85,
-        "description": "Sightings of African leopards are opportunistic. Game drives pass groundwater forest and the low-lying areas near the lake. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are rare. The northern drive passes through groundwater forest before reaching more open ground near the lake. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2216,9 +2211,9 @@
       {
         "location": "Mikumi National Park",
         "country": "Tanzania",
-        "latitude": -7.2826,
-        "longitude": 37.1576,
-        "description": "Sightings of African leopards are opportunistic. The Mkata floodplain has both open grassland and wooded edges along game-viewing routes. The pin is an approximate location reference.",
+        "latitude": -7.34756,
+        "longitude": 37.1347,
+        "description": "Sightings of African leopards are rare. Scan the Mkata floodplain and its wooded margins on a game drive. In the dry season, pay particular attention to the remaining water sources. The pin marks the main entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2226,9 +2221,9 @@
       {
         "location": "Ruaha National Park",
         "country": "Tanzania",
-        "latitude": -7.74685,
-        "longitude": 34.9652,
-        "description": "Sightings of African leopards are opportunistic. Public game drives cross dry woodland and the Great Ruaha River corridor. The pin is an approximate location reference.",
+        "latitude": -7.68571,
+        "longitude": 34.92446,
+        "description": "Sightings of African leopards are occasional. In the dry season, follow the game-drive routes along the Great Ruaha River. The pin marks Msembe airstrip.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2238,7 +2233,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of African leopards are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are rare. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2248,7 +2243,7 @@
         "country": "Kenya",
         "latitude": -3.36318,
         "longitude": 38.59529,
-        "description": "Sightings of African leopards are opportunistic. Game drives from the Voi side visit dry bushland and water sources. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are rare. Game drives from Voi pass through dry bushland. Look around water sources during the dry season. The pin marks Voi Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2288,7 +2283,7 @@
         "country": "Kenya",
         "latitude": -1.36,
         "longitude": 36.83,
-        "description": "Sightings of African leopards are opportunistic. Game drives cover open grassland and the park’s river edge. The pin is an approximate location reference.",
+        "description": "Look for leopards in thick cover and on overhanging branches. Game drives cross open grassland and patches of scrub along the park’s rivers. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2298,7 +2293,7 @@
         "country": "Uganda",
         "latitude": 2.285,
         "longitude": 31.57,
-        "description": "Sightings of African leopards are opportunistic. Game drives and guided Nile boat trips cover different habitats. Paraa is a starting point for trips into the park. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are occasional. From Paraa, take a game drive on the savanna north of the Victoria Nile. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2308,7 +2303,7 @@
         "country": "Uganda",
         "latitude": -0.18708,
         "longitude": 29.90092,
-        "description": "Sightings of African leopards are opportunistic. The Mweya area is a gateway to guided boat trips on the Kazinga Channel and to game drives in nearby savanna. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are occasional. From Mweya, take a boat trip on the Kazinga Channel or arrange a game drive on the Kasenyi plains. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2318,7 +2313,7 @@
         "country": "Uganda",
         "latitude": 3.73996,
         "longitude": 33.72345,
-        "description": "Sightings of African leopards are opportunistic. The Apoka visitor area gives access to game drives through open savanna and the Narus Valley. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are occasional. From Apoka, head towards the Narus Valley, where water draws wildlife during the dry season. The pin marks Apoka.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2328,7 +2323,7 @@
         "country": "Rwanda",
         "latitude": -1.58479,
         "longitude": 30.63883,
-        "description": "Sightings of African leopards are opportunistic. The main visitor entrance gives access to a network of game-drive routes through savanna and wetlands. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are rare. Plan a drive from the southern entrance through woodland to the open Kilala plains in the north. Allow time for the return journey or arrange to leave via the northern gate. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2356,9 +2351,9 @@
       {
         "location": "Lower Zambezi National Park",
         "country": "Zambia",
-        "latitude": -15.43,
-        "longitude": 29.68,
-        "description": "Sightings of African leopards are opportunistic. Riverside game drives and guided boat trips cover the floodplain and the river channel. The pin is an approximate location reference.",
+        "latitude": -15.70157,
+        "longitude": 29.33417,
+        "description": "Look for leopards in thick cover and on overhanging branches. Explore the floodplain by vehicle or take a guided boat trip to see the riverbanks. The pin marks Chongwe Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2366,9 +2361,9 @@
       {
         "location": "Arusha National Park",
         "country": "Tanzania",
-        "latitude": -3.23333,
-        "longitude": 36.85009,
-        "description": "Sightings of African leopards are opportunistic. Public drives cross montane forest and the Momella Lakes area. Ask staff which routes match the species and habitat. The pin is an approximate location reference.",
+        "latitude": -3.3126,
+        "longitude": 36.87999,
+        "description": "Sightings of African leopards are rare. The drive from the entrance passes through montane forest towards the Momella Lakes. The pin marks Ngongongare Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2378,7 +2373,7 @@
         "country": "Kenya",
         "latitude": -1.46,
         "longitude": 35.172,
-        "description": "Sightings of African leopards are opportunistic. Game drives cover the park’s public routes. Ask park staff or guides which parts suit this species. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are occasional. Scan the open grasslands from the reserve’s game tracks. The movement of grazing herds varies with rainfall. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2386,9 +2381,9 @@
       {
         "location": "Gonarezhou National Park",
         "country": "Zimbabwe",
-        "latitude": -21.3,
-        "longitude": 31.93333,
-        "description": "Sightings of African leopards are opportunistic. The Chipinda Pools area is a starting point for guided routes through lowveld woodland and along rivers. The pin is an approximate location reference.",
+        "latitude": -21.28693,
+        "longitude": 31.91399,
+        "description": "Sightings of African leopards are rare. Chipinda Pools is a starting point for drives through lowveld woodland along the Runde River. The pin marks Chipinda Pools.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2398,7 +2393,7 @@
         "country": "Zimbabwe",
         "latitude": -20.55,
         "longitude": 28.508,
-        "description": "Sightings of African leopards are opportunistic. Public routes visit rocky hills, woodland and valley floors. Ask rangers about authorised wildlife viewing. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are rare. Ask park staff about guided viewing among the wooded valleys and granite hills. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2408,7 +2403,7 @@
         "country": "Namibia",
         "latitude": -24.48713,
         "longitude": 15.79849,
-        "description": "Sightings of African leopards are opportunistic. Sesriem is one access point. The animals listed for the wider park occupy several different habitats, so ask staff which visitor routes are suitable. The pin is an approximate location reference.",
+        "description": "Sightings of African leopards are rare. Sesriem is one entrance to this vast park. Ask staff which parts of the park offer suitable habitat. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2418,7 +2413,7 @@
         "country": "Kenya",
         "latitude": -0.0324,
         "longitude": 36.87288,
-        "description": "Ol Pejeta’s public game-drive network visits savanna and river habitat. The pin indicates the broader conservancy. Follow staff guidance for where viewing is permitted.",
+        "description": "Sightings of African leopards are rare. Follow the conservancy’s game tracks through grassland and riverine woodland. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -2973,7 +2968,8 @@
         "country": "Tanzania",
         "latitude": -3,
         "longitude": 35,
-        "description": "Wildebeest calving draws cheetahs to the Ndutu plains from January to March. Check low mounds overlooking the herds and leave space for hunting. Resident cheetahs remain after the migration.",
+        "description": "From January to March, look for cheetahs on the short grass around Ndutu as wildebeest gather to calve. Scan low mounds overlooking the herds.",
+        "ethicsNote": "Give hunting cheetahs space and keep their route to the herd clear.",
         "possibleMonths": [
           1,
           2,
@@ -3003,7 +2999,7 @@
         "latitude": -1.46,
         "longitude": 35.172,
         "ethics": "ethical-concerns",
-        "description": "The open plains offer good visibility from July to October.",
+        "description": "Watch for cheetahs scanning the Mara grasslands from low rises. Migrating herds swell prey numbers during the July to October dry season.",
         "ethicsNote": "Research in the Mara links high tourist numbers to fewer cheetah cubs reaching independence. Choose a guide who keeps well back from mothers and cubs, avoids following hunting cheetahs and leaves if vehicles are gathering.",
         "possibleMonths": [
           1,
@@ -3188,9 +3184,9 @@
       {
         "location": "Ruaha National Park",
         "country": "Tanzania",
-        "latitude": -7.74685,
-        "longitude": 34.9652,
-        "description": "Sightings of cheetahs are opportunistic. Public game drives cross dry woodland and the Great Ruaha River corridor. The pin is an approximate location reference.",
+        "latitude": -7.68571,
+        "longitude": 34.92446,
+        "description": "Sightings of cheetahs are rare. In the dry season, follow the game-drive routes along the Great Ruaha River. The pin marks Msembe airstrip.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -3210,7 +3206,7 @@
         "country": "Zimbabwe",
         "latitude": -15.72012,
         "longitude": 29.36641,
-        "description": "Sightings of cheetahs are opportunistic. Game viewing focuses on the Zambezi floodplain. Use public routes or an authorised guide. The pin marks the Nyamepi camping area on the Zimbabwean bank.",
+        "description": "Sightings of cheetahs are rare. Look along the Zambezi floodplain in the dry season. Check road conditions before travelling after heavy rain. The pin marks Nyamepi campsite on the Zimbabwean bank.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -3220,7 +3216,7 @@
         "country": "Kenya",
         "latitude": -1.36,
         "longitude": 36.83,
-        "description": "Sightings of cheetahs are opportunistic. Game drives cover open grassland and the park’s river edge. The pin is an approximate location reference.",
+        "description": "Scan open ground for cheetahs, especially around grazing herds. Game drives cross open grassland and patches of scrub along the park’s rivers. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -3230,7 +3226,7 @@
         "country": "Malawi",
         "latitude": -15.90951,
         "longitude": 34.7428,
-        "description": "Sightings of cheetahs are opportunistic. Guided drives use the reserve’s public visitor routes along the Shire River and through woodland. The pin is an approximate location reference.",
+        "description": "Sightings of cheetahs are occasional. Guided drives take in woodland and the banks of the Shire River. The pin marks the reserve entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -3260,7 +3256,7 @@
         "country": "Tanzania",
         "latitude": -3.73778,
         "longitude": 35.97093,
-        "description": "Sightings of cheetahs are opportunistic. The Tarangire River and nearby woodland are reached on a park game drive. The pin is an approximate location reference.",
+        "description": "Sightings of cheetahs are rare. During the dry season, look along the Tarangire River as other water sources shrink. The pin marks the main gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -3280,7 +3276,7 @@
         "country": "Kenya",
         "latitude": -3.36318,
         "longitude": 38.59529,
-        "description": "Sightings of cheetahs are opportunistic. Game drives from the Voi side visit dry bushland and water sources. The pin is an approximate location reference.",
+        "description": "Sightings of cheetahs are occasional. Game drives from Voi pass through dry bushland. Look around water sources during the dry season. The pin marks Voi Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -3300,7 +3296,7 @@
         "country": "Botswana",
         "latitude": -18.56501,
         "longitude": 24.06364,
-        "description": "Sightings of cheetahs are opportunistic. The Savuti sector has its own inland game-drive routes. Check how water levels affect access. The pin is an approximate location reference.",
+        "description": "Sightings of cheetahs are rare. Inland Savuti offers game drives around the marsh. Water levels and grazing can change considerably between visits. The pin marks Savuti campsite.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4266,36 +4262,7 @@
         "country": "Tanzania",
         "latitude": -3.17,
         "longitude": 35.57,
-        "description": "Check the edges of marshes from August to October, when shorter grass improves visibility. Watch for servals standing still to locate rodents before leaping onto their prey.",
-        "possibleMonths": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12
-        ],
-        "bestMonths": [
-          8,
-          9,
-          10
-        ],
-        "likelihood": "Reasonable",
-        "experience": null,
-        "links": []
-      },
-      {
-        "location": "Musiara Marsh, Maasai Mara National Reserve",
-        "country": "Kenya",
-        "latitude": -1.272,
-        "longitude": 35.066,
-        "description": "Look for servals around Musiara Marsh early in the morning. Recently grazed patches offer the clearest views, so local grass height is a better guide than the calendar.",
+        "description": "Servals are a lucky find on the crater floor. Scan the grass around marshes for a cat standing still to listen for rodents before it pounces.",
         "possibleMonths": [
           1,
           2,
@@ -4311,7 +4278,32 @@
           12
         ],
         "bestMonths": [],
-        "likelihood": "Reasonable",
+        "likelihood": null,
+        "experience": null,
+        "links": []
+      },
+      {
+        "location": "Musiara Marsh, Maasai Mara National Reserve",
+        "country": "Kenya",
+        "latitude": -1.272,
+        "longitude": 35.066,
+        "description": "Servals have been seen near Musiara Marsh. Look for their tall ears above the grass and watch the edges of recently grazed patches.",
+        "possibleMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "bestMonths": [],
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -4320,7 +4312,7 @@
         "country": "Tanzania",
         "latitude": -2.548,
         "longitude": 35.1,
-        "description": "Scan taller grass for the large ears of a hunting serval. July to October offers good visibility across the plains, though serval sightings are occasional throughout the year.",
+        "description": "Guides at Namiri Plains sometimes spot servals in the grass. Look for the large ears of a hunting cat on a game drive across the eastern plains.",
         "possibleMonths": [
           1,
           2,
@@ -4854,9 +4846,9 @@
       {
         "location": "Mikumi National Park",
         "country": "Tanzania",
-        "latitude": -7.2826,
-        "longitude": 37.1576,
-        "description": "Sightings of African wild dogs are opportunistic. The Mkata floodplain has both open grassland and wooded edges along game-viewing routes. The pin is an approximate location reference.",
+        "latitude": -7.34756,
+        "longitude": 37.1347,
+        "description": "Sightings of African wild dogs are rare. Scan the Mkata floodplain and its wooded margins on a game drive. In the dry season, pay particular attention to the remaining water sources. The pin marks the main entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4864,9 +4856,9 @@
       {
         "location": "Ruaha National Park",
         "country": "Tanzania",
-        "latitude": -7.74685,
-        "longitude": 34.9652,
-        "description": "Sightings of African wild dogs are opportunistic. Public game drives cross dry woodland and the Great Ruaha River corridor. The pin is an approximate location reference.",
+        "latitude": -7.68571,
+        "longitude": 34.92446,
+        "description": "Sightings of African wild dogs are occasional. In the dry season, follow the game-drive routes along the Great Ruaha River. The pin marks Msembe airstrip.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4884,9 +4876,9 @@
       {
         "location": "Lower Zambezi National Park",
         "country": "Zambia",
-        "latitude": -15.43,
-        "longitude": 29.68,
-        "description": "Sightings of African wild dogs are opportunistic. Riverside game drives and guided boat trips cover the floodplain and the river channel. The pin is an approximate location reference.",
+        "latitude": -15.70157,
+        "longitude": 29.33417,
+        "description": "Sightings of African wild dogs are occasional. Explore the floodplain by vehicle or take a guided boat trip to see the riverbanks. The pin marks Chongwe Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4896,7 +4888,7 @@
         "country": "Zimbabwe",
         "latitude": -18.73206,
         "longitude": 26.95539,
-        "description": "Sightings of African wild dogs are opportunistic. The main camp is a starting point for drives through woodland and open grassland. The pin is an approximate location reference.",
+        "description": "Sightings of African wild dogs are occasional. From Main Camp, follow the game tracks to waterholes where animals gather late in the dry season. The pin marks Main Camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4906,7 +4898,7 @@
         "country": "Malawi",
         "latitude": -15.90951,
         "longitude": 34.7428,
-        "description": "Sightings of African wild dogs are opportunistic. Guided drives use the reserve’s public visitor routes along the Shire River and through woodland. The pin is an approximate location reference.",
+        "description": "Sightings of African wild dogs are occasional. Guided drives take in woodland and the banks of the Shire River. The pin marks the reserve entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4914,9 +4906,9 @@
       {
         "location": "Liwonde National Park",
         "country": "Malawi",
-        "latitude": -14.8272,
-        "longitude": 35.3173,
-        "description": "Sightings of African wild dogs are opportunistic. Guided drives and boat trips explore different parts of the Shire River and adjacent woodland. The pin is an approximate location reference.",
+        "latitude": -15.03852,
+        "longitude": 35.25422,
+        "description": "Sightings of African wild dogs are rare. A guided drive through woodland and a boat trip on the Shire River offer different views of the river margins. The pin marks the main entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4936,7 +4928,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of African wild dogs are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Sightings of African wild dogs are occasional. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -4966,7 +4958,7 @@
         "country": "Kenya",
         "latitude": -0.0324,
         "longitude": 36.87288,
-        "description": "Ol Pejeta’s public game-drive network visits savanna and river habitat. The pin indicates the broader conservancy. Follow staff guidance for where viewing is permitted.",
+        "description": "Sightings of African wild dogs are rare. Follow the conservancy’s game tracks through grassland and riverine woodland. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -5281,7 +5273,7 @@
         "country": "Tanzania",
         "latitude": -2.446,
         "longitude": 34.818,
-        "description": "Clans of spotted hyenas live in the Seronera area of the central Serengeti. Scan the open plains on a morning drive for individuals travelling across the grassland.",
+        "description": "Look for spotted hyenas crossing the grasslands around Seronera on a morning game drive.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": null,
@@ -5345,7 +5337,7 @@
         "country": "Tanzania",
         "latitude": -3.17,
         "longitude": 35.57,
-        "description": "Sightings of spotted hyenas are opportunistic. Game drives on the crater floor cross short grassland and pass lakes and marshes. The pin is an approximate location reference.",
+        "description": "Look for spotted hyenas crossing open ground early in the day. On the crater floor, game drives pass short grassland, marshes and pools. The grass is usually shorter from June to October. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -5355,7 +5347,7 @@
         "country": "Kenya",
         "latitude": -1.46,
         "longitude": 35.172,
-        "description": "Sightings of spotted hyenas are opportunistic. Game drives cover the park’s public routes. Ask park staff or guides which parts suit this species. The pin is an approximate location reference.",
+        "description": "Look for spotted hyenas crossing open ground early in the day. Scan the open grasslands from the reserve’s game tracks. The movement of grazing herds varies with rainfall. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -5365,7 +5357,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of spotted hyenas are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Look for spotted hyenas crossing open ground early in the day. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -5375,7 +5367,7 @@
         "country": "Botswana",
         "latitude": -18.56501,
         "longitude": 24.06364,
-        "description": "Sightings of spotted hyenas are opportunistic. The Savuti sector has its own inland game-drive routes. Check how water levels affect access. The pin is an approximate location reference.",
+        "description": "Look for spotted hyenas crossing open ground early in the day. Inland Savuti offers game drives around the marsh. Water levels and grazing can change considerably between visits. The pin marks Savuti campsite.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -6235,6 +6227,7 @@
         "latitude": -4.67,
         "longitude": 29.63,
         "description": "Boats from Kigoma reach this narrow strip of forest on Lake Tanganyika. A guided search can lead from the lakeshore into steep valleys as the chimpanzees move between fruiting trees.",
+        "ethicsNote": "Skip the trek if you feel unwell. Follow your guide’s instructions on masks and keep the required distance from chimpanzees.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": null,
@@ -6269,7 +6262,8 @@
         "country": "Tanzania",
         "latitude": -6.15,
         "longitude": 29.76,
-        "description": "Sightings of chimpanzees are opportunistic. Visitors travel by boat to the park and follow guides on the designated forest routes. The pin is an approximate location reference.",
+        "description": "Arrive by boat on Lake Tanganyika and join a park guide to search for chimpanzees in the forest. The length and steepness of the walk depend on where the group is feeding.",
+        "ethicsNote": "Skip the trek if you feel unwell. Follow your guide’s instructions on masks and keep the required distance from chimpanzees.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -6279,7 +6273,7 @@
         "country": "Tanzania",
         "latitude": -2.33333,
         "longitude": 31.86667,
-        "description": "Rubondo offers guided forest visits and shoreline wildlife viewing. Chimpanzees are free-ranging and tracking requires arrangements through the park. The island pin is approximate.",
+        "description": "Rubondo’s chimpanzees were introduced to the island and now live freely in the forest. Ask the park about joining a guided habituation visit, where chimpanzees gradually get used to people nearby.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7473,8 +7467,8 @@
       {
         "location": "Amboseli National Park",
         "country": "Kenya",
-        "latitude": -2.65,
-        "longitude": 37.26,
+        "latitude": -2.65269,
+        "longitude": 37.26056,
         "description": "The marshes fed by groundwater from Kilimanjaro draw elephants out into the open. Watch for the line of adults and calves crossing the dusty flats on their way to the water.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -7534,7 +7528,7 @@
         "country": "Tanzania",
         "latitude": -3.73778,
         "longitude": 35.97093,
-        "description": "Sightings of African savannah elephants are opportunistic. The Tarangire River and nearby woodland are reached on a park game drive. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. During the dry season, look along the Tarangire River as other water sources shrink. The pin marks the main gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7544,7 +7538,7 @@
         "country": "Tanzania",
         "latitude": -3.37,
         "longitude": 35.85,
-        "description": "Sightings of African savannah elephants are opportunistic. Game drives pass groundwater forest and the low-lying areas near the lake. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. The northern drive passes through groundwater forest before reaching more open ground near the lake. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7552,9 +7546,9 @@
       {
         "location": "Mikumi National Park",
         "country": "Tanzania",
-        "latitude": -7.2826,
-        "longitude": 37.1576,
-        "description": "Sightings of African savannah elephants are opportunistic. The Mkata floodplain has both open grassland and wooded edges along game-viewing routes. The pin is an approximate location reference.",
+        "latitude": -7.34756,
+        "longitude": 37.1347,
+        "description": "Look for elephant families moving between feeding areas and water. Scan the Mkata floodplain and its wooded margins on a game drive. In the dry season, pay particular attention to the remaining water sources. The pin marks the main entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7562,9 +7556,9 @@
       {
         "location": "Ruaha National Park",
         "country": "Tanzania",
-        "latitude": -7.74685,
-        "longitude": 34.9652,
-        "description": "Sightings of African savannah elephants are opportunistic. Public game drives cross dry woodland and the Great Ruaha River corridor. The pin is an approximate location reference.",
+        "latitude": -7.68571,
+        "longitude": 34.92446,
+        "description": "Look for elephant families moving between feeding areas and water. In the dry season, follow the game-drive routes along the Great Ruaha River. The pin marks Msembe airstrip.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7574,7 +7568,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of African savannah elephants are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7584,7 +7578,7 @@
         "country": "Kenya",
         "latitude": -3.36318,
         "longitude": 38.59529,
-        "description": "Sightings of African savannah elephants are opportunistic. Game drives from the Voi side visit dry bushland and water sources. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. Game drives from Voi pass through dry bushland. Look around water sources during the dry season. The pin marks Voi Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7594,7 +7588,7 @@
         "country": "Kenya",
         "latitude": -2.71,
         "longitude": 38.19,
-        "description": "Sightings of African savannah elephants are opportunistic. View wildlife from public game-drive routes and designated hides. Ask about current access at the gate. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. Ask at the entrance which game tracks and hides are accessible. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7602,9 +7596,9 @@
       {
         "location": "Etosha National Park",
         "country": "Namibia",
-        "latitude": -19,
-        "longitude": 15.95,
-        "description": "Sightings of African savannah elephants are opportunistic. The park’s public roads and waterhole overlooks cross open plains and dry woodland. The pin is an approximate location reference.",
+        "latitude": -19.17848,
+        "longitude": 15.91892,
+        "description": "Look for elephant families moving between feeding areas and water. In the dry season, watch the waterholes along the park roads or use the viewing area at Okaukuejo. The pin marks Okaukuejo camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7612,9 +7606,9 @@
       {
         "location": "Moremi Game Reserve",
         "country": "Botswana",
-        "latitude": -19.166,
-        "longitude": 23.75,
-        "description": "Sightings of African savannah elephants are opportunistic. Moremi borders the Okavango’s seasonal floodplains and permanent channels. Road and boat access depend on water levels. The pin is an approximate location reference.",
+        "latitude": -19.17266,
+        "longitude": 23.75138,
+        "description": "Look for elephant families moving between feeding areas and water. In the north, game drives follow the edge of the Khwai floodplain. Check which tracks are passable as water levels change. The pin marks the North Gate campsite at Khwai.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7624,7 +7618,7 @@
         "country": "Zambia",
         "latitude": -13.099,
         "longitude": 31.786,
-        "description": "Sightings of African savannah elephants are opportunistic. Game drives from Mfuwe visit riverine woodland, oxbow lagoons and open grassland. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. From Mfuwe, look along the Luangwa River and its oxbow lagoons, especially as the dry season progresses. The pin marks the Mfuwe entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7642,9 +7636,9 @@
       {
         "location": "Lower Zambezi National Park",
         "country": "Zambia",
-        "latitude": -15.43,
-        "longitude": 29.68,
-        "description": "Sightings of African savannah elephants are opportunistic. Riverside game drives and guided boat trips cover the floodplain and the river channel. The pin is an approximate location reference.",
+        "latitude": -15.70157,
+        "longitude": 29.33417,
+        "description": "Look for elephant families moving between feeding areas and water. Explore the floodplain by vehicle or take a guided boat trip to see the riverbanks. The pin marks Chongwe Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7654,7 +7648,7 @@
         "country": "Zimbabwe",
         "latitude": -15.72012,
         "longitude": 29.36641,
-        "description": "Sightings of African savannah elephants are opportunistic. Game viewing focuses on the Zambezi floodplain. Use public routes or an authorised guide. The pin marks the Nyamepi camping area on the Zimbabwean bank.",
+        "description": "Look for elephant families moving between feeding areas and water. Look along the Zambezi floodplain in the dry season. Check road conditions before travelling after heavy rain. The pin marks Nyamepi campsite on the Zimbabwean bank.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7664,7 +7658,7 @@
         "country": "Zimbabwe",
         "latitude": -18.73206,
         "longitude": 26.95539,
-        "description": "Sightings of African savannah elephants are opportunistic. The main camp is a starting point for drives through woodland and open grassland. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. From Main Camp, follow the game tracks to waterholes where animals gather late in the dry season. The pin marks Main Camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7682,9 +7676,9 @@
       {
         "location": "Meru National Park",
         "country": "Kenya",
-        "latitude": 0.15,
-        "longitude": 38.2,
-        "description": "Sightings of African savannah elephants are opportunistic. Game drives cross dry woodland and river corridors on designated park roads. The pin is an approximate location reference.",
+        "latitude": 0.26808,
+        "longitude": 38.12038,
+        "description": "Look for elephant families moving between feeding areas and water. From Murera Gate, follow the park roads through dry woodland and across river corridors. The pin marks Murera Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7694,7 +7688,7 @@
         "country": "Kenya",
         "latitude": -0.423,
         "longitude": 36.737,
-        "description": "Sightings of African savannah elephants are opportunistic. Forest roads and designated lodges offer different viewing opportunities in the highlands. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. Watch forest clearings from a lodge overlooking a waterhole, or explore the forest roads on a game drive. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7704,7 +7698,7 @@
         "country": "Uganda",
         "latitude": 2.285,
         "longitude": 31.57,
-        "description": "Sightings of African savannah elephants are opportunistic. Game drives and guided Nile boat trips cover different habitats. Paraa is a starting point for trips into the park. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. From Paraa, take a game drive on the savanna north of the Victoria Nile. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7714,7 +7708,7 @@
         "country": "Uganda",
         "latitude": -0.18708,
         "longitude": 29.90092,
-        "description": "Sightings of African savannah elephants are opportunistic. The Mweya area is a gateway to guided boat trips on the Kazinga Channel and to game drives in nearby savanna. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. From Mweya, take a boat trip on the Kazinga Channel or arrange a game drive on the Kasenyi plains. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7724,7 +7718,7 @@
         "country": "Uganda",
         "latitude": 3.73996,
         "longitude": 33.72345,
-        "description": "Sightings of African savannah elephants are opportunistic. The Apoka visitor area gives access to game drives through open savanna and the Narus Valley. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. From Apoka, head towards the Narus Valley, where water draws wildlife during the dry season. The pin marks Apoka.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7734,7 +7728,7 @@
         "country": "Rwanda",
         "latitude": -1.58479,
         "longitude": 30.63883,
-        "description": "Sightings of African savannah elephants are opportunistic. The main visitor entrance gives access to a network of game-drive routes through savanna and wetlands. The pin is an approximate location reference.",
+        "description": "Sightings of African savannah elephants are occasional. Plan a drive from the southern entrance through woodland to the open Kilala plains in the north. Allow time for the return journey or arrange to leave via the northern gate. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7742,9 +7736,9 @@
       {
         "location": "Liwonde National Park",
         "country": "Malawi",
-        "latitude": -14.8272,
-        "longitude": 35.3173,
-        "description": "Sightings of African savannah elephants are opportunistic. Guided drives and boat trips explore different parts of the Shire River and adjacent woodland. The pin is an approximate location reference.",
+        "latitude": -15.03852,
+        "longitude": 35.25422,
+        "description": "Look for elephant families moving between feeding areas and water. A guided drive through woodland and a boat trip on the Shire River offer different views of the river margins. The pin marks the main entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7784,7 +7778,7 @@
         "country": "Malawi",
         "latitude": -15.90951,
         "longitude": 34.7428,
-        "description": "Sightings of African savannah elephants are opportunistic. Guided drives use the reserve’s public visitor routes along the Shire River and through woodland. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. Guided drives take in woodland and the banks of the Shire River. The pin marks the reserve entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7792,9 +7786,9 @@
       {
         "location": "Arusha National Park",
         "country": "Tanzania",
-        "latitude": -3.23333,
-        "longitude": 36.85009,
-        "description": "Sightings of African savannah elephants are opportunistic. Public drives cross montane forest and the Momella Lakes area. Ask staff which routes match the species and habitat. The pin is an approximate location reference.",
+        "latitude": -3.3126,
+        "longitude": 36.87999,
+        "description": "Sightings of African savannah elephants are occasional. The drive from the entrance passes through montane forest towards the Momella Lakes. The pin marks Ngongongare Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7804,7 +7798,7 @@
         "country": "Kenya",
         "latitude": -1.46,
         "longitude": 35.172,
-        "description": "Sightings of African savannah elephants are opportunistic. Game drives cover the park’s public routes. Ask park staff or guides which parts suit this species. The pin is an approximate location reference.",
+        "description": "Look for elephant families moving between feeding areas and water. Scan the open grasslands from the reserve’s game tracks. The movement of grazing herds varies with rainfall. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7814,7 +7808,7 @@
         "country": "Botswana",
         "latitude": -19.93675,
         "longitude": 24.77655,
-        "description": "Sightings of African savannah elephants are opportunistic. South Camp is a base for game drives around the pans. Rainfall changes the distribution of grazing animals and road conditions. The pin is an approximate location reference.",
+        "description": "Sightings of African savannah elephants are occasional. Summer rains can bring grazing herds onto the pans from December to March. Check track conditions before setting out. The pin marks South Camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -7822,9 +7816,9 @@
       {
         "location": "Gonarezhou National Park",
         "country": "Zimbabwe",
-        "latitude": -21.3,
-        "longitude": 31.93333,
-        "description": "Sightings of African savannah elephants are opportunistic. The Chipinda Pools area is a starting point for guided routes through lowveld woodland and along rivers. The pin is an approximate location reference.",
+        "latitude": -21.28693,
+        "longitude": 31.91399,
+        "description": "Look for elephant families moving between feeding areas and water. Chipinda Pools is a starting point for drives through lowveld woodland along the Runde River. The pin marks Chipinda Pools.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8205,8 +8199,8 @@
       {
         "location": "Nairobi National Park",
         "country": "Kenya",
-        "latitude": -1.36,
-        "longitude": 36.83,
+        "latitude": -1.34144,
+        "longitude": 36.79145,
         "description": "Look across short grass on a morning game drive. Both African rhinos live here. A broad, square lip and low grazing posture help distinguish a white rhino.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -8263,7 +8257,7 @@
         "country": "Kenya",
         "latitude": -0.36,
         "longitude": 36.09,
-        "description": "Sightings of white rhinos are opportunistic. Park roads cross woodland, open grassland and the lakeshore. Water levels affect which shore areas are usable. The pin is an approximate location reference.",
+        "description": "Scan short grass for grazing white rhinos. The park roads pass through woodland and grassland. Check which stretches of the lakeshore are accessible as water levels change. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8273,7 +8267,7 @@
         "country": "Rwanda",
         "latitude": -1.58479,
         "longitude": 30.63883,
-        "description": "Sightings of white rhinos are opportunistic. The main visitor entrance gives access to a network of game-drive routes through savanna and wetlands. The pin is an approximate location reference.",
+        "description": "Sightings of white rhinos are occasional. Plan a drive from the southern entrance through woodland to the open Kilala plains in the north. Allow time for the return journey or arrange to leave via the northern gate. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8293,7 +8287,7 @@
         "country": "Zimbabwe",
         "latitude": -20.55,
         "longitude": 28.508,
-        "description": "Sightings of white rhinos are opportunistic. Public routes visit rocky hills, woodland and valley floors. Ask rangers about authorised wildlife viewing. The pin is an approximate location reference.",
+        "description": "Sightings of white rhinos are occasional. Ask park staff about guided viewing among the wooded valleys and granite hills. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8338,8 +8332,8 @@
       {
         "location": "Nairobi National Park",
         "country": "Kenya",
-        "latitude": -1.36,
-        "longitude": 36.83,
+        "latitude": -1.34144,
+        "longitude": 36.79145,
         "description": "Check gaps in the scrub as well as the open plains. The pointed upper lip helps a black rhino strip leaves from bushes.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -8403,7 +8397,7 @@
         "country": "Tanzania",
         "latitude": -3.17,
         "longitude": 35.57,
-        "description": "Sightings of black rhinos are opportunistic. Game drives on the crater floor cross short grassland and pass lakes and marshes. The pin is an approximate location reference.",
+        "description": "Check gaps in dense scrub for browsing black rhinos. On the crater floor, game drives pass short grassland, marshes and pools. The grass is usually shorter from June to October. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8413,7 +8407,7 @@
         "country": "Kenya",
         "latitude": -2.71,
         "longitude": 38.19,
-        "description": "Sightings of black rhinos are opportunistic. View wildlife from public game-drive routes and designated hides. Ask about current access at the gate. The pin is an approximate location reference.",
+        "description": "Sightings of black rhinos are occasional. Ask at the entrance which game tracks and hides are accessible. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8423,7 +8417,7 @@
         "country": "Kenya",
         "latitude": -0.36,
         "longitude": 36.09,
-        "description": "Sightings of black rhinos are opportunistic. Park roads cross woodland, open grassland and the lakeshore. Water levels affect which shore areas are usable. The pin is an approximate location reference.",
+        "description": "Sightings of black rhinos are occasional. The park roads pass through woodland and grassland. Check which stretches of the lakeshore are accessible as water levels change. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8433,7 +8427,7 @@
         "country": "Rwanda",
         "latitude": -1.58479,
         "longitude": 30.63883,
-        "description": "Sightings of black rhinos are opportunistic. The main visitor entrance gives access to a network of game-drive routes through savanna and wetlands. The pin is an approximate location reference.",
+        "description": "Sightings of black rhinos are rare. Plan a drive from the southern entrance through woodland to the open Kilala plains in the north. Allow time for the return journey or arrange to leave via the northern gate. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8443,7 +8437,7 @@
         "country": "Malawi",
         "latitude": -15.90951,
         "longitude": 34.7428,
-        "description": "Sightings of black rhinos are opportunistic. Guided drives use the reserve’s public visitor routes along the Shire River and through woodland. The pin is an approximate location reference.",
+        "description": "Sightings of black rhinos are rare. Guided drives take in woodland and the banks of the Shire River. The pin marks the reserve entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8451,9 +8445,9 @@
       {
         "location": "Liwonde National Park",
         "country": "Malawi",
-        "latitude": -14.8272,
-        "longitude": 35.3173,
-        "description": "Sightings of black rhinos are opportunistic. Guided drives and boat trips explore different parts of the Shire River and adjacent woodland. The pin is an approximate location reference.",
+        "latitude": -15.03852,
+        "longitude": 35.25422,
+        "description": "Sightings of black rhinos are occasional. A guided drive through woodland and a boat trip on the Shire River offer different views of the river margins. The pin marks the main entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8483,7 +8477,7 @@
         "country": "Zimbabwe",
         "latitude": -20.55,
         "longitude": 28.508,
-        "description": "Sightings of black rhinos are opportunistic. Public routes visit rocky hills, woodland and valley floors. Ask rangers about authorised wildlife viewing. The pin is an approximate location reference.",
+        "description": "Sightings of black rhinos are rare. Ask park staff about guided viewing among the wooded valleys and granite hills. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8672,9 +8666,9 @@
       {
         "location": "Serengeti National Park",
         "country": "Tanzania",
-        "latitude": -2.33,
-        "longitude": 34.83,
-        "description": "Sightings of hippos are opportunistic. The park’s public routes span open plains, river corridors and woodland. The pin is an approximate location reference.",
+        "latitude": -2.2942,
+        "longitude": 34.79948,
+        "description": "The pin marks the Retima picnic area in the central Serengeti. Watch from the designated viewpoint for groups of hippos resting in the river.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8684,7 +8678,7 @@
         "country": "Tanzania",
         "latitude": -3.17,
         "longitude": 35.57,
-        "description": "Sightings of hippos are opportunistic. Game drives on the crater floor cross short grassland and pass lakes and marshes. The pin is an approximate location reference.",
+        "description": "Look for hippos resting in pools on the crater floor. Watch for ears and nostrils breaking the surface.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8694,7 +8688,7 @@
         "country": "Tanzania",
         "latitude": -3.37,
         "longitude": 35.85,
-        "description": "Sightings of hippos are opportunistic. Game drives pass groundwater forest and the low-lying areas near the lake. The pin is an approximate location reference.",
+        "description": "Ask at the park entrance about the route to the hippo pools. Lake levels can affect access to the shoreline.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8704,7 +8698,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of hippos are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Look for hippos resting in the shallows. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8714,7 +8708,7 @@
         "country": "Kenya",
         "latitude": -3.36318,
         "longitude": 38.59529,
-        "description": "Sightings of hippos are opportunistic. Game drives from the Voi side visit dry bushland and water sources. The pin is an approximate location reference.",
+        "description": "Look for hippos resting in the shallows. Game drives from Voi pass through dry bushland. Look around water sources during the dry season. The pin marks Voi Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8722,9 +8716,9 @@
       {
         "location": "Tsavo West National Park",
         "country": "Kenya",
-        "latitude": -2.71,
-        "longitude": 38.19,
-        "description": "Sightings of hippos are opportunistic. View wildlife from public game-drive routes and designated hides. Ask about current access at the gate. The pin is an approximate location reference.",
+        "latitude": -2.98346,
+        "longitude": 38.02174,
+        "description": "At Mzima Springs, follow the marked path to the viewing points. Look for hippos surfacing in the clear pools or watch from the underwater viewing chamber.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8734,7 +8728,7 @@
         "country": "Zambia",
         "latitude": -13.099,
         "longitude": 31.786,
-        "description": "Sightings of hippos are opportunistic. Game drives from Mfuwe visit riverine woodland, oxbow lagoons and open grassland. The pin is an approximate location reference.",
+        "description": "Look for hippos resting in the shallows. From Mfuwe, look along the Luangwa River and its oxbow lagoons, especially as the dry season progresses. The pin marks the Mfuwe entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8752,9 +8746,9 @@
       {
         "location": "Lower Zambezi National Park",
         "country": "Zambia",
-        "latitude": -15.43,
-        "longitude": 29.68,
-        "description": "Sightings of hippos are opportunistic. Riverside game drives and guided boat trips cover the floodplain and the river channel. The pin is an approximate location reference.",
+        "latitude": -15.70157,
+        "longitude": 29.33417,
+        "description": "Look for hippos resting in the shallows. Explore the floodplain by vehicle or take a guided boat trip to see the riverbanks. The pin marks Chongwe Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8764,7 +8758,7 @@
         "country": "Zimbabwe",
         "latitude": -15.72012,
         "longitude": 29.36641,
-        "description": "Sightings of hippos are opportunistic. Game viewing focuses on the Zambezi floodplain. Use public routes or an authorised guide. The pin marks the Nyamepi camping area on the Zimbabwean bank.",
+        "description": "Look for hippos resting in the shallows. Look along the Zambezi floodplain in the dry season. Check road conditions before travelling after heavy rain. The pin marks Nyamepi campsite on the Zimbabwean bank.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8772,9 +8766,9 @@
       {
         "location": "Nairobi National Park",
         "country": "Kenya",
-        "latitude": -1.36,
-        "longitude": 36.83,
-        "description": "Sightings of hippos are opportunistic. Game drives cover open grassland and the park’s river edge. The pin is an approximate location reference.",
+        "latitude": -1.34144,
+        "longitude": 36.79145,
+        "description": "Look for hippos in the park’s dams and pools during a game drive.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8784,7 +8778,7 @@
         "country": "Uganda",
         "latitude": -0.18708,
         "longitude": 29.90092,
-        "description": "Sightings of hippos are opportunistic. The Mweya area is a gateway to guided boat trips on the Kazinga Channel and to game drives in nearby savanna. The pin is an approximate location reference.",
+        "description": "Boat trips from Mweya pass hippos resting along the banks of the Kazinga Channel.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8792,9 +8786,9 @@
       {
         "location": "Lake Mburo National Park",
         "country": "Uganda",
-        "latitude": -0.6135,
-        "longitude": 30.9417,
-        "description": "Sightings of hippos are opportunistic. Guided activities visit the park’s lakes and savanna. Check with staff for current routes. The pin is an approximate location reference.",
+        "latitude": -0.63747,
+        "longitude": 30.95301,
+        "description": "Join a guided boat trip from Rwonyo to look for hippos in the shallows of Lake Mburo.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8812,9 +8806,9 @@
       {
         "location": "Liwonde National Park",
         "country": "Malawi",
-        "latitude": -14.8272,
-        "longitude": 35.3173,
-        "description": "Sightings of hippos are opportunistic. Guided drives and boat trips explore different parts of the Shire River and adjacent woodland. The pin is an approximate location reference.",
+        "latitude": -15.03852,
+        "longitude": 35.25422,
+        "description": "Look for hippos in the Shire River on a guided boat trip. Watch for groups resting in the shallows.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8822,9 +8816,9 @@
       {
         "location": "Arusha National Park",
         "country": "Tanzania",
-        "latitude": -3.23333,
-        "longitude": 36.85009,
-        "description": "Sightings of hippos are opportunistic. Public drives cross montane forest and the Momella Lakes area. Ask staff which routes match the species and habitat. The pin is an approximate location reference.",
+        "latitude": -3.3126,
+        "longitude": 36.87999,
+        "description": "Ask a park guide about hippo viewing around the Momella Lakes. The pin marks Ngongongare Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8834,7 +8828,7 @@
         "country": "Botswana",
         "latitude": -17.82,
         "longitude": 25.05,
-        "description": "Sightings of hippos are opportunistic. Visitors can take game drives along the riverfront or see the river and its banks from guided boats. The pin is an approximate location reference.",
+        "description": "Watch the quiet backwaters along the Chobe riverfront for hippos on a guided boat trip.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8844,7 +8838,7 @@
         "country": "Kenya",
         "latitude": -1.46,
         "longitude": 35.172,
-        "description": "Sightings of hippos are opportunistic. Game drives cover the park’s public routes. Ask park staff or guides which parts suit this species. The pin is an approximate location reference.",
+        "description": "Look for hippos in quieter stretches of the Mara River from authorised river viewpoints. The pin represents the wider reserve.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8854,7 +8848,7 @@
         "country": "Kenya",
         "latitude": -0.0324,
         "longitude": 36.87288,
-        "description": "Ol Pejeta’s public game-drive network visits savanna and river habitat. The pin indicates the broader conservancy. Follow staff guidance for where viewing is permitted.",
+        "description": "Ask conservancy staff which river viewpoints are open for hippo viewing. The pin represents Ol Pejeta as a whole.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -8944,8 +8938,8 @@
       {
         "location": "Hell’s Gate National Park",
         "country": "Kenya",
-        "latitude": -0.91,
-        "longitude": 36.33,
+        "latitude": -0.85255,
+        "longitude": 36.36903,
         "description": "Masai giraffes browse the scattered trees beneath the cliffs. Their patches have irregular, deeply cut edges.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
@@ -9009,7 +9003,7 @@
         "country": "Tanzania",
         "latitude": -3.73778,
         "longitude": 35.97093,
-        "description": "Sightings of giraffes are opportunistic. The Tarangire River and nearby woodland are reached on a park game drive. The pin is an approximate location reference.",
+        "description": "Scan the treetops for browsing giraffes. During the dry season, look along the Tarangire River as other water sources shrink. The pin marks the main gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9019,7 +9013,7 @@
         "country": "Tanzania",
         "latitude": -3.37,
         "longitude": 35.85,
-        "description": "Sightings of giraffes are opportunistic. Game drives pass groundwater forest and the low-lying areas near the lake. The pin is an approximate location reference.",
+        "description": "Scan the treetops for browsing giraffes. The northern drive passes through groundwater forest before reaching more open ground near the lake. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9029,7 +9023,7 @@
         "country": "Kenya",
         "latitude": -1.46,
         "longitude": 35.172,
-        "description": "Sightings of giraffes are opportunistic. Game drives cover the park’s public routes. Ask park staff or guides which parts suit this species. The pin is an approximate location reference.",
+        "description": "Scan the treetops for browsing giraffes. Scan the open grasslands from the reserve’s game tracks. The movement of grazing herds varies with rainfall. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9037,9 +9031,9 @@
       {
         "location": "Amboseli National Park",
         "country": "Kenya",
-        "latitude": -2.65,
-        "longitude": 37.26,
-        "description": "Sightings of giraffes are opportunistic. Game drives visit a mix of open plains and permanent swamps fed from Kilimanjaro. The pin is an approximate location reference.",
+        "latitude": -2.65269,
+        "longitude": 37.26056,
+        "description": "Scan the treetops for browsing giraffes. Look across the open plains and the permanent swamps fed by groundwater from Kilimanjaro. The pin marks Observation Hill.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9049,7 +9043,7 @@
         "country": "Zambia",
         "latitude": -13.099,
         "longitude": 31.786,
-        "description": "Sightings of giraffes are opportunistic. Game drives from Mfuwe visit riverine woodland, oxbow lagoons and open grassland. The pin is an approximate location reference.",
+        "description": "Scan the treetops for browsing giraffes. From Mfuwe, look along the Luangwa River and its oxbow lagoons, especially as the dry season progresses. The pin marks the Mfuwe entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9057,9 +9051,9 @@
       {
         "location": "Etosha National Park",
         "country": "Namibia",
-        "latitude": -19,
-        "longitude": 15.95,
-        "description": "Sightings of giraffes are opportunistic. The park’s public roads and waterhole overlooks cross open plains and dry woodland. The pin is an approximate location reference.",
+        "latitude": -19.17848,
+        "longitude": 15.91892,
+        "description": "Scan the treetops for browsing giraffes. In the dry season, watch the waterholes along the park roads or use the viewing area at Okaukuejo. The pin marks Okaukuejo camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9067,9 +9061,9 @@
       {
         "location": "Nairobi National Park",
         "country": "Kenya",
-        "latitude": -1.36,
-        "longitude": 36.83,
-        "description": "Sightings of giraffes are opportunistic. Game drives cover open grassland and the park’s river edge. The pin is an approximate location reference.",
+        "latitude": -1.34144,
+        "longitude": 36.79145,
+        "description": "Scan the treetops for browsing giraffes. Game drives cross open grassland and patches of scrub along the park’s rivers. The pin marks the main gate on Lang’ata Road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9079,7 +9073,7 @@
         "country": "Kenya",
         "latitude": -0.36,
         "longitude": 36.09,
-        "description": "Sightings of giraffes are opportunistic. Park roads cross woodland, open grassland and the lakeshore. Water levels affect which shore areas are usable. The pin is an approximate location reference.",
+        "description": "Scan the treetops for browsing giraffes. The park roads pass through woodland and grassland. Check which stretches of the lakeshore are accessible as water levels change. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9089,7 +9083,7 @@
         "country": "Botswana",
         "latitude": -21.406,
         "longitude": 23.775,
-        "description": "Sightings of giraffes are opportunistic. Deception Valley lies in the northern part of the reserve. After adequate summer rain, grazing herds gather on the open flats. The pin is an approximate location reference.",
+        "description": "Sightings of giraffes are occasional. After summer rain, look for grazing herds on the open flats of Deception Valley in the north of the reserve. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9099,7 +9093,7 @@
         "country": "Rwanda",
         "latitude": -1.58479,
         "longitude": 30.63883,
-        "description": "Sightings of giraffes are opportunistic. The main visitor entrance gives access to a network of game-drive routes through savanna and wetlands. The pin is an approximate location reference.",
+        "description": "Scan the treetops for browsing giraffes. Plan a drive from the southern entrance through woodland to the open Kilala plains in the north. Allow time for the return journey or arrange to leave via the northern gate. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9129,7 +9123,7 @@
         "country": "Malawi",
         "latitude": -15.90951,
         "longitude": 34.7428,
-        "description": "Sightings of giraffes are opportunistic. Guided drives use the reserve’s public visitor routes along the Shire River and through woodland. The pin is an approximate location reference.",
+        "description": "Sightings of giraffes are occasional. Guided drives take in woodland and the banks of the Shire River. The pin marks the reserve entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9139,7 +9133,7 @@
         "country": "Kenya",
         "latitude": -3.36318,
         "longitude": 38.59529,
-        "description": "Sightings of giraffes are opportunistic. Game drives from the Voi side visit dry bushland and water sources. The pin is an approximate location reference.",
+        "description": "Scan the treetops for browsing giraffes. Game drives from Voi pass through dry bushland. Look around water sources during the dry season. The pin marks Voi Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9149,7 +9143,7 @@
         "country": "Kenya",
         "latitude": -2.71,
         "longitude": 38.19,
-        "description": "Sightings of giraffes are opportunistic. View wildlife from public game-drive routes and designated hides. Ask about current access at the gate. The pin is an approximate location reference.",
+        "description": "Scan the treetops for browsing giraffes. Ask at the entrance which game tracks and hides are accessible. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9157,9 +9151,9 @@
       {
         "location": "Arusha National Park",
         "country": "Tanzania",
-        "latitude": -3.23333,
-        "longitude": 36.85009,
-        "description": "Sightings of giraffes are opportunistic. Public drives cross montane forest and the Momella Lakes area. Ask staff which routes match the species and habitat. The pin is an approximate location reference.",
+        "latitude": -3.3126,
+        "longitude": 36.87999,
+        "description": "Scan the treetops for browsing giraffes. The drive from the entrance passes through montane forest towards the Momella Lakes. The pin marks Ngongongare Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9169,7 +9163,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of giraffes are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Scan the treetops for browsing giraffes. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9179,7 +9173,7 @@
         "country": "Botswana",
         "latitude": -19.93675,
         "longitude": 24.77655,
-        "description": "Sightings of giraffes are opportunistic. South Camp is a base for game drives around the pans. Rainfall changes the distribution of grazing animals and road conditions. The pin is an approximate location reference.",
+        "description": "Scan the treetops for browsing giraffes. Summer rains can bring grazing herds onto the pans from December to March. Check track conditions before setting out. The pin marks South Camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9199,7 +9193,7 @@
         "country": "Zimbabwe",
         "latitude": -17.92648,
         "longitude": 25.746,
-        "description": "Sightings of giraffes are opportunistic. The public drive network follows the Zambezi River and reaches dry woodland away from the river. The pin is an approximate location reference.",
+        "description": "Scan the treetops for browsing giraffes. Explore the riverside drive along the Zambezi and the woodland tracks further inland. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9309,7 +9303,7 @@
         "country": "Tanzania",
         "latitude": -3.17,
         "longitude": 35.57,
-        "description": "Sightings of plains zebras are opportunistic. Game drives on the crater floor cross short grassland and pass lakes and marshes. The pin is an approximate location reference.",
+        "description": "Watch for herds of plains zebras grazing in the open. On the crater floor, game drives pass short grassland, marshes and pools. The grass is usually shorter from June to October. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9319,7 +9313,7 @@
         "country": "Tanzania",
         "latitude": -3.73778,
         "longitude": 35.97093,
-        "description": "Sightings of plains zebras are opportunistic. The Tarangire River and nearby woodland are reached on a park game drive. The pin is an approximate location reference.",
+        "description": "Watch for herds of plains zebras grazing in the open. During the dry season, look along the Tarangire River as other water sources shrink. The pin marks the main gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9327,9 +9321,9 @@
       {
         "location": "Amboseli National Park",
         "country": "Kenya",
-        "latitude": -2.65,
-        "longitude": 37.26,
-        "description": "Sightings of plains zebras are opportunistic. Game drives visit a mix of open plains and permanent swamps fed from Kilimanjaro. The pin is an approximate location reference.",
+        "latitude": -2.65269,
+        "longitude": 37.26056,
+        "description": "Watch for herds of plains zebras grazing in the open. Look across the open plains and the permanent swamps fed by groundwater from Kilimanjaro. The pin marks Observation Hill.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9339,7 +9333,7 @@
         "country": "Zambia",
         "latitude": -13.099,
         "longitude": 31.786,
-        "description": "Sightings of plains zebras are opportunistic. Game drives from Mfuwe visit riverine woodland, oxbow lagoons and open grassland. The pin is an approximate location reference.",
+        "description": "Watch for herds of plains zebras grazing in the open. From Mfuwe, look along the Luangwa River and its oxbow lagoons, especially as the dry season progresses. The pin marks the Mfuwe entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9347,9 +9341,9 @@
       {
         "location": "Lower Zambezi National Park",
         "country": "Zambia",
-        "latitude": -15.43,
-        "longitude": 29.68,
-        "description": "Sightings of plains zebras are opportunistic. Riverside game drives and guided boat trips cover the floodplain and the river channel. The pin is an approximate location reference.",
+        "latitude": -15.70157,
+        "longitude": 29.33417,
+        "description": "Watch for herds of plains zebras grazing in the open. Explore the floodplain by vehicle or take a guided boat trip to see the riverbanks. The pin marks Chongwe Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9357,9 +9351,9 @@
       {
         "location": "Etosha National Park",
         "country": "Namibia",
-        "latitude": -19,
-        "longitude": 15.95,
-        "description": "Sightings of plains zebras are opportunistic. The park’s public roads and waterhole overlooks cross open plains and dry woodland. The pin is an approximate location reference.",
+        "latitude": -19.17848,
+        "longitude": 15.91892,
+        "description": "Watch for herds of plains zebras grazing in the open. In the dry season, watch the waterholes along the park roads or use the viewing area at Okaukuejo. The pin marks Okaukuejo camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9367,9 +9361,9 @@
       {
         "location": "Nairobi National Park",
         "country": "Kenya",
-        "latitude": -1.36,
-        "longitude": 36.83,
-        "description": "Sightings of plains zebras are opportunistic. Game drives cover open grassland and the park’s river edge. The pin is an approximate location reference.",
+        "latitude": -1.34144,
+        "longitude": 36.79145,
+        "description": "Watch for herds of plains zebras grazing in the open. Game drives cross open grassland and patches of scrub along the park’s rivers. The pin marks the main gate on Lang’ata Road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9379,7 +9373,7 @@
         "country": "Uganda",
         "latitude": 3.73996,
         "longitude": 33.72345,
-        "description": "Sightings of plains zebras are opportunistic. The Apoka visitor area gives access to game drives through open savanna and the Narus Valley. The pin is an approximate location reference.",
+        "description": "Watch for herds of plains zebras grazing in the open. From Apoka, head towards the Narus Valley, where water draws wildlife during the dry season. The pin marks Apoka.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9387,9 +9381,9 @@
       {
         "location": "Lake Mburo National Park",
         "country": "Uganda",
-        "latitude": -0.6135,
-        "longitude": 30.9417,
-        "description": "Sightings of plains zebras are opportunistic. Guided activities visit the park’s lakes and savanna. Check with staff for current routes. The pin is an approximate location reference.",
+        "latitude": -0.63747,
+        "longitude": 30.95301,
+        "description": "Watch for herds of plains zebras grazing in the open. From Rwonyo, arrange a boat trip on the lake or a drive through the surrounding savanna. The pin marks Rwonyo Rest Camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9399,7 +9393,7 @@
         "country": "Rwanda",
         "latitude": -1.58479,
         "longitude": 30.63883,
-        "description": "Sightings of plains zebras are opportunistic. The main visitor entrance gives access to a network of game-drive routes through savanna and wetlands. The pin is an approximate location reference.",
+        "description": "Watch for herds of plains zebras grazing in the open. Plan a drive from the southern entrance through woodland to the open Kilala plains in the north. Allow time for the return journey or arrange to leave via the northern gate. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9419,7 +9413,7 @@
         "country": "Kenya",
         "latitude": -3.36318,
         "longitude": 38.59529,
-        "description": "Sightings of plains zebras are opportunistic. Game drives from the Voi side visit dry bushland and water sources. The pin is an approximate location reference.",
+        "description": "Watch for herds of plains zebras grazing in the open. Game drives from Voi pass through dry bushland. Look around water sources during the dry season. The pin marks Voi Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9429,7 +9423,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of plains zebras are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Watch for herds of plains zebras grazing in the open. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9439,7 +9433,7 @@
         "country": "Botswana",
         "latitude": -19.93675,
         "longitude": 24.77655,
-        "description": "Sightings of plains zebras are opportunistic. South Camp is a base for game drives around the pans. Rainfall changes the distribution of grazing animals and road conditions. The pin is an approximate location reference.",
+        "description": "Watch for herds of plains zebras grazing in the open. Summer rains can bring grazing herds onto the pans from December to March. Check track conditions before setting out. The pin marks South Camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9568,7 +9562,7 @@
         "country": "Kenya",
         "latitude": 0.15,
         "longitude": 38.2,
-        "description": "Grevy’s and plains zebras both live here. Check the drier open country and compare stripe widths if you see the two species together.",
+        "description": "Look for the narrow stripes of Grevy’s zebra in the drier parts of Meru. Plains zebras also live here and are much more numerous.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
         "likelihood": null,
@@ -9591,7 +9585,7 @@
         "country": "Kenya",
         "latitude": -0.0324,
         "longitude": 36.87288,
-        "description": "Ol Pejeta’s public game-drive network visits savanna and river habitat. The pin indicates the broader conservancy. Follow staff guidance for where viewing is permitted.",
+        "description": "Ol Pejeta protects a population of Grevy’s zebras. Look for their narrow stripes and white bellies on drives through open grassland.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9691,7 +9685,7 @@
         "country": "Tanzania",
         "latitude": -3.17,
         "longitude": 35.57,
-        "description": "Sightings of blue wildebeest are opportunistic. Game drives on the crater floor cross short grassland and pass lakes and marshes. The pin is an approximate location reference.",
+        "description": "Scan open grassland for herds of blue wildebeest. On the crater floor, game drives pass short grassland, marshes and pools. The grass is usually shorter from June to October. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9699,9 +9693,9 @@
       {
         "location": "Amboseli National Park",
         "country": "Kenya",
-        "latitude": -2.65,
-        "longitude": 37.26,
-        "description": "Sightings of blue wildebeest are opportunistic. Game drives visit a mix of open plains and permanent swamps fed from Kilimanjaro. The pin is an approximate location reference.",
+        "latitude": -2.65269,
+        "longitude": 37.26056,
+        "description": "Scan open grassland for herds of blue wildebeest. Look across the open plains and the permanent swamps fed by groundwater from Kilimanjaro. The pin marks Observation Hill.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9709,9 +9703,9 @@
       {
         "location": "Etosha National Park",
         "country": "Namibia",
-        "latitude": -19,
-        "longitude": 15.95,
-        "description": "Sightings of blue wildebeest are opportunistic. The park’s public roads and waterhole overlooks cross open plains and dry woodland. The pin is an approximate location reference.",
+        "latitude": -19.17848,
+        "longitude": 15.91892,
+        "description": "Scan open grassland for herds of blue wildebeest. In the dry season, watch the waterholes along the park roads or use the viewing area at Okaukuejo. The pin marks Okaukuejo camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9721,7 +9715,7 @@
         "country": "Botswana",
         "latitude": -21.406,
         "longitude": 23.775,
-        "description": "Sightings of blue wildebeest are opportunistic. Deception Valley lies in the northern part of the reserve. After adequate summer rain, grazing herds gather on the open flats. The pin is an approximate location reference.",
+        "description": "Scan open grassland for herds of blue wildebeest. After summer rain, look for grazing herds on the open flats of Deception Valley in the north of the reserve. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9731,7 +9725,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of blue wildebeest are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Scan open grassland for herds of blue wildebeest. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9741,7 +9735,7 @@
         "country": "Botswana",
         "latitude": -19.93675,
         "longitude": 24.77655,
-        "description": "Sightings of blue wildebeest are opportunistic. South Camp is a base for game drives around the pans. Rainfall changes the distribution of grazing animals and road conditions. The pin is an approximate location reference.",
+        "description": "Scan open grassland for herds of blue wildebeest. Summer rains can bring grazing herds onto the pans from December to March. Check track conditions before setting out. The pin marks South Camp.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9893,7 +9887,7 @@
         "country": "Tanzania",
         "latitude": -2.33,
         "longitude": 34.83,
-        "description": "Sightings of African buffalo are opportunistic. The park’s public routes span open plains, river corridors and woodland. The pin is an approximate location reference.",
+        "description": "Look for buffalo herds grazing near water. Game drives cross open grasslands and wooded river valleys. Ask guides where the grazing herds have moved with the rains. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9903,7 +9897,7 @@
         "country": "Tanzania",
         "latitude": -3.73778,
         "longitude": 35.97093,
-        "description": "Sightings of African buffalo are opportunistic. The Tarangire River and nearby woodland are reached on a park game drive. The pin is an approximate location reference.",
+        "description": "Look for buffalo herds grazing near water. During the dry season, look along the Tarangire River as other water sources shrink. The pin marks the main gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9913,7 +9907,7 @@
         "country": "Tanzania",
         "latitude": -3.37,
         "longitude": 35.85,
-        "description": "Sightings of African buffalo are opportunistic. Game drives pass groundwater forest and the low-lying areas near the lake. The pin is an approximate location reference.",
+        "description": "Look for buffalo herds grazing near water. The northern drive passes through groundwater forest before reaching more open ground near the lake. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9921,9 +9915,9 @@
       {
         "location": "Mikumi National Park",
         "country": "Tanzania",
-        "latitude": -7.2826,
-        "longitude": 37.1576,
-        "description": "Sightings of African buffalo are opportunistic. The Mkata floodplain has both open grassland and wooded edges along game-viewing routes. The pin is an approximate location reference.",
+        "latitude": -7.34756,
+        "longitude": 37.1347,
+        "description": "Look for buffalo herds grazing near water. Scan the Mkata floodplain and its wooded margins on a game drive. In the dry season, pay particular attention to the remaining water sources. The pin marks the main entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9933,7 +9927,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of African buffalo are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Look for buffalo herds grazing near water. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9943,7 +9937,7 @@
         "country": "Kenya",
         "latitude": -3.36318,
         "longitude": 38.59529,
-        "description": "Sightings of African buffalo are opportunistic. Game drives from the Voi side visit dry bushland and water sources. The pin is an approximate location reference.",
+        "description": "Look for buffalo herds grazing near water. Game drives from Voi pass through dry bushland. Look around water sources during the dry season. The pin marks Voi Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9953,7 +9947,7 @@
         "country": "Kenya",
         "latitude": -2.71,
         "longitude": 38.19,
-        "description": "Sightings of African buffalo are opportunistic. View wildlife from public game-drive routes and designated hides. Ask about current access at the gate. The pin is an approximate location reference.",
+        "description": "Look for buffalo herds grazing near water. Ask at the entrance which game tracks and hides are accessible. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9961,9 +9955,9 @@
       {
         "location": "Amboseli National Park",
         "country": "Kenya",
-        "latitude": -2.65,
-        "longitude": 37.26,
-        "description": "Sightings of African buffalo are opportunistic. Game drives visit a mix of open plains and permanent swamps fed from Kilimanjaro. The pin is an approximate location reference.",
+        "latitude": -2.65269,
+        "longitude": 37.26056,
+        "description": "Look for buffalo herds grazing near water. Look across the open plains and the permanent swamps fed by groundwater from Kilimanjaro. The pin marks Observation Hill.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9971,9 +9965,9 @@
       {
         "location": "Moremi Game Reserve",
         "country": "Botswana",
-        "latitude": -19.166,
-        "longitude": 23.75,
-        "description": "Sightings of African buffalo are opportunistic. Moremi borders the Okavango’s seasonal floodplains and permanent channels. Road and boat access depend on water levels. The pin is an approximate location reference.",
+        "latitude": -19.17266,
+        "longitude": 23.75138,
+        "description": "Look for buffalo herds grazing near water. In the north, game drives follow the edge of the Khwai floodplain. Check which tracks are passable as water levels change. The pin marks the North Gate campsite at Khwai.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -9991,9 +9985,9 @@
       {
         "location": "Lower Zambezi National Park",
         "country": "Zambia",
-        "latitude": -15.43,
-        "longitude": 29.68,
-        "description": "Sightings of African buffalo are opportunistic. Riverside game drives and guided boat trips cover the floodplain and the river channel. The pin is an approximate location reference.",
+        "latitude": -15.70157,
+        "longitude": 29.33417,
+        "description": "Look for buffalo herds grazing near water. Explore the floodplain by vehicle or take a guided boat trip to see the riverbanks. The pin marks Chongwe Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10003,7 +9997,7 @@
         "country": "Zimbabwe",
         "latitude": -15.72012,
         "longitude": 29.36641,
-        "description": "Sightings of African buffalo are opportunistic. Game viewing focuses on the Zambezi floodplain. Use public routes or an authorised guide. The pin marks the Nyamepi camping area on the Zimbabwean bank.",
+        "description": "Look for buffalo herds grazing near water. Look along the Zambezi floodplain in the dry season. Check road conditions before travelling after heavy rain. The pin marks Nyamepi campsite on the Zimbabwean bank.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10021,9 +10015,9 @@
       {
         "location": "Nairobi National Park",
         "country": "Kenya",
-        "latitude": -1.36,
-        "longitude": 36.83,
-        "description": "Sightings of African buffalo are opportunistic. Game drives cover open grassland and the park’s river edge. The pin is an approximate location reference.",
+        "latitude": -1.34144,
+        "longitude": 36.79145,
+        "description": "Look for buffalo herds grazing near water. Game drives cross open grassland and patches of scrub along the park’s rivers. The pin marks the main gate on Lang’ata Road.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10031,9 +10025,9 @@
       {
         "location": "Meru National Park",
         "country": "Kenya",
-        "latitude": 0.15,
-        "longitude": 38.2,
-        "description": "Sightings of African buffalo are opportunistic. Game drives cross dry woodland and river corridors on designated park roads. The pin is an approximate location reference.",
+        "latitude": 0.26808,
+        "longitude": 38.12038,
+        "description": "Look for buffalo herds grazing near water. From Murera Gate, follow the park roads through dry woodland and across river corridors. The pin marks Murera Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10043,7 +10037,7 @@
         "country": "Kenya",
         "latitude": -0.423,
         "longitude": 36.737,
-        "description": "Sightings of African buffalo are opportunistic. Forest roads and designated lodges offer different viewing opportunities in the highlands. The pin is an approximate location reference.",
+        "description": "Look for buffalo herds grazing near water. Watch forest clearings from a lodge overlooking a waterhole, or explore the forest roads on a game drive. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10053,7 +10047,7 @@
         "country": "Uganda",
         "latitude": -0.18708,
         "longitude": 29.90092,
-        "description": "Sightings of African buffalo are opportunistic. The Mweya area is a gateway to guided boat trips on the Kazinga Channel and to game drives in nearby savanna. The pin is an approximate location reference.",
+        "description": "Look for buffalo herds grazing near water. From Mweya, take a boat trip on the Kazinga Channel or arrange a game drive on the Kasenyi plains. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10063,7 +10057,7 @@
         "country": "Uganda",
         "latitude": 3.73996,
         "longitude": 33.72345,
-        "description": "Sightings of African buffalo are opportunistic. The Apoka visitor area gives access to game drives through open savanna and the Narus Valley. The pin is an approximate location reference.",
+        "description": "Look for buffalo herds grazing near water. From Apoka, head towards the Narus Valley, where water draws wildlife during the dry season. The pin marks Apoka.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10073,7 +10067,7 @@
         "country": "Rwanda",
         "latitude": -1.58479,
         "longitude": 30.63883,
-        "description": "Sightings of African buffalo are opportunistic. The main visitor entrance gives access to a network of game-drive routes through savanna and wetlands. The pin is an approximate location reference.",
+        "description": "Look for buffalo herds grazing near water. Plan a drive from the southern entrance through woodland to the open Kilala plains in the north. Allow time for the return journey or arrange to leave via the northern gate. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10111,9 +10105,9 @@
       {
         "location": "Liwonde National Park",
         "country": "Malawi",
-        "latitude": -14.8272,
-        "longitude": 35.3173,
-        "description": "Sightings of African buffalo are opportunistic. Guided drives and boat trips explore different parts of the Shire River and adjacent woodland. The pin is an approximate location reference.",
+        "latitude": -15.03852,
+        "longitude": 35.25422,
+        "description": "Sightings of African buffalo are occasional. A guided drive through woodland and a boat trip on the Shire River offer different views of the river margins. The pin marks the main entrance.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10121,9 +10115,9 @@
       {
         "location": "Arusha National Park",
         "country": "Tanzania",
-        "latitude": -3.23333,
-        "longitude": 36.85009,
-        "description": "Sightings of African buffalo are opportunistic. Public drives cross montane forest and the Momella Lakes area. Ask staff which routes match the species and habitat. The pin is an approximate location reference.",
+        "latitude": -3.3126,
+        "longitude": 36.87999,
+        "description": "Look for buffalo herds grazing near water. The drive from the entrance passes through montane forest towards the Momella Lakes. The pin marks Ngongongare Gate.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10133,7 +10127,7 @@
         "country": "Kenya",
         "latitude": -1.46,
         "longitude": 35.172,
-        "description": "Sightings of African buffalo are opportunistic. Game drives cover the park’s public routes. Ask park staff or guides which parts suit this species. The pin is an approximate location reference.",
+        "description": "Look for buffalo herds grazing near water. Scan the open grasslands from the reserve’s game tracks. The movement of grazing herds varies with rainfall. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -10151,9 +10145,9 @@
       {
         "location": "Gonarezhou National Park",
         "country": "Zimbabwe",
-        "latitude": -21.3,
-        "longitude": 31.93333,
-        "description": "Sightings of African buffalo are opportunistic. The Chipinda Pools area is a starting point for guided routes through lowveld woodland and along rivers. The pin is an approximate location reference.",
+        "latitude": -21.28693,
+        "longitude": 31.91399,
+        "description": "Look for buffalo herds grazing near water. Chipinda Pools is a starting point for drives through lowveld woodland along the Runde River. The pin marks Chipinda Pools.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11459,7 +11453,7 @@
         "country": "Kenya",
         "latitude": -1.36,
         "longitude": 36.83,
-        "description": "Sightings of impala are opportunistic. Game drives cover open grassland and the park’s river edge. The pin is an approximate location reference.",
+        "description": "Look for impala along the edges of wooded grassland. Game drives cross open grassland and patches of scrub along the park’s rivers. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11689,7 +11683,7 @@
         "country": "Kenya",
         "latitude": 0.1968,
         "longitude": 37.46408,
-        "description": "Guided drives in Lewa’s semi-arid woodland and grassland offer a chance to see the area’s northern Kenyan specialists. The pin is a general conservancy reference.",
+        "description": "Scan the dry grassland on a guided drive through Lewa for the long, straight horns and black facial markings of Beisa oryx.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -11858,7 +11852,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of greater kudu are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Look for the thin white stripes of greater kudu among the bushes. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12004,7 +11998,7 @@
         "country": "Tanzania",
         "latitude": -2.33,
         "longitude": 34.83,
-        "description": "Sightings of common eland are opportunistic. The park’s public routes span open plains, river corridors and woodland. The pin is an approximate location reference.",
+        "description": "Scan the boundary between woodland and open grass for common eland. Game drives cross open grasslands and wooded river valleys. Ask guides where the grazing herds have moved with the rains. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12014,7 +12008,7 @@
         "country": "Tanzania",
         "latitude": -3.17,
         "longitude": 35.57,
-        "description": "Sightings of common eland are opportunistic. Game drives on the crater floor cross short grassland and pass lakes and marshes. The pin is an approximate location reference.",
+        "description": "Scan the boundary between woodland and open grass for common eland. On the crater floor, game drives pass short grassland, marshes and pools. The grass is usually shorter from June to October. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12024,7 +12018,7 @@
         "country": "Tanzania",
         "latitude": -7.2826,
         "longitude": 37.1576,
-        "description": "Sightings of common eland are opportunistic. The Mkata floodplain has both open grassland and wooded edges along game-viewing routes. The pin is an approximate location reference.",
+        "description": "Scan the boundary between woodland and open grass for common eland. Scan the Mkata floodplain and its wooded margins on a game drive. In the dry season, pay particular attention to the remaining water sources. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12044,7 +12038,7 @@
         "country": "Kenya",
         "latitude": -1.36,
         "longitude": 36.83,
-        "description": "Sightings of common eland are opportunistic. Game drives cover open grassland and the park’s river edge. The pin is an approximate location reference.",
+        "description": "Scan the boundary between woodland and open grass for common eland. Game drives cross open grassland and patches of scrub along the park’s rivers. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12074,7 +12068,7 @@
         "country": "Tanzania",
         "latitude": -3.73778,
         "longitude": 35.97093,
-        "description": "Sightings of common eland are opportunistic. The Tarangire River and nearby woodland are reached on a park game drive. The pin is an approximate location reference.",
+        "description": "Scan the boundary between woodland and open grass for common eland. During the dry season, look along the Tarangire River as other water sources shrink. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12084,7 +12078,7 @@
         "country": "Kenya",
         "latitude": -3.36318,
         "longitude": 38.59529,
-        "description": "Sightings of common eland are opportunistic. Game drives from the Voi side visit dry bushland and water sources. The pin is an approximate location reference.",
+        "description": "Scan the boundary between woodland and open grass for common eland. Game drives from Voi pass through dry bushland. Look around water sources during the dry season. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -12094,7 +12088,7 @@
         "country": "Tanzania",
         "latitude": -7.75016,
         "longitude": 38.20854,
-        "description": "Sightings of common eland are opportunistic. Game drives and guided boat trips visit different parts of the Rufiji River landscape. The pin is an approximate location reference.",
+        "description": "Scan the boundary between woodland and open grass for common eland. Game drives take in woodland and open ground along the Rufiji. Guided boat trips give a different view of the riverbanks. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -20739,7 +20733,7 @@
         "country": "Kenya",
         "latitude": -0.36,
         "longitude": 36.09,
-        "description": "Sightings of African fish eagles are opportunistic. Park roads cross woodland, open grassland and the lakeshore. Water levels affect which shore areas are usable. The pin is an approximate location reference.",
+        "description": "Watch for African fish eagles perched in tall trees near the lake. Water levels can change which shoreline roads are accessible.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21588,7 +21582,7 @@
         "country": "Tanzania",
         "latitude": -6.15,
         "longitude": 29.76,
-        "description": "Sightings of ospreys are opportunistic. Visitors travel by boat to the park and follow guides on the designated forest routes. The pin is an approximate location reference.",
+        "description": "Watch the Lake Tanganyika shoreline for ospreys hovering over the water before diving for fish. The pin gives a general location for the park.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -21682,7 +21676,7 @@
         "ethicsNote": "Observe from authorised safari routes without pursuing them.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Reasonable",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -21744,7 +21738,7 @@
         "country": "Kenya",
         "latitude": -0.36,
         "longitude": 36.09,
-        "description": "Sightings of secretarybirds are opportunistic. Park roads cross woodland, open grassland and the lakeshore. Water levels affect which shore areas are usable. The pin is an approximate location reference.",
+        "description": "Scan the short grass away from the lakeshore for secretarybirds walking in search of prey.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -23868,7 +23862,7 @@
         "description": "Great white pelicans gather around the soda lake and may be observed roosting or fishing in large groups. Numbers move with food and water conditions.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Very Likely",
+        "likelihood": null,
         "experience": null,
         "links": [],
         "ethicsNote": "Watch from permitted shoreline safari routes without approaching resting flocks."
@@ -24262,10 +24256,11 @@
         "country": "Kenya",
         "latitude": 0.24,
         "longitude": 36.1,
-        "description": "Lesser flamingos sometimes form enormous flocks feeding on the alkaline lake. Numbers change greatly with water level and algal food abundance. Observe from permitted shore areas without driving or walking into bird flocks.",
+        "description": "Lesser flamingos sometimes form enormous flocks feeding on the alkaline lake. Numbers change greatly with water level and algal food abundance.",
+        "ethicsNote": "Watch from permitted shore areas. Never drive or walk into a flock.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Very Likely",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -25146,7 +25141,7 @@
         "ethicsNote": "Watch from designated park roads and avoid approaching feeding or roosting birds.",
         "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "bestMonths": [],
-        "likelihood": "Reasonable",
+        "likelihood": null,
         "experience": null,
         "links": []
       },
@@ -27699,7 +27694,7 @@
           "ethicsNote": "Observe from a stationary vehicle at a respectful distance without following or feeding them.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         }
@@ -28915,7 +28910,7 @@
           "ethicsNote": "Observe from the shore or a quiet boat, without throwing fish or disturbing nesting banks.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Very Likely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -29543,7 +29538,7 @@
         "country": "Tanzania",
         "latitude": -7.2826,
         "longitude": 37.1576,
-        "description": "Sightings of lilac-breasted rollers are opportunistic. The Mkata floodplain has both open grassland and wooded edges along game-viewing routes. The pin is an approximate location reference.",
+        "description": "Look for lilac-breasted rollers perched on exposed branches around the edges of the Mkata floodplain.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -30427,7 +30422,7 @@
         "country": "Kenya",
         "latitude": -1.36,
         "longitude": 36.83,
-        "description": "Sightings of common ostriches are opportunistic. Game drives cover open grassland and the park’s river edge. The pin is an approximate location reference.",
+        "description": "Look for ostriches on open grassland. Game drives cross open grassland and patches of scrub along the park’s rivers. The pin represents the wider area.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -30460,10 +30455,11 @@
           "country": "Kenya",
           "latitude": 0.54,
           "longitude": 37.56,
-          "description": "This adjoining reserve provides suitable dry savanna and bushland for Somali ostriches. Look on normal game drives from permitted roads, giving adults and young plenty of space.",
+          "description": "Look for Somali ostriches in the dry grassland and scrub of Buffalo Springs on a game drive.",
+          "ethicsNote": "Stay on permitted roads and give adults and young plenty of space.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Likely",
+          "likelihood": null,
           "experience": null,
           "links": []
         },
@@ -30472,7 +30468,7 @@
         "country": "Kenya",
         "latitude": 0.1968,
         "longitude": 37.46408,
-        "description": "Guided drives in Lewa’s semi-arid woodland and grassland offer a chance to see the area’s northern Kenyan specialists. The pin is a general conservancy reference.",
+        "description": "On a guided drive through Lewa, look for Somali ostriches in open grassland. The adult males have blue-grey necks and legs.",
         "possibleMonths": [],
         "bestMonths": [],
         "likelihood": null
@@ -35111,7 +35107,7 @@
           "ethicsNote": "Observe without grabbing branches, handling animals or sharing specific encounter coordinates.",
           "possibleMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
           "bestMonths": [],
-          "likelihood": "Reasonable",
+          "likelihood": null,
           "experience": null,
           "links": []
         }
