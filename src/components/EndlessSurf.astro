@@ -7,10 +7,10 @@
     <button class="pause" type="button" aria-label="Pause" title="Pause (P)" hidden></button>
   </div>
   <div class="surf-controls" role="group" aria-label="Surf controls">
-    <button type="button" data-surf-action="spin" aria-keyshortcuts="ArrowLeft a"><span>←</span> Spin <kbd>A</kbd></button>
-    <button type="button" data-surf-action="jump" aria-keyshortcuts="ArrowUp w"><span>↑</span> Jump <kbd>W</kbd></button>
-    <button type="button" data-surf-action="down" aria-keyshortcuts="ArrowDown s"><span>↓</span> Duck <kbd>S</kbd></button>
-    <button type="button" data-surf-action="walk" aria-keyshortcuts="ArrowRight d"><span>→</span> <span class="move-name">Walk</span> <kbd>D</kbd></button>
+    <button type="button" data-surf-action="spin" aria-keyshortcuts="ArrowLeft a"><span class="control-arrow" aria-hidden="true">←</span> <span>Spin</span> <kbd>A</kbd></button>
+    <button type="button" data-surf-action="jump" aria-keyshortcuts="ArrowUp w"><span class="control-arrow" aria-hidden="true">↑</span> <span>Jump</span> <kbd>W</kbd></button>
+    <button type="button" data-surf-action="down" aria-keyshortcuts="ArrowDown s"><span class="control-arrow" aria-hidden="true">↓</span> <span>Duck</span> <kbd>S</kbd></button>
+    <button type="button" data-surf-action="walk" aria-keyshortcuts="ArrowRight d"><span class="control-arrow" aria-hidden="true">→</span> <span class="move-name">Walk</span> <kbd>D</kbd></button>
   </div>
   <ul id="surf-help">
     <li><strong>Spin (← / A):</strong> Do a side spin.</li>
@@ -30,6 +30,9 @@
 
 <style>
   .surf {
+    --surf-action: var(--button, #203c34);
+    --surf-action-hover: var(--button-hover, #33584c);
+    --surf-control-border: color-mix(in srgb, var(--header-ink) 52%, var(--header-paper));
     width: 100%;
     max-width: 56rem;
     margin-top: clamp(1.25rem, 4vh, 2.25rem);
@@ -56,33 +59,39 @@
     left: 50%;
     bottom: 15%;
     transform: translateX(-50%);
-    padding: 0.55em 1.2em;
-    color: #192a40;
-    background: #fff4ca;
-    box-shadow: 0 3px 0 #192a40;
-    border: 2px solid #192a40;
-    border-radius: 5px;
-    font: bold clamp(14px, 2vw, 17px)/1.1 var(--body-font);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55em;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: .65em 1.4em;
+    color: #fff;
+    background: var(--surf-action);
+    border-radius: 0;
+    font: 700 clamp(14px, 2vw, 17px)/1.2 var(--body-font);
     white-space: nowrap;
   }
   .prompt::before {
     display: inline-block;
     content: '';
-    margin-right: .55em;
     border: .34em solid transparent;
     border-left: .52em solid;
     border-right: 0;
   }
-  .ride:hover .prompt { background: #fffceb; }
+  .ride:focus-visible .prompt { background: var(--surf-action-hover); }
+  .prompt[hidden] { display: none; }
   .pause {
     position: absolute;
     left: 7px;
     top: 7px;
-    width: 40px;
-    height: 40px;
-    background: #192a40;
-    border: 0;
-    border-radius: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: var(--header-paper);
+    color: var(--header-ink);
+    border: 1px solid var(--surf-control-border);
+    border-radius: 0;
     cursor: pointer;
   }
   .pause::before {
@@ -91,8 +100,9 @@
     margin: auto;
     width: 5px;
     height: 15px;
-    border-inline: 4px solid #fff4ca;
+    border-inline: 4px solid currentColor;
   }
+  .pause:active { background: var(--surface, #eaece7); }
   .surf-controls {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -100,12 +110,17 @@
     margin-top: .5rem;
   }
   .surf-controls button {
-    min-height: 48px;
-    padding: .55rem .35rem;
-    border: 1px solid #42575b;
-    border-radius: 5px;
-    background: #192a40;
-    color: #fff4ca;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-height: 50px;
+    min-width: 0;
+    padding: .6rem .35rem;
+    border: 1px solid var(--surf-control-border);
+    border-radius: 0;
+    background: var(--header-paper);
+    color: var(--header-ink);
     font: 700 clamp(.8rem, 2.7vw, .95rem)/1.2 var(--body-font);
     cursor: pointer;
     touch-action: none;
@@ -113,10 +128,19 @@
     -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
   }
-  .surf-controls button[data-surf-action="jump"] { background: #287e83; color: #fff; }
-  .surf-controls button:active { transform: translateY(2px); background: #456477; }
-  .surf-controls kbd { font-size: .8em; opacity: .8; margin-left: .25em; }
-  .surf-controls span:first-child { font-size: 1.25em; vertical-align: middle; }
+  .surf-controls button[data-surf-action="jump"] {
+    background: var(--surf-action);
+    border-color: var(--surf-action);
+    color: #fff;
+  }
+  .surf-controls button:active { background: var(--surface, #eaece7); }
+  .surf-controls button[data-surf-action="jump"]:active {
+    background: var(--surf-action-hover);
+    border-color: var(--surf-action-hover);
+  }
+  .surf-controls button:active { transform: translateY(1px); }
+  .surf-controls kbd { font-size: .8em; opacity: .8; }
+  .control-arrow { font-size: 1.25em; line-height: 1; }
   #surf-help {
     margin: .75rem 0 0;
     padding-inline-start: 1.25rem;
@@ -127,9 +151,21 @@
   }
   #surf-help li + li { margin-top: .15rem; }
   kbd { font: inherit; font-weight: 600; }
+  @media (hover: hover) and (pointer: fine) {
+    .ride:hover .prompt { background: var(--surf-action-hover); }
+    .pause:hover, .surf-controls button:hover { background: var(--surface, #eaece7); }
+    .surf-controls button[data-surf-action="jump"]:hover {
+      background: var(--surf-action-hover);
+      border-color: var(--surf-action-hover);
+    }
+  }
   @media (max-width: 520px) {
     .surf-controls { gap: .25rem; }
-    .surf-controls span:first-child { display: block; }
+    .surf-controls button {
+      flex-direction: column;
+      gap: .3rem;
+      padding: .55rem .15rem;
+    }
   }
   @media (pointer: coarse), (max-width: 520px) {
     .surf-controls kbd { display: none; }
