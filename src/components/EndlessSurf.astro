@@ -1,0 +1,95 @@
+<section class="surf" aria-label="Endless Surf" hidden>
+  <div class="scene">
+    <button class="ride" type="button" aria-label="Play Endless Surf" aria-describedby="surf-help">
+      <canvas width="448" height="164" aria-hidden="true"></canvas>
+      <span class="prompt">Play</span>
+    </button>
+    <button class="pause" type="button" aria-label="Pause" title="Pause (P)" hidden></button>
+  </div>
+  <p id="surf-help"><span class="keys">Press <kbd>Space</kbd> or tap</span><span class="touch">Tap</span> to jump over rocks and barrels.</p>
+  <span class="sr-only" role="status"></span>
+</section>
+
+<script>
+  import { mountSurf } from '../scripts/endless-surf';
+  const game = document.querySelector<HTMLElement>('.surf');
+  if (game) mountSurf(game);
+</script>
+
+<style>
+  .surf {
+    width: 100%;
+    max-width: 56rem;
+    margin-top: clamp(1.25rem, 4vh, 2.25rem);
+  }
+  .scene { position: relative; }
+  .ride {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: clamp(215px, 36vw, 328px);
+    padding: 0;
+    background: #ffaf85;
+    border: none;
+    border-radius: 9px;
+    overflow: hidden;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .prompt {
+    position: absolute;
+    left: 50%;
+    bottom: 15%;
+    transform: translateX(-50%);
+    padding: 0.55em 1.2em;
+    color: #192a40;
+    background: #fff4ca;
+    box-shadow: 0 3px 0 #192a40;
+    border: 2px solid #192a40;
+    border-radius: 5px;
+    font: bold clamp(14px, 2vw, 17px)/1.1 var(--body-font);
+    white-space: nowrap;
+  }
+  .prompt::before {
+    display: inline-block;
+    content: '';
+    margin-right: .55em;
+    border: .34em solid transparent;
+    border-left: .52em solid;
+    border-right: 0;
+  }
+  .ride:hover .prompt { background: #fffceb; }
+  .pause {
+    position: absolute;
+    left: 7px;
+    top: 7px;
+    width: 40px;
+    height: 40px;
+    background: #192a40;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .pause::before {
+    display: block;
+    content: '';
+    margin: auto;
+    width: 5px;
+    height: 15px;
+    border-inline: 4px solid #fff4ca;
+  }
+  #surf-help {
+    margin: .75rem 0 0;
+    color: var(--muted, #59665c);
+    font-size: .9rem;
+  }
+  kbd { font: inherit; font-weight: 600; }
+  .touch { display: none; }
+  @media (pointer: coarse) {
+    .touch { display: inline; }
+    .keys { display: none; }
+  }
+</style>

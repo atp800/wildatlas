@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import EndlessSurf from '../components/EndlessSurf.astro';
 ---
 
 <!doctype html>
@@ -12,10 +13,10 @@ import Footer from '../components/Footer.astro';
   <body>
     <Nav />
     <main class="not-found page-content">
-      <p class="error-code">404</p>
+      <p class="error-code">404 · Page not found</p>
       <h1 class="page-title">Off the beaten track</h1>
-      <p>The page you’re looking for may have moved or no longer exists.</p>
       <a class="home-link" href="/">Back to the homepage</a>
+      <EndlessSurf />
     </main>
     <Footer />
   </body>
@@ -29,25 +30,19 @@ import Footer from '../components/Footer.astro';
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding-block: 4rem;
+    padding-block: clamp(1.5rem, 4vh, 3rem);
   }
   .error-code {
     margin: 0 0 0.5rem;
     color: var(--muted, #59665c);
     font-size: 1rem;
   }
-  .not-found p:not(.error-code) {
-    max-width: 36rem;
-    margin: 0 0 1.5rem;
-  }
   .home-link {
     color: inherit;
-    border: 1px solid var(--border, #c7cec7);
-    border-radius: 4px;
-    padding: 0.5rem 1.25rem;
-    text-decoration: none;
+    font-size: 1rem;
+    text-underline-offset: .25em;
   }
   .home-link:hover {
-    background: var(--surface, #e8ede8);
+    color: var(--accent);
   }
 </style>
