@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { htmlAllowsIndexing, isIndexablePath, isPublishedArticle } from '../src/lib/indexing.mjs';
 
 test('utility and placeholder paths are excluded, public routes are eligible', () => {
-  for (const path of ['/about', '/cart/', '/cancel/', '/success/', '/cookie-choices/', '/admin/index.html', '/api/checkout', '/downloads/example.pdf']) {
+  for (const path of ['/404', '/404/', '/404.html', '/about', '/cart/', '/cancel/', '/success/', '/cookie-choices/', '/admin/index.html', '/api/checkout', '/downloads/example.pdf']) {
     assert.equal(isIndexablePath(path), false, path);
   }
   for (const path of ['/', '/travel/', '/nature/', '/eco/', '/store/', '/conservation/', '/product/travel-backpack/', '/nature/an-article/']) {

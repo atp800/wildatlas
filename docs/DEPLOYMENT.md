@@ -66,6 +66,19 @@ Physical checkout allows the UK, EEA, Canada, US, Australia and New Zealand. The
 
 Git integration behaviour: [Cloudflare's deployment guide](https://developers.cloudflare.com/pages/get-started/git-integration/).
 
+### Search indexing and missing pages
+
+Keep the canonical site host as `https://wildatlas.org` in Astro and the RSS
+feed. The Cloudflare `www` bulk redirect should return a permanent 301 to the
+same path on the canonical host, preserving query strings.
+
+After deployment, check that `/robots.txt` returns plain text declaring
+`https://wildatlas.org/sitemap-index.xml`, and that the sitemap and its child
+sitemap return XML. A deliberately non-existent URL should return HTTP 404
+with the custom error page, not the homepage and not a redirect to it.
+`src/pages/404.astro` generates the top-level `dist/404.html` that disables
+Cloudflare Pages' automatic single-page-app fallback.
+
 ## Local preview with payments
 
 Astro dev/preview alone cannot serve the Cloudflare functions. For a full preview:

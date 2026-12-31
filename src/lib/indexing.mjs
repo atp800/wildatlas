@@ -1,6 +1,8 @@
 // Shared search visibility rules. These pages remain accessible to visitors,
 // but are not useful standalone search results.
 const excludedPages = new Set([
+  '/404',
+  '/404.html',
   '/about', // Placeholder until the About page has its own content.
   '/cart',
   '/cancel',

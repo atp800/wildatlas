@@ -12,11 +12,12 @@ interface Props {
 	description: string;
 	image?: string | ImageMetadata; // 1. Allow string OR ImageMetadata
 	noIndex?: boolean;
+	omitCanonical?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = '../assets/general/homepage-image.jpg', noIndex = false } = Astro.props;
+const { title, description, image = '../assets/general/homepage-image.jpg', noIndex = false, omitCanonical = false } = Astro.props;
 const preventIndexing = noIndex || !isIndexablePath(Astro.url.pathname);
 
 const imageSrc = typeof image === 'string' ? image : image.src;
@@ -42,7 +43,7 @@ const imageSrc = typeof image === 'string' ? image : image.src;
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
 
 <!-- Canonical URL -->
-<link rel="canonical" href={canonicalURL} />
+{!omitCanonical && <link rel="canonical" href={canonicalURL} />}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
