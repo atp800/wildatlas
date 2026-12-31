@@ -1,0 +1,69 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import EndlessSurf from '../components/EndlessSurf.astro';
+
+interface Props {
+  notFound?: boolean;
+}
+
+const { notFound = false } = Astro.props;
+const title = notFound ? 'Page not found | Wild Atlas' : 'Surf Goat | Wild Atlas';
+const description = notFound ? "The page you're looking for could not be found."
+  : 'Play Surf Goat, the endless surfing game. Dodge sharks and seagulls, mix up tricks and chase your high score.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} noIndex={notFound} omitCanonical={notFound} />
+  </head>
+  <body>
+    <Nav />
+    <main class="surf-page page-content">
+      {notFound ? (
+        <>
+          <p class="error-code">404 · Page not found</p>
+          <h1 class="error-message">The page you're looking for doesn't exist or has been moved, but here's a better one ;)</h1>
+          <a class="home-link" href="/">Back to the homepage</a>
+        </>
+      ) : <h1 class="sr-only">Surf Goat</h1>}
+      <EndlessSurf />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .surf-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-block: clamp(1.5rem, 4vh, 3rem);
+  }
+  .error-code {
+    margin: 0 0 0.5rem;
+    color: var(--muted, #59665c);
+    font-size: 1rem;
+  }
+  .error-message {
+    max-width: 52rem;
+    margin: 0 0 .75rem;
+    font-family: var(--display-font);
+    font-weight: 400;
+    font-size: clamp(1.3rem, 2.6vw, 2rem);
+    line-height: 1.25;
+  }
+  .home-link {
+    color: inherit;
+    font-size: 1rem;
+    text-underline-offset: .25em;
+  }
+  .home-link:hover {
+    color: var(--accent);
+  }
+</style>

@@ -6,7 +6,7 @@ test('utility and placeholder paths are excluded, public routes are eligible', (
   for (const path of ['/404', '/404/', '/404.html', '/about', '/cart/', '/cancel/', '/success/', '/cookie-choices/', '/admin/index.html', '/api/checkout', '/downloads/example.pdf']) {
     assert.equal(isIndexablePath(path), false, path);
   }
-  for (const path of ['/', '/travel/', '/nature/', '/eco/', '/store/', '/conservation/', '/product/travel-backpack/', '/nature/an-article/']) {
+  for (const path of ['/', '/travel/', '/nature/', '/eco/', '/store/', '/conservation/', '/surf-goat/', '/product/travel-backpack/', '/nature/an-article/']) {
     assert.equal(isIndexablePath(path), true, path);
   }
 });

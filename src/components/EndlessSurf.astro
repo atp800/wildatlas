@@ -1,12 +1,21 @@
-<section class="surf" aria-label="Endless Surf" hidden>
+<section class="surf" aria-label="Surf Goat" hidden>
   <div class="scene">
-    <button class="ride" type="button" aria-label="Play Endless Surf" aria-describedby="surf-help">
+    <button class="ride" type="button" aria-label="Play Surf Goat" aria-describedby="surf-help">
       <canvas width="448" height="164" aria-hidden="true"></canvas>
       <span class="prompt">Play</span>
     </button>
     <button class="pause" type="button" aria-label="Pause" title="Pause (P)" hidden></button>
   </div>
-  <p id="surf-help"><span class="keys">Press <kbd>Space</kbd> or tap</span><span class="touch">Tap</span> to jump over rocks and barrels.</p>
+  <div class="surf-controls" role="group" aria-label="Surf controls">
+    <button type="button" data-surf-action="spin" aria-keyshortcuts="ArrowLeft a"><span>←</span> Spin <kbd>A</kbd></button>
+    <button type="button" data-surf-action="jump" aria-keyshortcuts="ArrowUp w"><span>↑</span> Jump <kbd>W</kbd></button>
+    <button type="button" data-surf-action="down" aria-keyshortcuts="ArrowDown s"><span>↓</span> Duck <kbd>S</kbd></button>
+    <button type="button" data-surf-action="walk" aria-keyshortcuts="ArrowRight d"><span>→</span> <span class="move-name">Walk</span> <kbd>D</kbd></button>
+  </div>
+  <p id="surf-help">Double-tap Jump for a higher backflip. Hold Duck to crouch and boost, or press it in mid-air to slam down.</p>
+  <p class="tips">Press Right or D in the air for a kickflip. On the water, it starts a 500-point nose walk that locks jumping until you're back.</p>
+  <p class="tips">Mix up tricks to build a multiplier up to ×5. Repeated tricks earn no trick points and reset the multiplier. In a combo, only new moves count.</p>
+  <p class="tips">Jump over sharks and debris. Match dolphin leaps, duck under low gulls and slam after the shark when a flock follows.</p>
   <span class="sr-only" role="status"></span>
 </section>
 
@@ -81,15 +90,42 @@
     height: 15px;
     border-inline: 4px solid #fff4ca;
   }
+  .surf-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .5rem;
+    margin-top: .5rem;
+  }
+  .surf-controls button {
+    min-height: 48px;
+    padding: .55rem .35rem;
+    border: 1px solid #42575b;
+    border-radius: 5px;
+    background: #192a40;
+    color: #fff4ca;
+    font: 600 clamp(.8rem, 2.7vw, .95rem)/1.2 var(--body-font);
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .surf-controls button[data-surf-action="jump"] { background: #287e83; color: #fff; }
+  .surf-controls button:active { transform: translateY(2px); background: #456477; }
+  .surf-controls kbd { font-size: .8em; opacity: .8; margin-left: .25em; }
+  .surf-controls span:first-child { font-size: 1.25em; vertical-align: middle; }
   #surf-help {
     margin: .75rem 0 0;
     color: var(--muted, #59665c);
     font-size: .9rem;
   }
+  .tips { margin: .2rem 0 0; font-size: .85rem; color: var(--muted, #59665c); }
   kbd { font: inherit; font-weight: 600; }
-  .touch { display: none; }
-  @media (pointer: coarse) {
-    .touch { display: inline; }
-    .keys { display: none; }
+  @media (max-width: 520px) {
+    .surf-controls { gap: .25rem; }
+    .surf-controls span:first-child { display: block; }
+  }
+  @media (pointer: coarse), (max-width: 520px) {
+    .surf-controls kbd { display: none; }
   }
 </style>

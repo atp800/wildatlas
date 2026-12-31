@@ -1,6 +1,7 @@
-import { drawSurf, type Hazard } from './surf-art';
+import { drawSurf } from './surf-art';
+import { advanceRide, createRide, move, metres, points, type Move } from './surf-ride';
 
-const scoreKey = 'wildatlas:surf-best';
+const scoreKey = 'wildatlas:surf-best-points';
 type Phase = 'ready' | 'riding' | 'paused' | 'wipeout';
 
 export function mountSurf(root: HTMLElement) {
@@ -10,6 +11,7 @@ export function mountSurf(root: HTMLElement) {
   const ride = root.querySelector<HTMLButtonElement>('.ride')!;
   const prompt = root.querySelector<HTMLElement>('.prompt')!;
   const pause = root.querySelector<HTMLButtonElement>('.pause')!;
+  const moveName = root.querySelector<HTMLElement>('.move-name')!;
   const status = root.querySelector<HTMLElement>('[role=status]')!;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let best = 0;
@@ -19,16 +21,14 @@ export function mountSurf(root: HTMLElement) {
   } catch { /* Keep the record in memory when storage is unavailable. */ }
 
   let phase: Phase = 'ready';
-  let clock = 0, elapsed = 0, distance = 0, height = 0, velocity = 0;
-  let next = 0, jumpBuffer = 0, lastFrame = 0, frame = 0, restartAt = 0;
-  let hazards: Hazard[] = [];
+  let clock = 0, lastFrame = 0, frame = 0, restartAt = 0;
+  let run = createRide();
   let visible = false;
-  const rider = () => Math.round(canvas.width * .21);
-  const metres = () => Math.floor(distance / 10);
 
   function paint() {
-    drawSurf(ctx!, { clock, distance, height, velocity, hazards, rider: rider(),
-      score: metres(), best, phase });
+    const name = run.airTime && phase === 'riding' ? 'Kickflip' : 'Walk';
+    if (moveName.textContent !== name) moveName.textContent = name;
+    drawSurf(ctx!, { clock, run, best, phase });
   }
 
   function animate() {
@@ -37,14 +37,22 @@ export function mountSurf(root: HTMLElement) {
     }
   }
 
+  const held = new Set<string>();
+  function release(id: string) {
+    held.delete(id);
+    run.downHeld = held.size > 0;
+  }
+
   function change(to: Phase) {
+    held.clear();
+    run.downHeld = false;
     phase = to;
     pause.hidden = to !== 'riding';
     prompt.hidden = to === 'riding';
-    const label = { ready: 'Play', riding: 'Jump', paused: 'Resume', wipeout: 'Play again' }[to];
+    const label = { ready: 'Play', riding: 'Jump or flip', paused: 'Resume', wipeout: 'Play again' }[to];
     prompt.textContent = label;
-    ride.setAttribute('aria-label', to === 'ready' ? 'Play Endless Surf' : label);
-    status.textContent = to === 'wipeout' ? 'Wipeout! ' + metres() + ' metres. Best ' + best + ' metres.'
+    ride.setAttribute('aria-label', to === 'ready' ? 'Play Surf Goat' : label);
+    status.textContent = to === 'wipeout' ? 'Wipeout! ' + metres(run) + ' metres, ' + points(run) + ' points. Best ' + best + ' points.'
       : to === 'paused' ? 'Paused' : to === 'riding' ? 'Surfing. Press P to pause.' : '';
     lastFrame = 0;
     paint();
@@ -53,47 +61,30 @@ export function mountSurf(root: HTMLElement) {
 
   function action() {
     if (phase === 'riding') {
-      jumpBuffer = .11;
+      move(run, 'jump');
       return;
     }
     if (phase !== 'paused') {
       if (performance.now() < restartAt) return;
-      hazards = [];
-      elapsed = distance = height = velocity = next = jumpBuffer = 0;
+      run = createRide();
     }
     change('riding');
   }
 
-  function step(dt: number) {
-    elapsed += dt;
-    const speed = Math.min(238, 125 + elapsed * 3);
-    distance += speed * dt;
-    if (jumpBuffer > 0 && height === 0) velocity = 258;
-    jumpBuffer -= dt;
-    velocity -= 590 * dt;
-    height = Math.max(0, height + velocity * dt);
-    if (height === 0) velocity = 0;
+  function control(kind: Move, id: string) {
+    if (kind === 'jump') return action();
+    if (phase !== 'riding') return;
+    if (kind === 'down') held.add(id);
+    move(run, kind);
+  }
 
-    // Spawn by time, leaving room for a full jump and landing at every speed.
-    next -= dt;
-    if (next <= 0) {
-      hazards.push({ x: canvas.width + 18, rock: hazards.length === 0 && elapsed < 1 || Math.random() < .55 });
-      next = Math.max(1.23, 1.95 - elapsed * .016) + Math.random() * .8;
+  function wipeout() {
+    if (points(run) > best) {
+      best = points(run);
+      try { localStorage.setItem(scoreKey, String(best)); } catch { /* In-memory only. */ }
     }
-    for (const hazard of hazards) {
-      hazard.x -= speed * dt;
-      // Forgive the tips of the board and the edges of the spray.
-      if (Math.abs(hazard.x - rider()) < 22 && height < (hazard.rock ? 16 : 20)) {
-        if (metres() > best) {
-          best = metres();
-          try { localStorage.setItem(scoreKey, String(best)); } catch { /* In-memory only. */ }
-        }
-        restartAt = performance.now() + 350;
-        change('wipeout');
-        return;
-      }
-    }
-    if (hazards[0]?.x < -24) hazards.shift();
+    restartAt = performance.now() + 350;
+    change('wipeout');
   }
 
   function tick(now: number) {
@@ -102,7 +93,9 @@ export function mountSurf(root: HTMLElement) {
     lastFrame = now;
     if (phase === 'riding') {
       clock += dt;
-      for (let left = dt; left > 0 && phase === 'riding'; left -= 1 / 120) step(Math.min(left, 1 / 120));
+      for (let left = dt; left > 0; left -= 1 / 120) {
+        if (!advanceRide(run, Math.min(left, 1 / 120), canvas.width)) return wipeout();
+      }
     } else if (phase === 'ready' && !reducedMotion.matches) clock += dt;
     paint();
     animate();
@@ -117,16 +110,43 @@ export function mountSurf(root: HTMLElement) {
     action();
   });
   ride.addEventListener('click', event => { if (event.detail === 0) action(); });
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-surf-action]')) {
+    const kind = button.dataset.surfAction as Move;
+    button.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      button.setPointerCapture(event.pointerId);
+      ride.focus({ preventScroll: true });
+      control(kind, String(event.pointerId));
+    });
+    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
+      button.addEventListener(name, event => release(String(event.pointerId)));
+    }
+    button.addEventListener('click', event => {
+      if (event.detail !== 0) return;
+      control(kind, 'click');
+      release('click');
+    });
+  }
   pause.addEventListener('click', () => {
     pauseRide();
     ride.focus({ preventScroll: true });
   });
+  const controls: Record<string, Move> = {
+    ArrowUp: 'jump', KeyW: 'jump', Space: 'jump',
+    ArrowDown: 'down', KeyS: 'down',
+    ArrowLeft: 'spin', KeyA: 'spin',
+    ArrowRight: 'walk', KeyD: 'walk',
+  };
+  document.addEventListener('keyup', event => release(event.code));
   document.addEventListener('keydown', event => {
     if (!visible || event.altKey || event.ctrlKey || event.metaKey ||
-        (event.target !== document.body && event.target !== ride)) return;
-    if (event.code === 'Space' || event.code === 'ArrowUp') {
+        (event.target !== document.body && !(event.target instanceof Node && root.contains(event.target)))) return;
+    if (event.code === 'Space' && event.target !== document.body && event.target !== ride) return;
+    const kind = controls[event.code];
+    if (kind && (phase === 'riding' || kind === 'jump')) {
       event.preventDefault();
-      if (!event.repeat) action();
+      if (!event.repeat) control(kind, event.code);
     } else if (!event.repeat && (event.code === 'KeyP' || event.code === 'Escape')) {
       if (phase === 'paused' && event.code === 'KeyP') action();
       else pauseRide();
@@ -136,16 +156,14 @@ export function mountSurf(root: HTMLElement) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) pauseRide(); });
   reducedMotion.addEventListener('change', animate);
   new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    visible = entry.intersectionRatio >= .5;
     if (!visible) pauseRide();
     else animate();
   }, { threshold: .5 }).observe(canvas);
   new ResizeObserver(() => {
     const width = Math.round(canvas.height * canvas.clientWidth / canvas.clientHeight);
     if (!width || !Number.isFinite(width)) return;
-    const oldX = rider();
     canvas.width = width;
-    for (const hazard of hazards) hazard.x += rider() - oldX;
     paint();
   }).observe(canvas);
   root.hidden = false;
