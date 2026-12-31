@@ -1,5 +1,6 @@
 import { drawSurf } from './surf-art';
 import { advanceRide, createRide, move, metres, points, type Move } from './surf-ride';
+import { createDuckInput } from './surf-input';
 
 const scoreKey = 'wildatlas:surf-best-points';
 type Phase = 'ready' | 'riding' | 'paused' | 'wipeout';
@@ -37,15 +38,23 @@ export function mountSurf(root: HTMLElement) {
     }
   }
 
-  const held = new Set<string>();
-  function release(id: string) {
-    held.delete(id);
-    run.downHeld = held.size > 0;
+  const duckInput = createDuckInput();
+  function syncDuck(now = performance.now()) {
+    run.downHeld = duckInput.isHeld(now);
+  }
+
+  function clearDuck() {
+    duckInput.clear();
+    run.downHeld = false;
+  }
+
+  function releasePointer(event: PointerEvent) {
+    duckInput.releasePointer(event.pointerId);
+    syncDuck();
   }
 
   function change(to: Phase) {
-    held.clear();
-    run.downHeld = false;
+    clearDuck();
     phase = to;
     pause.hidden = to !== 'riding';
     prompt.hidden = to === 'riding';
@@ -71,10 +80,9 @@ export function mountSurf(root: HTMLElement) {
     change('riding');
   }
 
-  function control(kind: Move, id: string) {
+  function control(kind: Move) {
     if (kind === 'jump') return action();
     if (phase !== 'riding') return;
-    if (kind === 'down') held.add(id);
     move(run, kind);
   }
 
@@ -92,6 +100,7 @@ export function mountSurf(root: HTMLElement) {
     const dt = lastFrame ? Math.min((now - lastFrame) / 1000, .05) : 0;
     lastFrame = now;
     if (phase === 'riding') {
+      syncDuck(now);
       clock += dt;
       for (let left = dt; left > 0; left -= 1 / 120) {
         if (!advanceRide(run, Math.min(left, 1 / 120), canvas.width)) return wipeout();
@@ -115,17 +124,19 @@ export function mountSurf(root: HTMLElement) {
     button.addEventListener('pointerdown', event => {
       if (event.button !== 0) return;
       event.preventDefault();
-      button.setPointerCapture(event.pointerId);
+      // A capture request can fail during an interrupted gesture. Global
+      // pointer release listeners still handle that gesture safely.
+      try { button.setPointerCapture(event.pointerId); } catch { /* Use global release. */ }
       ride.focus({ preventScroll: true });
-      control(kind, String(event.pointerId));
+      if (kind === 'down' && phase === 'riding') duckInput.pressPointer(event.pointerId, event.pointerType);
+      control(kind);
     });
-    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
-      button.addEventListener(name, event => release(String(event.pointerId)));
-    }
+    button.addEventListener('lostpointercapture', releasePointer);
     button.addEventListener('click', event => {
       if (event.detail !== 0) return;
-      control(kind, 'click');
-      release('click');
+      control(kind);
+      // A keyboard or assistive-technology click is a tap, not a held pointer.
+      syncDuck();
     });
   }
   pause.addEventListener('click', () => {
@@ -138,7 +149,27 @@ export function mountSurf(root: HTMLElement) {
     ArrowLeft: 'spin', KeyA: 'spin',
     ArrowRight: 'walk', KeyD: 'walk',
   };
-  document.addEventListener('keyup', event => release(event.code));
+  // Capture releases even if another element stops propagation, or if the
+  // pointer finishes outside the button that started the gesture.
+  window.addEventListener('keyup', event => {
+    duckInput.releaseKey(event.code);
+    syncDuck();
+  }, true);
+  for (const name of ['pointerdown', 'pointerup', 'pointercancel'] as const) {
+    // Pointerdown also clears any stale hold if the browser reuses a pointer ID.
+    window.addEventListener(name, releasePointer, true);
+  }
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'touch' && !(event.buttons & 1)) releasePointer(event);
+  }, true);
+  for (const name of ['touchend', 'touchcancel'] as const) {
+    window.addEventListener(name, event => {
+      if (!event.touches.length) {
+        duckInput.releaseTouches();
+        syncDuck();
+      }
+    }, { capture: true, passive: true });
+  }
   document.addEventListener('keydown', event => {
     if (!visible || event.altKey || event.ctrlKey || event.metaKey ||
         (event.target !== document.body && !(event.target instanceof Node && root.contains(event.target)))) return;
@@ -146,13 +177,26 @@ export function mountSurf(root: HTMLElement) {
     const kind = controls[event.code];
     if (kind && (phase === 'riding' || kind === 'jump')) {
       event.preventDefault();
-      if (!event.repeat) control(kind, event.code);
+      if (kind === 'down') {
+        const now = performance.now();
+        if (event.repeat) duckInput.repeatKey(event.code, now);
+        else duckInput.pressKey(event.code, now);
+      }
+      if (!event.repeat) control(kind);
     } else if (!event.repeat && (event.code === 'KeyP' || event.code === 'Escape')) {
       if (phase === 'paused' && event.code === 'KeyP') action();
       else pauseRide();
     }
   });
+  root.addEventListener('focusout', event => {
+    if (!(event.relatedTarget instanceof Node && root.contains(event.relatedTarget))) clearDuck();
+  });
+  document.addEventListener('focusin', event => {
+    if (event.target !== document.body && !(event.target instanceof Node && root.contains(event.target))) clearDuck();
+  }, true);
+  window.addEventListener('contextmenu', clearDuck, true);
   window.addEventListener('blur', pauseRide);
+  window.addEventListener('pagehide', pauseRide);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pauseRide(); });
   reducedMotion.addEventListener('change', animate);
   new IntersectionObserver(([entry]) => {
