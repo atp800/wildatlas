@@ -2,6 +2,12 @@
 
 [Documentation index](README.md)
 
+## External links and references
+
+Add external links, citations and named source references to public-facing site
+content only when the site owner explicitly requests them. Record sources used
+for fact-checking in internal documentation or audit records.
+
 ## Articles
 
 The schema is [src/content.config.ts](../src/content.config.ts). Articles live in

@@ -125,7 +125,7 @@ listing count. See the [wildlife symbol preview](../src/assets/travel/wildlife-s
 | `possibleMonths`, `bestMonths` | Month numbers from 1 to 12. List the supported window in seasonal order, including across New Year. Every best month must also be possible. Use all 12 for year-round possibilities and `[]` for unspecified timing or an unverified peak. |
 | `likelihood` | Use one of the five ratings below, or `null` when unrated. |
 | `ethics`, `ethicsNote` | Optional badge and separate Ethics text. Include relevant viewing guidance, including at sites without a badge. |
-| `experience`, `links` | Optional known Travel experience ID and a list of `{ "label": "...", "url": "..." }` links. Relevant internal guides are welcome. Leave third-party links for the site owner to verify and add. |
+| `experience`, `links` | Optional known Travel experience ID and a list of `{ "label": "...", "url": "..." }` links. Relevant internal guides are welcome. Add external links only when the site owner explicitly requests them. |
 
 #### Description
 
@@ -193,7 +193,7 @@ visitor practices. [Ethics definitions](../src/data/wildlifeEthics.ts)
 ## Research and preview
 
 1. Verify species or event, pin, viewing season and visitor access. Start with the relevant park, wildlife authority, conservation programme or research. Cross-check seasonal and welfare claims when sources disagree or venue practices have changed.
-2. Keep unsupported peaks and likelihoods empty. Explain short windows and year-to-year variation in the text. Apply the [evergreen information guidance](#evergreen-information) when reviewing access and visitor details. Collect source URLs for review while keeping third-party wildlife links out of the published entries until the owner approves them.
+2. Keep unsupported peaks and likelihoods empty. Explain short windows and year-to-year variation in the text. Apply the [evergreen information guidance](#evergreen-information) when reviewing access and visitor details. Record research sources in the internal [wildlife audit](wildlife-audit.csv). Add external links, citations or named source references to published entries only when the site owner explicitly requests them.
 3. Run `node --test tests/wildlife.test.mjs` to check the wildlife data, then `npm run build`. The build checks route IDs and connections, transfer alignment, expense ranges, required stop profiles and known wildlife experience IDs. See the [wildlife audit](WILDLIFE_AUDIT.md) for the evidence collected so far and the limits of these checks.
 4. Preview `/travel/`. Check route selection, repeat visits, onward links and stop navigation. In Wildlife mode, try the Type, Subtype and month filters, and open the new location popup. Multiple choices within a filter match any selected value. Different filters combine, and the month toggle chooses which season array to search.
 

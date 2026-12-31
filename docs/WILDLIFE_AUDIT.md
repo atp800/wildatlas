@@ -6,6 +6,17 @@ not a live feed or a certification of every claim.
 
 ## What changed
 
+- Reviewed all 120 outstanding UK listings. Updated 62 entries and moved
+  six pins within their original regional search areas. The three Loch of
+  the Lowes listings now share the visitor centre pin. Strumble Head uses
+  mainland parking, Rye Meads uses the reserve entrance area and Blaxhall
+  Common uses a general heathland location.
+- Clarified the difference between autumn grey seal pupping and seasonal
+  boat access on the Isle of May. Narrowed the Skomer puffin peak to May
+  and June because departures start in July. Cleared the Northumberland
+  eider peak and seven encounter ratings where evidence was limited.
+  The register records the scope of each check. Some cover local habitat
+  or visitor access only. Remaining ratings are editorial estimates.
 - Checked 238 listings across 61 locations, including the remaining 188
   SafariBookings matches and 50 other listings in Kenya and Tanzania.
   The map changed for 209 listings, including 59 pin moves. Gates, camps
@@ -177,8 +188,8 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 2,073 active rows.
-  Another 991 active rows still need a scoped follow-up.
+- **Claim checked** identifies the scope of the follow-up review for 2,193 active rows.
+  Another 871 active rows still need a scoped follow-up.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a
