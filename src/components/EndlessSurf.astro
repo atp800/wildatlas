@@ -12,10 +12,13 @@
     <button type="button" data-surf-action="down" aria-keyshortcuts="ArrowDown s"><span>↓</span> Duck <kbd>S</kbd></button>
     <button type="button" data-surf-action="walk" aria-keyshortcuts="ArrowRight d"><span>→</span> <span class="move-name">Walk</span> <kbd>D</kbd></button>
   </div>
-  <p id="surf-help">Double-tap Jump for a higher backflip. Hold Duck to crouch and boost, or press it in mid-air to slam down.</p>
-  <p class="tips">Press Right or D in the air for a kickflip. On the water, it starts a 500-point nose walk that locks jumping until you're back.</p>
-  <p class="tips">Mix up tricks to build a multiplier up to ×5. Repeated tricks earn no trick points and reset the multiplier. In a combo, only new moves count.</p>
-  <p class="tips">Jump over sharks and debris. Match dolphin leaps, duck under low gulls and slam after the shark when a flock follows.</p>
+  <ul id="surf-help">
+    <li><strong>Spin (← / A):</strong> Do a side spin.</li>
+    <li><strong>Jump (↑ / W):</strong> Double-tap for a higher backflip.</li>
+    <li><strong>Duck (↓ / S):</strong> Hold to crouch and boost, or slam down in mid-air.</li>
+    <li><strong>Walk (→ / D):</strong> Walk to the nose of the board (no jumping), or kickflip in the air.</li>
+    <li>Mix up tricks and match dolphin leaps for bonuses. Watch out for sharks and birds!</li>
+  </ul>
   <span class="sr-only" role="status"></span>
 </section>
 
@@ -103,7 +106,7 @@
     border-radius: 5px;
     background: #192a40;
     color: #fff4ca;
-    font: 600 clamp(.8rem, 2.7vw, .95rem)/1.2 var(--body-font);
+    font: 700 clamp(.8rem, 2.7vw, .95rem)/1.2 var(--body-font);
     cursor: pointer;
     touch-action: none;
     user-select: none;
@@ -116,10 +119,13 @@
   .surf-controls span:first-child { font-size: 1.25em; vertical-align: middle; }
   #surf-help {
     margin: .75rem 0 0;
+    padding-inline-start: 1.25rem;
+    text-align: left;
     color: var(--muted, #59665c);
     font-size: .9rem;
+    line-height: 1.5;
   }
-  .tips { margin: .2rem 0 0; font-size: .85rem; color: var(--muted, #59665c); }
+  #surf-help li + li { margin-top: .15rem; }
   kbd { font: inherit; font-weight: 600; }
   @media (max-width: 520px) {
     .surf-controls { gap: .25rem; }
