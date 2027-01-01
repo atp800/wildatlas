@@ -36,7 +36,7 @@ export function results(query: string, filters: Filters, sites?: WildlifeSite[],
   }
   if (!sites) return routes
     .filter(r => matchesRoute(r, filters) && match([r.title, ...r.points.map(p => p.name)].join(' ')))
-    .map(r => row('route:' + r.id, r.title, routeCaption(r), levelIcon(r))).join('');
+    .map(r => row('route:' + r.id, r.title, routeCaption(r), levelIcon(r), undefined, 'route-' + r.level)).join('');
   const groups = new Map<string, WildlifeSite[]>();
   for (const s of sites) {
     if ((species && s.name !== species) || !matchesSite(s, filters)

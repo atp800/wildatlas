@@ -18,9 +18,10 @@ export function button(action: string, body: string, style = '', label = '') {
 
 export const arrow = icon('arrow');
 export const cta = (action: string, title: string) => button(action, esc(title) + arrow, 'cta');
-export function row(action: string, title: string, detail = '', lead = '', end = icon('chevron', 17, 'right')) {
+export function row(action: string, title: string, detail = '', lead = '', end = icon('chevron', 17, 'right'), extraClass = '') {
   const caption = detail ? '<small>' + esc(detail) + '</small>' : '';
-  return button(action, lead + '<span><strong>' + esc(title) + '</strong>' + caption + '</span>' + end, 'row');
+  return button(action, lead + '<span><strong>' + esc(title) + '</strong>' + caption + '</span>' + end,
+    extraClass ? 'row ' + extraClass : 'row');
 }
 
 export const count = (n: number, noun: string) =>

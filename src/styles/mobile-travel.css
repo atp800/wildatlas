@@ -139,6 +139,9 @@
     background: var(--gold); color: #13221f; font-weight: 600; margin: 17px 0;
   }
   .mobile-travel .row { min-height: 56px; border-top: 1px solid var(--line); gap: 12px; width: 100%; padding: 13px 0; }
+  .mobile-travel .row.route-national { padding-left: 16px; }
+  .mobile-travel .row.route-regional { padding-left: 34px; }
+  .mobile-travel .row.route-regional strong { font-size: 15px; }
   .mobile-travel .row span { flex: 1; overflow-wrap: anywhere; }
   .mobile-travel .row small { margin-top: 4px; }
   .mobile-travel .row img { width: 72px; height: 64px; }
