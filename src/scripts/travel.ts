@@ -92,11 +92,22 @@ let currentStop = 0;
 let fitRoute = false;
 const routeSizes: StopSizes = new Map();
 
+const atlasTab = (next: typeof mode) => (next === 'wildlife' ? 'wildlife' : 'routes');
+const atlasMode = (tab: string): typeof mode => (tab === 'wildlife' ? 'wildlife' : 'route');
+function activeSection() {
+  return [...tabs].find(tab => tab.getAttribute('aria-pressed') === 'true')?.dataset.tab;
+}
+
 function showSection(section: string) {
+  const activeControls = new Set<string>();
   for (const tab of tabs) {
     const active = tab.dataset.tab === section;
     tab.setAttribute('aria-pressed', String(active));
-    document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = !active;
+    if (active) activeControls.add(tab.getAttribute('aria-controls')!);
+  }
+  // Routes and Wildlife share the atlas panel, so keep it open for either tab.
+  for (const panel of layout.querySelectorAll<HTMLElement>('.travel-panel')) {
+    panel.hidden = !activeControls.has(panel.id);
   }
 }
 
@@ -445,6 +456,8 @@ async function showMode(next: typeof mode) {
   for (const button of map.querySelectorAll('[data-mode]')) {
     button.setAttribute('aria-pressed', String(button.getAttribute('data-mode') === mode));
   }
+  const section = activeSection();
+  if (section === 'routes' || section === 'wildlife') showSection(atlasTab(mode));
   if (next === 'wildlife') applyFilters();
   else resetView();
   return true;
@@ -837,7 +850,7 @@ function minimiseRouteCard(minimised: boolean) {
 }
 
 function selectRoute(route: RouteNode) {
-  showSection('atlas');
+  showSection('routes');
   if (mode !== 'route' || mapStatus.textContent) void showMode('route');
   mapController.cancel();
   setRoute(route.id);
@@ -1073,12 +1086,12 @@ async function locateExperience(id: string) {
   }
   const point = site?.point ?? routePoint;
   if (!point) return;
-  showSection('atlas');
   if (!site) {
     if (!await showMode('route')) return;
   } else if (mode !== 'wildlife') {
     if (!await showMode('wildlife')) return;
   }
+  showSection(atlasTab(mode));
   if (site && !matchedPoints.has(point)) {
     applied = new FormData();
     searchInput.value = '';
@@ -1143,8 +1156,21 @@ layout.addEventListener('click', event => {
     revealPoint(data.routeVisit);
     return;
   }
-  if (data.tab) showSection(data.tab);
-  if (data.mode && (mode !== data.mode || mapStatus.textContent)) void showMode(data.mode as typeof mode);
+  if (data.tab) {
+    showSection(data.tab);
+    if (data.tab === 'routes' || data.tab === 'wildlife') {
+      const nextMode = atlasMode(data.tab);
+      if (mode !== nextMode || mapStatus.textContent) {
+        void showMode(nextMode).then(ok => { if (!ok) showSection(atlasTab(mode)); });
+      }
+    }
+  }
+  if (data.mode) {
+    const nextMode = data.mode as typeof mode;
+    if (mode !== nextMode || mapStatus.textContent) {
+      void showMode(nextMode).then(ok => { if (ok) showSection(atlasTab(nextMode)); });
+    } else showSection(atlasTab(nextMode));
+  }
   if (data.route) {
     const route = routeById.get(data.route);
     if (!route) return;

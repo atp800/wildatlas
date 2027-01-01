@@ -103,6 +103,7 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
           </div>
           <button class="expand" data-action="expand" aria-label="Expand map"><Icon name="expand" /></button>
         </div>
+        <p class="map-hint">Pinch to zoom</p>
         <div class="info" aria-live="polite"></div>
       </section>
       {sections.map(section => (
@@ -132,7 +133,8 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
       <section class="travel-sidebar" aria-label="Travel guide">
         <h1>Travel</h1>
         <div class="travel-tabs" role="group" aria-label="Travel sections">
-          <button data-tab="atlas" aria-controls="atlas-panel" aria-pressed="true">Atlas</button>
+          <button data-tab="routes" aria-controls="atlas-panel" aria-pressed="true">Routes</button>
+          <button data-tab="wildlife" aria-controls="atlas-panel" aria-pressed="false">Wildlife</button>
           {sections.map(section => (
             <button data-tab={section.id} aria-controls={section.id + '-panel'} aria-pressed="false">{section.title}</button>
           ))}

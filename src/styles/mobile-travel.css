@@ -113,6 +113,10 @@
   .mobile-travel .picked { background: #13221fee; color: #ffdf9c; border-radius: 3px; padding: 3px 7px; }
   .mobile-travel .sea { font: italic 14px var(--display-font); color: #cef0edb8; letter-spacing: .04em; }
 
+  .mobile-travel .map-hint {
+    margin: 0; padding: 8px var(--edge) 0;
+    color: var(--secondary); font-size: 12px; text-align: center; opacity: .75;
+  }
   /* Summaries and navigation */
   .mobile-travel .info { padding: 18px var(--edge) max(14px,env(safe-area-inset-bottom)); }
   .mobile-travel .kicker { color: var(--highlight); font-size: 11px; letter-spacing: .12em; font-weight: 600; text-transform: uppercase; }
