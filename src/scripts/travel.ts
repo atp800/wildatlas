@@ -3,7 +3,7 @@ import { atlasCoast } from './atlasCoast';
 import { wildlifeLabels, type LabelSite } from './wildlifeLabels';
 import { addWildlifePinSymbol, renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
 import { countLabel, createAnimalSection, fillAnimalSection, groupAnimalsByType, icon, type SidebarAnimals } from './wildlifeSidebar';
-import { createRouteNode, routeExpandable } from './routeSidebar';
+import { createRouteNode } from './routeSidebar';
 import { createTransferGroup } from './transferView';
 import { openRouteProfile, openStopProfile, stopSummary } from './routeProfile';
 import { routes, stopId, stopPlaces, percentPosition, routePath, type RouteNode } from '../data/travel';
@@ -77,7 +77,7 @@ const routeSearchText = new Map(routes.map(route => [route.id,
     .join(' ').toLowerCase()]));
 let routeApplied = new FormData(routeForm);
 let routeVisible = new Set(routes.map(route => route.id));
-const openRoutes = new Set<string>();
+let expandedRoute: string | undefined;
 let routeSearchTimer: number | undefined;
 const routeLayer = map.querySelector<HTMLElement>('.route')!;
 const routeCard = map.querySelector<HTMLElement>('.route-card')!;
@@ -497,8 +497,8 @@ function syncRouteNode(node: HTMLElement) {
   const route = routeById.get(id);
   if (!route) return;
   node.hidden = !routeVisible.has(id);
-  const expandable = routeExpandable(route);
-  const open = route.children.length > 0 && (!expandable || openRoutes.has(id));
+  const expandable = route.level === 'international';
+  const open = route.children.length > 0 && (!expandable || expandedRoute === id);
   const select = node.querySelector(':scope > .route-row > .route-select');
   if (select) {
     if (expandable) select.setAttribute('aria-expanded', String(open));
@@ -517,31 +517,10 @@ function syncRouteTrees() {
   }
 }
 
-function openRouteParents(id: string) {
-  if (routeById.get(id)?.children.length) openRoutes.add(id);
-  let parent = routeById.get(id)?.parent;
-  while (parent) {
-    openRoutes.add(parent);
-    parent = routeById.get(parent)?.parent;
-  }
-}
-
-function toggleRoute(id: string) {
-  if (openRoutes.has(id)) openRoutes.delete(id);
-  else openRoutes.add(id);
-  syncRouteTrees();
-}
-
-function expandAllRoutes() {
-  for (const route of routes) {
-    if (route.children.length && routeVisible.has(route.id)) openRoutes.add(route.id);
-  }
-  syncRouteTrees();
-}
-
-function collapseAllRoutes() {
-  openRoutes.clear();
-  syncRouteTrees();
+function internationalRoute(id: string) {
+  let route = routeById.get(id);
+  while (route?.parent) route = routeById.get(route.parent);
+  return route?.id;
 }
 
 function applyRouteFilters() {
@@ -565,9 +544,12 @@ function applyRouteFilters() {
     let node = routeById.get(id);
     while (node) {
       routeVisible.add(node.id);
-      if (activeCount && node.parent) openRoutes.add(node.parent);
       node = node.parent ? routeById.get(node.parent) : undefined;
     }
+  }
+  if (activeCount && (!expandedRoute || !routeVisible.has(expandedRoute))) {
+    const match = routes.find(route => route.parent && routeMatched.has(route.id));
+    expandedRoute = match && internationalRoute(match.id);
   }
   for (const badge of layout.querySelectorAll<HTMLElement>('[data-route-count]')) {
     badge.textContent = activeCount ? '(' + activeCount + ')' : '';
@@ -580,7 +562,7 @@ function applyRouteFilters() {
     ? countLabel(routeMatched.size, 'matching route')
     : 'No routes match these filters.';
   routeEmpty.hidden = routeMatched.size > 0;
-  if (trail && !routeVisible.has(trail.dataset.trail ?? '')) resetView();
+  if (trail && !routeVisible.has(trail.dataset.trail ?? '')) resetView(true);
   else syncRouteTrees();
 }
 
@@ -861,7 +843,7 @@ function setRoute(id?: string) {
   if (trail) addRouteDots(trail);
   map.classList.toggle('on-route', !!trail);
   fitRoute = !!trail;
-  if (id) openRouteParents(id);
+  if (id) expandedRoute = internationalRoute(id);
   else {
     routeStops.hidden = true;
     routeBrowser.hidden = false;
@@ -869,15 +851,26 @@ function setRoute(id?: string) {
   syncRouteTrees();
 }
 
-function selectRoute(id: string) {
+function minimiseRouteCard(minimised: boolean) {
+  const button = routeCard.querySelector<HTMLButtonElement>('[data-minimise]')!;
+  routeCard.classList.toggle('minimised', minimised);
+  button.setAttribute('aria-expanded', String(!minimised));
+  button.setAttribute('aria-label', minimised ? 'Show route card' : 'Minimise route card');
+}
+
+function selectRoute(route: RouteNode) {
   showSection('atlas');
   if (mode !== 'route' || mapStatus.textContent) void showMode('route');
   cancelGesture();
-  setRoute(id);
+  setRoute(route.id);
+  if (route.level === 'international') minimiseRouteCard(false);
   selectPoint('');
   draw();
-  const route = routeById.get(id);
-  if (route) showRouteStops(route);
+  if (route.level === 'international') {
+    routeStops.hidden = true;
+    routeBrowser.hidden = false;
+    revealMap();
+  } else showRouteStops(route);
 }
 
 function frameRoute(width: number, height: number) {
@@ -967,9 +960,11 @@ function refreshEmptyState() {
   for (const empty of layout.querySelectorAll<HTMLElement>('[data-empty]')) empty.hidden = mode !== 'wildlife' || matches.length > 0;
 }
 
-function resetView() {
+function resetView(keepRouteExpansion = false) {
   cancelGesture();
+  if (mode === 'route' && !keepRouteExpansion) expandedRoute = undefined;
   if (trail) setRoute();
+  else if (mode === 'route') syncRouteTrees();
   refreshEmptyState();
   camera.lon = camera.lat = 0;
   camera.zoom = 1;
@@ -1280,12 +1275,21 @@ layout.addEventListener('click', event => {
   if (data.mode && (mode !== data.mode || mapStatus.textContent)) void showMode(data.mode as typeof mode);
   if (data.route) {
     const route = routeById.get(data.route);
-    if (route && routeExpandable(route) && button.classList.contains('route-select')) {
-      toggleRoute(route.id);
+    if (!route) return;
+    if (route.level === 'international' && expandedRoute === route.id && button.classList.contains('route-select')) {
+      resetView();
       return;
     }
     routePicker.close();
-    selectRoute(data.route);
+    if (route.level === 'national' && route.parent && button.classList.contains('route-select')) {
+      const parent = routeById.get(route.parent)!;
+      const index = parent.points.findIndex(point => point.name === route.title);
+      if (trail?.dataset.trail !== parent.id) selectRoute(parent);
+      if (index >= 0) revealPoint(stopId(parent.id, index));
+      revealMap();
+      return;
+    }
+    selectRoute(route);
   }
   if (data.routeBrowserBack !== undefined) {
     routeStops.hidden = true;
@@ -1293,10 +1297,7 @@ layout.addEventListener('click', event => {
     routeBrowser.querySelector<HTMLButtonElement>('.route-select[aria-pressed="true"]')?.focus();
   }
   if (data.minimise !== undefined) {
-    const card = button.closest<HTMLElement>('.route-card')!;
-    const minimised = card.classList.toggle('minimised');
-    button.setAttribute('aria-expanded', String(!minimised));
-    button.setAttribute('aria-label', minimised ? 'Show route card' : 'Minimise route card');
+    minimiseRouteCard(!routeCard.classList.contains('minimised'));
   }
   if (data.step) {
     const pin = stops[currentStop + Number(data.step)];
@@ -1325,8 +1326,6 @@ layout.addEventListener('click', event => {
     for (const group of animalTypes) group.open = false;
     for (const animal of layout.querySelectorAll<HTMLDetailsElement>('.animal-locations')) animal.open = false;
   }
-  if (data.expandRoutes !== undefined) expandAllRoutes();
-  if (data.collapseRoutes !== undefined) collapseAllRoutes();
   if (data.clearRoutes !== undefined) {
     routeApplied = new FormData();
     routeForm.reset();

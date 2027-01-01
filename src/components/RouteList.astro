@@ -1,37 +1,20 @@
 ---
-import { routeTree, type RouteNode } from '../data/travel';
+import { routeTree } from '../data/travel';
 import Icon from './TravelIcon.astro';
 
 interface Props {
   tree?: 'sidebar' | 'dialog';
 }
 const { tree = 'sidebar' } = Astro.props;
-const nameClass = (route: RouteNode) => route.level === 'international' ? 'travel-label'
-  : route.level === 'national' ? 'travel-name' : 'route-region-name';
-const stopCount = (route: RouteNode) => route.level === 'international'
-  ? route.points.length + (route.points.length === 1 ? ' country' : ' countries')
-  : route.points.length + (route.points.length === 1 ? ' stop' : ' stops');
 ---
 <div class="route-tree" data-route-tree={tree}>
   {routeTree.map(route => (
     <div class="route-node" data-route-node={route.id}>
       <div class:list={['route-row', 'level-' + route.level]}>
-        <button
-          class="route-select"
-          data-route={route.id}
-          aria-pressed={route.children.length ? undefined : 'false'}
-          aria-expanded={route.children.length ? 'false' : undefined}
-        >
-          <span class={nameClass(route)}>
-            {route.level === 'international' && <Icon name="route" />}
-            {route.title}
-          </span>
-        </button>
-        <span class="route-stops">
-          {stopCount(route)}
-        </span>
-        <button class="route-open" data-route={route.id} aria-label={'Open ' + route.title + ' route'}>
-          <Icon name="arrow" />
+        <button class="route-select route-bar" data-route={route.id} aria-expanded="false">
+          <span class="travel-label"><Icon name="route" />{route.title}</span>
+          <span class="route-stops">{route.points.length} {route.points.length === 1 ? 'country' : 'countries'}</span>
+          <Icon name="chevron" />
         </button>
       </div>
       {route.children.length > 0 && <div class="route-children" role="group" hidden></div>}

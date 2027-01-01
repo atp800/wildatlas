@@ -9,7 +9,7 @@ import RouteProfile from '../components/RouteProfile.astro';
 import Icon from '../components/TravelIcon.astro';
 import { SITE_TITLE } from '../consts';
 import { isPublishedArticle } from '../lib/indexing.mjs';
-import { experiences, months, routes, stopId, stopPlaces, places, percentPosition, routePath, worldLabels } from '../data/travel';
+import { experiences, months, routes, routeTree, stopId, stopPlaces, places, percentPosition, routePath, worldLabels } from '../data/travel';
 import { animals } from '../data/wildlifeSites';
 import { wildlifeSymbolHref } from '../data/wildlifeSymbols';
 import overviewCoastline from '../assets/travel/world-overview.svg?url';
@@ -58,6 +58,13 @@ const routeLevels = [
   { value: 'regional', label: 'Regional' },
 ];
 const routeCountries = routes.filter(route => route.level === 'national').map(route => route.title);
+const internationalPins = routeTree.map(route => ({
+  id: route.id,
+  title: route.title,
+  // Keep the existing Southeast Asia marker, and centre new routes on their stops.
+  longitude: route.id === 'southeast-asia' ? 107 : (Math.min(...route.points.map(point => point.longitude)) + Math.max(...route.points.map(point => point.longitude))) / 2,
+  latitude: route.id === 'southeast-asia' ? 10 : (Math.min(...route.points.map(point => point.latitude)) + Math.max(...route.points.map(point => point.latitude))) / 2,
+}));
 const leafRoutes = routes.filter(route => !route.children.length);
 const stopImages = [...new Set(leafRoutes.flatMap(route =>
   route.points.flatMap(point => point.experience ? [point.experience] : [])))];
@@ -85,10 +92,6 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
               <Icon name="filter" /> Filters <span data-route-count></span>
             </button>
             <input class="route-search" type="search" placeholder="Search routes, countries or stops" aria-label="Search routes" autocomplete="off" />
-            <div class="wildlife-toggles">
-              <button class="list-toggle" data-expand-routes>Expand all</button>
-              <button class="list-toggle" data-collapse-routes>Collapse all</button>
-            </div>
             <RouteList tree="sidebar" />
             <p data-route-empty hidden>No routes match these filters.</p>
             <button class="travel-action" data-clear-routes hidden>Clear filters <Icon name="close" /></button>
@@ -159,9 +162,11 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
               {worldLabels.map(place => <span aria-hidden="true" class:list={['place', 'world-label', place.style || 'island']} style={position(place)}>{place.name}</span>)}
               {places.map(place => <span aria-hidden="true" class:list={['place', 'local-label', place.style]} style={position(place)}>{place.name}</span>)}
               <div class="route" data-layer="route">
-                <button class="map-pin region" style={position({longitude:107, latitude:10})} data-route="southeast-asia">
-                  <Icon name="route" /><span>Southeast Asia</span>
-                </button>
+                {internationalPins.map(route => (
+                  <button class="map-pin region" style={position(route)} data-route={route.id}>
+                    <Icon name="route" /><span>{route.title}</span>
+                  </button>
+                ))}
                 {leafRoutes.map(route => {
                   const repeats = stopPlaces(route.points);
                   return (
@@ -222,7 +227,7 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
               <Icon name="route" />
               <span>
                 <span class="travel-label">Backpacking routes</span>
-                <span class="travel-name">Southeast Asia</span>
+                <span class="travel-name">{routeTree.length === 1 ? routeTree[0].title : 'International routes'}</span>
                 <small>Explore {routes.length} routes</small>
               </span>
               <Icon name="arrow" />
