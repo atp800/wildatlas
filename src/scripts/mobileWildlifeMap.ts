@@ -3,6 +3,7 @@ import { clusterWildlife } from './wildlifeClusters';
 import { wildlifeLabels, type LabelSite } from './wildlifeLabels';
 import { addWildlifePinSymbol, wildlifePin } from './wildlifeView';
 import { places, worldLabels } from '../data/travel';
+import { LOCAL_MAP_SCALE, WILDLIFE_CLUSTER_MARKER_RADIUS, wildlifeLabelRadius } from './mapCore';
 
 type Point = { longitude: number; latitude: number };
 type View = { width: number; height: number; scale: number; verticalScale: number; overview: boolean; project: (point: Point) => { x: number; y: number } };
@@ -21,7 +22,7 @@ export function mobileWildlifeMap(map: HTMLElement, markers: HTMLElement, onSite
   const visible = new Map<string, Marker>();
   let data: WildlifeSite[] | undefined;
   let groups: WildlifeSite[][] = [];
-  let scale = 0;
+  let clusteredScale = 0;
   let view: View | undefined;
   let selected: WildlifeSite | undefined;
   let hovered: HTMLButtonElement | undefined;
@@ -87,7 +88,7 @@ export function mobileWildlifeMap(map: HTMLElement, markers: HTMLElement, onSite
         ? group.length + ' locations' : anchor.name,
         longitude: anchor.longitude, latitude: anchor.latitude, markerRadius: radius };
       if (button === hovered || button === focused || anchor === selected) priority.push(label);
-      else if (view.scale >= 24 && group.length === 1) nearby.push(label);
+      else if (view.scale >= LOCAL_MAP_SCALE && group.length === 1) nearby.push(label);
     }
     labels.render({ ...view, reserved: reserved() }, priority, nearby);
   }
@@ -107,22 +108,23 @@ export function mobileWildlifeMap(map: HTMLElement, markers: HTMLElement, onSite
     data = undefined;
   }
 
-  function render(next: View, sites: WildlifeSite[], current?: WildlifeSite) {
+  function render(next: View, sites: WildlifeSite[], current?: WildlifeSite, settle = true) {
     if (!active) markers.replaceChildren();
     active = true;
     view = next;
     selected = current;
-    if (data !== sites || scale !== next.scale) {
+    // During movement keep the current groups, like the desktop map. Recluster once the view settles.
+    if (data !== sites || (settle && clusteredScale !== next.scale)) {
       data = sites;
-      scale = next.scale;
-      groups = clusterWildlife(sites, site => site, scale, next.verticalScale);
+      clusteredScale = next.scale;
+      groups = clusterWildlife(sites, site => site, next.scale, next.verticalScale);
     }
     const seen = new Set<string>();
     for (const group of groups) {
       const anchor = group.find(s => s === selected) ?? group[0];
       const { x, y } = next.project(anchor);
       const clustered = group.length > 1;
-      const radius = clustered ? 14 : anchor.images && scale >= 24 ? 22 : 14;
+      const radius = clustered ? WILDLIFE_CLUSTER_MARKER_RADIUS : wildlifeLabelRadius(!!anchor.images, next.scale);
       if (x < -radius || y < -radius || x > next.width+radius || y > next.height+radius) continue;
       const key = (clustered ? 'group:' : 'site:') + group[0].point;
       seen.add(key);
@@ -160,7 +162,7 @@ export function mobileWildlifeMap(map: HTMLElement, markers: HTMLElement, onSite
         button.setAttribute('aria-label', 'Explore ' + group.length + ' wildlife listings');
         button.setAttribute('aria-haspopup', 'dialog');
       }
-      button.classList.toggle('local-photo', !clustered && !!anchor.images && scale >= 24);
+      button.classList.toggle('local-photo', !clustered && !!anchor.images && next.scale >= LOCAL_MAP_SCALE);
       button.setAttribute('aria-pressed', String(group.includes(selected!)));
       button.style.left = x + 'px';
       button.style.top = y + 'px';

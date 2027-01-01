@@ -1,6 +1,10 @@
 import { loadWildlife } from './loadWildlife';
 import { arrangeStops, type StopSizes } from './arrangeStops';
 import { atlasCoast } from './atlasCoast';
+import {
+  LOCAL_MAP_SCALE, MAP_STRETCH, WILDLIFE_CLUSTER_MARKER_RADIUS, createMapController,
+  shouldShowDetailedCoast, wildlifeLabelRadius, type MapFrame,
+} from './mapCore';
 import { wildlifeLabels, type LabelSite } from './wildlifeLabels';
 import { clusterWildlife } from './wildlifeClusters';
 import { addWildlifePinSymbol, renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
@@ -190,8 +194,6 @@ let ungroupedLabels: LabelSite[] = [];
 let singlePins = new Set<HTMLButtonElement>();
 let hoveredPin: HTMLButtonElement | null = null;
 let pinScale = 0;
-let settleTimer: number | undefined;
-let settleFrame = 0;
 
 function mountWildlife(data: WildlifeSite[]) {
   sidebarAnimals = groupAnimalsByType(data);
@@ -240,21 +242,17 @@ function highlightGroup() {
   }
 }
 
-function labelSite(site: WildlifeSite): LabelSite {
+function labelSite(site: WildlifeSite, mapScale: number): LabelSite {
   return { point: site.point, name: site.name, latitude: site.latitude, longitude: site.longitude,
-    markerRadius: site.images ? (scale >= 24 ? 22 : 14) : 12 };
+    markerRadius: wildlifeLabelRadius(!!site.images, mapScale) };
 }
 
-function drawWildlifeLabels() {
-  const width = viewportWidth, height = viewportHeight;
+function drawWildlifeLabels(current: MapFrame = mapController.frame) {
+  const { width, height, scale } = current;
   if (!width || !height) return;
-  const originY = mapOriginY(height, scale);
   const view = {
     width, height,
-    project: (site: LabelSite) => ({
-      x: width / 2 + (site.longitude - camera.lon) * scale,
-      y: originY + (camera.lat - site.latitude) * scale * stretch,
-    }),
+    project: (site: LabelSite) => current.project(site),
   };
   if (mode !== 'wildlife') {
     mapLabels.render(view, [], []);
@@ -267,14 +265,14 @@ function drawWildlifeLabels() {
     const anchor = group?.find(pin => pin.dataset.point === selectedPoint) ?? group?.[0] ?? target;
     const site = sites.get(anchor.dataset.point ?? '')?.site;
     if (!site) continue;
-    const label = labelSite(site);
+    const label = labelSite(site, scale);
     priority.push(group && anchor.dataset.point !== selectedPoint
-      ? { ...label, point: 'group-' + label.point, name: group.length + ' locations', markerRadius: 15 }
+      ? { ...label, point: 'group-' + label.point, name: group.length + ' locations', markerRadius: WILDLIFE_CLUSTER_MARKER_RADIUS }
       : label);
   }
   const selected = sites.get(selectedPoint)?.site;
-  if (selected && matchedPoints.has(selectedPoint)) priority.push(labelSite(selected));
-  const nearby = scale >= 24
+  if (selected && matchedPoints.has(selectedPoint)) priority.push(labelSite(selected, scale));
+  const nearby = scale >= LOCAL_MAP_SCALE
     ? ungroupedLabels.filter(site => sites.get(site.point)?.pin.hidden === false)
     : [];
   mapLabels.render(view, priority, nearby);
@@ -292,17 +290,17 @@ function hoveredWildlifePin(event: PointerEvent) {
 
 wildlifeLayer.addEventListener('pointerover', hoveredWildlifePin);
 wildlifeLayer.addEventListener('pointerout', hoveredWildlifePin);
-wildlifeLayer.addEventListener('focusin', drawWildlifeLabels);
-wildlifeLayer.addEventListener('focusout', drawWildlifeLabels);
+wildlifeLayer.addEventListener('focusin', () => drawWildlifeLabels());
+wildlifeLayer.addEventListener('focusout', () => drawWildlifeLabels());
 
 // Group by screen distance so zooming separates pins, including across filters.
-function updatePins() {
-  pinScale = scale;
+function updatePins(current: MapFrame) {
+  pinScale = current.scale;
   const previous = new Map([...groupedPins].map(([button, pins]) => [pins[0], button]));
   groupedPins.clear();
   const groups = clusterWildlife(matches, pin => ({
     longitude: Number(pin.dataset.lon), latitude: Number(pin.dataset.lat),
-  }), scale, scale * stretch);
+  }), current.scale, current.verticalScale);
   singlePins = new Set<HTMLButtonElement>();
   for (const group of groups) {
     const anchor = group[0];
@@ -317,30 +315,29 @@ function updatePins() {
     button.setAttribute('aria-label', 'Explore ' + group.length + ' wildlife listings');
   }
   for (const button of previous.values()) button.remove();
-  ungroupedLabels = [...singlePins].map(pin => labelSite(sites.get(pin.dataset.point!)!.site));
+  ungroupedLabels = [...singlePins].map(pin => labelSite(sites.get(pin.dataset.point!)!.site, current.scale));
   highlightGroup();
 }
 
 const cullMargin = 32;
 
-function inView(longitude: number, latitude: number) {
-  const x = viewportWidth / 2 + (longitude - camera.lon) * scale;
-  const y = mapOriginY(viewportHeight, scale) + (camera.lat - latitude) * scale * stretch;
-  return x >= -cullMargin && x <= viewportWidth + cullMargin &&
-    y >= -cullMargin && y <= viewportHeight + cullMargin;
+function inView(longitude: number, latitude: number, current: MapFrame) {
+  const { x, y } = current.project({ longitude, latitude });
+  return x >= -cullMargin && x <= current.width + cullMargin &&
+    y >= -cullMargin && y <= current.height + cullMargin;
 }
 
 // Hide wildlife pins outside the view so panning and pinching skip their style and paint work.
-function cullPins() {
-  if (mode !== 'wildlife' || !viewportWidth || !viewportHeight) return;
+function cullPins(current: MapFrame = mapController.frame) {
+  if (mode !== 'wildlife' || !current.width || !current.height) return;
   for (const { site, pin } of sites.values()) {
-    const hidden = !singlePins.has(pin) || !inView(site.longitude, site.latitude);
+    const hidden = !singlePins.has(pin) || !inView(site.longitude, site.latitude, current);
     if (!hidden) addWildlifePinSymbol(pin, site.type);
     if (pin.hidden !== hidden) pin.hidden = hidden;
   }
   for (const [button, pins] of groupedPins) {
     const anchor = pins.find(pin => pin.getAttribute('aria-pressed') === 'true') ?? pins[0];
-    const hidden = !inView(Number(anchor.dataset.lon), Number(anchor.dataset.lat));
+    const hidden = !inView(Number(anchor.dataset.lon), Number(anchor.dataset.lat), current);
     if (button.hidden !== hidden) button.hidden = hidden;
   }
   if (hoveredPin?.hidden) hoveredPin = null;
@@ -454,17 +451,18 @@ async function showMode(next: typeof mode) {
 }
 
 // A zoom of 1 fits the world. Keep the centre in degrees across viewport changes.
-const camera = { lon: 0, lat: 0, zoom: 1 };
-let scale = 1;
+const stretch = MAP_STRETCH;
 let planeScale = 0;
 let gestureScaleRatio = 1;
-let viewportWidth = 0;
-let viewportHeight = 0;
-const stretch = 1.15;
-const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
-function worldScale(width = viewportWidth, height = viewportHeight) {
-  return Math.min((width - 24) / 360, (height - 100) / (180 * stretch));
-}
+const mapController = createMapController({
+  fitScale: (width, height, stretch) => Math.min((width - 24) / 360, (height - 100) / (180 * stretch)),
+  stretch: () => stretch,
+  originY: ({ height, scale }) => height * (trail ? .5 : scale >= LOCAL_MAP_SCALE ? .4 : .47),
+  onRender: frame => renderMapFrame(frame),
+  onSettle: frame => settleMapFrame(frame),
+  onReachedMinZoom: () => resetView(),
+  onRelease: () => { if (!mapController.moving) pauseRouteDots(false); },
+});
 
 function renderRouteChildren(children: HTMLElement, route: RouteNode) {
   if (children.dataset.rendered) return;
@@ -766,7 +764,7 @@ animationToggle.addEventListener('change', () => {
   animateRoutes = animationToggle.checked;
   if (animateRoutes && trail) {
     addRouteDots(trail);
-    pauseRouteDots(Boolean(gestureFrame || settleTimer));
+    pauseRouteDots(mapController.moving || mapController.isPointerDown);
   }
   if (!animateRoutes) for (const dot of map.querySelectorAll('.route-dot')) dot.remove();
 });
@@ -841,7 +839,7 @@ function minimiseRouteCard(minimised: boolean) {
 function selectRoute(route: RouteNode) {
   showSection('atlas');
   if (mode !== 'route' || mapStatus.textContent) void showMode('route');
-  cancelGesture();
+  mapController.cancel();
   setRoute(route.id);
   if (route.level === 'international') minimiseRouteCard(false);
   selectPoint('');
@@ -858,44 +856,32 @@ function frameRoute(width: number, height: number) {
   const lat = stops.map(pin => Number(pin.dataset.lat));
   const top = expanded.open ? 162 : 102;
   const bottom = Math.min(height * .56, Math.max(165, routeCard.offsetHeight + 42));
+  const fitScale = mapController.fitScale;
   // A route with one stop frames the area around that stop.
   if (stops.length === 1) {
     const regionScale = Math.max(26, Math.min(width / 10.6, height / 12.5));
-    camera.zoom = regionScale / worldScale(width, height);
-    camera.lon = lon[0];
-    camera.lat = lat[0] + (top - bottom) / (2 * stretch * regionScale);
+    mapController.setCamera({
+      zoom: regionScale / fitScale,
+      lon: lon[0],
+      lat: lat[0] + (top - bottom) / (2 * stretch * regionScale),
+    });
     return;
   }
   const west = Math.min(...lon), east = Math.max(...lon);
   const south = Math.min(...lat), north = Math.max(...lat);
   const size = Math.min((width - Math.min(240, width * .43)) / (east - west),
     Math.max(100, height - top - bottom) / ((north - south) * stretch));
-  camera.zoom = size / worldScale(width, height);
-  camera.lon = (west + east) / 2;
-  camera.lat = (south + north) / 2 + (top - bottom) / (2 * stretch * size);
+  mapController.setCamera({
+    zoom: size / fitScale,
+    lon: (west + east) / 2,
+    lat: (south + north) / 2 + (top - bottom) / (2 * stretch * size),
+  });
 }
 
-function mapOriginY(height: number, pixelsPerDegree: number) {
-  return height * (trail ? .5 : pixelsPerDegree >= 24 ? .4 : .47);
-}
-
-function draw(duringGesture = false) {
-  const width = duringGesture ? viewportWidth : surface.clientWidth;
-  const height = duringGesture ? viewportHeight : surface.clientHeight;
-  if (!width || !height) return;
-  if (width !== viewportWidth || height !== viewportHeight) {
-    routeSizes.clear();
-    viewportWidth = width;
-    viewportHeight = height;
-  }
-  if (fitRoute) frameRoute(width, height);
-  scale = worldScale() * camera.zoom;
-  const local = scale >= 24;
-  const y = mapOriginY(height, scale);
-  camera.lon = clamp(camera.lon, Math.max(0, 180 - width * .45 / scale));
-  camera.lat = clamp(camera.lat, Math.max(0, 90 - height * .4 / (scale * stretch)));
+function renderMapFrame(frame: MapFrame) {
+  const { width, scale, lon, lat, verticalScale, originY, moving } = frame;
   // Transform both map modes during gestures and resize once the view settles.
-  if (planeScale !== scale && (!duringGesture || !planeScale)) {
+  if (planeScale !== scale && (!moving || !planeScale)) {
     if (!planeScale) {
       plane.style.left = '0';
       plane.style.top = '0';
@@ -904,36 +890,44 @@ function draw(duringGesture = false) {
     planeScale = scale;
     plane.style.setProperty('--unit', String(100 / scale));
     plane.style.width = 360 * scale + 'px';
-    plane.style.height = 180 * scale * stretch + 'px';
+    plane.style.height = 180 * verticalScale + 'px';
   }
   const ratio = scale / planeScale;
   if (ratio !== gestureScaleRatio) {
     gestureScaleRatio = ratio;
     plane.style.setProperty('--pin-scale', String(1 / ratio));
   }
-  const left = width / 2 - (camera.lon + 180) * scale;
-  const top = y + (camera.lat - 90) * scale * stretch;
+  const left = width / 2 - (lon + 180) * scale;
+  const top = originY + (lat - 90) * verticalScale;
   plane.style.transform = `translate(${left}px, ${top}px) scale(${ratio})`;
-  map.classList.toggle('local', local);
-  map.classList.toggle('overview', camera.zoom < 2.5);
-  const regionalCoast = local || (!!trail && camera.zoom >= 2.5);
-  showCoast(regionalCoast && !duringGesture);
-  cancelSettle();
-  const needsGroups = mode === 'wildlife' && pinScale !== scale;
-  if (duringGesture) {
+  map.classList.toggle('local', scale >= LOCAL_MAP_SCALE);
+  map.classList.toggle('overview', frame.overview);
+  showCoast(shouldShowDetailedCoast(frame, !!trail));
+  if (moving) {
     pauseRouteDots(true);
-    settleTimer = window.setTimeout(() => {
-      settleFrame = requestAnimationFrame(() => {
-        if (!gestureFrame) draw();
-      });
-    }, 140);
-  } else {
-    if (needsGroups) updatePins();
-    cullPins();
-    if (trail) arrangeStops(stops, scale, scale * stretch, camera, width, height, routeSizes);
-    if (!pointers.size) pauseRouteDots(false);
+    if (fitRoute) fitRoute = false;
+    drawWildlifeLabels(frame);
   }
-  drawWildlifeLabels();
+}
+
+function settleMapFrame(frame: MapFrame) {
+  const needsGroups = mode === 'wildlife' && pinScale !== frame.scale;
+  if (needsGroups) updatePins(frame);
+  cullPins(frame);
+  if (trail) arrangeStops(stops, frame.scale, frame.verticalScale,
+    { lon: frame.lon, lat: frame.lat }, frame.width, frame.height, routeSizes);
+  pauseRouteDots(mapController.isPointerDown);
+  drawWildlifeLabels(frame);
+}
+
+function draw() {
+  const width = surface.clientWidth;
+  const height = surface.clientHeight;
+  if (!width || !height) return;
+  if (width !== mapController.frame.width || height !== mapController.frame.height) routeSizes.clear();
+  mapController.setViewport(width, height);
+  if (fitRoute) frameRoute(width, height);
+  mapController.settleNow();
 }
 
 function refreshEmptyState() {
@@ -941,41 +935,28 @@ function refreshEmptyState() {
 }
 
 function resetView(keepRouteExpansion = false) {
-  cancelGesture();
+  mapController.cancel();
   if (mode === 'route' && !keepRouteExpansion) expandedRoute = undefined;
   if (trail) setRoute();
   else if (mode === 'route') syncRouteTrees();
   refreshEmptyState();
-  camera.lon = camera.lat = 0;
-  camera.zoom = 1;
+  mapController.setCamera({ lon: 0, lat: 0, zoom: 1 });
   selectPoint(mode === 'route' ? 'overview' : matchedPoints.has(selectedPoint) ? selectedPoint : '');
   draw();
 }
 
-function zoomBy(factor: number, x = viewportWidth / 2, y = viewportHeight / 2) {
-  const old = camera.zoom;
-  camera.zoom = Math.max(1, Math.min(300, old * factor));
-  if (camera.zoom === old) return false;
-  fitRoute = false;
-  // Keep the point under the cursor fixed as the regional labels appear.
-  const oldScale = worldScale() * old;
-  const nextScale = worldScale() * camera.zoom;
-  camera.lon += (x - viewportWidth / 2) * (1 / oldScale - 1 / nextScale);
-  camera.lat += ((y - mapOriginY(viewportHeight, nextScale)) / nextScale
-    - (y - mapOriginY(viewportHeight, oldScale)) / oldScale) / stretch;
-  return true;
-}
-
 function showRegion(longitude: number, latitude: number) {
-  camera.lon = longitude;
-  camera.lat = latitude;
-  const regionScale = Math.max(26, Math.min(surface.clientWidth / 10.6, surface.clientHeight / 12.5));
-  camera.zoom = regionScale / worldScale(surface.clientWidth, surface.clientHeight);
+  const width = surface.clientWidth;
+  const height = surface.clientHeight;
+  if (!width || !height) return;
+  mapController.setViewport(width, height);
+  const regionScale = Math.max(26, Math.min(width / 10.6, height / 12.5));
+  mapController.setCamera({ lon: longitude, lat: latitude, zoom: regionScale / mapController.fitScale });
   draw();
 }
 
 function revealPoint(point: string) {
-  cancelGesture();
+  mapController.cancel();
   if (mode === 'route') {
     const owner = /^route-(.+)-\d+$/.exec(point);
     if (owner) routeTrail(owner[1]);
@@ -988,9 +969,16 @@ function revealPoint(point: string) {
     }
     selectPoint(point);
     fitRoute = false;
-    camera.lon = Number(pin.dataset.lon);
-    const room = Math.max(130, surface.clientHeight - routeCard.offsetHeight - 36);
-    camera.lat = Number(pin.dataset.lat) + (room - surface.clientHeight) / (2 * worldScale() * camera.zoom * stretch);
+    const width = surface.clientWidth;
+    const height = surface.clientHeight;
+    if (!width || !height) return;
+    mapController.setViewport(width, height);
+    mapController.setCamera({ lon: Number(pin.dataset.lon) });
+    const currentScale = mapController.frame.scale;
+    const room = Math.max(130, height - routeCard.offsetHeight - 36);
+    mapController.setCamera({
+      lat: Number(pin.dataset.lat) + (room - height) / (2 * currentScale * stretch),
+    });
     draw();
     return;
   } else {
@@ -1007,113 +995,17 @@ function revealMap() {
   }
 }
 
-const pointers = new Map<number, PointerEvent>();
-let mapTap: PointerEvent | undefined;
-let gestureFrame = 0;
-let panX = 0;
-let panY = 0;
-let zoomFactor = 1;
-let zoomX = 0;
-let zoomY = 0;
-
-function cancelSettle() {
-  window.clearTimeout(settleTimer);
-  settleTimer = undefined;
-  cancelAnimationFrame(settleFrame);
-  settleFrame = 0;
-}
-
-function cancelGesture() {
-  cancelAnimationFrame(gestureFrame);
-  gestureFrame = 0;
-  panX = panY = 0;
-  zoomFactor = 1;
-}
-
-function scheduleGesture() {
-  if (gestureFrame) return;
-  gestureFrame = requestAnimationFrame(() => {
-    gestureFrame = 0;
-    if (!viewportWidth || !viewportHeight) {
-      cancelGesture();
-      return;
-    }
-    let zoomed = false;
-    if (zoomFactor !== 1) {
-      const bounds = surface.getBoundingClientRect();
-      zoomed = zoomBy(zoomFactor, zoomX - bounds.left, zoomY - bounds.top);
-    }
-    const gestureScale = worldScale() * camera.zoom;
-    const moved = panX !== 0 || panY !== 0;
-    if (moved) {
-      fitRoute = false;
-      camera.lon -= panX / gestureScale;
-      camera.lat += panY / (gestureScale * stretch);
-    }
-    const reachedOverview = zoomed && camera.zoom === 1;
-    panX = panY = 0;
-    zoomFactor = 1;
-    if (reachedOverview) resetView();
-    else if (zoomed || moved || planeScale !== scale || settleTimer !== undefined
-      || (mode === 'wildlife' && pinScale !== scale)) draw(true);
-  });
-}
-
-function queueZoom(factor: number, x: number, y: number) {
-  zoomFactor *= factor;
-  zoomX = x;
-  zoomY = y;
-  scheduleGesture();
-}
-
-// Browsers on Windows report touchpad pinches as Ctrl+wheel events.
-map.addEventListener('wheel', event => {
-  if (!event.ctrlKey || !event.cancelable) return;
-  event.preventDefault();
-  const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
-  queueZoom(Math.exp(-clamp(event.deltaY * unit, 60) / 100), event.clientX, event.clientY);
-}, { passive: false });
-
-function pinchDistance() {
-  const [a, b] = pointers.values();
-  return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-}
-
-surface.addEventListener('pointerdown', event => {
-  if (event.button !== 0 || (event.target as Element).closest('button')) return;
-  surface.setPointerCapture(event.pointerId);
-  pointers.set(event.pointerId, event);
-  mapTap = pointers.size === 1 ? event : undefined;
-});
-surface.addEventListener('pointermove', event => {
-  const previous = pointers.get(event.pointerId);
-  if (!previous) return;
-  if (mapTap && Math.hypot(event.clientX - mapTap.clientX, event.clientY - mapTap.clientY) > 5) mapTap = undefined;
-  const distance = pointers.size === 2 ? pinchDistance() : 0;
-  pointers.set(event.pointerId, event);
-  if (distance) {
-    const [a, b] = pointers.values();
-    panX += (event.clientX - previous.clientX) / 2;
-    panY += (event.clientY - previous.clientY) / 2;
-    queueZoom(pinchDistance() / distance, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
-  } else if (pointers.size === 1) {
-    panX += event.clientX - previous.clientX;
-    panY += event.clientY - previous.clientY;
-    scheduleGesture();
-  }
-});
-surface.addEventListener('pointerup', event => {
-  const clears = mode === 'wildlife' || (mode === 'route' && !!trail);
-  if (mapTap?.pointerId === event.pointerId && clears && selectedPoint) selectPoint('');
-});
-surface.addEventListener('lostpointercapture', event => {
-  pointers.delete(event.pointerId);
-  if (mapTap?.pointerId === event.pointerId) mapTap = undefined;
-  if (!pointers.size && !gestureFrame && settleTimer === undefined) pauseRouteDots(false);
+mapController.attach({
+  pointerTarget: surface,
+  wheelTarget: map,
+  onTap: () => {
+    const clears = mode === 'wildlife' || (mode === 'route' && !!trail);
+    if (clears && selectedPoint) selectPoint('');
+  },
 });
 
 function expandMap() {
-  cancelGesture();
+  mapController.cancel();
   expanded.append(map);
   resizeButton.setAttribute('aria-label', 'Shrink map');
   expanded.showModal();
@@ -1122,7 +1014,7 @@ function expandMap() {
 }
 
 expanded.addEventListener('close', () => {
-  cancelGesture();
+  mapController.cancel();
   slot.append(map);
   resizeButton.setAttribute('aria-label', 'Expand map');
   draw();
@@ -1315,10 +1207,11 @@ layout.addEventListener('click', event => {
   }
   if (data.zoom === 'reset') resetView();
   if (data.zoom === 'in' || data.zoom === 'out') {
-    cancelGesture();
-    if (zoomBy(data.zoom === 'in' ? 1.6 : 1 / 1.6)) {
-      if (camera.zoom === 1) resetView();
-      else draw(true);
+    mapController.cancel();
+    if (mapController.zoomBy(data.zoom === 'in' ? 1.6 : 1 / 1.6)) {
+      fitRoute = false;
+      if (mapController.atMinZoom) resetView();
+      else mapController.gesture();
     }
   }
   if (data.expand !== undefined) {

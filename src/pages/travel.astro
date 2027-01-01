@@ -91,7 +91,8 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
         </div>
         <div class="map" role="region" aria-label="Interactive map">
           <svg class="earth" aria-hidden="true" preserveAspectRatio="none">
-            <image width="36000" height="18000" data-overview={overviewCoastline} data-coast={detailedCoastline} />
+            <image width="36000" height="18000" data-overview={overviewCoastline} />
+            <g data-coast-src={detailedCoastline} style="display: none"></g>
             <path fill="none" stroke="#f8c372" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" />
           </svg>
           <div class="markers"></div>
