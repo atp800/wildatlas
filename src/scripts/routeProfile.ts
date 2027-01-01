@@ -12,7 +12,7 @@ interface StopData {
 
 let stopRequest: Promise<StopData> | undefined;
 
-function loadStops() {
+export function loadStops() {
   stopRequest ??= fetch(import.meta.env.BASE_URL + 'travel/route-stops.json')
     .then(response => {
       if (!response.ok) throw new Error('Could not load stop information');

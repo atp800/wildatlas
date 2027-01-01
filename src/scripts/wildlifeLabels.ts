@@ -7,7 +7,7 @@ export type LabelSite = {
 };
 
 type Bounds = { x: number; y: number; width: number; height: number };
-type View = { width: number; height: number; project: (site: LabelSite) => { x: number; y: number } };
+type View = { width: number; height: number; project: (site: LabelSite) => { x: number; y: number }; reserved?: Bounds[] };
 
 const limit = 10;
 const height = 20;
@@ -56,7 +56,8 @@ export function wildlifeLabels(layer: HTMLElement) {
         const available = options.filter(box =>
           box.x >= margin && box.x + width <= view.width - margin &&
           box.y >= margin && box.y + height <= view.height - margin &&
-          !occupied.some(other => overlaps(box, other))
+          !occupied.some(other => overlaps(box, other)) &&
+          !view.reserved?.some(other => overlaps(box, other))
         );
         const bounds = available.find(box =>
           !projected.some(p => p.site.point !== site.point && overlaps(box, {

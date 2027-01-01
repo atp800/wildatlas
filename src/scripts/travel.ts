@@ -1,6 +1,8 @@
+import { loadWildlife } from './loadWildlife';
 import { arrangeStops, type StopSizes } from './arrangeStops';
 import { atlasCoast } from './atlasCoast';
 import { wildlifeLabels, type LabelSite } from './wildlifeLabels';
+import { clusterWildlife } from './wildlifeClusters';
 import { addWildlifePinSymbol, renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
 import { countLabel, createAnimalSection, fillAnimalSection, groupAnimalsByType, icon, type SidebarAnimals } from './wildlifeSidebar';
 import { createRouteNode } from './routeSidebar';
@@ -44,7 +46,6 @@ const wildlifeCard = map.querySelector<HTMLButtonElement>('.wildlife-card')!;
 const wildlifeDialog = layout.querySelector<HTMLDialogElement>('#wildlife-details')!;
 const mapStatus = map.querySelector<HTMLElement>('.map-load-status')!;
 const sites = new Map<string, { site: WildlifeSite; pin: HTMLButtonElement; search: string }>();
-let wildlifeRequest: Promise<WildlifeSite[]> | undefined;
 let modeRequest = 0;
 const animalTypes = layout.querySelectorAll<HTMLDetailsElement>('.animal-type');
 let sidebarAnimals: SidebarAnimals | undefined;
@@ -192,20 +193,6 @@ let pinScale = 0;
 let settleTimer: number | undefined;
 let settleFrame = 0;
 
-function loadWildlife() {
-  wildlifeRequest ??= fetch(import.meta.env.BASE_URL + 'travel/wildlife.json')
-    .then(async response => {
-      if (!response.ok) throw new Error('Could not load wildlife locations');
-      const data: unknown = await response.json();
-      if (!Array.isArray(data)) throw new Error('Invalid wildlife data');
-      return data as WildlifeSite[];
-    }).catch(error => {
-      wildlifeRequest = undefined;
-      throw error;
-    });
-  return wildlifeRequest;
-}
-
 function mountWildlife(data: WildlifeSite[]) {
   sidebarAnimals = groupAnimalsByType(data);
   const pins = document.createDocumentFragment();
@@ -313,16 +300,9 @@ function updatePins() {
   pinScale = scale;
   const previous = new Map([...groupedPins].map(([button, pins]) => [pins[0], button]));
   groupedPins.clear();
-  const groups: HTMLButtonElement[][] = [];
-  for (const pin of matches) {
-    const group = groups.find(([anchor]) => {
-      const dx = Number(pin.dataset.lon) - Number(anchor.dataset.lon);
-      const dy = Number(pin.dataset.lat) - Number(anchor.dataset.lat);
-      return Math.hypot(dx, dy * stretch) * scale < 34;
-    });
-    if (group) group.push(pin);
-    else groups.push([pin]);
-  }
+  const groups = clusterWildlife(matches, pin => ({
+    longitude: Number(pin.dataset.lon), latitude: Number(pin.dataset.lat),
+  }), scale, scale * stretch);
   singlePins = new Set<HTMLButtonElement>();
   for (const group of groups) {
     const anchor = group[0];

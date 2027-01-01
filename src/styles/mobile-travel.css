@@ -1,0 +1,240 @@
+.mobile-travel { display: none; }
+
+@media (max-width: 760px) {
+  .travel-page .travel-layout { display: none; }
+  body:has(.mobile-travel .map.large) { overflow: hidden; }
+  .mobile-travel {
+    --edge: 20px;
+    --line: var(--header-line);
+    --gold: #f8c372;
+    --highlight: #e5c48e;
+    --secondary: var(--muted, #53655f);
+    --field-border: #566059;
+    display: block;
+    min-height: calc(100dvh - clamp(56px,8dvh,68px));
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    font: 400 15px/1.48 var(--body-font);
+    color: var(--header-ink);
+  }
+  :root[data-theme='light'] .mobile-travel { --highlight: #874626; --field-border: #a8b1a8; }
+  .mobile-travel * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  .mobile-travel [hidden] { display: none !important; }
+  .mobile-travel :is(h1,h2,h3,p) { margin: 0; color: inherit; }
+  .mobile-travel :is(h1,h2,h3) { font: 400 36px/1.09 var(--display-font); letter-spacing: -.04em; }
+  .mobile-travel h2 { font-size: 32px; }
+  .mobile-travel h3 { font-size: 24px; }
+  .mobile-travel :is(button,a,input,select) { font: inherit; color: inherit; text-decoration: none; }
+  .mobile-travel button { cursor: pointer; border: 0; background: none; padding: 0; text-align: left; }
+  .mobile-travel button:disabled { opacity: .35; cursor: default; }
+  .mobile-travel :is(button,a):active { opacity: .72; }
+  .mobile-travel :focus-visible { outline: 2px solid var(--highlight); outline-offset: -2px; }
+  .mobile-travel svg { display: block; flex: none; }
+  .mobile-travel img { display: block; border-radius: 0; object-fit: cover; }
+  .mobile-travel small { display: block; color: var(--secondary); font-size: 13px; }
+  .mobile-travel strong { font-weight: 600; }
+  .mobile-travel :is(.tabs,.controls,.search,.filter,.row,.cta,.summary,.title-line,.actions,.profile-head,.toggles) {
+    display: flex; align-items: center;
+  }
+  .mobile-travel :is(.tabs,.summary,.row,.profile-head,.toggles) { justify-content: space-between; }
+  .mobile-travel .tabs { gap: 4px; padding: 0 var(--edge); border-bottom: 1px solid var(--line); }
+  .mobile-travel .tabs a {
+    display: grid; place-items: center; font-size: clamp(12px,3.35vw,15px); font-weight: 500;
+    min-height: 46px; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .mobile-travel .tabs a[aria-current] { color: var(--highlight); border-color: currentColor; }
+  .mobile-travel h1 { margin: 17px var(--edge) 12px; }
+  .mobile-travel .controls { gap: 10px; padding: 0 var(--edge) 16px; }
+  .mobile-travel .controls button, .mobile-travel .panel :is(input,select) {
+    background: var(--header-paper); border: 1px solid var(--field-border); color: var(--header-ink);
+    border-radius: 5px; height: 44px; padding: 0 12px; gap: 7px; font-size: 14px;
+  }
+  .mobile-travel .controls svg { width: 18px; height: 18px; }
+  .mobile-travel .controls .search { color: var(--secondary); flex: 1; min-width: 0; gap: 9px; }
+  .mobile-travel .search span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .mobile-travel .filter.on { color: var(--highlight); border-color: currentColor; }
+
+  /* Map */
+  .mobile-travel .map {
+    height: clamp(220px,calc(100dvh - 489px),45dvh); position: relative; isolation: isolate;
+    overflow: hidden; background: radial-gradient(ellipse at center,#1a4a51,#113a41 65%,#0c3037);
+    touch-action: none; cursor: grab; user-select: none; color: #f3f2eb;
+  }
+  .mobile-travel .wild .map:not(.large) { height: clamp(204px,calc(100dvh - 535px),42dvh); }
+  .mobile-travel .map.large { position: fixed; inset: 0; z-index: 1100; height: 100dvh; }
+  .mobile-travel .map:active { cursor: grabbing; }
+  .mobile-travel .map::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(#ffffff18 1px,transparent 1px),linear-gradient(90deg,#ffffff18 1px,transparent 1px);
+    background-size: 54px 54px;
+  }
+  .mobile-travel :is(.earth,.markers,.compact-geography,.compact-previews) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .mobile-travel .tools, .mobile-travel .expand { z-index: 2; }
+  .mobile-travel .tools { position: absolute; top: 12px; right: 12px; display: grid; gap: 1px; background: #13221f59; }
+  .mobile-travel .tools button, .mobile-travel .expand {
+    width: 38px; height: 38px; background: #faf8f0; color: #13221f; display: grid; place-items: center;
+  }
+  .mobile-travel .tools button { width: 44px; height: 44px; }
+  .mobile-travel .expand { position: absolute; bottom: 12px; right: 12px; }
+  .mobile-travel .markers i { position: absolute; background: #fcda9b; height: 1px; transform-origin: left; }
+  .mobile-travel .pin {
+    position: absolute; display: grid; place-items: center; transform: translate(-50%,-50%);
+    min-width: 26px; height: 26px; border: 2px solid #ffffffaa; border-radius: 24px; pointer-events: auto;
+    background: var(--gold); color: #113a41; box-shadow: 0 1px 6px #112e2b80; font-size: 12px;
+    font-weight: 700; padding: 0 4px; white-space: nowrap;
+  }
+  .mobile-travel .pin::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+  .mobile-travel .pin[aria-pressed=true] {
+    box-shadow: 0 0 0 3px #fff,0 0 0 6px #102c2ca6; background: #113a41;
+    color: var(--gold); border-color: var(--gold); z-index: 1;
+  }
+  .mobile-travel .pin.animal { width: 28px; height: 28px; padding: 0; border-color: white; border-radius: 50%; }
+  .mobile-travel .pin.animal.local-photo { width: 44px; height: 44px; }
+  .mobile-travel .pin.animal.plain-pin { width: 18px; min-width: 18px; height: 18px; }
+  .mobile-travel .pin.animal img { width: 100%; height: 100%; border-radius: 50%; }
+  .mobile-travel .pin.animal .wildlife-symbol { width: 76%; height: 76%; pointer-events: none; }
+  .mobile-travel .pin.animal:is(:hover,:focus-visible) { outline: 1px solid var(--gold); outline-offset: 4px; z-index: 1; }
+  .mobile-travel .pin.animal:focus-visible { outline: 3px solid white; }
+  .mobile-travel .pin.site-group:hover { background: #ffdf9c; color: #113a41; }
+  .mobile-travel .geo-label {
+    position: absolute; transform: translate(-50%,-50%); white-space: nowrap;
+    font-size: 11px; font-weight: 500; text-shadow: 0 1px 3px #051f24, 0 0 4px #051f24;
+    color: #f3f2eb; opacity: .92;
+  }
+  .mobile-travel .geo-label.continent { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+  .mobile-travel .geo-label.sea { font: italic 12px Georgia, serif; color: #b9e3e1; }
+  .mobile-travel .compact-previews { z-index: 1; }
+  .mobile-travel .compact-previews .wildlife-map-label { box-sizing: border-box; }
+  .mobile-travel .label {
+    position: absolute; transform: translate(-50%,-50%); font: 600 12px var(--body-font);
+    white-space: nowrap; text-shadow: 0 1px 3px #061917,0 1px 5px #000;
+  }
+  .mobile-travel .picked { background: #13221fee; color: #ffdf9c; border-radius: 3px; padding: 3px 7px; }
+  .mobile-travel .sea { font: italic 14px var(--display-font); color: #cef0edb8; letter-spacing: .04em; }
+
+  /* Summaries and navigation */
+  .mobile-travel .info { padding: 18px var(--edge) max(14px,env(safe-area-inset-bottom)); }
+  .mobile-travel .kicker { color: var(--highlight); font-size: 11px; letter-spacing: .12em; font-weight: 600; text-transform: uppercase; }
+  .mobile-travel .summary { gap: 12px; min-height: 86px; }
+  .mobile-travel .summary > div, .mobile-travel .tree strong { min-width: 0; overflow-wrap: anywhere; }
+  .mobile-travel .summary h2 { margin: 5px 0; }
+  .mobile-travel .summary img { width: 30%; height: 92px; border-radius: 4px; }
+  .mobile-travel .info p { font-size: 14px; }
+  .mobile-travel .title-line { gap: 5px; }
+  .mobile-travel .title-line h2 { min-width: 0; }
+  .mobile-travel .info-circle {
+    display: grid; place-items: center; flex: none; width: 36px; height: 36px;
+    border-radius: 50%; color: var(--highlight); transform: translateY(-2px);
+  }
+  .mobile-travel .info-circle:is(:hover,:focus-visible) { background: var(--highlight); color: var(--background); }
+  .mobile-travel .cta {
+    justify-content: center; gap: 12px; min-height: 46px; width: 100%; border-radius: 4px;
+    background: var(--gold); color: #13221f; font-weight: 600; margin: 17px 0;
+  }
+  .mobile-travel .row { min-height: 56px; border-top: 1px solid var(--line); gap: 12px; width: 100%; padding: 13px 0; }
+  .mobile-travel .row span { flex: 1; overflow-wrap: anywhere; }
+  .mobile-travel .row small { margin-top: 4px; }
+  .mobile-travel .row img { width: 72px; height: 64px; }
+  .mobile-travel .right, .mobile-travel button.row > svg:last-child { transform: rotate(-90deg); width: 17px; }
+  .mobile-travel .content { padding: 0 var(--edge) 18px; }
+  .mobile-travel .actions { gap: 8px; }
+  .mobile-travel .square {
+    flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 5px;
+  }
+  .mobile-travel .warn { color: var(--highlight); display: flex; align-items: center; gap: 6px; font-size: 12px; margin-top: 6px; }
+  .mobile-travel .route-links { border-top: 1px solid var(--line); }
+  .mobile-travel .route-links .kicker { padding-top: 12px; margin-bottom: 3px; }
+  .mobile-travel .route-links .row:first-of-type { border-top: 0; }
+  .mobile-travel .route-links .row { min-height: 44px; font-size: 14px; padding: 9px 0; }
+  .mobile-travel .route-links .row:hover { color: var(--highlight); }
+
+  /* Bottom sheets */
+  .mobile-travel .panel p { margin: 12px 0; }
+  .mobile-travel .panel h3 { margin: 18px 0 10px; }
+  .mobile-travel .panel :is(input,select) { width: 100%; font-size: 16px; }
+  .mobile-travel .panel label { display: block; margin: 17px 0; }
+  .mobile-travel .panel select { margin-top: 7px; }
+  .mobile-travel .panel .cta:last-child { margin-bottom: 0; }
+  .mobile-travel .panel > img { width: 100%; max-height: 190px; }
+  .mobile-travel .panel .row:first-child { border-top: none; }
+  .mobile-travel .panel .kicker { margin: 18px 0 8px; }
+  .mobile-travel .number {
+    background: var(--gold); color: #131815; display: grid; place-items: center;
+    border-radius: 50%; font-size: 13px; width: 27px; height: 27px; flex: none;
+  }
+  .mobile-travel .leg { font-size: 13px; color: var(--secondary); margin: 0 0 12px 13px; padding: 3px 0 3px 24px; border-left: 1px dashed #778; }
+  .mobile-travel summary { cursor: pointer; }
+  .mobile-travel .leg p { margin: 7px 0; }
+  .mobile-travel .note { padding: 12px 15px; border-left: 2px solid var(--gold); background: #f8c3720c; font-size: 14px; }
+  .mobile-travel .text { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; color: var(--highlight); padding: 10px 0; }
+  .mobile-travel .empty { padding: 19px 0; color: var(--secondary); }
+  .mobile-travel .results .row { font-size: 14px; }
+  .mobile-travel .results strong { font-size: 16px; }
+  .mobile-travel .panel ul { padding-left: 18px; }
+  .mobile-travel .panel li { margin: 6px 0; }
+  .mobile-travel .profile-head { gap: 10px; }
+  .mobile-travel .profile-facts { margin: 16px 0; border-block: 1px solid var(--line); }
+  .mobile-travel .profile-facts div { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 5px; }
+  .mobile-travel .profile-facts div:last-child { border-bottom: 0; }
+  .mobile-travel .profile-facts strong { color: var(--highlight); font-size: 13px; }
+  .mobile-travel :is(dd,dt) { margin: 0; font-size: 14px; }
+  .mobile-travel .profile-block { padding: 6px 0 10px; border-bottom: 1px solid var(--line); }
+  .mobile-travel .profile-block h3 { font-size: 23px; }
+  .mobile-travel .profile-block p { font-size: 14px; margin: 8px 0; }
+  .mobile-travel .phrases summary { padding: 12px 0; }
+  .mobile-travel .profile-foot { font-size: 12px; color: var(--secondary); margin-top: 18px; }
+  .mobile-travel .profile-foot a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Route and animal trees */
+  .mobile-travel .tree :is(summary,.treeitem,.branch,.fullroute,i,.launch) { display: flex; align-items: center; gap: 10px; }
+  .mobile-travel .tree summary { list-style: none; min-height: 58px; padding: 13px 0; border-top: 1px solid var(--line); }
+  .mobile-travel .tree summary::-webkit-details-marker { display: none; }
+  .mobile-travel .tree strong { flex: 1; line-height: 1.35; }
+  .mobile-travel .tree > details > summary { color: var(--highlight); text-transform: uppercase; font-size: 12px; letter-spacing: .065em; }
+  .mobile-travel .tree small { white-space: nowrap; text-transform: none; letter-spacing: normal; font-size: 11px; }
+  .mobile-travel .tree details[open] > summary > svg:last-child { transform: rotate(180deg); }
+  .mobile-travel .tree .treeitem { gap: 0; border-top: 1px solid var(--line); }
+  .mobile-travel .branch { flex: 1; padding: 12px 0; min-height: 54px; }
+  .mobile-travel .branch strong { font-size: 17px; }
+  .mobile-travel .tree .regional { padding-left: 16px; margin-left: 7px; border-left: 1px solid var(--line); border-top: none; }
+  .mobile-travel .regional strong { font-size: 14px; }
+  .mobile-travel .launch { min-height: 48px; justify-content: flex-end; width: 44px; }
+  .mobile-travel .tree i {
+    justify-content: center; border-radius: 50%; width: 28px; height: 28px; color: var(--highlight);
+    border: 1px solid currentColor; flex: none;
+  }
+  :root:not([data-theme='light']) .mobile-travel .tree i { color: var(--gold); }
+  .mobile-travel .tree i svg { width: 17px; }
+  .mobile-travel .tree .fullroute { color: var(--highlight); font-size: 14px; min-height: 44px; margin: 0 0 6px 30px; }
+  .mobile-travel .tree details details { border-left: 1px solid var(--line); margin-left: 10px; padding-left: 14px; }
+  .mobile-travel .tree details details summary { min-height: 52px; }
+  .mobile-travel .tree .row { font-size: 14px; padding-left: 10px; }
+  .mobile-travel .tree .row small { white-space: normal; }
+  .mobile-travel .toggles { margin: -7px 0 7px; }
+  .mobile-travel .tree :is(.treeitem,summary):hover { color: var(--highlight); }
+
+  @media (max-height: 740px) {
+    .mobile-travel h1 { margin-block: 10px; }
+    .mobile-travel .controls { padding-bottom: 10px; }
+    .mobile-travel .info { padding-top: 12px; }
+    .mobile-travel .cta { margin-block: 12px; }
+    .mobile-travel .summary { min-height: 78px; }
+    .mobile-travel .summary img { height: 78px; }
+    .mobile-travel .wild .map:not(.large) { height: clamp(186px,calc(100dvh - 482px),42dvh); }
+  }
+  @media (max-height: 685px) {
+    .mobile-travel .wild .map:not(.large) .tools button { width: 38px; height: 38px; }
+  }
+  @media (max-width: 360px) {
+    .mobile-travel { --edge: 15px; }
+    .mobile-travel h1 { font-size: 31px; }
+    .mobile-travel h2 { font-size: 28px; }
+    .mobile-travel h3 { font-size: 22px; }
+  }
+  @media (max-width: 350px) {
+    .mobile-travel .controls button { font-size: 13px; padding: 0 8px; gap: 4px; }
+    .mobile-travel h1 { font-size: 30px; }
+    .mobile-travel .row { font-size: 14px; }
+  }
+}

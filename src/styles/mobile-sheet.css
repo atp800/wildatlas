@@ -1,0 +1,50 @@
+@media (max-width: 760px) {
+  body:has(dialog.mobile-sheet[open]) { overflow: hidden; }
+  dialog.mobile-sheet {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    max-height: 94dvh;
+    margin: auto 0 0;
+    border: 0;
+    border-top: 1px solid var(--header-line);
+    border-radius: 14px 14px 0 0;
+    padding: 0 20px max(24px, env(safe-area-inset-bottom));
+    color: var(--header-ink);
+    background: var(--header-paper);
+    font: 400 15px/1.48 var(--body-font);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #556058 transparent;
+  }
+  dialog.mobile-sheet::backdrop { background: #030d09aa; }
+  .mobile-sheet * { box-sizing: border-box; }
+  dialog.mobile-sheet .sheetbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--header-paper);
+    padding: 10px 0;
+    gap: 8px;
+    border-bottom: 1px solid var(--header-line);
+    margin-bottom: 14px;
+  }
+  dialog.mobile-sheet .sheetbar h2 {
+    font: 400 27px/1.09 var(--display-font);
+    letter-spacing: -.04em;
+    margin: 0;
+    color: inherit;
+  }
+  dialog.mobile-sheet .sheetbar button {
+    display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+    margin-right: -10px; border: none; padding: 0; color: inherit; background: none; cursor: pointer;
+  }
+  @media (max-width: 360px) { dialog.mobile-sheet { padding-inline: 15px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.mobile-sheet[open] { animation: sheet-rise .17s ease-out; }
+    @keyframes sheet-rise { from { transform: translateY(15px); opacity: .7; } }
+  }
+}

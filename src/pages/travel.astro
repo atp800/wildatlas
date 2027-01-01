@@ -15,6 +15,7 @@ import { wildlifeSymbolHref } from '../data/wildlifeSymbols';
 import overviewCoastline from '../assets/travel/world-overview.svg?url';
 import detailedCoastline from '../assets/travel/world.svg?url';
 import '../styles/travel.css';
+import '../styles/mobile-travel.css';
 
 const posts = (await getCollection('articles', post =>
   post.id.startsWith('travel/') && isPublishedArticle(post.data)
@@ -76,6 +77,56 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
   </head>
   <body class="travel-page">
     <Nav />
+    <main class="mobile-travel">
+      <nav class="tabs" aria-label="Travel sections">
+        {['Routes', 'Wildlife', 'Experiences', 'Articles'].map(label =>
+          <a href={'#' + label.toLowerCase()}>{label}</a>
+        )}
+      </nav>
+      <h1>Travel</h1>
+      <section class="atlas" aria-label="Interactive map">
+        <div class="controls">
+          <button class="search" data-action="search" aria-haspopup="dialog"><Icon name="search" /><span></span></button>
+          <button class="filter" data-action="filters" aria-haspopup="dialog"><Icon name="filter" /><span>Filters</span></button>
+        </div>
+        <div class="map" role="region" aria-label="Interactive map">
+          <svg class="earth" aria-hidden="true" preserveAspectRatio="none">
+            <image width="36000" height="18000" data-overview={overviewCoastline} data-coast={detailedCoastline} />
+            <path fill="none" stroke="#f8c372" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" />
+          </svg>
+          <div class="markers"></div>
+          <div class="tools">
+            <button data-action="in" aria-label="Zoom in"><Icon name="plus" /></button>
+            <button data-action="out" aria-label="Zoom out"><Icon name="minus" /></button>
+            <button data-action="reset" aria-label="Reset map"><Icon name="reset" /></button>
+          </div>
+          <button class="expand" data-action="expand" aria-label="Expand map"><Icon name="expand" /></button>
+        </div>
+        <div class="info" aria-live="polite"></div>
+      </section>
+      {sections.map(section => (
+        <section class="content" data-content={section.id} hidden>
+          {section.items.map(item => {
+            const Tag = item.href ? 'a' : 'button';
+            return (
+              <Tag class="row" href={item.href} data-action={item.href ? undefined : 'experience:' + item.id}>
+                <Image src={item.image} alt="" width={160} height={140} loading="lazy" />
+                {item.href ? <span><small>{item.label}</small><h3>{item.title}</h3></span>
+                  : <span><strong>{item.title}</strong><small>{item.label}</small></span>}
+                {item.href ? <Icon name="up" /> : <Icon name="chevron" />}
+              </Tag>
+            );
+          })}
+        </section>
+      ))}
+      <dialog class="mobile-sheet" aria-labelledby="travel-sheet-title">
+        <div class="sheetbar">
+          <h2 id="travel-sheet-title"></h2>
+          <button data-action="close" aria-label="Close"><Icon name="close" /></button>
+        </div>
+        <div class="panel"></div>
+      </dialog>
+    </main>
     <main class="travel-layout">
       <section class="travel-sidebar" aria-label="Travel guide">
         <h1>Travel</h1>
@@ -478,7 +529,17 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
     </main>
     <Footer />
     <script>
-      import '../scripts/travel';
+      const compact = matchMedia('(max-width: 760px)');
+      function loadTravel() {
+        if (compact.matches) {
+          document.querySelectorAll<HTMLDialogElement>('.travel-layout dialog[open]').forEach(d => d.close());
+          void import('../scripts/mobileTravel');
+        } else {
+          void import('../scripts/travel');
+        }
+      }
+      loadTravel();
+      compact.addEventListener('change', loadTravel);
     </script>
   </body>
 </html>
