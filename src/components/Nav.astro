@@ -6,11 +6,11 @@ import '../styles/mobile-sheet.css';
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isHome = pathname === '/';
 const links = [
-  { href: '/travel', label: 'Travel', description: 'Routes, places and wildlife' },
-  { href: '/nature', label: 'Nature', description: 'Wildlife, science and stories' },
-  { href: '/eco', label: 'Eco', description: 'Ethical living and reviews' },
-  ...(siteConfig.conservation.isEnabled ? [{ href: '/conservation', label: 'Conservation', description: 'How shop profits give back' }] : []),
-  { href: '/store', label: 'Store', description: 'Gear that gives back' },
+  { href: '/travel', label: 'Travel', description: 'Backpacking routes and where to find animals' },
+  { href: '/nature', label: 'Nature', description: 'Science and nature articles' },
+  { href: '/eco', label: 'Eco', description: 'Ethical living and product reviews' },
+  ...(siteConfig.conservation.isEnabled ? [{ href: '/conservation', label: 'Conservation', description: 'Charities we support' }] : []),
+  { href: '/store', label: 'Store', description: 'Premium & sustainable: 30% of profits to charity' },
 ];
 
 function currentSection(href: string) {
@@ -33,12 +33,16 @@ function currentSection(href: string) {
   )}
 
   <button class="menu-icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-navigation">
-    <span>☰</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
+    <span>Menu</span>
   </button>
 
   <nav id="main-navigation" aria-label="Main navigation">
-    {links.map(({ href, label }) => (
-      <a href={href} aria-current={currentSection(href)}>{label}</a>
+    {links.map(({ href, label, description }) => (
+      <a href={href} aria-current={currentSection(href)}>
+        <span>{label}</span>
+        <small>{description}</small>
+      </a>
     ))}
   </nav>
 
@@ -132,6 +136,7 @@ function currentSection(href: string) {
     text-transform: uppercase;
   }
   nav a { white-space: nowrap; transition: opacity 0.2s; }
+  nav small { display: none; }
   nav a:hover { opacity: 0.6; }
   nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
 
@@ -154,13 +159,17 @@ function currentSection(href: string) {
 
   .menu-icon {
     display: none;
+    align-items: center;
+    gap: 8px;
     background: none;
     border: 0;
     padding: 0;
     color: inherit;
-    font-size: 24px;
+    font: 500 13px/1 var(--body-font);
+    letter-spacing: 0.04em;
     cursor: pointer;
   }
+  .menu-icon svg { display: block; flex: none; }
 
   @media (min-width: 1001px) {
     nav a:nth-child(4) { margin-left: auto; }
@@ -168,7 +177,7 @@ function currentSection(href: string) {
   }
 
   @media (max-width: 1000px) {
-    .menu-icon { display: block; }
+    .menu-icon { display: flex; }
     nav {
       display: none;
       position: absolute;
@@ -191,18 +200,20 @@ function currentSection(href: string) {
       border: 0;
     }
     .menu-icon[aria-expanded="true"] + nav { display: flex; }
+    nav a { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; white-space: normal; }
+    nav small {
+      display: block; font-size: 13px; font-weight: 400; line-height: 1.35;
+      letter-spacing: 0; text-transform: none; opacity: .72;
+    }
   }
-  .menu-icon svg { display: none; }
   @media (max-width: 760px) {
     .site-header { min-height: clamp(56px,8dvh,68px); padding-inline: 20px; }
     .site-header .menu-icon, .site-header .cart-link {
       display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
     }
     .menu-icon { margin-left: -10px; gap: 8px; font: 400 14px var(--body-font); }
-    .menu-icon span, .menu-icon[aria-expanded="true"] + nav { display: none; }
-    .menu-icon svg { display: block; }
+    .menu-icon[aria-expanded="true"] + nav { display: none; }
     .home-header .menu-icon { margin: 0; }
-    .home-header .menu-icon::after { content: 'Menu'; }
     .cart-link { margin-right: -11px; }
     #cart-badge:not([hidden]) { right: 2px; top: 1px; }
     .menu-sheet .sheetbar { margin-bottom: 0; padding: 14px 0; }
