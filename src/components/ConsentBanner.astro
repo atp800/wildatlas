@@ -40,6 +40,7 @@ const categories = [
 <aside class="consent" aria-labelledby="consent-title" data-consent-banner data-expanded hidden>
   <div data-nosnippet>
   <form class="consent-inner" data-consent-form>
+    <div class="consent-top">
     <div class="consent-bar">
       <h2 id="consent-title">Cookies</h2>
       <p class="consent-intro">Choose which optional tracking to allow.</p>
@@ -58,6 +59,8 @@ const categories = [
         <span class="consent-arrow" aria-hidden="true"></span>
       </button>
     </div>
+    <div class="consent-expanded-actions"><ConsentActions noteId="banner-marketing-choice" /></div>
+    </div>
     <div id="consent-details" data-consent-details>
       <div class="consent-categories">
         {categories.map(({ name, key, examples }) => (
@@ -70,7 +73,6 @@ const categories = [
           </section>
         ))}
       </div>
-      <div class="consent-expanded-actions"><ConsentActions noteId="banner-marketing-choice" /></div>
     </div>
   </form>
   </div>
@@ -98,10 +100,17 @@ const categories = [
   [hidden] { display: none; }
 
   .consent-inner {
+    display: flex;
+    flex-direction: column;
     max-width: 80rem;
     margin: 0 auto;
     padding-inline: clamp(0.75rem, 3vw, 2rem);
   }
+
+  .consent-top { display: contents; }
+  .consent-bar { order: 1; }
+  #consent-details { order: 2; }
+  .consent:not([data-expanded]) .consent-expanded-actions { display: none; }
 
   .consent-bar,
   .consent-actions {
@@ -140,6 +149,7 @@ const categories = [
   .consent-categories li + li { margin-top: 0.2rem; }
   .consent-category-option { margin-top: auto; }
   .consent-expanded-actions {
+    order: 3;
     position: sticky;
     bottom: 0;
     background: var(--header-paper);
@@ -158,15 +168,18 @@ const categories = [
       max-height: 45dvh;
       scroll-padding-top: 3rem;
     }
-    .consent-bar {
+    /* Keep the heading and the main buttons together at the top while the options scroll. */
+    .consent-top {
+      display: block;
       position: sticky;
       top: 0;
       z-index: 1;
       background: var(--header-paper);
     }
+    .consent-bar { position: static; }
     .consent-intro { display: none; }
-    /* The options and detailed actions scroll together below the header bar. */
     .consent-expanded-actions { position: static; }
+    .consent-expanded-actions p { display: none; }
   }
 
   @media (max-width: 540px) {

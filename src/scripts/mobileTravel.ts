@@ -117,7 +117,7 @@ async function showTab(next: string) {
     if (link.hash === '#' + tab) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  root.querySelector('h1')!.textContent = tab === 'routes' ? 'Backpacking routes' : wild() ? 'Wildlife map'
+  root.querySelector('h1')!.textContent = tab === 'routes' ? 'Routes' : wild() ? 'Wildlife'
     : tab === 'articles' ? 'Articles' : 'Experiences';
   root.querySelectorAll<HTMLElement>('[data-content]').forEach(el => el.hidden = el.dataset.content !== tab);
   atlas.hidden = tab !== 'routes' && !wild();
