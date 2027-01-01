@@ -72,7 +72,7 @@ export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites
     earth.setAttribute('viewBox', [origin.x, origin.y, width * 100 / scale, height * 100 / verticalScale].join(' '));
     earth.style.setProperty('--unit', String(Math.min(1.7, 15 / scale)));
     const current = selection;
-    const view = { width, height, scale, verticalScale, project: (p: {longitude:number;latitude:number}) => ({ x: x(p.longitude), y: y(p.latitude) }) };
+    const view = { width, height, scale, verticalScale, overview: scale / worldScale() < 2.5, project: (p: {longitude:number;latitude:number}) => ({ x: x(p.longitude), y: y(p.latitude) }) };
     if ('sites' in current) {
       wildlife.render(view,current.sites,current.current);
       return;

@@ -2,11 +2,10 @@ import type { WildlifeSite } from '../data/wildlifeSites';
 import { clusterWildlife } from './wildlifeClusters';
 import { wildlifeLabels, type LabelSite } from './wildlifeLabels';
 import { addWildlifePinSymbol, wildlifePin } from './wildlifeView';
-import { countries } from '../data/wildlifeGeography';
 import { places, worldLabels } from '../data/travel';
 
 type Point = { longitude: number; latitude: number };
-type View = { width: number; height: number; scale: number; verticalScale: number; project: (point: Point) => { x: number; y: number } };
+type View = { width: number; height: number; scale: number; verticalScale: number; overview: boolean; project: (point: Point) => { x: number; y: number } };
 type Marker = { button: HTMLButtonElement; group: WildlifeSite[]; anchor: WildlifeSite; radius: number };
 
 export function mobileWildlifeMap(map: HTMLElement, markers: HTMLElement, onSites: (sites: WildlifeSite[]) => void) {
@@ -46,7 +45,7 @@ export function mobileWildlifeMap(map: HTMLElement, markers: HTMLElement, onSite
     }
     const fragment = document.createDocumentFragment();
     const names = new Set<string>();
-    function label(name: string, longitude: number, latitude: number, kind: 'continent' | 'country' | 'sea') {
+    function label(name: string, longitude: number, latitude: number, kind: 'continent' | 'sea') {
       if (names.has(name)) return;
       const { x, y } = project({ longitude, latitude });
       const w = name.length * (kind === 'continent' ? 6.1 : 5.7) + 5, h = 14;
@@ -62,16 +61,18 @@ export function mobileWildlifeMap(map: HTMLElement, markers: HTMLElement, onSite
       blocked.push(rect);
       names.add(name);
     }
-    if (scale < 3) {
+    // Match the desktop map's continent labels and overview zoom threshold.
+    if (view.overview) {
       for (const p of worldLabels.filter(p => p.style !== 'sea')) label(p.name, p.longitude, p.latitude, 'continent');
       label('Antarctica', 0, -82, 'continent');
+    }
+    if (scale < 3) {
       for (const p of worldLabels.filter(p => p.style === 'sea')) label(p.name, p.longitude, p.latitude, 'sea');
       label('Arctic Ocean', 0, 82, 'sea');
       label('Pacific Ocean', -130, -52, 'sea');
       label('Atlantic Ocean', -30, -50, 'sea');
       label('Indian Ocean', 86, -55, 'sea');
     } else {
-      for (const [name, lon, lat, rank] of countries) if (rank <= 3 || scale >= 8) label(name, lon, lat, 'country');
       for (const p of worldLabels.filter(p => p.style === 'sea')) label(p.name, p.longitude, p.latitude, 'sea');
       for (const p of places.filter(p => p.style?.includes('sea'))) label(p.name, p.longitude, p.latitude, 'sea');
     }
