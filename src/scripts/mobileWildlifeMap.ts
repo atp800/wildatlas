@@ -39,27 +39,53 @@ export function mobileWildlifeMap(map: HTMLElement, markers: HTMLElement, onSite
   function drawGeography() {
     if (!view) return;
     const { width, height, scale, project } = view;
-    const blocked = reserved();
+    type Box = { x: number; y: number; width: number; height: number };
+    const controls: Box[] = reserved();
+    const pins: Box[] = [];
     for (const { anchor, radius } of visible.values()) {
       const { x, y } = project(anchor);
-      blocked.push({ x: x-radius-2, y: y-radius-2, width: 2*radius+4, height: 2*radius+4 });
+      pins.push({ x: x-radius-2, y: y-radius-2, width: 2*radius+4, height: 2*radius+4 });
     }
     const fragment = document.createDocumentFragment();
     const names = new Set<string>();
+    const taken: Box[] = [];
     function label(name: string, longitude: number, latitude: number, kind: 'continent' | 'sea') {
       if (names.has(name)) return;
       const { x, y } = project({ longitude, latitude });
+      // Keep labels whose anchor is on the map, even if they touch an edge.
+      if (x < 0 || y < 0 || x > width || y > height) return;
       const w = name.length * (kind === 'continent' ? 6.1 : 5.7) + 5, h = 14;
-      const rect = { x: x-w/2, y: y-h/2, width: w, height: h };
-      if (rect.x < 3 || rect.y < 3 || rect.x+w > width-3 || rect.y+h > height-3 ||
-        blocked.some(b => rect.x < b.x+b.width && rect.x+w > b.x && rect.y < b.y+b.height && rect.y+h > b.y)) return;
+      if (width < w + 6 || height < h + 6) return;
+      const rectAt = (cx: number, cy: number) => ({ x: cx-w/2, y: cy-h/2, width: w, height: h });
+      const inside = (rect: Box) =>
+        rect.x >= 3 && rect.y >= 3 && rect.x+w <= width-3 && rect.y+h <= height-3;
+      const overlaps = (rect: Box, list: Box[]) =>
+        list.some(b => rect.x < b.x+b.width && rect.x+w > b.x && rect.y < b.y+b.height && rect.y+h > b.y);
+      const clampX = (cx: number) => Math.min(Math.max(cx, w/2 + 3), width - w/2 - 3);
+      const clampY = (cy: number) => Math.min(Math.max(cy, h/2 + 3), height - h/2 - 3);
+      const baseX = clampX(x), baseY = clampY(y);
+      // Prefer a spot clear of pins, controls and other names.
+      let at: [number, number] | undefined;
+      for (const [dx, dy] of [[0,0], [0,-18], [0,18], [-30,0], [30,0], [-30,-18], [30,-18], [-30,18], [30,18], [-50,0], [50,0], [-50,-18], [50,-18], [-50,18], [50,18]]) {
+        const rect = rectAt(baseX + dx, baseY + dy);
+        if (inside(rect) && !overlaps(rect, controls) && !overlaps(rect, taken) && !overlaps(rect, pins)) {
+          at = [baseX + dx, baseY + dy];
+          break;
+        }
+      }
+      // If pins crowd the anchor, still show the name above them while it is on the map.
+      if (!at) {
+        const rect = rectAt(baseX, baseY);
+        if (!inside(rect) || overlaps(rect, controls) || overlaps(rect, taken)) return;
+        at = [baseX, baseY];
+      }
       const span = document.createElement('span');
       span.className = 'geo-label ' + kind;
       span.textContent = name;
-      span.style.left = x + 'px';
-      span.style.top = y + 'px';
+      span.style.left = at[0] + 'px';
+      span.style.top = at[1] + 'px';
       fragment.append(span);
-      blocked.push(rect);
+      taken.push(rectAt(at[0], at[1]));
       names.add(name);
     }
     // Keep continent and ocean labels at every zoom level.

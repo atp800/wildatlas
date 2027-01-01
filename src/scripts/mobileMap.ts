@@ -102,14 +102,33 @@ export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites
     }
     // Show continent and ocean names at every zoom level.
     const named = new Set<string>();
+    const geoBoxes: { x: number; y: number; w: number }[] = [];
+    let geoHtml = '';
     function geo(name: string, longitude: number, latitude: number, kind: 'continent' | 'sea') {
       if (named.has(name)) return;
       const { x, y } = current.project({ longitude, latitude });
-      const m = Math.max(18, name.length * (kind === 'continent' ? 3.6 : 3.3) + 6);
-      if (!free(x, y, m, 10)) return;
-      taken.push([x, y, m, 10]);
+      if (x < 0 || y < 0 || x > mapWidth || y > mapHeight) return;
+      const w = Math.max(18, name.length * (kind === 'continent' ? 3.6 : 3.3) + 6);
+      if (mapWidth < w + 6 || mapHeight < 24) return;
+      const fits = (cx: number, cy: number) => {
+        if (cx - w/2 < 3 || cx + w/2 > mapWidth - 3 || cy < 10 || cy > mapHeight - 10) return false;
+        if (cx + w/2 > mapWidth - 55 && (cy < 135 || cy > mapHeight - 53)) return false;
+        return !geoBoxes.some(b => Math.abs(cx - b.x) < (w + b.w) / 2 && Math.abs(cy - b.y) < 20);
+      };
+      const bx = Math.min(Math.max(x, w/2 + 3), mapWidth - w/2 - 3);
+      const by = Math.min(Math.max(y, 10), mapHeight - 10);
+      let at: [number, number] | undefined;
+      for (const [dx, dy] of [[0,0], [0,-18], [0,18], [-30,0], [30,0], [-30,-18], [30,-18], [-30,18], [30,18], [-50,0], [50,0], [-50,-18], [50,-18], [-50,18], [50,18]]) {
+        if (fits(bx + dx, by + dy)) {
+          at = [bx + dx, by + dy];
+          break;
+        }
+      }
+      if (!at) return;
+      geoBoxes.push({ x: at[0], y: at[1], w });
+      taken.push([at[0], at[1], w, 10]);
       named.add(name);
-      html += `<span aria-hidden="true" class="geo-label ${kind}" style="${position(x, y)}">${esc(name)}</span>`;
+      geoHtml += `<span aria-hidden="true" class="geo-label ${kind}" style="${position(at[0], at[1])}">${esc(name)}</span>`;
     }
     for (const place of worldLabels.filter(p => p.style !== 'sea'))
       geo(place.name, place.longitude, place.latitude, 'continent');
@@ -122,7 +141,7 @@ export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites
       const at = current.project(place);
       label(at.x, at.y, place.name, false, true);
     }
-    markers.innerHTML = html;
+    markers.innerHTML = html + geoHtml;
   }
 
   function fit(overview = false, keepZoom = false) {
@@ -194,6 +213,7 @@ export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites
         ? 'route' in selection && selection.route === value.route
         : 'sites' in selection && !!value.current && value.current.name === selection.current?.name);
       selection = value;
+      if ('route' in value) wildlife.clear();
       line.setAttribute('d', 'route' in value ? routePath(value.route.points) : '');
       fit(false, keepZoom);
     },

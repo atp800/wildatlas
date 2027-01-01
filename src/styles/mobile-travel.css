@@ -31,6 +31,7 @@
   .mobile-travel :is(button,a):active { opacity: .72; }
   .mobile-travel :focus-visible { outline: 2px solid var(--highlight); outline-offset: -2px; }
   .mobile-travel svg { display: block; flex: none; }
+  .mobile-travel .country-flag { width: 22px; height: 15px; border-radius: 2px; }
   .mobile-travel img { display: block; border-radius: 0; object-fit: cover; }
   .mobile-travel small { display: block; color: var(--secondary); font-size: 13px; }
   .mobile-travel strong { font-weight: 600; }
@@ -104,7 +105,8 @@
   }
   .mobile-travel .geo-label.continent { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
   .mobile-travel .geo-label.sea { font: italic 12px Georgia, serif; color: #b9e3e1; }
-  .mobile-travel .compact-previews { z-index: 1; }
+  .mobile-travel .compact-geography { z-index: 1; }
+  .mobile-travel .compact-previews { z-index: 2; }
   .mobile-travel .compact-previews .wildlife-map-label { box-sizing: border-box; }
   .mobile-travel .label {
     position: absolute; transform: translate(-50%,-50%); font: 600 12px var(--body-font);

@@ -1,3 +1,4 @@
+import { countryFlag } from '../data/flags';
 import { travelIcons } from '../data/travelIcons';
 import type { RouteNode } from '../data/travel';
 import type { WildlifeSite } from '../data/wildlifeSites';
@@ -30,8 +31,10 @@ export function routeCaption({ level, points }: RouteNode) {
     + (points.length > 1 ? ' · ' + points[0].name + ' to ' + points.at(-1)!.name : '');
 }
 
-export const levelIcon = ({ level }: RouteNode) =>
-  icon(level === 'international' ? 'reset' : level === 'national' ? 'flag' : 'route');
+export const levelIcon = (route: RouteNode) =>
+  route.level === 'international' ? icon('reset')
+    : route.level === 'national' ? countryFlag(route.country) || icon('flag')
+    : icon('route');
 
 export const infoButton = (title: string) => button('information', icon('info', 22), 'info-circle', 'Information about ' + title);
 export const photo = (site: WildlifeSite, size: 'card' | 'details' | 'pin' = 'card') =>
