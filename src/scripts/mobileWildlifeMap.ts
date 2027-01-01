@@ -62,19 +62,12 @@ export function mobileWildlifeMap(map: HTMLElement, markers: HTMLElement, onSite
       blocked.push(rect);
       names.add(name);
     }
-    // Match the desktop map's continent labels and overview zoom threshold.
-    if (view.overview) {
-      for (const p of worldLabels.filter(p => p.style !== 'sea')) label(p.name, p.longitude, p.latitude, 'continent');
-      label('Antarctica', 0, -82, 'continent');
-    }
-    if (scale < 3) {
-      for (const p of worldLabels.filter(p => p.style === 'sea')) label(p.name, p.longitude, p.latitude, 'sea');
-      label('Arctic Ocean', 0, 82, 'sea');
-      label('Pacific Ocean', -130, -52, 'sea');
-      label('Atlantic Ocean', -30, -50, 'sea');
-      label('Indian Ocean', 86, -55, 'sea');
-    } else {
-      for (const p of worldLabels.filter(p => p.style === 'sea')) label(p.name, p.longitude, p.latitude, 'sea');
+    // Keep continent and ocean labels at every zoom level.
+    for (const p of worldLabels.filter(p => p.style !== 'sea')) label(p.name, p.longitude, p.latitude, 'continent');
+    label('Antarctica', 0, -82, 'continent');
+    for (const p of worldLabels.filter(p => p.style === 'sea')) label(p.name, p.longitude, p.latitude, 'sea');
+    label('Arctic Ocean', 0, 82, 'sea');
+    if (scale >= 3) {
       for (const p of places.filter(p => p.style?.includes('sea'))) label(p.name, p.longitude, p.latitude, 'sea');
     }
     geography.replaceChildren(fragment);

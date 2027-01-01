@@ -185,8 +185,7 @@
 .map-pin:is([aria-pressed=true], .selected, :hover) { outline: 1px solid var(--gold); outline-offset: 5px; z-index: 1; }
 .map-pin:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 .travel-map:not(.local) .local-label,
-.travel-map.on-route .route .region,
-.travel-map:not(.overview) .world-label { display: none; }
+.travel-map.on-route .route .region { display: none; }
 .travel-map .route .region { width: 36px; height: 36px; outline: 1px solid var(--gold); outline-offset: 4px; }
 .route .region span { left: auto; top: calc(100% + 12px); }
 .world-label { pointer-events: none; text-align: center; text-shadow: 0 1px 4px #102925; }
@@ -436,7 +435,6 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   .map-pin span { font-size: 11px; }
   .travel-map .map-pin { width: 22px; height: 22px; }
   .travel-map.local .wildlife .map-pin:has(img) { width: 35px; height: 35px; }
-  .world-label { display: none; }
   .travel-map .wildlife .map-pin { width: 23px; height: 23px; }
   .travel-map .route .region { width: 29px; height: 29px; }
   .route .region span { right: -13px; }

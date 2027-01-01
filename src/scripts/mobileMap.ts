@@ -1,4 +1,4 @@
-import { places, project, routePath, type RouteNode } from '../data/travel';
+import { places, project, routePath, worldLabels, type RouteNode } from '../data/travel';
 import type { WildlifeSite } from '../data/wildlifeSites';
 import { atlasCoast } from './atlasCoast';
 import {
@@ -100,6 +100,23 @@ export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites
         break;
       }
     }
+    // Show continent and ocean names at every zoom level.
+    const named = new Set<string>();
+    function geo(name: string, longitude: number, latitude: number, kind: 'continent' | 'sea') {
+      if (named.has(name)) return;
+      const { x, y } = current.project({ longitude, latitude });
+      const m = Math.max(18, name.length * (kind === 'continent' ? 3.6 : 3.3) + 6);
+      if (!free(x, y, m, 10)) return;
+      taken.push([x, y, m, 10]);
+      named.add(name);
+      html += `<span aria-hidden="true" class="geo-label ${kind}" style="${position(x, y)}">${esc(name)}</span>`;
+    }
+    for (const place of worldLabels.filter(p => p.style !== 'sea'))
+      geo(place.name, place.longitude, place.latitude, 'continent');
+    geo('Antarctica', 0, -82, 'continent');
+    for (const place of worldLabels.filter(p => p.style === 'sea'))
+      geo(place.name, place.longitude, place.latitude, 'sea');
+    geo('Arctic Ocean', 0, 82, 'sea');
     labels.forEach(args => label(...args));
     for (const place of places.filter(p => p.style?.includes('sea'))) {
       const at = current.project(place);
