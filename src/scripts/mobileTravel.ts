@@ -60,7 +60,8 @@ function routeSummary() {
   const description = point ? (country()?.description || point.detail || route.title).split('. ')[0] : routeCaption(route);
   const actions = point ? '<div class="actions">' + button('prev', icon('back'), 'square', 'Previous stop')
     + (country() ? cta('country', 'Explore route') : cta('information', 'View stop'))
-    + button('next', arrow, 'square', 'Next stop') + '</div>' + row('overview', 'Back to ' + route.title)
+    + button('next', arrow, 'square', 'Next stop') + '</div>'
+    + (route.level === 'international' ? '' : row('overview', 'Back to ' + route.title))
     : cta('itinerary', 'View itinerary');
   // Show a country's regional routes at the international level too, and a way
   // back up to the national route when viewing one of its regional routes.
@@ -72,7 +73,8 @@ function routeSummary() {
   const parentLink = parent
     ? '<div class="route-links"><div class="kicker">National route</div>' + row('route:' + parent.id,
       parent.title, count(parent.points.length, 'stop'), levelIcon(parent)) + '</div>' : '';
-  const international = route.level === 'national' ? byId.get(route.parent!) : undefined;
+  const international = route.level === 'national' ? byId.get(route.parent!)
+    : route.level === 'international' && point ? route : undefined;
   const internationalLink = international
     ? '<div class="route-links"><div class="kicker">International route</div>' + row('route:' + international.id,
       international.title, count(international.points.length, 'country'), levelIcon(international)) + '</div>' : '';
