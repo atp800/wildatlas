@@ -1,4 +1,5 @@
 import { experiences, routes, routeTree, type RouteNode } from '../data/travel';
+import { countryFlag } from '../data/flags';
 import type { WildlifeSite } from '../data/wildlifeSites';
 import { loadWildlife } from './loadWildlife';
 import { loadStops, stopSummary } from './routeProfile';
@@ -51,9 +52,15 @@ function modal(title: string, body: string) {
 function routeSummary() {
   const point = route.points[stop];
   const title = point?.name ?? route.title;
+  const countryKey = route.level === 'national' && !point ? route.country
+    : route.level === 'international' && point ? country()?.country ?? point.name : undefined;
+  const flag = countryKey ? countryFlag(countryKey) : '';
+  const titleText = flag
+    ? '<span class="heading-with-flag">' + flag + '<span>' + esc(title) + '</span></span>'
+    : esc(title);
   const titleHtml = world && !point
     ? '<button type="button" class="title-link" data-action="snap">' + esc(title) + '</button>'
-    : esc(title);
+    : titleText;
   const label = point ? (route.level === 'international' ? 'Country ' : 'Stop ') + (stop + 1)
     + ' of ' + route.points.length + ' · ' + route.title
     : route.level === 'international' ? 'Featured route' : route.level + ' route';
@@ -252,7 +259,14 @@ function browseAnimals() {
 }
 sheet.onscroll = () => { if (tree && panel.contains(tree)) treeScroll = sheet.scrollTop; };
 
-function showRouteInfo(r: RouteNode) { modal(r.title, routeProfile(r)); }
+function showRouteInfo(r: RouteNode) {
+  modal(r.title, routeProfile(r));
+  if (r.level === 'national') {
+    const flag = countryFlag(r.country);
+    if (flag) sheet.querySelector('h2')!.innerHTML = '<span class="heading-with-flag">' + flag
+      + '<span>' + esc(r.title) + '</span></span>';
+  }
+}
 
 async function information() {
   if (stop < 0 || country()) return showRouteInfo(country() ?? route);

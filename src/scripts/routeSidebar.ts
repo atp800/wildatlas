@@ -1,4 +1,5 @@
 import type { RouteNode } from '../data/travel';
+import { countryFlag } from '../data/flags';
 import { countLabel, icon } from './wildlifeSidebar';
 
 // International rows are server-rendered by RouteList.astro.
@@ -23,6 +24,8 @@ export function createRouteNode(route: RouteNode) {
     select.className = 'route-select';
     select.dataset.route = route.id;
     select.setAttribute('aria-pressed', 'false');
+    const flag = countryFlag(route.country);
+    if (flag) select.insertAdjacentHTML('beforeend', flag);
     select.append(name, stops);
 
     const open = document.createElement('button');

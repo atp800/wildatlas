@@ -15,6 +15,7 @@ import { esc } from './mobileTravelView';
 import { createTransferGroup } from './transferView';
 import { openRouteProfile, openStopProfile, stopSummary } from './routeProfile';
 import { routes, stopId, stopPlaces, percentPosition, routePath, type RouteNode } from '../data/travel';
+import { countryFlag } from '../data/flags';
 import type { WildlifeSite } from '../data/wildlifeSites';
 
 const layout = document.querySelector<HTMLElement>('.travel-layout')!;
@@ -714,6 +715,10 @@ function renderRouteStops(route: RouteNode) {
   if (content.dataset.route === route.id) return;
   content.dataset.route = route.id;
   routeHeading.textContent = route.title;
+  if (route.level === 'national') {
+    const flag = countryFlag(route.country);
+    if (flag) routeHeading.insertAdjacentHTML('afterbegin', flag);
+  }
   const info = routeStops.querySelector<HTMLButtonElement>('[data-route-heading-info]')!;
   info.dataset.routeInfo = route.id;
   info.setAttribute('aria-label', 'Information about ' + route.title);

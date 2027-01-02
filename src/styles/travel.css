@@ -556,6 +556,13 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   font-size: 14px;
 }
 .filter-trigger span:empty { display: none; }
+.travel-layout .country-flag { width: 22px; height: 15px; border-radius: 2px; flex: none; }
+.travel-layout .inline-flag { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 4px; }
+.travel-layout .inline-flag .country-flag { width: 18px; height: 12px; }
+.route-profile-dialog .dialog-heading h2 .inline-flag { margin-left: 8px; }
+.route-profile-dialog .dialog-heading h2 .country-flag { width: 26px; height: 18px; }
+.route-workspace-heading h2 { display: flex; align-items: center; gap: 8px; }
+.route-workspace-heading h2 .country-flag { width: 26px; height: 18px; }
 .travel-layout :is(.wildlife-search, .route-search):is(:focus, :focus-visible) {
   border-color: var(--highlight); outline: 2px solid var(--highlight); outline-offset: -2px;
 }

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from './TravelIcon.astro';
 import { experiences, project, routes, routePath, type RouteNode } from '../data/travel';
+import { countryFlag } from '../data/flags';
 import { internationalInfo, nationalInfo, regionalInfo } from '../data/routeInfo';
 import coastline from '../assets/travel/world-overview.svg?url';
 
@@ -99,12 +100,12 @@ const expense = '£'.repeat(facts.expense[0]) + '–' + '£'.repeat(facts.expens
       <footer class="route-profile-advice">
         <p>Wild Atlas provides general planning information. Local conditions, laws and health advice can change. For the most up-to-date information, check UK government travel advice before booking and again before departure.</p>
         <ul>
-          {adviceRoutes.map(country => <li><a href={'https://www.gov.uk/foreign-travel-advice/' + country.slug}>{country.title} travel advice on GOV.UK</a></li>)}
+          {adviceRoutes.map(country => <li><a href={'https://www.gov.uk/foreign-travel-advice/' + country.slug}>{country.title} <span class="inline-flag" set:html={countryFlag(country.title)} /> travel advice on GOV.UK</a></li>)}
         </ul>
       </footer>
     )}
     {parentRoute && route.level === 'regional' && (
-      <button class="route-info-action" data-route-info={parentRoute.id}>View {parentRoute.title} travel information</button>
+      <button class="route-info-action" data-route-info={parentRoute.id}>View {parentRoute.title} <span class="inline-flag" set:html={countryFlag(parentRoute.title)} /> travel information</button>
     )}
   </article>
 </template>

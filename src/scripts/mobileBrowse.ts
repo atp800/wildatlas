@@ -1,4 +1,5 @@
 import { months, routes, routeTree, type RouteNode } from '../data/travel';
+import { countryFlag } from '../data/flags';
 import type { WildlifeSite } from '../data/wildlifeSites';
 import { wildlifeSymbolHref } from '../data/wildlifeSymbols';
 import { groupAnimalsByType } from './wildlifeSidebar';
@@ -74,7 +75,8 @@ const counter = (text: string) => '<small>' + text + '</small>' + icon('chevron'
 export function routeBrowser(open: string) {
   function branch(r: RouteNode): string {
     const national = r.level === 'national';
-    const title = '<strong>' + esc(r.title) + '</strong><small>' + count(r.points.length, 'stop') + '</small>';
+    const flag = national ? countryFlag(r.country) || icon('flag') : '';
+    const title = flag + '<strong>' + esc(r.title) + '</strong><small>' + count(r.points.length, 'stop') + '</small>';
     // Match the desktop sidebar: the route name focuses its country stop on the
     // parent route, while the arrow opens the country route itself.
     const actions = national ? button('focus:' + r.id, title, 'branch')

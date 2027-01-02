@@ -136,6 +136,8 @@
   .mobile-travel .info p { font-size: 14px; }
   .mobile-travel .title-line { gap: 5px; }
   .mobile-travel .title-line h2 { min-width: 0; }
+  .mobile-travel .heading-with-flag { display: inline-flex; align-items: center; gap: 8px; }
+  .mobile-travel .heading-with-flag .country-flag { width: 26px; height: 18px; border-radius: 2px; flex: none; }
   .mobile-travel .title-link {
     font: inherit; color: inherit; padding: 0; text-align: left; background: none; cursor: pointer;
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;

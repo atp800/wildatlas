@@ -1,4 +1,5 @@
 import type { RouteNode } from '../data/travel';
+import { countryFlag } from '../data/flags';
 import type { Expense } from '../data/routeInfo';
 
 interface StopData {
@@ -59,7 +60,12 @@ function showProfile(dialog: HTMLDialogElement, title: string, profile: Node, po
 
 export function openRouteProfile(dialog: HTMLDialogElement, route: RouteNode, position?: ProfilePosition) {
   const template = dialog.querySelector<HTMLTemplateElement>('[data-route-profile="' + route.id + '"]');
-  if (template) showProfile(dialog, route.title, template.content.cloneNode(true), position);
+  if (!template) return;
+  showProfile(dialog, route.title, template.content.cloneNode(true), position);
+  if (route.level === 'national') {
+    const heading = dialog.querySelector('h2')!;
+    heading.insertAdjacentHTML('beforeend', ' <span class="inline-flag">' + countryFlag(route.country) + '</span>');
+  }
 }
 
 export async function openStopProfile(dialog: HTMLDialogElement, name: string, position?: ProfilePosition) {
