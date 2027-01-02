@@ -29,6 +29,7 @@ let tree: HTMLElement | undefined;
 let treeScroll = 0;
 let openRoute = '';
 let revision = 0;
+const tabScroll: Record<string, number> = {};
 const wild = () => tab === 'wildlife';
 const filters = () => wild() ? wildlifeFilters : routeFilters;
 const siteById = (id: string) => sites.find(s => s.point === id)!;
@@ -142,8 +143,10 @@ async function showTab(next: string) {
   const token = ++revision;
   sheet.close();
   map.shrink();
-  tab = next;
-  window.scrollTo(0, 0);
+  if (tab !== next) {
+    tabScroll[tab] = window.scrollY;
+    tab = next;
+  }
   for (const link of tabs) {
     if (link.hash === '#' + tab) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -152,7 +155,10 @@ async function showTab(next: string) {
     : tab === 'articles' ? 'Articles' : 'Experiences';
   root.querySelectorAll<HTMLElement>('[data-content]').forEach(el => el.hidden = el.dataset.content !== tab);
   atlas.hidden = tab !== 'routes' && !wild();
-  if (atlas.hidden) return;
+  if (atlas.hidden) {
+    window.scrollTo(0, tabScroll[tab] ?? 0);
+    return;
+  }
   atlas.classList.toggle('wild', wild());
   search.disabled = filter.disabled = false;
   if (wild() && !sites.length) {
@@ -171,6 +177,7 @@ async function showTab(next: string) {
     search.disabled = filter.disabled = false;
   }
   renderMap();
+  window.scrollTo(0, tabScroll[tab] ?? 0);
 }
 
 function followHash() {
@@ -182,6 +189,7 @@ function selectRoute(next: RouteNode, index = -1) {
   route = next;
   stop = index;
   world = false;
+  tabScroll.routes = 0;
   if (tab !== 'routes') history.pushState(null, '', '#routes');
   void showTab('routes');
 }
@@ -196,6 +204,7 @@ function selectStop(i: number) {
 function selectSite(next: WildlifeSite) {
   if (!matchesSite(next, wildlifeFilters)) clear(wildlifeFilters);
   site = next;
+  tabScroll.wildlife = 0;
   if (tab !== 'wildlife') history.pushState(null, '', '#wildlife');
   void showTab('wildlife');
 }

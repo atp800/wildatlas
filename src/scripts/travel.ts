@@ -19,6 +19,8 @@ import { countryFlag } from '../data/flags';
 import type { WildlifeSite } from '../data/wildlifeSites';
 
 const layout = document.querySelector<HTMLElement>('.travel-layout')!;
+const sidebar = layout.querySelector<HTMLElement>('.travel-sidebar')!;
+const sectionScroll = new Map<string, number>();
 const map = layout.querySelector<HTMLElement>('.travel-map')!;
 const slot = layout.querySelector<HTMLElement>('.map-slot')!;
 const plane = map.querySelector<HTMLElement>('.map-plane')!;
@@ -94,6 +96,20 @@ let currentStop = 0;
 let fitRoute = false;
 const routeSizes: StopSizes = new Map();
 
+interface AtlasView {
+  camera: { lon: number; lat: number; zoom: number };
+  point: string;
+}
+interface RouteAtlasView extends AtlasView {
+  trailId: string;
+  expandedRoute: string | undefined;
+  minimised: boolean;
+  stopsHidden: boolean;
+  browserHidden: boolean;
+}
+let routeAtlasView: RouteAtlasView | undefined;
+let wildlifeAtlasView: AtlasView | undefined;
+
 const atlasTab = (next: typeof mode) => (next === 'wildlife' ? 'wildlife' : 'routes');
 const atlasMode = (tab: string): typeof mode => (tab === 'wildlife' ? 'wildlife' : 'route');
 function activeSection() {
@@ -101,6 +117,8 @@ function activeSection() {
 }
 
 function showSection(section: string) {
+  const previous = activeSection();
+  if (previous && previous !== section) sectionScroll.set(previous, sidebar.scrollTop);
   const activeControls = new Set<string>();
   for (const tab of tabs) {
     const active = tab.dataset.tab === section;
@@ -111,6 +129,7 @@ function showSection(section: string) {
   for (const panel of layout.querySelectorAll<HTMLElement>('.travel-panel')) {
     panel.hidden = !activeControls.has(panel.id);
   }
+  if (previous && previous !== section) sidebar.scrollTop = sectionScroll.get(section) ?? 0;
 }
 
 function selectPoint(point: string) {
@@ -438,6 +457,45 @@ function applyFilters(reset = true) {
   renderWildlifeSearch();
 }
 
+function captureAtlasView(): AtlasView {
+  return { camera: mapController.getCamera(), point: selectedPoint };
+}
+
+function captureRouteAtlasView(): RouteAtlasView {
+  return {
+    ...captureAtlasView(),
+    trailId: trail?.dataset.trail ?? '',
+    expandedRoute,
+    minimised: routeCard.classList.contains('minimised'),
+    stopsHidden: routeStops.hidden,
+    browserHidden: routeBrowser.hidden,
+  };
+}
+
+function restoreRouteAtlasView(view: RouteAtlasView) {
+  mapController.cancel();
+  fitRoute = false;
+  setRoute(view.trailId || undefined);
+  expandedRoute = view.expandedRoute;
+  syncRouteTrees();
+  routeStops.hidden = view.stopsHidden;
+  routeBrowser.hidden = view.browserHidden;
+  minimiseRouteCard(view.minimised);
+  mapController.setCamera(view.camera);
+  selectPoint(view.point);
+  refreshEmptyState();
+  draw();
+}
+
+function restoreWildlifeAtlasView(view: AtlasView) {
+  mapController.cancel();
+  fitRoute = false;
+  mapController.setCamera(view.camera);
+  selectPoint(view.point);
+  refreshEmptyState();
+  draw();
+}
+
 async function showMode(next: typeof mode) {
   const request = ++modeRequest;
   if (next === 'wildlife' && !sites.size) {
@@ -454,6 +512,9 @@ async function showMode(next: typeof mode) {
     }
   }
   mapStatus.textContent = '';
+  if (mode === next) return true;
+  if (mode === 'route') routeAtlasView = captureRouteAtlasView();
+  else wildlifeAtlasView = captureAtlasView();
   mode = next;
   for (const layer of layout.querySelectorAll<HTMLElement>('[data-layer]')) {
     layer.hidden = layer.dataset.layer !== mode;
@@ -461,10 +522,16 @@ async function showMode(next: typeof mode) {
   for (const button of map.querySelectorAll('[data-mode]')) {
     button.setAttribute('aria-pressed', String(button.getAttribute('data-mode') === mode));
   }
+  map.classList.toggle('on-route', mode === 'route' && !!trail);
   const section = activeSection();
   if (section === 'routes' || section === 'wildlife') showSection(atlasTab(mode));
-  if (next === 'wildlife') applyFilters();
-  else resetView();
+  if (next === 'wildlife') {
+    if (wildlifeAtlasView) restoreWildlifeAtlasView(wildlifeAtlasView);
+    else applyFilters();
+  } else {
+    if (routeAtlasView) restoreRouteAtlasView(routeAtlasView);
+    else resetView();
+  }
   return true;
 }
 
@@ -475,7 +542,7 @@ let gestureScaleRatio = 1;
 const mapController = createMapController({
   fitScale: (width, height, stretch) => Math.min((width - 24) / 360, (height - 100) / (180 * stretch)),
   stretch: () => stretch,
-  originY: ({ height, scale }) => height * (trail ? .5 : scale >= LOCAL_MAP_SCALE ? .4 : .47),
+  originY: ({ height, scale }) => height * (mode === 'route' && trail ? .5 : scale >= LOCAL_MAP_SCALE ? .4 : .47),
   onRender: frame => renderMapFrame(frame),
   onSettle: frame => settleMapFrame(frame),
   onReachedMinZoom: () => resetView(),
@@ -978,7 +1045,7 @@ function renderMapFrame(frame: MapFrame) {
   plane.style.transform = `translate(${left}px, ${top}px) scale(${ratio})`;
   map.classList.toggle('local', scale >= LOCAL_MAP_SCALE);
   map.classList.toggle('overview', frame.overview);
-  showCoast(shouldShowDetailedCoast(frame, !!trail));
+  showCoast(shouldShowDetailedCoast(frame, mode === 'route' && !!trail));
   if (moving) {
     pauseRouteDots(true);
     if (fitRoute) fitRoute = false;
@@ -990,7 +1057,7 @@ function settleMapFrame(frame: MapFrame) {
   const needsGroups = mode === 'wildlife' && pinScale !== frame.scale;
   if (needsGroups) updatePins(frame);
   cullPins(frame);
-  if (trail) arrangeStops(stops, frame.scale, frame.verticalScale,
+  if (mode === 'route' && trail) arrangeStops(stops, frame.scale, frame.verticalScale,
     { lon: frame.lon, lat: frame.lat }, frame.width, frame.height, routeSizes);
   pauseRouteDots(mapController.isPointerDown);
   drawWildlifeLabels(frame);
@@ -1002,7 +1069,7 @@ function draw() {
   if (!width || !height) return;
   if (width !== mapController.frame.width || height !== mapController.frame.height) routeSizes.clear();
   mapController.setViewport(width, height);
-  if (fitRoute) frameRoute(width, height);
+  if (fitRoute && mode === 'route') frameRoute(width, height);
   mapController.settleNow();
 }
 
@@ -1012,9 +1079,11 @@ function refreshEmptyState() {
 
 function resetView(keepRouteExpansion = false) {
   mapController.cancel();
-  if (mode === 'route' && !keepRouteExpansion) expandedRoute = undefined;
-  if (trail) setRoute();
-  else if (mode === 'route') syncRouteTrees();
+  if (mode === 'route') {
+    if (!keepRouteExpansion) expandedRoute = undefined;
+    if (trail) setRoute();
+    else syncRouteTrees();
+  }
   refreshEmptyState();
   mapController.setCamera({ lon: 0, lat: 0, zoom: 1 });
   selectPoint(mode === 'route' ? 'overview' : matchedPoints.has(selectedPoint) ? selectedPoint : '');
