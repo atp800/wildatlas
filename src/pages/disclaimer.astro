@@ -1,0 +1,48 @@
+---
+import BackLink from '../components/BackLink.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title="Disclaimer | Wild Atlas"
+      description="Important information about using Wild Atlas content and services."
+    />
+  </head>
+  <body>
+    <Nav />
+    <main class="disclaimer">
+      <div class="page-back"><BackLink /></div>
+      <h1>Disclaimer</h1>
+      <p>Just a quick disclaimer – Wild Atlas is designed to be a useful source of information, not a substitute for professional advice. Whilst I do my best to make sure everything is accurate, I can’t 100% guarantee anything.</p>
+      <p>Please double check anything important, check local conditions and guidance, and use your own judgement before travelling, booking experiences or undertaking activities. You do so at your own risk.</p>
+      <p>To the extent permitted by law, Wild Atlas accepts no liability for losses or injuries arising from reliance on this information.</p>
+      <p>If you do find any issues with my site - whether they be related to content, copyright, company policies sales practices, or anything, just let me know. It’s almost certainly just a result of accident or ignorance, and I’ll be more than happy to fix it.</p>
+      <p>Please don’t sue me :(</p>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .disclaimer {
+    max-width: 52rem;
+    padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem);
+    color: var(--text, #23302a);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1 {
+    font-family: var(--display-font);
+    line-height: 1.1;
+    color: var(--heading, #23302a);
+    font-size: clamp(2rem, 5vw, 3.35rem);
+    margin: 0 0 1.1rem;
+  }
+  .page-back { margin-bottom: 0.75rem; }
+  p { margin: 0 0 0.75rem; }
+</style>

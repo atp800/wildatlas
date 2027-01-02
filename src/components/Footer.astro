@@ -23,11 +23,18 @@ const today = new Date();
 			font-size: 0.95rem;
 			text-align: center;
 		}
+		.footer-row {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			align-items: center;
+			gap: 0.5rem 1rem;
+			margin-top: 0.5rem;
+		}
 		.social-links {
 			display: flex;
 			justify-content: center;
 			gap: 0.5rem;
-			margin-top: 0.5rem;
 		}
 		.social-links a {
 			display: inline-flex;
@@ -43,15 +50,12 @@ const today = new Date();
 			color: var(--muted, #777);
 		}
 		.theme-toggle {
-			position: absolute;
-			right: 1rem;
-			top: 50%;
-			transform: translateY(-50%);
 			display: inline-flex;
 			align-items: center;
 			gap: 0.6rem;
-			min-height: 44px;
-			padding: 0.5rem 0.75rem;
+			height: 40px;
+			box-sizing: border-box;
+			padding: 0 0.75rem;
 			border: 1px solid var(--border, #ccc);
 			border-radius: 2rem;
 			background: transparent;
@@ -108,11 +112,12 @@ const today = new Date();
 		@media (max-width: 1100px) {
 			footer { padding: 1rem 6rem; font-size: 0.9rem; }
 			.social-links svg { width: 36px; height: 36px; }
+			.theme-toggle { height: 36px; padding-inline: 0.6rem; font-size: 0.9rem; }
 		}
 		@media (max-width: 900px) {
 			footer { padding: 1rem; font-size: 0.85rem; }
 			.social-links svg { width: 32px; height: 32px; }
-			.theme-toggle { position: static; transform: none; display: flex; margin: 0.5rem 0 0 auto; width: max-content; }
+			.theme-toggle { height: 32px; padding-inline: 0.5rem; gap: 0.4rem; font-size: 0.85rem; }
 		}
 	</style>
 
@@ -127,9 +132,11 @@ const today = new Date();
 			<li><span role="link" aria-disabled="true">Delivery and returns</span></li>
 			<li><span role="link" aria-disabled="true">Contact</span></li>
 			<li><span role="link" aria-disabled="true">About</span></li>
+			<li><a href="/disclaimer/" aria-current={Astro.url.pathname.replace(/\/+$/, '') === '/disclaimer' ? 'page' : undefined}>Disclaimer</a></li>
 			<li><a href="/surf-goat/" aria-current={Astro.url.pathname.replace(/\/+$/, '') === '/surf-goat' ? 'page' : undefined}>Surf Goat!</a></li>
 		</ul>
 	</nav>
+	<div class="footer-row">
 	<div class="social-links">
 		<a href="https://www.instagram.com/andreas.panay/" target="_blank">
 			<span class="sr-only">Instagram</span>
@@ -162,6 +169,7 @@ const today = new Date();
 	<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>
 		<span>Dark mode</span><span class="theme-track" aria-hidden="true"></span>
 	</button>
+	</div>
 </footer>
 <ConsentBanner />
 
