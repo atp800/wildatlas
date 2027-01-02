@@ -6,6 +6,17 @@ not a live feed or a certification of every claim.
 
 ## What changed
 
+- Reviewed the 55 remaining New Zealand listings and edited 50. Moved 19
+  pins within their existing regional search areas. The coastline check
+  flags 11 of these as offshore or unresolved. The register includes local
+  maps for South Bay marina, the Tiritiri Matangi and Matiu / Somes wharves,
+  and the north end of Kāpiti Island.
+- Revised six peak windows and added year-round regional records for
+  dusky dolphins in the Marlborough Sounds. Cleared three encounter ratings
+  for Akaroa Hector’s dolphins, Arthur’s Pass kea and Tiritiri Matangi
+  wētāpunga. The sources establish presence but leave visitor odds uncertain.
+  Updated 32 ethics notes, including marine mammal viewing in the Bay of
+  Islands and precautions around resting seals and sea lions.
 - Reviewed 56 Costa Rica and 13 Singapore listings. Edited 50 entries,
   moved 14 pins and cleared 11 encounter ratings where evidence for
   single-visit odds was limited. Seven Sungei Buloh pins use the Wetland
@@ -199,8 +210,8 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 2,262 active rows.
-  Another 802 active rows still need a scoped follow-up.
+- **Claim checked** identifies the scope of the follow-up review for 2,317 active rows.
+  Another 747 active rows still need a scoped follow-up.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a
