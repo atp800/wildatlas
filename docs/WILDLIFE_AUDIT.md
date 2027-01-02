@@ -6,6 +6,17 @@ not a live feed or a certification of every claim.
 
 ## What changed
 
+- Reviewed 56 Costa Rica and 13 Singapore listings. Edited 50 entries,
+  moved 14 pins and cleared 11 encounter ratings where evidence for
+  single-visit odds was limited. Seven Sungei Buloh pins use the Wetland
+  Centre beside the lookout. The coarse land polygon misses the centre.
+  The register retains that result alongside the local map references.
+- Corrected the Santa Elena spider monkey description and aligned six
+  Sirena listings with the usual October closure. Tortuguero’s green
+  turtle calendar now follows adult nesting, with hatchling timing in
+  the description. Cleared seven peak windows where the sources described
+  regional weather, breeding, individual trees or dive conditions without
+  establishing a local viewing peak.
 - Reviewed all 120 outstanding UK listings. Updated 62 entries and moved
   six pins within their original regional search areas. The three Loch of
   the Lowes listings now share the visitor centre pin. Strumble Head uses
@@ -188,8 +199,8 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 2,193 active rows.
-  Another 871 active rows still need a scoped follow-up.
+- **Claim checked** identifies the scope of the follow-up review for 2,262 active rows.
+  Another 802 active rows still need a scoped follow-up.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a
