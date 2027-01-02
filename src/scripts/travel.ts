@@ -141,8 +141,19 @@ function selectPoint(point: string) {
   routeCard.querySelector('.travel-label')!.textContent = stop
     ? route.title + ' · Stop ' + (currentStop + 1) + ' of ' + stops.length
     : 'Route overview';
-  routeCard.querySelector('.travel-name')!.textContent = title;
-  routeCard.querySelector('.route-card-minimised-title')!.textContent = title;
+  const countryTitle = route.level === 'national' && !stop ? route.title
+    : route.level === 'international' && stop ? country?.title ?? stop.name : undefined;
+  const flag = countryTitle ? countryFlag(countryTitle) : '';
+  const nameTitle = flag ? '<span class="inline-flag">' + flag + '</span>' + esc(title) : esc(title);
+  const nameElement = routeCard.querySelector('.travel-name')!;
+  const miniElement = routeCard.querySelector('.route-card-minimised-title')!;
+  if (flag) {
+    nameElement.innerHTML = nameTitle;
+    miniElement.innerHTML = nameTitle;
+  } else {
+    nameElement.textContent = title;
+    miniElement.textContent = title;
+  }
   for (const profile of profiles) {
     profile.setAttribute('aria-label', 'Open full information for ' + title);
     delete profile.dataset.routeInfo;

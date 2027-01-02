@@ -64,7 +64,7 @@ export function openRouteProfile(dialog: HTMLDialogElement, route: RouteNode, po
   showProfile(dialog, route.title, template.content.cloneNode(true), position);
   if (route.level === 'national') {
     const heading = dialog.querySelector('h2')!;
-    heading.insertAdjacentHTML('beforeend', ' <span class="inline-flag">' + countryFlag(route.country) + '</span>');
+    heading.insertAdjacentHTML('afterbegin', '<span class="inline-flag">' + countryFlag(route.country) + '</span>');
   }
 }
 

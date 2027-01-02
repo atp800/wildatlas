@@ -271,6 +271,9 @@
 .travel-map .wildlife-card { --card-width: 410px; padding: 15px; }
 .wildlife-card img { width: 100px; height: 100px; }
 .map-card .travel-name { margin: 5px 0; font-size: 23px; }
+.map-card .country-flag { margin-left: 0; width: 22px; height: 15px; flex: none; }
+.travel-map .map-card .inline-flag { margin: 0 7px 0 0; vertical-align: middle; transform: translateY(-1px); }
+.travel-map .map-card .inline-flag .country-flag { width: 22px; height: 15px; }
 .map-card .travel-label { color: #576157; }
 .map-card small { display: block; font-size: 12px; }
 .map-card svg { margin-right: 8px; }
@@ -559,7 +562,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .travel-layout .country-flag { width: 22px; height: 15px; border-radius: 2px; flex: none; }
 .travel-layout .inline-flag { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 4px; }
 .travel-layout .inline-flag .country-flag { width: 18px; height: 12px; }
-.route-profile-dialog .dialog-heading h2 .inline-flag { margin-left: 8px; }
+.route-profile-dialog .dialog-heading h2 .inline-flag { margin: 0 10px 0 0; transform: translateY(-1px); }
 .route-profile-dialog .dialog-heading h2 .country-flag { width: 26px; height: 18px; }
 .route-workspace-heading h2 { display: flex; align-items: center; gap: 8px; }
 .route-workspace-heading h2 .country-flag { width: 26px; height: 18px; }
@@ -672,6 +675,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .route-row { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--rule); }
 /* Regional rows sit inside their national route group, so they share its vertical guide line instead of separate rules. */
 .route-row.level-regional { border-top: 0; }
+.route-row.level-regional .route-select { padding: 10px 0; }
 .travel-layout .route-select { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 14px 0; }
 .route-row.level-international .route-select { padding: 16px 0 12px; }
 .route-select .travel-label { font-size: 11px; color: var(--highlight); }
@@ -693,7 +697,7 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
 .route-open svg { width: 16px; height: 16px; }
 .route-open:is(:hover, :focus-visible) { background: var(--highlight); color: var(--background); }
 .route-select .route-stops { margin-left: auto; }
-.level-international .route-stops, .level-national .route-stops { padding: 0; }
+.level-international .route-stops, .level-national .route-stops, .level-regional .route-stops { padding: 0; }
 .route-bar:is(:hover, :focus-visible, [aria-pressed=true]) .route-open { background: var(--highlight); color: var(--background); }
 .route-children { margin-left: 5px; padding-left: 13px; border-left: 1px solid var(--rule); }
 .route-children .route-children { position: relative; border-left: 0; }
