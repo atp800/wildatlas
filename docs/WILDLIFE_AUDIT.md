@@ -6,6 +6,17 @@ not a live feed or a certification of every claim.
 
 ## What changed
 
+- Reviewed the 43 remaining Canadian listings and edited 42. Moved 25
+  pins, including Banff and Jasper moose to Upper Waterfowl Lake and
+  Maligne Lake respectively. Both are outside the original search areas.
+  Their regional records are labelled as previous pins. The coarse land
+  check flags seven moved coastal or island entries as offshore or unresolved.
+  The register includes local references for these positions.
+- Separated seasonal access from wildlife presence at Pointe-Noire,
+  Pond Inlet and Gros Morne. Distinguished Goldstream coho spawning
+  from the larger chum run and Kluane mountain goat habitat from Dall
+  sheep viewing. Revised five viewing windows, narrowed one peak, cleared
+  four peaks and 11 ratings, and updated 30 ethics notes.
 - Reviewed the remaining 28 listings in Spain and 27 in Portugal. Edited
   51 entries and moved 19 pins within their original regional search areas.
   The coarse land check flags the two Puerto Colón marina entries and both
@@ -231,8 +242,8 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 2,433 active rows.
-  Another 631 active rows still need a scoped follow-up.
+- **Claim checked** identifies the scope of the follow-up review for 2,476 active rows.
+  Another 588 active rows still need a scoped follow-up.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a
