@@ -6,6 +6,17 @@ not a live feed or a certification of every claim.
 
 ## What changed
 
+- Reviewed the remaining 47 Ecuador and 14 Falkland Islands listings.
+  Edited 54 entries, including 34 pin moves within the original regional
+  search areas. The coarse land map flags 21 of these as offshore or
+  unresolved. These include small islands, coastal landings and dive sites.
+  The register includes separate locality references for the moved pins.
+- Extended the Isla de la Plata manta season to June–October and retained
+  the August–September peak. Cleared four unsupported viewing peaks,
+  including the Darwin and Wolf hammerhead window that overlapped a
+  documented March–June decline. Cleared two encounter ratings and
+  updated 22 ethics notes. Falkland Islands entries now give more detail
+  on colony access and the October return of southern rockhoppers.
 - Reviewed the 55 remaining New Zealand listings and edited 50. Moved 19
   pins within their existing regional search areas. The coastline check
   flags 11 of these as offshore or unresolved. The register includes local
@@ -210,8 +221,8 @@ and rating fields mean unspecified. Multiple URLs in a cell are separated by ` |
 - **Further references** collects targeted research, including sources for changes
   and national ranges. Each source has a limited scope. For example, a park map
   may support an entrance location without establishing any sightings.
-- **Claim checked** identifies the scope of the follow-up review for 2,317 active rows.
-  Another 747 active rows still need a scoped follow-up.
+- **Claim checked** identifies the scope of the follow-up review for 2,378 active rows.
+  Another 686 active rows still need a scoped follow-up.
   A locality record can be an observation, a research study or a visitor
   account. Multiple websites sometimes reproduce the same observation.
 - **Page text matches only** lists additional pages where the animal name or a
