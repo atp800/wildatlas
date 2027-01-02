@@ -72,9 +72,13 @@ function routeSummary() {
   const parentLink = parent
     ? '<div class="route-links"><div class="kicker">National route</div>' + row('route:' + parent.id,
       parent.title, count(parent.points.length, 'stop'), levelIcon(parent)) + '</div>' : '';
+  const international = route.level === 'national' ? byId.get(route.parent!) : undefined;
+  const internationalLink = international
+    ? '<div class="route-links"><div class="kicker">International route</div>' + row('route:' + international.id,
+      international.title, count(international.points.length, 'country'), levelIcon(international)) + '</div>' : '';
   info.innerHTML = '<div class="summary"><div><div class="kicker">' + esc(label) + '</div><div class="title-line"><h2>'
     + titleHtml + '</h2>' + infoButton(title) + '</div><p>' + esc(description) + '</p></div></div>'
-    + actions + regions + parentLink + row('browse', 'Browse all routes');
+    + actions + regions + parentLink + internationalLink + row('browse', 'Browse all routes');
   if (point && !point.detail && !country()) {
     const p = info.querySelector('p')!;
     void stopSummary(point.name).then(data => {
