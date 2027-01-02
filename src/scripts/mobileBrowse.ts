@@ -58,8 +58,15 @@ export function results(query: string, filters: Filters, sites?: WildlifeSite[],
       row('site:' + s.point, s.location, [s.country, s.bestSeason !== 'Unspecified' && s.bestSeason, s.ethicsLabel]
         .filter(Boolean).join(' · '), photo(s))).join('');
   }
-  return [...groups].map(([name, list]) =>
-    row('species:' + list[0].point, name, count(list.length, 'location'), icon('wildlife', 19))).join('');
+  return [...groups].map(([name, list]) => {
+    const type = list[0].type ?? '';
+    const href = wildlifeSymbolHref(type);
+    const lead = href
+      ? '<svg class="wildlife-symbol" width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><use href="'
+        + esc(href) + '"></use></svg>'
+      : icon(type === 'Events and phenomena' ? 'event' : 'wildlife', 19);
+    return row('species:' + list[0].point, name, count(list.length, 'location'), lead);
+  }).join('');
 }
 
 const launch = '<i>' + arrow + '</i>';

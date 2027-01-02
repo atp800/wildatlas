@@ -556,6 +556,9 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   font-size: 14px;
 }
 .filter-trigger span:empty { display: none; }
+.travel-layout :is(.wildlife-search, .route-search):is(:focus, :focus-visible) {
+  border-color: var(--highlight); outline: 2px solid var(--highlight); outline-offset: -2px;
+}
 .travel-layout :is([data-route-browser], [data-layer="wildlife"]).searching > :is(
   [data-route-tree="sidebar"], [data-route-empty], [data-clear-routes],
   .wildlife-toggles, .animal-type, [data-empty], [data-clear]) { display: none !important; }
