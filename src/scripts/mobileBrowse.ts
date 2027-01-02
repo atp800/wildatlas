@@ -60,8 +60,10 @@ export function routeBrowser(open: string) {
   function branch(r: RouteNode): string {
     const national = r.level === 'national';
     const title = '<strong>' + esc(r.title) + '</strong><small>' + count(r.points.length, 'stop') + '</small>';
+    // Match the desktop sidebar: the route name focuses its country stop on the
+    // parent route, while the arrow opens the country route itself.
     const actions = national ? button('focus:' + r.id, title, 'branch')
-      + button('focus:' + r.id, launch, 'launch', 'Select ' + r.title + ' on map')
+      + button('route:' + r.id, launch, 'launch', 'Open ' + r.title + ' route')
       : button('route:' + r.id, title + launch, 'branch');
     return '<div class="treeitem ' + r.level + '">' + actions + '</div>' + r.children.map(branch).join('');
   }

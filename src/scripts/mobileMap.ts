@@ -1,4 +1,4 @@
-import { places, project, routePath, worldLabels, type RouteNode } from '../data/travel';
+import { internationalPinPoint, places, project, routePath, routeTree, worldLabels, type RouteNode } from '../data/travel';
 import type { WildlifeSite } from '../data/wildlifeSites';
 import { atlasCoast } from './atlasCoast';
 import {
@@ -8,11 +8,12 @@ import {
 import { esc, icon } from './mobileTravelView';
 import { mobileWildlifeMap } from './mobileWildlifeMap';
 
-type MapSelection = { route: RouteNode; index: number } | { sites: WildlifeSite[]; current?: WildlifeSite };
+type MapSelection = { route: RouteNode; index: number } | { world: true } | { sites: WildlifeSite[]; current?: WildlifeSite };
 type Rect = [number, number, number, number];
 const position = (x: number, y: number) => 'left:' + x + 'px;top:' + y + 'px';
 
-export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites: (sites: WildlifeSite[]) => void) {
+export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites: (sites: WildlifeSite[]) => void,
+  onRoute: (id: string) => void, onWorld: () => void) {
   const earth = map.querySelector('svg')!;
   const coast = earth.querySelector('image')!;
   coast.setAttribute('href', coast.dataset.overview!);
@@ -36,13 +37,16 @@ export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites
       drawEarth(next);
       if (!selection || !next.moving) return;
       if ('sites' in selection) wildlife.render(next, selection.sites, selection.current, false);
+      else if ('world' in selection) drawWorld(next);
       else drawRoute(next);
     },
     onSettle: next => {
       if (!selection) return;
       if ('sites' in selection) wildlife.render(next, selection.sites, selection.current, true);
+      else if ('world' in selection) drawWorld(next);
       else drawRoute(next);
     },
+    onReachedMinZoom: () => { if (selection && 'route' in selection) onWorld(); },
   });
 
   function drawEarth(next: MapFrame) {
@@ -101,6 +105,17 @@ export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites
       }
     }
     // Show continent and ocean names at every zoom level.
+    const geoHtml = geographyHtml(current, taken);
+    labels.forEach(args => label(...args));
+    for (const place of places.filter(p => p.style?.includes('sea'))) {
+      const at = current.project(place);
+      label(at.x, at.y, place.name, false, true);
+    }
+    markers.innerHTML = html + geoHtml;
+  }
+
+  function geographyHtml(current: MapFrame, taken: Rect[]) {
+    const mapWidth = current.width, mapHeight = current.height;
     const named = new Set<string>();
     const geoBoxes: { x: number; y: number; w: number }[] = [];
     let geoHtml = '';
@@ -136,14 +151,23 @@ export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites
     for (const place of worldLabels.filter(p => p.style === 'sea'))
       geo(place.name, place.longitude, place.latitude, 'sea');
     geo('Arctic Ocean', 0, 82, 'sea');
-    labels.forEach(args => label(...args));
-    for (const place of places.filter(p => p.style?.includes('sea'))) {
-      const at = current.project(place);
-      label(at.x, at.y, place.name, false, true);
-    }
-    markers.innerHTML = html + geoHtml;
+    return geoHtml;
   }
 
+  function drawWorld(current: MapFrame) {
+    const mapWidth = current.width, mapHeight = current.height;
+    const taken: Rect[] = [];
+    let html = '';
+    for (const route of routeTree) {
+      const at = current.project(internationalPinPoint(route));
+      if (at.x < 0 || at.y < 0 || at.x > mapWidth || at.y > mapHeight) continue;
+      const w = route.title.length * 6.9 + 46;
+      taken.push([at.x, at.y, w / 2 + 4, 17]);
+      html += `<button class="pin world-route" style="${position(at.x, at.y)}" aria-label="${esc(route.title)}"
+        data-route="${esc(route.id)}">${icon('route', 15)}<span>${esc(route.title)}</span></button>`;
+    }
+    markers.innerHTML = html + geographyHtml(current, taken);
+  }
   function fit(overview = false, keepZoom = false) {
     const nextWidth = map.clientWidth;
     const nextHeight = map.clientHeight;
@@ -153,7 +177,10 @@ export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites
     controller.setViewport(width, height);
     const fitScale = controller.fitScale;
     const currentScale = controller.frame.scale;
-    if ('route' in selection) {
+    if ('world' in selection) {
+      // Whole world with space for the controls, like the mobile wildlife world view.
+      controller.setCamera({ lon: 19 / fitScale, lat: 0, zoom: MIN_MAP_ZOOM });
+    } else if ('route' in selection) {
       const { points, level } = selection.route;
       const xs = points.map(p => p.longitude), ys = points.map(p => p.latitude);
       const left = Math.min(...xs), right = Math.max(...xs), bottom = Math.min(...ys), top = Math.max(...ys);
@@ -195,6 +222,10 @@ export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites
   function zoom(factor: number, dx = 0, dy = 0) {
     if (!width || !height) return;
     if (!controller.zoomBy(factor, width / 2 + dx, height / 2 + dy)) return;
+    if (controller.atMinZoom && selection && 'route' in selection) {
+      onWorld();
+      return;
+    }
     controller.gesture();
   }
 
@@ -204,16 +235,17 @@ export function createMap(map: HTMLElement, onStop: (i: number) => void, onSites
     if (target?.dataset.action || !selection || (controller.wasDragged && e.detail)) return;
     if ('sites' in selection && target?.dataset.wildlifePin) wildlife.select(target.dataset.wildlifePin);
     else if ('route' in selection && target?.dataset.pin) onStop(Number(target.dataset.pin));
+    else if ('world' in selection && target?.dataset.route) onRoute(target.dataset.route);
   };
   new ResizeObserver(() => fit()).observe(map);
   return {
     show(value: MapSelection) {
       // Keep the user's zoom when stepping along the same route or choosing another pin.
-      const keepZoom = selection && ('route' in value
+      const keepZoom = selection && ('world' in value ? false : 'route' in value
         ? 'route' in selection && selection.route === value.route
         : 'sites' in selection && !!value.current && value.current.name === selection.current?.name);
       selection = value;
-      if ('route' in value) wildlife.clear();
+      if ('route' in value || 'world' in value) wildlife.clear();
       line.setAttribute('d', 'route' in value ? routePath(value.route.points) : '');
       fit(false, keepZoom);
     },

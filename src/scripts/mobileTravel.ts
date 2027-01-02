@@ -5,7 +5,7 @@ import { loadStops, stopSummary } from './routeProfile';
 import { createMap } from './mobileMap';
 import { animalBrowser, filtersPanel, matchesRoute, matchesSite, results, routeBrowser, type Filters } from './mobileBrowse';
 import { routeProfile, stopProfile } from './mobileTravelProfiles';
-import { arrow, button, count, cta, esc, icon, infoButton, itinerary, photo, routeCaption, row, sightingGuide } from './mobileTravelView';
+import { arrow, button, count, cta, esc, icon, infoButton, itinerary, levelIcon, photo, routeCaption, row, sightingGuide } from './mobileTravelView';
 
 const root = document.querySelector<HTMLElement>('.mobile-travel')!;
 const mobile = matchMedia('(max-width: 760px)');
@@ -21,6 +21,7 @@ const routeFilters: Filters = {}, wildlifeFilters: Filters = {};
 let tab = 'routes';
 let route = routeTree[0];
 let stop = -1;
+let world = true;
 let sites: WildlifeSite[] = [];
 let site: WildlifeSite | undefined;
 let tree: HTMLElement | undefined;
@@ -37,7 +38,7 @@ const map = createMap(root.querySelector('.map')!, selectStop, nearby => {
   if (nearby.length === 1) selectSite(nearby[0]);
   else modal('Wildlife nearby', nearby.map(s => row('site:' + s.point, s.name,
     [s.location, s.country, s.ethicsLabel].filter(Boolean).join(' · '), photo(s))).join(''));
-});
+}, id => selectRoute(byId.get(id)!), () => { if (!wild()) showWorld(); });
 
 function modal(title: string, body: string) {
   sheet.querySelector('h2')!.textContent = title;
@@ -50,6 +51,9 @@ function modal(title: string, body: string) {
 function routeSummary() {
   const point = route.points[stop];
   const title = point?.name ?? route.title;
+  const titleHtml = world && !point
+    ? '<button type="button" class="title-link" data-action="snap">' + esc(title) + '</button>'
+    : esc(title);
   const label = point ? (route.level === 'international' ? 'Country ' : 'Stop ') + (stop + 1)
     + ' of ' + route.points.length + ' · ' + route.title
     : route.level === 'international' ? 'Featured route' : route.level + ' route';
@@ -58,12 +62,19 @@ function routeSummary() {
     + (country() ? cta('country', 'Explore route') : cta('information', 'View stop'))
     + button('next', arrow, 'square', 'Next stop') + '</div>' + row('overview', 'Back to ' + route.title)
     : cta('itinerary', 'View itinerary');
-  const regions = route.level === 'national' && route.children.length
-    ? '<div class="route-links"><div class="kicker">Regional routes</div>' + route.children.map(r =>
+  // Show a country's regional routes at the international level too, and a way
+  // back up to the national route when viewing one of its regional routes.
+  const regionGroup = route.level === 'international' ? country() : route;
+  const regions = regionGroup && regionGroup.children.length
+    ? '<div class="route-links"><div class="kicker">Regional routes</div>' + regionGroup.children.map(r =>
       row('route:' + r.id, r.title, count(r.points.length, 'stop'), icon('route', 19))).join('') + '</div>' : '';
+  const parent = route.level === 'regional' ? byId.get(route.parent!) : undefined;
+  const parentLink = parent
+    ? '<div class="route-links"><div class="kicker">National route</div>' + row('route:' + parent.id,
+      parent.title, count(parent.points.length, 'stop'), levelIcon(parent)) + '</div>' : '';
   info.innerHTML = '<div class="summary"><div><div class="kicker">' + esc(label) + '</div><div class="title-line"><h2>'
-    + esc(title) + '</h2>' + infoButton(title) + '</div><p>' + esc(description) + '</p></div></div>'
-    + actions + regions + row('browse', 'Browse all routes');
+    + titleHtml + '</h2>' + infoButton(title) + '</div><p>' + esc(description) + '</p></div></div>'
+    + actions + regions + parentLink + row('browse', 'Browse all routes');
   if (point && !point.detail && !country()) {
     const p = info.querySelector('p')!;
     void stopSummary(point.name).then(data => {
@@ -101,9 +112,16 @@ function renderMap() {
     map.show({ sites: matches, current: site });
     wildlifeSummary(matches);
   } else {
-    map.show({ route, index: stop });
+    map.show(world ? { world: true } : { route, index: stop });
     routeSummary();
   }
+}
+
+function showWorld() {
+  world = true;
+  route = routeTree[0];
+  stop = -1;
+  renderMap();
 }
 
 async function showTab(next: string) {
@@ -150,6 +168,7 @@ function followHash() {
 function selectRoute(next: RouteNode, index = -1) {
   route = next;
   stop = index;
+  world = false;
   if (tab !== 'routes') history.pushState(null, '', '#routes');
   void showTab('routes');
 }
@@ -212,6 +231,7 @@ function applyFilters(selection: Filters) {
   else if (!matchesRoute(route, selection)) {
     route = routes.find(r => matchesRoute(r, selection)) ?? routeTree[0];
     stop = -1;
+    world = false;
   }
   renderMap();
   find(undefined, false);
@@ -289,6 +309,7 @@ root.onclick = e => {
     case 'routeInfo': showRouteInfo(byId.get(value)!); break;
     case 'itinerary': modal(route.title, itinerary(route)); break;
     case 'overview': selectRoute(route); break;
+    case 'snap': selectRoute(route); break;
     case 'country': selectRoute(country()!); break;
     case 'route': selectRoute(byId.get(value)!); break;
     case 'stop': selectStop(Number(value)); break;
@@ -328,7 +349,7 @@ root.onclick = e => {
     case 'expand': map.toggle(); break;
     case 'reset':
       if (wild()) { site = undefined; clear(wildlifeFilters); renderMap(); }
-      else map.overview();
+      else showWorld();
       break;
   }
 };

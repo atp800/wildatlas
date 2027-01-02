@@ -98,6 +98,13 @@
   .mobile-travel .pin.animal:is(:hover,:focus-visible) { outline: 1px solid var(--gold); outline-offset: 4px; z-index: 1; }
   .mobile-travel .pin.animal:focus-visible { outline: 3px solid white; }
   .mobile-travel .pin.site-group:hover { background: #ffdf9c; color: #113a41; }
+  .mobile-travel .pin.world-route {
+    display: flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; border-radius: 16px;
+  }
+  .mobile-travel .pin.world-route svg { width: 15px; height: 15px; flex: none; }
+  .mobile-travel .pin.world-route:is(:hover, :focus-visible) {
+    background: #ffdf9c; color: #113a41; outline: 1px solid var(--gold); outline-offset: 3px;
+  }
   .mobile-travel .geo-label {
     position: absolute; transform: translate(-50%,-50%); white-space: nowrap;
     font-size: 11px; font-weight: 500; text-shadow: 0 1px 3px #051f24, 0 0 4px #051f24;
@@ -129,6 +136,13 @@
   .mobile-travel .info p { font-size: 14px; }
   .mobile-travel .title-line { gap: 5px; }
   .mobile-travel .title-line h2 { min-width: 0; }
+  .mobile-travel .title-link {
+    font: inherit; color: inherit; padding: 0; text-align: left; background: none; cursor: pointer;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
+    text-decoration-color: color-mix(in srgb, var(--gold) 65%, transparent);
+    transition: color .15s, text-decoration-color .15s;
+  }
+  .mobile-travel .title-link:is(:hover, :focus-visible) { color: var(--highlight); text-decoration-color: currentColor; }
   .mobile-travel .info-circle {
     display: grid; place-items: center; flex: none; width: 36px; height: 36px;
     border-radius: 50%; color: var(--highlight); transform: translateY(-2px);
@@ -221,7 +235,10 @@
   .mobile-travel .tree i {
     justify-content: center; border-radius: 50%; width: 28px; height: 28px; color: var(--highlight);
     border: 1px solid currentColor; flex: none;
+    transition: background-color .15s, color .15s;
   }
+  .mobile-travel .tree details[open] > summary > svg:last-child { transition: transform .15s; }
+  .mobile-travel .tree .fullroute svg { transition: transform .15s; }
   :root:not([data-theme='light']) .mobile-travel .tree i { color: var(--gold); }
   .mobile-travel .tree i svg { width: 17px; }
   .mobile-travel .tree .fullroute { color: var(--highlight); font-size: 14px; min-height: 44px; margin: 0 0 6px 30px; }
@@ -230,7 +247,15 @@
   .mobile-travel .tree .row { font-size: 14px; padding-left: 10px; }
   .mobile-travel .tree .row small { white-space: normal; }
   .mobile-travel .toggles { margin: -7px 0 7px; }
-  .mobile-travel .tree :is(.treeitem,summary):hover { color: var(--highlight); }
+  /* Hover follows the action: the name highlights itself, while an arrow that
+     opens a route fills its circle like the desktop route arrows. */
+  .mobile-travel .tree summary:is(:hover, :focus-visible),
+  .mobile-travel .tree .branch:is(:hover, :focus-visible) { color: var(--highlight); }
+  .mobile-travel .tree .launch:is(:hover, :focus-visible) i,
+  .mobile-travel .tree .regional .branch:is(:hover, :focus-visible) i {
+    background: var(--highlight); color: var(--background);
+  }
+  .mobile-travel .tree .fullroute:is(:hover, :focus-visible) svg { transform: translateX(3px); }
 
   @media (max-height: 740px) {
     .mobile-travel h1 { margin-block: 10px; }

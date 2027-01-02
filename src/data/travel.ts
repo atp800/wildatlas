@@ -193,6 +193,14 @@ function flattenRoutes(nodes: RouteNode[]): RouteNode[] {
 // Every route in display order, each parent before its lower-level routes.
 export const routes: RouteNode[] = flattenRoutes(routeTree);
 
+// Map point for an international route marker on the world view.
+export const internationalPinPoint = (route: RouteNode) => route.id === 'southeast-asia'
+  ? { longitude: 107, latitude: 10 }
+  : {
+      longitude: (Math.min(...route.points.map(point => point.longitude)) + Math.max(...route.points.map(point => point.longitude))) / 2,
+      latitude: (Math.min(...route.points.map(point => point.latitude)) + Math.max(...route.points.map(point => point.latitude))) / 2,
+    };
+
 export const stopId = (routeId: string, index: number) => 'route-' + routeId + '-' + index;
 
 // Stops of a route that share a place. Each entry maps a stop index to all stop

@@ -9,7 +9,7 @@ import RouteProfile from '../components/RouteProfile.astro';
 import Icon from '../components/TravelIcon.astro';
 import { SITE_TITLE } from '../consts';
 import { isPublishedArticle } from '../lib/indexing.mjs';
-import { experiences, months, routes, routeTree, stopId, stopPlaces, places, percentPosition, routePath, worldLabels } from '../data/travel';
+import { experiences, internationalPinPoint, months, routes, routeTree, stopId, stopPlaces, places, percentPosition, routePath, worldLabels } from '../data/travel';
 import { animals } from '../data/wildlifeSites';
 import { wildlifeSymbolHref } from '../data/wildlifeSymbols';
 import overviewCoastline from '../assets/travel/world-overview.svg?url';
@@ -62,9 +62,7 @@ const routeCountries = routes.filter(route => route.level === 'national').map(ro
 const internationalPins = routeTree.map(route => ({
   id: route.id,
   title: route.title,
-  // Keep the existing Southeast Asia marker, and centre new routes on their stops.
-  longitude: route.id === 'southeast-asia' ? 107 : (Math.min(...route.points.map(point => point.longitude)) + Math.max(...route.points.map(point => point.longitude))) / 2,
-  latitude: route.id === 'southeast-asia' ? 10 : (Math.min(...route.points.map(point => point.latitude)) + Math.max(...route.points.map(point => point.latitude))) / 2,
+  ...internationalPinPoint(route),
 }));
 const leafRoutes = routes.filter(route => !route.children.length);
 const stopImages = [...new Set(leafRoutes.flatMap(route =>
@@ -99,7 +97,7 @@ const stopImages = [...new Set(leafRoutes.flatMap(route =>
           <div class="tools">
             <button data-action="in" aria-label="Zoom in"><Icon name="plus" /></button>
             <button data-action="out" aria-label="Zoom out"><Icon name="minus" /></button>
-            <button data-action="reset" aria-label="Reset map"><Icon name="reset" /></button>
+            <button data-action="reset" aria-label="Show whole world"><Icon name="reset" /></button>
           </div>
           <button class="expand" data-action="expand" aria-label="Expand map"><Icon name="expand" /></button>
         </div>
