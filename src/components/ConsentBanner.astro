@@ -168,18 +168,40 @@ const categories = [
       max-height: 48dvh;
       scroll-padding-top: 3rem;
     }
-    /* Keep the heading and the main buttons together at the top while the options scroll. */
+    /* Keep the heading, main buttons and arrow in one row at the top while the options scroll. */
     .consent-top {
-      display: block;
       position: sticky;
       top: 0;
       z-index: 1;
       background: var(--header-paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.5rem;
+      padding-block: 0.375rem;
     }
-    .consent-bar { position: static; }
+    .consent-bar { display: contents; }
+    .consent-bar h2 { order: 1; }
     .consent-intro { display: none; }
-    .consent-expanded-actions { position: static; }
-    .consent-expanded-actions p { display: none; }
+    .consent-quick { order: 2; }
+    .consent-bar .consent-expand,
+    .consent[data-expanded] .consent-expand { order: 3; margin-inline-start: 0; }
+    .consent-expanded-actions { display: contents; }
+    .consent-expanded-actions :global(.consent-actions) { display: contents; }
+    .consent-top .consent-expanded-actions :global(p) {
+      order: 4;
+      flex-basis: 100%;
+      margin: 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted, #49544e);
+    }
+    .consent-top .consent-expanded-actions :global(.consent-action-buttons) {
+      order: 2;
+      flex: 1 1 0;
+      min-width: 0;
+      justify-content: center;
+    }
   }
 
   @media (max-width: 540px) {
