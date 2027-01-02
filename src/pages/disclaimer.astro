@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import BackLink from '../components/BackLink.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
+import disclaimerImage from '../assets/general/disclaimer-image.webp';
 ---
 
 <!doctype html>
@@ -21,8 +23,16 @@ import Nav from '../components/Nav.astro';
       <p>Just a quick disclaimer – Wild Atlas is designed to be a useful source of information, not a substitute for professional advice. Whilst I do my best to make sure everything is accurate, I can’t 100% guarantee anything.</p>
       <p>Please double check anything important, check local conditions and guidance, and use your own judgement before travelling, booking experiences or undertaking activities. You do so at your own risk.</p>
       <p>To the extent permitted by law, Wild Atlas accepts no liability for losses or injuries arising from reliance on this information.</p>
-      <p>If you do find any issues with my site - whether they be related to content, copyright, company policies sales practices, or anything, just let me know. It’s almost certainly just a result of accident or ignorance, and I’ll be more than happy to fix it.</p>
+      <p>If you do find any issues with my site - whether they be related to content, copyright, company policies sales practices, or anything, just let me know. It’s almost certainly just a mistake, and I’ll be more than happy to fix it.</p>
       <p>Please don’t sue me :(</p>
+      <Image
+        src={disclaimerImage}
+        alt="A person standing among tall trees in a forest"
+        widths={[640, 960, 1280]}
+        sizes="(max-width: 52rem) 100vw, 52rem"
+        class="disclaimer-image"
+        loading="lazy"
+      />
     </main>
     <Footer />
   </body>
@@ -45,4 +55,10 @@ import Nav from '../components/Nav.astro';
   }
   .page-back { margin-bottom: 0.75rem; }
   p { margin: 0 0 0.75rem; }
+  .disclaimer-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.5rem;
+  }
 </style>
