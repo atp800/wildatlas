@@ -10,6 +10,8 @@ import { clusterWildlife } from './wildlifeClusters';
 import { addWildlifePinSymbol, renderWildlifeCard, renderWildlifeDetails, wildlifePin } from './wildlifeView';
 import { countLabel, createAnimalSection, fillAnimalSection, groupAnimalsByType, icon, type SidebarAnimals } from './wildlifeSidebar';
 import { createRouteNode } from './routeSidebar';
+import { results, routeResults } from './mobileBrowse';
+import { esc } from './mobileTravelView';
 import { createTransferGroup } from './transferView';
 import { openRouteProfile, openStopProfile, stopSummary } from './routeProfile';
 import { routes, stopId, stopPlaces, percentPosition, routePath, type RouteNode } from '../data/travel';
@@ -56,7 +58,9 @@ let sidebarAnimals: SidebarAnimals | undefined;
 let matchedCounts = new Map<string, number>();
 const animalKey = (type: string, name: string) => type + '\u0000' + name;
 const searchInput = layout.querySelector<HTMLInputElement>('.wildlife-search')!;
-let searchTimer: number | undefined;
+const wildlifeSearchResults = layout.querySelector<HTMLElement>('[data-wildlife-search-results]')!;
+const wildlifePanel = layout.querySelector<HTMLElement>('[data-layer="wildlife"]')!;
+let wildlifeSpecies: string | undefined;
 const filters = layout.querySelector<HTMLDialogElement>('#wildlife-filters')!;
 const form = filters.querySelector('form')!;
 let applied = new FormData(form);
@@ -72,18 +76,15 @@ let profileStop: { route: RouteNode; index: number } | undefined;
 const routeVisits = layout.querySelector<HTMLDialogElement>('#route-visits')!;
 const routeTrees = layout.querySelectorAll<HTMLElement>('[data-route-tree]');
 const routeSearch = layout.querySelector<HTMLInputElement>('.route-search')!;
+const routeSearchResults = layout.querySelector<HTMLElement>('[data-route-search-results]')!;
 const routeFilters = layout.querySelector<HTMLDialogElement>('#route-filters')!;
 const routeForm = routeFilters.querySelector('form')!;
 const routeEmpty = layout.querySelector<HTMLElement>('[data-route-empty]')!;
 const routePickerState = routePicker.querySelector<HTMLElement>('[data-route-picker-state]')!;
 const routeById = new Map(routes.map(route => [route.id, route]));
-const routeSearchText = new Map(routes.map(route => [route.id,
-  [route.title, route.country ?? '', route.description, ...route.points.map(point => point.name)]
-    .join(' ').toLowerCase()]));
 let routeApplied = new FormData(routeForm);
 let routeVisible = new Set(routes.map(route => route.id));
 let expandedRoute: string | undefined;
-let routeSearchTimer: number | undefined;
 const routeLayer = map.querySelector<HTMLElement>('.route')!;
 const routeCard = map.querySelector<HTMLElement>('.route-card')!;
 let trail: HTMLElement | null = null;
@@ -373,31 +374,23 @@ function createGroupButton() {
   return button;
 }
 
-function searchWords(query: string) {
-  return query.trim().toLowerCase().split(/\s+/).filter(Boolean)
-    .map(word => new RegExp('(^|[^a-z0-9])' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-}
-
 function applyFilters(reset = true) {
-  window.clearTimeout(searchTimer);
   const groups = applied.getAll('group');
   const habitats = applied.getAll('habitat');
   const countries = applied.getAll('country');
   const types = applied.getAll('type');
   const subtypes = applied.getAll('subtype');
   const months = applied.getAll('month').map(Number);
-  const words = searchWords(searchInput.value);
   const monthRange = applied.get('month-range') === 'best' ? 'bestMonths' : 'possibleMonths';
   matches = [];
   matchedPoints = new Set();
   matchedCounts = new Map();
-  for (const { site, pin, search } of sites.values()) {
+  for (const { site, pin } of sites.values()) {
     if (groups.length && !groups.includes(site.group) ||
         habitats.length && !habitats.includes(site.habitat) ||
         countries.length && !countries.includes(site.country) ||
         types.length && !types.includes(site.type ?? '') ||
         subtypes.length && !subtypes.includes(site.subtype ?? '') ||
-        !words.every(word => word.test(search)) ||
         months.length && !site[monthRange].some(month => months.includes(month))) continue;
     matches.push(pin);
     matchedPoints.add(site.point);
@@ -421,7 +414,7 @@ function applyFilters(reset = true) {
       }
     }
   }
-  const count = groups.length + habitats.length + countries.length + types.length + subtypes.length + months.length + (words.length ? 1 : 0);
+  const count = groups.length + habitats.length + countries.length + types.length + subtypes.length + months.length;
   for (const badge of layout.querySelectorAll('[data-count]')) badge.textContent = count ? '(' + count + ')' : '';
   layout.querySelector<HTMLElement>('[data-clear]')!.hidden = !count;
   if (reset) resetView();
@@ -430,11 +423,11 @@ function applyFilters(reset = true) {
     refreshEmptyState();
     draw();
   }
+  renderWildlifeSearch();
 }
 
 async function showMode(next: typeof mode) {
   const request = ++modeRequest;
-  window.clearTimeout(searchTimer);
   if (next === 'wildlife' && !sites.size) {
     mapStatus.textContent = 'Loading wildlife…';
     try {
@@ -514,22 +507,75 @@ function internationalRoute(id: string) {
   return route?.id;
 }
 
-function applyRouteFilters() {
-  window.clearTimeout(routeSearchTimer);
+function routeMatchesFilters(route: RouteNode) {
   const levels = routeApplied.getAll('level');
   const countries = routeApplied.getAll('country');
-  const query = routeSearch.value.trim().toLowerCase();
-  const words = searchWords(query);
-  const activeCount = levels.length + countries.length + (query ? 1 : 0);
+  const levelOk = !levels.length || levels.includes(route.level);
+  const countryOk = !countries.length || countries.includes(route.country ?? '') ||
+    route.children.some(child => countries.includes(child.country ?? ''));
+  return levelOk && countryOk;
+}
+
+function renderRouteSearch() {
+  const query = routeSearch.value.trim();
+  const active = !!query;
+  routeBrowser.classList.toggle('searching', active);
+  routeSearchResults.hidden = !active;
+  if (!active) {
+    routeSearchResults.innerHTML = '';
+    return;
+  }
+  routeSearchResults.innerHTML = routeResults(query, routeMatchesFilters)
+    || '<p class="empty">No matches. Try a different search or clear your filters.</p>';
+}
+
+function wildlifeFilteredSites() {
+  const filtered: WildlifeSite[] = [];
+  for (const { site } of sites.values()) if (matchedPoints.has(site.point)) filtered.push(site);
+  return filtered;
+}
+
+function renderWildlifeSearch() {
+  const query = searchInput.value.trim();
+  const active = !!query || !!wildlifeSpecies;
+  wildlifePanel.classList.toggle('searching', active);
+  wildlifeSearchResults.hidden = !active;
+  if (!active) {
+    wildlifeSpecies = undefined;
+    wildlifeSearchResults.innerHTML = '';
+    return;
+  }
+  const filtered = wildlifeFilteredSites();
+  if (wildlifeSpecies) {
+    const speciesSites = filtered.filter(site => site.name === wildlifeSpecies);
+    wildlifeSearchResults.innerHTML = '<div class="search-heading">' + esc(wildlifeSpecies) + '</div>'
+      + (speciesSites.length ? results('', {}, speciesSites, wildlifeSpecies)
+        : '<p class="empty">No locations match these filters.</p>');
+    return;
+  }
+  wildlifeSearchResults.innerHTML = results(query, {}, filtered)
+    || '<p class="empty">No matches. Try a different search or clear your filters.</p>';
+}
+
+function closeRouteResults() {
+  routeSearch.value = '';
+  renderRouteSearch();
+}
+
+function closeWildlifeResults() {
+  searchInput.value = '';
+  wildlifeSpecies = undefined;
+  renderWildlifeSearch();
+}
+
+function applyRouteFilters() {
+  const levels = routeApplied.getAll('level');
+  const countries = routeApplied.getAll('country');
+  const activeCount = levels.length + countries.length;
   const routeMatched = new Set<string>();
   routeVisible = new Set();
   for (const route of routes) {
-    const levelOk = !levels.length || levels.includes(route.level);
-    const countryOk = !countries.length || countries.includes(route.country ?? '') ||
-      route.children.some(child => countries.includes(child.country ?? ''));
-    if (levelOk && countryOk && words.every(word => word.test(routeSearchText.get(route.id)!))) {
-      routeMatched.add(route.id);
-    }
+    if (routeMatchesFilters(route)) routeMatched.add(route.id);
   }
   for (const id of routeMatched) {
     let node = routeById.get(id);
@@ -555,6 +601,7 @@ function applyRouteFilters() {
   routeEmpty.hidden = routeMatched.size > 0;
   if (trail && !routeVisible.has(trail.dataset.trail ?? '')) resetView(true);
   else syncRouteTrees();
+  renderRouteSearch();
 }
 
 // Leaf routes are server-rendered. Parent trails are built on first use.
@@ -1041,18 +1088,15 @@ form.addEventListener('submit', event => {
   filters.close();
 });
 
-function scheduleSearch() {
-  window.clearTimeout(searchTimer);
-  searchTimer = window.setTimeout(() => {
-    if (mode === 'wildlife') applyFilters(false);
-  }, 150);
-}
-
 searchInput.addEventListener('input', event => {
-  if (!(event as InputEvent).isComposing) scheduleSearch();
+  if ((event as InputEvent).isComposing) return;
+  wildlifeSpecies = undefined;
+  if (mode === 'wildlife') renderWildlifeSearch();
 });
-searchInput.addEventListener('compositionstart', () => window.clearTimeout(searchTimer));
-searchInput.addEventListener('compositionend', scheduleSearch);
+searchInput.addEventListener('compositionend', () => {
+  wildlifeSpecies = undefined;
+  if (mode === 'wildlife') renderWildlifeSearch();
+});
 
 routeForm.addEventListener('submit', event => {
   event.preventDefault();
@@ -1061,16 +1105,10 @@ routeForm.addEventListener('submit', event => {
   routeFilters.close();
 });
 
-function scheduleRouteSearch() {
-  window.clearTimeout(routeSearchTimer);
-  routeSearchTimer = window.setTimeout(() => applyRouteFilters(), 150);
-}
-
 routeSearch.addEventListener('input', event => {
-  if (!(event as InputEvent).isComposing) scheduleRouteSearch();
+  if (!(event as InputEvent).isComposing) renderRouteSearch();
 });
-routeSearch.addEventListener('compositionstart', () => window.clearTimeout(routeSearchTimer));
-routeSearch.addEventListener('compositionend', scheduleRouteSearch);
+routeSearch.addEventListener('compositionend', () => renderRouteSearch());
 
 async function locateExperience(id: string) {
   for (const panel of layout.querySelectorAll<HTMLDialogElement>('.travel-dialog[open]')) panel.close();
@@ -1126,6 +1164,31 @@ layout.addEventListener('click', event => {
     return;
   }
   const data = button.dataset;
+  if (data.action) {
+    const [action, value] = data.action.split(':');
+    if (action === 'route') {
+      const route = routeById.get(value);
+      if (!route) return;
+      closeRouteResults();
+      selectRoute(route);
+      return;
+    }
+    if (action === 'site') {
+      if (!sites.has(value)) return;
+      closeWildlifeResults();
+      revealPoint(value);
+      revealMap();
+      return;
+    }
+    if (action === 'species') {
+      const name = sites.get(value)?.site.name;
+      if (!name) return;
+      wildlifeSpecies = name;
+      searchInput.value = name;
+      renderWildlifeSearch();
+      return;
+    }
+  }
   if (data.profileStep && profileStop) {
     const { route, index } = profileStop;
     const next = index + Number(data.profileStep);
@@ -1204,6 +1267,7 @@ layout.addEventListener('click', event => {
   if (data.clear !== undefined) {
     applied = new FormData();
     searchInput.value = '';
+    wildlifeSpecies = undefined;
     applyFilters();
   }
   if (data.point) {

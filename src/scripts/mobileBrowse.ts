@@ -28,15 +28,23 @@ export function filtersPanel(wild: boolean, filters: Filters, sites: WildlifeSit
 }
 
 const normal = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+export function routeResults(query: string, allowed: (r: RouteNode) => boolean = () => true) {
+  const terms = normal(query.trim()).split(/\s+/);
+  const match = (content: string) => {
+    const text = normal(content);
+    return terms.every(word => text.includes(word));
+  };
+  return routes
+    .filter(r => allowed(r) && match([r.title, ...r.points.map(p => p.name)].join(' ')))
+    .map(r => row('route:' + r.id, r.title, routeCaption(r), levelIcon(r), undefined, 'route-' + r.level)).join('');
+}
 export function results(query: string, filters: Filters, sites?: WildlifeSite[], species?: string) {
   const terms = normal(query.trim()).split(/\s+/);
   function match(content: string) {
     const text = normal(content);
     return terms.every(word => text.includes(word));
   }
-  if (!sites) return routes
-    .filter(r => matchesRoute(r, filters) && match([r.title, ...r.points.map(p => p.name)].join(' ')))
-    .map(r => row('route:' + r.id, r.title, routeCaption(r), levelIcon(r), undefined, 'route-' + r.level)).join('');
+  if (!sites) return routeResults(query, r => matchesRoute(r, filters));
   const groups = new Map<string, WildlifeSite[]>();
   for (const s of sites) {
     if ((species && s.name !== species) || !matchesSite(s, filters)

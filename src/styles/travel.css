@@ -556,6 +556,39 @@ body:has(.travel-layout dialog[open]) { overflow: hidden; }
   font-size: 14px;
 }
 .filter-trigger span:empty { display: none; }
+.travel-layout :is([data-route-browser], [data-layer="wildlife"]).searching > :is(
+  [data-route-tree="sidebar"], [data-route-empty], [data-clear-routes],
+  .wildlife-toggles, .animal-type, [data-empty], [data-clear]) { display: none !important; }
+.search-menu { border-bottom: 1px solid var(--rule); margin-bottom: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .search-menu:not([hidden]) { animation: search-menu-open .17s ease-out; }
+  @keyframes search-menu-open { from { transform: translateY(-6px); opacity: .7; } }
+}
+.search-menu .row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px;
+  padding: 13px 0; border-top: 1px solid var(--rule); font-size: 14px;
+  transition: background-color .15s, color .15s;
+}
+.search-menu .row:first-child { border-top: 0; }
+.search-menu .row.route-national { padding-left: 16px; }
+.search-menu .row.route-regional { padding-left: 34px; }
+.search-menu .row span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.search-menu .row strong { display: block; font-size: 16px; font-weight: 600; }
+.search-menu .row.route-regional strong { font-size: 15px; }
+.search-menu .row small { display: block; margin-top: 4px; font-size: 13px; color: var(--secondary); }
+.search-menu .row > :is(svg, img) { flex: none; }
+.search-menu .row img { width: 72px; height: 64px; }
+.search-menu .row .country-flag { width: 22px; height: 15px; border-radius: 2px; }
+.search-menu .row > svg:last-child { width: 17px; transform: rotate(-90deg); transition: transform .15s; }
+.search-menu .row:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, currentColor 7%, transparent); color: var(--highlight);
+}
+.search-menu .row:is(:hover, :focus-visible) > svg:last-child { transform: rotate(-90deg) translateY(3px); }
+.search-menu .search-heading {
+  padding: 12px 0 6px; color: var(--highlight); font-size: 11px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.search-menu .empty { padding: 14px 0; margin: 0; font-size: 14px; color: var(--secondary); }
 .travel-map .filter-trigger {
   position: absolute;
   top: calc(var(--edge) + 62px);
